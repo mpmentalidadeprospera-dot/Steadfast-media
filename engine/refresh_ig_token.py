@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Renew the Instagram token (valid 60 days) and save the new one in the repo secrets.
 
+With Unified login the token never expires, so this only checks it still works.
+
 Runs weekly. Instagram only renews a token that is at least 24 hours old and
 still valid, so the first run right after setup may say "too new"; that is fine.
 Saving the new token needs GH_SECRETS_PAT (a GitHub token allowed to write
@@ -40,11 +42,33 @@ def save_secret(value: str) -> None:
     )
 
 
+def check_unified(token: str) -> int:
+    """Unified-login tokens never expire: there is nothing to renew, only check it still works."""
+    from steadfast.instagram import Instagram
+
+    try:
+        me = Instagram(token).me()
+        summary(f"## Token do Instagram\n✅ @{me.get('username')}: a chave não vence (Unified login). Nada a renovar.")
+    except AuthError as exc:
+        open_issue(
+            "🔑 Motor: acesso ao Instagram precisa de atenção",
+            f"A chave do Instagram foi recusada: {exc}\n\n"
+            "Ela para de valer se o app sair do portfólio ou se a conta mudar de portfólio. "
+            "Gere uma chave nova (passo 2 do guia) e troque o secret IG_ACCESS_TOKEN.",
+        )
+        summary(f"## Token do Instagram\n🔑 {exc}")
+    except EngineError as exc:
+        summary(f"## Token do Instagram\n⚠️ {exc}")
+    return 0
+
+
 def main() -> int:
     token = config.secret("IG_ACCESS_TOKEN")
     if not token:
         summary("Sem IG_ACCESS_TOKEN configurado; nada para renovar.")
         return 0
+    if config.ig_mode(token) == "unified":
+        return check_unified(token)
     try:
         result = refresh_token(token)
     except AuthError as exc:

@@ -39,8 +39,23 @@ METRICS_LOOKBACK_DAYS = int(os.getenv("ENGINE_METRICS_LOOKBACK_DAYS", "90"))
 RETENTION_LOOKBACK_DAYS = int(os.getenv("ENGINE_RETENTION_LOOKBACK_DAYS", "21"))
 
 IG_API_VERSION = os.getenv("IG_API_VERSION", "v25.0")
+# Two ways Meta hands out Instagram access:
+#  - "unified": Unified login (the only option for apps created since late Oct 2026).
+#    A business-portfolio system-user token (starts with "EAA"), never expires,
+#    called on graph.facebook.com with the Instagram account id (IG_USER_ID).
+#  - "instagram": the older Instagram login. An Instagram user token (starts with
+#    "IG"), valid 60 days and renewed weekly, called on graph.instagram.com.
+IG_GRAPH_UNIFIED = f"https://graph.facebook.com/{IG_API_VERSION}"
 IG_GRAPH = f"https://graph.instagram.com/{IG_API_VERSION}"
 IG_REFRESH_URL = "https://graph.instagram.com/refresh_access_token"
+
+
+def ig_mode(token: str | None = None) -> str:
+    forced = os.getenv("IG_LOGIN_MODE", "").strip().lower()
+    if forced in ("unified", "instagram"):
+        return forced
+    token = token if token is not None else (secret("IG_ACCESS_TOKEN") or "")
+    return "instagram" if token.startswith("IG") else "unified"
 
 YT_SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",

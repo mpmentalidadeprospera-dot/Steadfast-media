@@ -173,6 +173,15 @@ e-mail. Cada rede é independente: se o Instagram falhar, o YouTube sai mesmo as
 - **Token recusado:** o post fica esperando na fila; não gasta tentativas. Refaça o token e rode *Verificar configuração*.
 - **Testar sem publicar:** `python3 engine/publish.py --dry-run` (precisa dos secrets no ambiente).
 
+## Instagram: dois modos de acesso
+
+O motor escolhe o modo pelo começo do `IG_ACCESS_TOKEN`:
+
+- **Unified login** (chave começa com `EAA`): é o único modo para apps da Meta criados desde o fim de out/2026. A chave é de usuário do sistema do portfólio empresarial e **não vence**. As chamadas vão para `graph.facebook.com` com o número da conta em `IG_USER_ID`. O job de renovação só confere se a chave ainda funciona, e o `GH_SECRETS_PAT` não é necessário.
+- **Instagram login** (chave começa com `IG`): o modo antigo. A chave vale 60 dias e é renovada toda segunda via `GH_SECRETS_PAT`. As chamadas vão para `graph.instagram.com`.
+
+`IG_LOGIN_MODE=unified|instagram` força o modo, se um dia precisar.
+
 ## Limites que importam
 
 - Instagram: 100 posts por API a cada 24 h; vídeo até 300 MB; reels de 3 s a 15 min.

@@ -25,7 +25,8 @@ def engine_tmp(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "PAUSE_FILE", tmp_path / "PAUSE")
     monkeypatch.setattr(config, "IG_POLL_INTERVAL_S", 0)
     monkeypatch.setattr(metrics, "DATA", data)
-    for var in ("GITHUB_TOKEN", "GITHUB_ACTIONS", "GITHUB_STEP_SUMMARY", "GITHUB_OUTPUT", "MEDIA_BASE_URL"):
+    for var in ("GITHUB_TOKEN", "GITHUB_ACTIONS", "GITHUB_STEP_SUMMARY", "GITHUB_OUTPUT", "MEDIA_BASE_URL",
+                "IG_USER_ID", "IG_LOGIN_MODE", "IG_ACCESS_TOKEN"):
         monkeypatch.delenv(var, raising=False)
     monkeypatch.setenv("GITHUB_REPOSITORY", "mpmentalidadeprospera-dot/Steadfast-media")
     return tmp_path

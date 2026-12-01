@@ -1,4 +1,7 @@
-"""Instagram API with Instagram Login (graph.instagram.com).
+"""Instagram API, with Unified login (graph.facebook.com) or Instagram login (graph.instagram.com).
+
+The mode is picked from the token (see config.ig_mode); every call below is the
+same in both, only the host and the account lookup differ.
 
 Publishing a reel is three calls: create a container from a public video URL,
 wait until Instagram has processed it, then publish the container.
@@ -68,16 +71,23 @@ def _raise_for_graph_error(resp: requests.Response) -> None:
 
 
 class Instagram:
-    def __init__(self, token: str, session: requests.Session | None = None):
+    def __init__(self, token: str, session: requests.Session | None = None, user_id: str | None = None):
         register_secret(token)
         self.token = token
         self.http = session or requests.Session()
         self._user: dict[str, Any] | None = None
+        self.mode = config.ig_mode(token)
+        self.base = config.IG_GRAPH_UNIFIED if self.mode == "unified" else config.IG_GRAPH
+        self._user_id = user_id or config.secret("IG_USER_ID")
+
+    @property
+    def token_expires(self) -> bool:
+        return self.mode == "instagram"
 
     # ---------------------------------------------------------------- basics
 
     def _request(self, method: str, path: str, *, params: dict | None = None, data: dict | None = None) -> dict:
-        url = path if path.startswith("http") else f"{config.IG_GRAPH}/{path.lstrip('/')}"
+        url = path if path.startswith("http") else f"{self.base}/{path.lstrip('/')}"
         params = dict(params or {})
         params["access_token"] = self.token
         try:
@@ -95,15 +105,44 @@ class Instagram:
 
     def me(self) -> dict:
         if self._user is None:
-            self._user = self.get(
-                "me", fields="user_id,username,account_type,followers_count,follows_count,media_count"
-            )
+            if self.mode == "unified":
+                self._user = self.get(self.user_id, fields="id,username,followers_count,follows_count,media_count")
+            else:
+                self._user = self.get(
+                    "me", fields="user_id,username,account_type,followers_count,follows_count,media_count"
+                )
         return self._user
 
     @property
     def user_id(self) -> str:
+        if self.mode == "unified":
+            if not self._user_id:
+                self._user_id = self.discover_user_id()
+            if not self._user_id:
+                raise PermanentError(
+                    "Falta o número da conta do Instagram: cadastre o secret IG_USER_ID "
+                    "(é o número que aparece ao lado da @thesteadfast.co na tela onde você gerou o token)."
+                )
+            return self._user_id
         user = self.me()
         return str(user.get("user_id") or user["id"])
+
+    def discover_user_id(self) -> str | None:
+        """Best effort for Unified login: find the Instagram account this token was given."""
+        for path, params in (
+            ("me/assigned_instagram_accounts", {"fields": "id,username"}),
+            ("me/accounts", {"fields": "instagram_business_account{id,username}"}),
+        ):
+            try:
+                data = self.get(path, **params)
+            except (PermanentError, TransientError, AuthError):
+                continue
+            for item in data.get("data", []):
+                account = item.get("instagram_business_account") or item
+                if account.get("id"):
+                    log(f"  conta do Instagram encontrada: @{account.get('username')} ({account['id']})")
+                    return str(account["id"])
+        return None
 
     def publishing_limit(self) -> dict:
         data = self.get(f"{self.user_id}/content_publishing_limit", fields="quota_usage,config")

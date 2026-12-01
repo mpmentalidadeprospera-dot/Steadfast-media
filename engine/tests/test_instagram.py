@@ -23,7 +23,7 @@ def test_full_publish_flow(engine_tmp):
     responses.post(f"{G}/1784/media_publish", json={"id": "M1"})
     responses.get(f"{G}/M1", json={"id": "M1", "permalink": "https://instagram.com/reel/x", "timestamp": "2026-12-01T22:07:10+0000"})
     state = {}
-    result = Instagram("tok").publish_reel("https://v/x.mp4", {"caption": "hi", "thumb_offset_ms": 1500, "trial": "SS_PERFORMANCE"}, state)
+    result = Instagram("IGtok").publish_reel("https://v/x.mp4", {"caption": "hi", "thumb_offset_ms": 1500, "trial": "SS_PERFORMANCE"}, state)
     assert result == {"media_id": "M1", "permalink": "https://instagram.com/reel/x", "published_at": "2026-12-01T22:07:10Z"}
     create = [c for c in responses.calls if c.request.url.startswith(f"{G}/1784/media?")][0]
     body = create.request.body
@@ -40,7 +40,7 @@ def test_still_processing_keeps_container(engine_tmp, monkeypatch):
     responses.get(f"{G}/C2", json={"status_code": "IN_PROGRESS"})
     state = {}
     with pytest.raises(StillProcessing):
-        Instagram("tok").publish_reel("https://v/x.mp4", {"caption": "hi"}, state)
+        Instagram("IGtok").publish_reel("https://v/x.mp4", {"caption": "hi"}, state)
     assert state["container_id"] == "C2"
 
 
@@ -52,7 +52,7 @@ def test_resume_existing_container(engine_tmp, monkeypatch):
     responses.post(f"{G}/1784/media_publish", json={"id": "M3"})
     responses.get(f"{G}/M3", json={"id": "M3", "permalink": "p", "timestamp": "2026-12-01T23:00:00+0000"})
     state = {"container_id": "C3", "container_created_at": "2026-12-01T22:30:00Z"}
-    Instagram("tok").publish_reel("https://v/x.mp4", {"caption": "hi"}, state)
+    Instagram("IGtok").publish_reel("https://v/x.mp4", {"caption": "hi"}, state)
     assert not any(c.request.url.startswith(f"{G}/1784/media?") for c in responses.calls)
 
 
@@ -62,7 +62,7 @@ def test_container_error_is_permanent(engine_tmp):
     responses.post(f"{G}/1784/media", json={"id": "C4"})
     responses.get(f"{G}/C4", json={"status_code": "ERROR", "status": "Error: Media upload has failed with error code 2207026"})
     with pytest.raises(PermanentError, match="2207026"):
-        Instagram("tok").publish_reel("https://v/x.mp4", {"caption": "hi"}, {})
+        Instagram("IGtok").publish_reel("https://v/x.mp4", {"caption": "hi"}, {})
 
 
 @responses.activate
@@ -76,7 +76,7 @@ def test_published_container_is_found_not_duplicated(engine_tmp, monkeypatch):
     )
     responses.get(f"{G}/M5", json={"id": "M5", "permalink": "p5", "timestamp": "2026-12-01T22:10:00+0000"})
     state = {"container_id": "C5", "container_created_at": "2026-12-01T22:00:00Z"}
-    result = Instagram("tok").publish_reel("https://v/x.mp4", {"caption": "My caption here"}, state)
+    result = Instagram("IGtok").publish_reel("https://v/x.mp4", {"caption": "My caption here"}, state)
     assert result["media_id"] == "M5"
     assert not any("media_publish" in c.request.url for c in responses.calls)
 
@@ -95,7 +95,7 @@ def test_published_container_is_found_not_duplicated(engine_tmp, monkeypatch):
 def test_error_classification(engine_tmp, status, payload, kind):
     responses.get(f"{G}/me", json=payload, status=status)
     with pytest.raises(kind):
-        Instagram("tok").me()
+        Instagram("IGtok").me()
 
 
 @responses.activate
@@ -109,7 +109,7 @@ def test_insights_fall_back_one_by_one(engine_tmp):
         return 200, {}, json.dumps({"data": [{"name": metric, "values": [{"value": 7}]}]})
 
     responses.add_callback(responses.GET, f"{G}/M1/insights", callback=by_metric)
-    result = Instagram("tok").media_insights({"id": "M1", "media_product_type": "REELS"})
+    result = Instagram("IGtok").media_insights({"id": "M1", "media_product_type": "REELS"})
     assert result["views"] == 7
     assert result["reels_skip_rate"] is None
 
@@ -144,7 +144,7 @@ def test_account_breakdowns_flattened(engine_tmp):
         return 200, {}, json.dumps({"data": [{"name": m, "total_value": {"value": 5}} for m in metrics]})
 
     responses.add_callback(responses.GET, f"{G}/1784/insights", callback=handler)
-    result = Instagram("tok").account_insights(1, 2)
+    result = Instagram("IGtok").account_insights(1, 2)
     assert result["reach"] == 5
     assert result["views__non_follower"] == 70
     assert "reach__follower" not in result

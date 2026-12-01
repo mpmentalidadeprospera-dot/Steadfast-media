@@ -49,7 +49,7 @@ def fakes(engine_tmp, monkeypatch):
     monkeypatch.setattr(instagram, "Instagram", FakeIG)
     monkeypatch.setattr(youtube, "YouTube", FakeYT)
     monkeypatch.setattr(media, "check_media_url", lambda url: {"content_type": "video/mp4", "size": 1})
-    monkeypatch.setenv("IG_ACCESS_TOKEN", "tok")
+    monkeypatch.setenv("IG_ACCESS_TOKEN", "IGtok")
     monkeypatch.setenv("YT_CLIENT_ID", "id")
     monkeypatch.setenv("YT_CLIENT_SECRET", "secret")
     monkeypatch.setenv("YT_REFRESH_TOKEN", "refresh")

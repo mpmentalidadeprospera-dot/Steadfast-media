@@ -36,8 +36,11 @@ def check_secrets() -> None:
         "YT_CLIENT_ID": "ID do cliente Google",
         "YT_CLIENT_SECRET": "chave secreta do cliente Google",
         "YT_REFRESH_TOKEN": "token do YouTube",
-        "GH_SECRETS_PAT": "token do GitHub para renovar o do Instagram",
     }
+    if config.ig_mode() == "unified":
+        needed["IG_USER_ID"] = "número da conta do Instagram"
+    else:
+        needed["GH_SECRETS_PAT"] = "token do GitHub para renovar o do Instagram"
     missing = [f"{name} ({desc})" for name, desc in needed.items() if not config.secret(name)]
     add("Secrets no GitHub", not missing, "todos cadastrados" if not missing else "faltam: " + ", ".join(missing))
 
@@ -64,10 +67,11 @@ def check_instagram(pages_ok: bool) -> None:
     ig = Instagram(config.secret("IG_ACCESS_TOKEN") or "")
     try:
         me = ig.me()
+        kind = "Unified login, chave que não vence" if ig.mode == "unified" else me.get("account_type")
         add(
             "Instagram: conta",
             me.get("account_type") in ("BUSINESS", "MEDIA_CREATOR", None),
-            f"@{me.get('username')} ({me.get('account_type')}), {me.get('followers_count')} seguidores",
+            f"@{me.get('username')} ({kind}), {me.get('followers_count')} seguidores, conta {ig.user_id}",
         )
     except EngineError as exc:
         add("Instagram: conta", False, str(exc))
@@ -78,7 +82,7 @@ def check_instagram(pages_ok: bool) -> None:
         total = (limit.get("config") or {}).get("quota_total", "?")
         add("Instagram: permissão de publicar", True, f"{used} de {total} posts usados nas últimas 24 h")
     except EngineError as exc:
-        add("Instagram: permissão de publicar", False, f"{exc} — falta instagram_business_content_publish?")
+        add("Instagram: permissão de publicar", False, f"{exc} — falta a permissão de publicar (instagram_content_publish)?")
     try:
         today = utcnow().astimezone(LOCAL_TZ).replace(hour=0, minute=0, second=0, microsecond=0)
         start = today - timedelta(days=1)
@@ -92,7 +96,7 @@ def check_instagram(pages_ok: bool) -> None:
         )
         add("Instagram: permissão de métricas", True, "consigo ler as métricas da conta")
     except EngineError as exc:
-        add("Instagram: permissão de métricas", False, f"{exc} — falta instagram_business_manage_insights?")
+        add("Instagram: permissão de métricas", False, f"{exc} — falta a permissão de métricas (instagram_manage_insights)?")
     if not pages_ok:
         add("Instagram: aceita nossos vídeos", None, "depende do GitHub Pages")
         return
@@ -136,6 +140,9 @@ def check_youtube() -> None:
 
 
 def check_pat() -> None:
+    if config.instagram_configured() and config.ig_mode() == "unified":
+        add("GitHub: token para renovar o Instagram", True, "não é necessário: a chave do Instagram não vence")
+        return
     pat = config.secret("GH_SECRETS_PAT")
     if not pat:
         add("GitHub: token para renovar o Instagram", None, "GH_SECRETS_PAT ainda não cadastrado")
