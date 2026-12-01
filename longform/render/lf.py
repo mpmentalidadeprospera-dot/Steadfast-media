@@ -24,6 +24,7 @@ GOLD_HI = (232, 184, 48)
 TEXT = (240, 237, 230)
 DIM = (138, 129, 112)
 CARD = (19, 16, 12)
+LINE = GOLD_HI  # colour of the light-painted line art
 
 
 def col(rgb, a=1.0):
@@ -185,9 +186,11 @@ def layout_words(words, font, max_w, line_gap=1.18):
     return rows, font.getSize() * line_gap
 
 
-def kinetic(c, words, t, cx, cy, font, max_w=1500, rgb=TEXT, gold_rgb=GOLD_HI, pop=0.22, align="center",
+def kinetic(c, words, t, cx, cy, font, max_w=1500, rgb=None, gold_rgb=None, pop=0.22, align="center",
             fade_out_at=None, rise=26, glow_gold=1.0):
     """Words appear one by one at their spoken time with a small pop."""
+    rgb = TEXT if rgb is None else rgb
+    gold_rgb = GOLD_HI if gold_rgb is None else gold_rgb
     rows, lh = layout_words(words, font, max_w)
     total_h = lh * len(rows)
     y0 = cy - total_h / 2 + font.getSize() * 0.8
@@ -225,8 +228,9 @@ class Drawing:
     def length(self):
         return sum(_poly_len(s) for s in self.strokes)
 
-    def draw(self, c, p, rgb=GOLD_HI, width=4.0, a=1.0, glow=1.0, pen=True):
+    def draw(self, c, p, rgb=None, width=4.0, a=1.0, glow=1.0, pen=True):
         """Draw the first p (0..1) of the total length; returns pen position."""
+        rgb = LINE if rgb is None else rgb
         total = self.length()
         remaining = total * clamp(p)
         tip = None
