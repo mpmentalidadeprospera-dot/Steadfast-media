@@ -56,4 +56,5 @@ jobs:
 
       - name: Salvar dados
         if: always()
-        run: bash engine/scripts/commit_state.sh "motor: métricas"
+        run: |
+          bash engine/scripts/commit_state.sh "motor: métricas"

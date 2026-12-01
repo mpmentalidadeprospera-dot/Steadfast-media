@@ -54,4 +54,5 @@ jobs:
 
       - name: Salvar estado
         if: always() && steps.due.outputs.due == 'true'
-        run: bash engine/scripts/commit_state.sh "motor: publicação"
+        run: |
+          bash engine/scripts/commit_state.sh "motor: publicação"

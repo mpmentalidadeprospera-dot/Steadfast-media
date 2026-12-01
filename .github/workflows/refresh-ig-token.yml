@@ -41,4 +41,5 @@ jobs:
 
       - name: Salvar estado
         if: always()
-        run: bash engine/scripts/commit_state.sh "motor: token do Instagram renovado"
+        run: |
+          bash engine/scripts/commit_state.sh "motor: token do Instagram renovado"
