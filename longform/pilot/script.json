@@ -1,0 +1,20 @@
+{
+  "title": "The Stoic Way to Win the War Against Yourself (pilot cold open)",
+  "language": "en",
+  "notes": "Pilot of the horizontal long-form format: ~70 s cold open. Quote: Marcus Aurelius, Meditations 5.1, George Long translation (1862, public domain).",
+  "lines": [
+    {"id": "s01", "text": "You don't lack discipline.", "pause_after": 0.6},
+    {"id": "s02", "text": "You lack a reason to suffer.", "pause_after": 0.9},
+    {"id": "s03", "text": "Every morning, you negotiate with yourself.", "pause_after": 0.4},
+    {"id": "s04", "text": "Five more minutes. Tomorrow. Next week.", "pause_after": 0.6},
+    {"id": "s05", "text": "And every time you win that argument, you lose a little more of who you could be.", "pause_after": 0.9},
+    {"id": "s06", "text": "Almost two thousand years ago, a Roman emperor fought the same war.", "pause_after": 0.4},
+    {"id": "s07", "text": "Marcus Aurelius ruled the most powerful empire on Earth.", "pause_after": 0.4},
+    {"id": "s08", "text": "And he still had to talk himself out of bed.", "pause_after": 0.6},
+    {"id": "s09", "text": "So he wrote a note to himself, in his private journal.", "pause_after": 0.5},
+    {"id": "s10", "text": "In the morning, when thou risest unwillingly, let this thought be present: I am rising to the work of a human being.", "pause_after": 1.0},
+    {"id": "s11", "text": "In this video, you'll learn the three rules he used to win that war, every single day.", "pause_after": 0.4},
+    {"id": "s12", "text": "And the third one is the reason most men never change.", "pause_after": 0.8},
+    {"id": "s13", "text": "But first, you need to see what you're really fighting.", "pause_after": 1.2}
+  ]
+}

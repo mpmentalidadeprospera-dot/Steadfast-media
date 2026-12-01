@@ -1,0 +1,142 @@
+name: Narração
+
+# Narrates a long-form script with Chatterbox (open source, MIT) on GitHub's free
+# CPU runners, checks every line with speech recognition, and publishes the
+# audio + word timings to the `narracao` branch (rewritten each run, so audio
+# never piles up in the repository history).
+#
+# Trigger: push a request file to longform/requests/ (or run by hand).
+on:
+  push:
+    branches: [main]
+    paths:
+      - "longform/requests/*.json"
+  workflow_dispatch:
+    inputs:
+      request:
+        description: "Arquivo do pedido, ex.: longform/requests/pilot-v1.json"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: narracao
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      request: ${{ steps.pick.outputs.request }}
+      matrix: ${{ steps.pick.outputs.matrix }}
+      script: ${{ steps.pick.outputs.script }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          sparse-checkout: |
+            longform
+          filter: blob:none
+
+      - name: Ler o pedido
+        id: pick
+        env:
+          INPUT_REQUEST: ${{ inputs.request }}
+        run: |
+          if [ -n "$INPUT_REQUEST" ]; then
+            req="$INPUT_REQUEST"
+          else
+            req=$(git diff --name-only HEAD~1 HEAD -- 'longform/requests/*.json' | tail -1)
+          fi
+          echo "Pedido: $req"
+          echo "request=$req" >> "$GITHUB_OUTPUT"
+          python3 - "$req" >> "$GITHUB_OUTPUT" <<'EOF'
+          import json, sys
+          d = json.load(open(sys.argv[1]))
+          print("script=" + d["script"])
+          print("matrix=" + json.dumps({"include": d["variants"]}))
+          EOF
+
+  narrar:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            longform
+          filter: blob:none
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Guardar modelos entre execuções
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-chatterbox-0.1.7-whisper-small-en
+
+      - name: Instalar Chatterbox (CPU) e faster-whisper
+        run: |
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts==0.1.7 faster-whisper soundfile librosa
+
+      - name: Narrar
+        env:
+          SCRIPT: ${{ needs.plan.outputs.script }}
+          NAME: ${{ matrix.name }}
+          REF: ${{ matrix.ref }}
+          EXAG: ${{ matrix.exaggeration }}
+          CFG: ${{ matrix.cfg }}
+        run: |
+          python longform/tools/narrate.py --script "$SCRIPT" --out "out/$NAME" \
+            ${REF:+--ref "$REF"} --exaggeration "${EXAG:-0.5}" --cfg "${CFG:-0.45}"
+
+      - name: Conferir o que foi falado
+        env:
+          NAME: ${{ matrix.name }}
+        run: |
+          python longform/tools/align.py --dir "out/$NAME"
+          {
+            echo "## Voz: $NAME"
+            echo '```json'
+            python3 -c "import json;t=json.load(open('out/$NAME/timings.json'));c=json.load(open('out/$NAME/check.json'));print(json.dumps({'stats':t['stats'],'mean_wer':c['mean_wer'],'worst':c['worst']},indent=2))"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: narr-${{ matrix.name }}
+          path: out/
+          retention-days: 7
+
+  publicar:
+    needs: [plan, narrar]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: narr-*
+          merge-multiple: true
+          path: out
+
+      - name: Publicar na branch narracao
+        env:
+          TOKEN: ${{ github.token }}
+          REQUEST: ${{ needs.plan.outputs.request }}
+        working-directory: out
+        run: |
+          printf 'Pedido: %s\nGerado em: %s\n' "$REQUEST" "$(date -u +%FT%TZ)" > PEDIDO.txt
+          git init -q -b narracao
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "narração: $REQUEST"
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" narracao

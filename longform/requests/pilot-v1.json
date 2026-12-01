@@ -1,0 +1,8 @@
+{
+  "script": "longform/pilot/script.json",
+  "variants": [
+    {"name": "default", "ref": "", "exaggeration": 0.55, "cfg": 0.4},
+    {"name": "lewis", "ref": "longform/voices/ref_bm_lewis.wav", "exaggeration": 0.5, "cfg": 0.4},
+    {"name": "michael", "ref": "longform/voices/ref_am_michael.wav", "exaggeration": 0.5, "cfg": 0.4}
+  ]
+}
