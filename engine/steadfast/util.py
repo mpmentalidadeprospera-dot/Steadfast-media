@@ -14,6 +14,26 @@ from . import config
 
 LOCAL_TZ = ZoneInfo(config.TIMEZONE)
 
+# --------------------------------------------------------------------- secrets
+# Tokens travel in URLs (Instagram) and network errors print those URLs.
+# Everything the engine prints, raises or posts as an issue (the repo is
+# public) goes through scrub(), so a token can never leak that way.
+
+_SECRETS: set[str] = set()
+
+
+def register_secret(value: str | None) -> None:
+    if value and len(value) >= 8:
+        _SECRETS.add(value)
+        mask(value)
+
+
+def scrub(text: str | None) -> str:
+    out = "" if text is None else str(text)
+    for value in _SECRETS:
+        out = out.replace(value, "***")
+    return out
+
 
 # --------------------------------------------------------------------- time
 
@@ -69,10 +89,11 @@ def write_json(path: Path, data: Any) -> None:
 # --------------------------------------------------------------------- logging
 
 def log(message: str) -> None:
-    print(message, flush=True)
+    print(scrub(message), flush=True)
 
 
 def warn(message: str) -> None:
+    message = scrub(message)
     if os.getenv("GITHUB_ACTIONS"):
         print(f"::warning::{message}", flush=True)
     else:
@@ -87,6 +108,7 @@ def mask(value: str) -> None:
 
 def summary(markdown: str) -> None:
     """Append to the run summary shown on the Actions page (or print locally)."""
+    markdown = scrub(markdown)
     path = os.getenv("GITHUB_STEP_SUMMARY")
     if path:
         with open(path, "a", encoding="utf-8") as fh:
@@ -111,6 +133,7 @@ def open_issue(title: str, body: str) -> None:
 
     Needs GITHUB_TOKEN with `issues: write`. Outside Actions it only prints.
     """
+    title, body = scrub(title), scrub(body)
     token = os.getenv("GITHUB_TOKEN")
     repo = os.getenv("GITHUB_REPOSITORY")
     if not token or not repo:

@@ -48,6 +48,7 @@ class FakeData:
     def __init__(self, uploads):
         self.uploads = uploads
         self.inserted = []
+        self.privacy_back = "public"
 
     def channels(self):
         return SimpleNamespace(
@@ -74,7 +75,7 @@ class FakeData:
 
             def insert(self, **kw):
                 data.inserted.append(kw)
-                return SimpleNamespace(next_chunk=lambda num_retries=0: (None, {"id": "NEW1"}))
+                return SimpleNamespace(next_chunk=lambda num_retries=0: (None, {"id": "NEW1", "status": {"privacyStatus": data.privacy_back}}))
 
         return Videos()
 
@@ -108,3 +109,13 @@ def test_download_404_is_transient():
     yt = YouTube("id", "secret", "refresh", data_service=FakeData([]))
     with pytest.raises(TransientError):
         yt.download("https://v/missing.mp4")
+
+
+@responses.activate
+def test_upload_flags_privacy_lock(monkeypatch):
+    monkeypatch.setenv("ENGINE_NOW", "2026-12-01T22:10:00Z")
+    responses.get("https://v/x.mp4", body=b"0" * 20000, content_type="video/mp4")
+    data = FakeData(uploads=[])
+    data.privacy_back = "private"
+    result = YouTube("id", "secret", "refresh", data_service=data).upload("https://v/x.mp4", {"title": "T"})
+    assert result["privacy_mismatch"] == "pedido public, ficou private"

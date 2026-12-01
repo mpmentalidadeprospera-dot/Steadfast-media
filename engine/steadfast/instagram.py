@@ -16,7 +16,7 @@ import requests
 
 from . import config
 from .errors import AuthError, PermanentError, StillProcessing, TransientError
-from .util import iso, log, parse_time, utcnow
+from .util import iso, log, parse_time, register_secret, utcnow
 
 TRANSIENT_CODES = {1, 2, 4, 9, 17, 32, 341, 368, 613, -1, -2}
 AUTH_CODES = {10, 102, 190, 463, 467} | set(range(200, 300))
@@ -69,6 +69,7 @@ def _raise_for_graph_error(resp: requests.Response) -> None:
 
 class Instagram:
     def __init__(self, token: str, session: requests.Session | None = None):
+        register_secret(token)
         self.token = token
         self.http = session or requests.Session()
         self._user: dict[str, Any] | None = None
@@ -303,6 +304,7 @@ def _flatten_breakdown(data: dict) -> dict[str, Any]:
 
 
 def refresh_token(token: str, session: requests.Session | None = None) -> dict:
+    register_secret(token)
     http = session or requests.Session()
     try:
         resp = http.get(
@@ -313,4 +315,6 @@ def refresh_token(token: str, session: requests.Session | None = None) -> dict:
     except requests.RequestException as exc:
         raise TransientError(f"Sem conexão com o Instagram: {exc}") from exc
     _raise_for_graph_error(resp)
-    return resp.json()
+    data = resp.json()
+    register_secret(data.get("access_token"))
+    return data

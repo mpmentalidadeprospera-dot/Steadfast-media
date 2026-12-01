@@ -154,3 +154,16 @@ def test_account_breakdowns_flattened(engine_tmp):
 def test_refresh_token(engine_tmp):
     responses.get(config.IG_REFRESH_URL, json={"access_token": "new", "token_type": "bearer", "expires_in": 5183944})
     assert refresh_token("old")["access_token"] == "new"
+
+
+def test_token_never_appears_in_errors_or_issues(engine_tmp, capsys):
+    from steadfast.util import open_issue
+
+    token = "IGAAsecret-token-value-123"
+    ig = Instagram(token)
+    with pytest.raises(TransientError) as info:
+        ig.get("https://127.0.0.1:9/v25.0/me")  # connection refused: requests puts the URL in the message
+    assert token not in str(info.value)
+    assert "***" in str(info.value)
+    open_issue("falhou", f"detalhe: {info.value} {token}")
+    assert token not in capsys.readouterr().out

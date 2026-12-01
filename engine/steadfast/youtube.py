@@ -22,7 +22,7 @@ from googleapiclient.http import MediaFileUpload
 
 from . import config
 from .errors import AuthError, PermanentError, TransientError
-from .util import iso, log, parse_time, utcnow
+from .util import iso, log, parse_time, register_secret, utcnow
 
 TRANSIENT_REASONS = {
     "quotaExceeded",
@@ -98,6 +98,8 @@ class YouTube:
         data_service: Any = None,
         analytics_service: Any = None,
     ):
+        register_secret(client_secret)
+        register_secret(refresh_token)
         self._creds = Credentials(
             token=None,
             refresh_token=refresh_token,
@@ -228,11 +230,18 @@ class YouTube:
         finally:
             local.unlink(missing_ok=True)
         video_id = response["id"]
-        return {
+        result = {
             "video_id": video_id,
             "url": f"https://youtube.com/shorts/{video_id}",
             "published_at": iso(utcnow()),
         }
+        requested = body["status"]["privacyStatus"]
+        got = (response.get("status") or {}).get("privacyStatus")
+        if got and got != requested:
+            # YouTube locks uploads from unverified API projects to private. The
+            # docs say this no longer applies, but if it ever does, say so loudly.
+            result["privacy_mismatch"] = f"pedido {requested}, ficou {got}"
+        return result
 
     # --------------------------------------------------------------- metrics
 

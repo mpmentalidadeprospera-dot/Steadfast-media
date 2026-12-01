@@ -147,6 +147,13 @@ def run(dry_run: bool = False) -> int:
                     result = clients["youtube"].upload(post.video_url, post.youtube)  # type: ignore[attr-defined]
                     link = result.get("url") or ""
                 ns.update(result)
+                if result.get("privacy_mismatch"):
+                    open_issue(
+                        f"⚠️ Motor: YouTube deixou {post.id} fora do público",
+                        f"O vídeo subiu, mas o YouTube mudou a privacidade ({result['privacy_mismatch']}). "
+                        f"Confira em {link} e me avise: pode ser a trava de projetos não verificados, "
+                        "que se resolve pedindo a auditoria da API ao YouTube.",
+                    )
                 ns["status"] = "published"
                 ns.pop("last_error", None)
                 ns.pop("container_id", None)
