@@ -160,6 +160,48 @@ def check_pat() -> None:
         )
 
 
+def check_clock() -> None:
+    """Has GitHub actually fired the scheduled jobs in motor.yml recently?"""
+    token, repo = os.getenv("GITHUB_TOKEN"), os.getenv("GITHUB_REPOSITORY")
+    if not token or not repo:
+        add("Relógio do motor (agendamentos)", None, "só dá para conferir rodando no GitHub")
+        return
+    import requests
+
+    try:
+        resp = requests.get(
+            f"https://api.github.com/repos/{repo}/actions/workflows/motor.yml/runs",
+            headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
+            params={"event": "schedule", "per_page": 5},
+            timeout=30,
+        )
+        resp.raise_for_status()
+        runs = resp.json().get("workflow_runs", [])
+    except requests.RequestException as exc:
+        add("Relógio do motor (agendamentos)", None, f"não consegui consultar: {exc}")
+        return
+    if not runs:
+        add(
+            "Relógio do motor (agendamentos)",
+            False,
+            "o GitHub ainda não disparou nenhuma rotina agendada. Faça o passo 7 do guia "
+            "e rode esta verificação de novo daqui a 1 hora.",
+        )
+        return
+    from steadfast.util import parse_time
+
+    last = parse_time(runs[0]["created_at"])
+    hours = (utcnow() - last).total_seconds() / 3600
+    if hours <= 3:
+        add("Relógio do motor (agendamentos)", True, f"última rotina agendada há {hours * 60:.0f} min")
+    else:
+        add(
+            "Relógio do motor (agendamentos)",
+            False,
+            f"a última rotina agendada foi há {hours:.0f} h; deveria rodar a cada 30 min. Refaça o passo 7 do guia.",
+        )
+
+
 def check_queue() -> None:
     posts, problems = load_queue()
     if problems:
@@ -176,6 +218,7 @@ def main() -> int:
     check_instagram(pages_ok)
     check_youtube()
     check_pat()
+    check_clock()
     check_queue()
     table = "| Item | | Detalhe |\n|---|---|---|\n" + "\n".join(f"| {a} | {b} | {c} |" for a, b, c in rows)
     failed = any(icon == "❌" for _, icon, _ in rows)

@@ -28,14 +28,23 @@ métricas TikTok → engine/data/tiktok   todo sábado: apaga vídeos já public
 
 ## Workflows (aba Actions)
 
-| Workflow | Quando | O que faz |
+Todas as rotinas agendadas ficam num arquivo só, `.github/workflows/motor.yml` (workflow **Motor**):
+
+| Rotina (job) | Quando | O que faz |
 |---|---|---|
-| Publicar posts | a cada 30 min (:07 e :37) | publica no IG e no YT os posts da fila cujo horário chegou |
-| Coletar métricas | todo dia 06:23 + quando `engine/data/tiktok/` muda | coleta IG + YT, junta com TikTok, gera a tabela única e o relatório |
-| Renovar token do Instagram | segundas 09:41 | renova o token (vale 60 dias) e salva no secret |
-| Verificar configuração | manual | confere tudo e mostra ✅/❌; não publica nada |
-| Validar fila | quando a fila muda | confere os arquivos da fila assim que chegam |
-| Limpar vídeos publicados | sábados 03:13 | apaga da branch media os vídeos já publicados há 10+ dias |
+| `publicar` | a cada 30 min (:07 e :37) | publica no IG e no YT os posts da fila cujo horário chegou |
+| `metricas` | todo dia 06:23 + quando `engine/data/tiktok/` muda | coleta IG + YT, junta com TikTok, gera a tabela única e o relatório |
+| `token` | segundas 09:41 | renova o token do Instagram (vale 60 dias) e salva no secret |
+| `limpeza` | sábados 03:13 | apaga da branch media os vídeos já publicados há 10+ dias |
+
+Dá para rodar qualquer uma na mão: Actions → Motor → Run workflow → escolher a tarefa.
+Fora do Motor: **Verificar configuração** (manual, mostra ✅/❌, não publica nada) e **Validar fila** (quando a fila muda).
+
+**Regra do relógio:** o GitHub só dispara agendamentos para uma conta de pessoa ativa, a última que editou as
+linhas `cron` do `motor.yml`. Se essas linhas forem editadas por bot ou app (como num push do Claude), os
+agendamentos param. Depois de qualquer mudança nas linhas `cron`, alguém da conta edita uma delas no github.com
+(passo 7 do guia: trocar `7,37` por `8,38`, ou o contrário). O *Verificar configuração* avisa se o relógio parou.
+**Claude: não mexa nas linhas `cron` sem pedir esse passo ao Everson.**
 
 O GitHub pode atrasar execuções agendadas em alguns minutos (às vezes mais em horário de pico). Por isso o post sai
 entre o horário marcado e ~40 min depois.
