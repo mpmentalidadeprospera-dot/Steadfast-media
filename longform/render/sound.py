@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""Sound for the long-form videos: effects synthesized from scratch + a stoic drone bed.
+
+No samples and no third-party music, so nothing can be claimed by Content ID.
+
+    python sound.py --narr DIR --cues work/cues.json --out work/mix.wav
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+
+SR = 48000
+RNG = np.random.default_rng(42)
+
+
+def env(n, attack, release, sr=SR):
+    t = np.arange(n) / sr
+    a = np.clip(t / max(attack, 1e-4), 0, 1)
+    r = np.exp(-np.maximum(t - attack, 0) / max(release, 1e-4))
+    return a * r
+
+
+def lowpass(x, cutoff):
+    alpha = np.exp(-2 * np.pi * cutoff / SR)
+    y = np.empty_like(x)
+    acc = 0.0
+    for i, v in enumerate(x):  # one-pole; fine for short effects
+        acc = (1 - alpha) * v + alpha * acc
+        y[i] = acc
+    return y
+
+
+def fft_band(x, lo, hi):
+    spec = np.fft.rfft(x)
+    f = np.fft.rfftfreq(len(x), 1 / SR)
+    spec[(f < lo) | (f > hi)] = 0
+    return np.fft.irfft(spec, len(x))
+
+
+def reverb(x, seconds=1.6, mix=0.25):
+    n = int(seconds * SR)
+    ir = RNG.standard_normal(n) * np.exp(-np.arange(n) / (SR * seconds / 5))
+    ir = fft_band(ir, 200, 6000)
+    ir /= np.max(np.abs(ir)) + 1e-9
+    from scipy.signal import fftconvolve
+
+    dry = np.concatenate([x, np.zeros(n)])
+    wet = fftconvolve(x, ir)[: len(dry)] * 0.08
+    wet = np.pad(wet, (0, len(dry) - len(wet)))
+    return dry * (1 - mix) + wet * mix
+
+
+def stereo(x, pan=0.0):
+    l, r = np.cos((pan + 1) * np.pi / 4), np.sin((pan + 1) * np.pi / 4)
+    return np.stack([x * l, x * r], axis=1)
+
+
+# ---------------------------------------------------------------- effects
+
+def boom():
+    n = int(2.4 * SR)
+    t = np.arange(n) / SR
+    f = 52 * np.exp(-t * 0.9) + 34
+    sub = np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, 0.005, 0.9)
+    thump = fft_band(RNG.standard_normal(n), 30, 400) * env(n, 0.002, 0.08) * 0.6
+    return stereo(reverb(sub + thump, 2.2, 0.3)[:n])
+
+
+def whoosh():
+    n = int(0.9 * SR)
+    t = np.arange(n) / SR
+    noise = RNG.standard_normal(n)
+    shape = np.sin(np.pi * np.clip(t / 0.75, 0, 1)) ** 2
+    bands = sum(fft_band(noise, lo, lo * 2.5) * np.exp(-((t - c) ** 2) / 0.02) for lo, c in ((400, 0.2), (900, 0.38), (1800, 0.55)))
+    x = bands * shape * 0.5
+    pan = np.linspace(-0.7, 0.7, n)
+    return np.stack([x * np.cos((pan + 1) * np.pi / 4), x * np.sin((pan + 1) * np.pi / 4)], axis=1)
+
+
+def pop():
+    n = int(0.25 * SR)
+    t = np.arange(n) / SR
+    f = 260 + 700 * np.exp(-t * 45)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, 0.002, 0.05)
+    click = fft_band(RNG.standard_normal(n), 2000, 9000) * env(n, 0.0005, 0.004) * 0.25
+    return stereo((x + click) * 0.8)
+
+
+def thud():
+    n = int(0.8 * SR)
+    t = np.arange(n) / SR
+    x = np.sin(2 * np.pi * (95 * np.exp(-t * 3) + 45) * t) * env(n, 0.003, 0.18)
+    x += fft_band(RNG.standard_normal(n), 60, 800) * env(n, 0.001, 0.05) * 0.5
+    return stereo(reverb(x, 1.2, 0.25)[:n])
+
+
+def shimmer(seconds=2.2):
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    for k, base in enumerate((1318.5, 1975.5, 2637.0, 3135.9)):
+        det = 1 + RNG.uniform(-0.004, 0.004)
+        x += np.sin(2 * np.pi * base * det * t + RNG.uniform(0, 6)) * (0.5 + 0.5 * np.sin(2 * np.pi * (5 + k) * t)) / (k + 1.5)
+    x *= np.sin(np.pi * np.clip(t / seconds, 0, 1)) ** 1.5 * 0.35
+    return np.stack([x, np.roll(x, int(0.011 * SR))], axis=1)
+
+
+def ticks(seconds=2.3):
+    n = int(seconds * SR)
+    x = np.zeros(n)
+    t = 0.0
+    while t < seconds - 0.05:
+        i = int(t * SR)
+        m = min(n - i, int(0.01 * SR))
+        x[i : i + m] += fft_band(RNG.standard_normal(m), 3000, 9000) * np.exp(-np.arange(m) / (0.0015 * SR)) * 0.5
+        phase = t / seconds
+        t += 0.03 + 0.12 * (1 - np.sin(np.pi * phase))
+    return stereo(x)
+
+
+def alarm(seconds=1.3):
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    ring = np.sin(2 * np.pi * 2350 * t) + 0.5 * np.sin(2 * np.pi * 3610 * t) + 0.3 * np.sin(2 * np.pi * 5100 * t)
+    hammer = 0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 17 * t))
+    x = ring * hammer * env(n, 0.01, 0.9) * 0.22
+    return stereo(x, 0.35)
+
+
+def paper():
+    n = int(0.7 * SR)
+    t = np.arange(n) / SR
+    x = fft_band(RNG.standard_normal(n), 1500, 7000) * (np.abs(np.sin(2 * np.pi * 9 * t)) ** 3) * env(n, 0.05, 0.25) * 0.45
+    return stereo(x, -0.2)
+
+
+def scribble(seconds=2.4):
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    mod = np.clip(np.sin(2 * np.pi * 6.5 * t) + 0.3 * np.sin(2 * np.pi * 13 * t), 0, None)
+    x = fft_band(RNG.standard_normal(n), 2500, 8000) * mod * 0.12 * np.sin(np.pi * np.clip(t / seconds, 0, 1))
+    return stereo(x, 0.25)
+
+
+def swell(seconds=2.0):
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    x = fft_band(RNG.standard_normal(n), 80, 1500) * (t / seconds) ** 2.5 * 0.5
+    x += np.sin(2 * np.pi * 73.4 * t) * (t / seconds) ** 2 * 0.4
+    return stereo(reverb(x, 1.5, 0.3)[:n])
+
+
+def lock():
+    n = int(0.35 * SR)
+    x = np.zeros(n)
+    for start, f in ((0.0, 3200), (0.075, 2100)):
+        i = int(start * SR)
+        m = int(0.06 * SR)
+        tt = np.arange(m) / SR
+        x[i : i + m] += (np.sin(2 * np.pi * f * tt) + fft_band(RNG.standard_normal(m), 3000, 10000) * 0.6) * np.exp(-tt / 0.008)
+    return stereo(x * 0.6)
+
+
+EFFECTS = {"boom": boom, "whoosh": whoosh, "pop": pop, "thud": thud, "shimmer": shimmer, "ticks": ticks,
+           "alarm": alarm, "paper": paper, "scribble": scribble, "swell": swell, "lock": lock}
+
+
+# ---------------------------------------------------------------- music bed
+
+def drone(seconds):
+    """Low D drone with a slow-breathing fifth and a distant pulse, 'Roman / stoic'."""
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    for f, a in ((73.42, 0.5), (110.0, 0.28), (146.83, 0.2), (220.0, 0.07)):
+        for det in (-0.6, 0.6):
+            x += a * np.sin(2 * np.pi * (f + det) * t + RNG.uniform(0, 6))
+    x *= 0.55 + 0.45 * np.sin(2 * np.pi * t / 11.0) ** 2
+    pulse = np.zeros(n)
+    beat = 2.0
+    k = 0.0
+    while k < seconds:
+        i = int(k * SR)
+        m = min(n - i, int(1.0 * SR))
+        tt = np.arange(m) / SR
+        pulse[i : i + m] += np.sin(2 * np.pi * (62 * np.exp(-tt * 2) + 40) * tt) * np.exp(-tt / 0.25) * 0.7
+        k += beat
+    x = x * 0.6 + pulse * 0.5
+    fade = np.minimum(1, np.minimum(t / 2.5, (seconds - t) / 2.0))
+    return stereo(x * np.clip(fade, 0, 1))
+
+
+# ---------------------------------------------------------------- mix
+
+def mix(narr_dir: Path, cues_file: Path, out: Path):
+    import librosa
+
+    data = json.loads(cues_file.read_text())
+    duration = data["duration"]
+    n = int(duration * SR) + SR
+    bus = np.zeros((n, 2))
+
+    voice, vsr = sf.read(narr_dir / "narration.wav", dtype="float32")
+    if voice.ndim > 1:
+        voice = voice.mean(axis=1)
+    voice = librosa.resample(voice, orig_sr=vsr, target_sr=SR)
+    voice = voice / (np.max(np.abs(voice)) + 1e-9) * 0.9
+    v = np.zeros(n)
+    v[: min(n, len(voice))] = voice[: n]
+
+    # music ducks under the voice
+    frame = int(0.05 * SR)
+    rms = np.sqrt(np.convolve(v**2, np.ones(frame) / frame, mode="same"))
+    speech = np.clip(rms / 0.08, 0, 1)
+    speech = np.convolve(speech, np.ones(int(0.4 * SR)) / int(0.4 * SR), mode="same")
+    music = drone(n / SR)
+    bus += music * (0.16 * (1 - 0.55 * speech))[:, None]
+
+    cache = {}
+    for t, kind, gain in data["cues"]:
+        if kind not in cache:
+            cache[kind] = EFFECTS[kind]()
+        fx = cache[kind]
+        i = int(t * SR)
+        if i >= n:
+            continue
+        m = min(len(fx), n - i)
+        bus[i : i + m] += fx[:m] * 0.42 * gain
+
+    bus += np.stack([v, v], axis=1)
+    peak = np.max(np.abs(bus))
+    if peak > 0.98:
+        bus *= 0.98 / peak
+    sf.write(out, bus.astype(np.float32), SR, subtype="PCM_24")
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--narr", required=True, type=Path)
+    ap.add_argument("--cues", required=True, type=Path)
+    ap.add_argument("--out", required=True, type=Path)
+    args = ap.parse_args()
+    print(mix(args.narr, args.cues, args.out))
+
+
+if __name__ == "__main__":
+    main()

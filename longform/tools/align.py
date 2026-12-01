@@ -61,7 +61,7 @@ def main() -> None:
     audio, sr = sf.read(folder / "narration.wav", dtype="float32")
     checks = []
     for line in timings["lines"]:
-        heard = [w["word"] for w in words if w["start"] >= line["start"] - 0.15 and w["end"] <= line["end"] + 0.25]
+        heard = [w["word"] for w in words if line["start"] - 0.25 <= (w["start"] + w["end"]) / 2 <= line["end"] + 0.25]
         seg = audio[int(line["start"] * sr) : int(line["end"] * sr)]
         f0 = librosa.pyin(seg, fmin=60, fmax=300, sr=sr)[0] if len(seg) > sr // 4 else np.array([np.nan])
         checks.append(
