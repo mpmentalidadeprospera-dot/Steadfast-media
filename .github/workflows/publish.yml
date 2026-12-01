@@ -1,0 +1,57 @@
+name: Publicar posts
+
+# Every 30 minutes: publish queued posts whose time has come on Instagram and YouTube.
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: motor-publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            engine
+            .github
+          filter: blob:none
+
+      - name: Tem algo para publicar agora?
+        id: due
+        run: python3 engine/publish.py --check
+
+      - uses: actions/setup-python@v5
+        if: steps.due.outputs.due == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: engine/requirements.txt
+
+      - name: Instalar dependências
+        if: steps.due.outputs.due == 'true'
+        run: pip install -q -r engine/requirements.txt
+
+      - name: Publicar
+        if: steps.due.outputs.due == 'true'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python engine/publish.py
+
+      - name: Salvar estado
+        if: always() && steps.due.outputs.due == 'true'
+        run: bash engine/scripts/commit_state.sh "motor: publicação"

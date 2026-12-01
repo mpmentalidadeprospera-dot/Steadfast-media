@@ -1,0 +1,42 @@
+name: Verificar configuração
+
+# Run by hand (Actions → Verificar configuração → Run workflow) after each setup step.
+# Publishes nothing. Green = all good; red = open the run to see what to fix.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            engine
+            .github
+          filter: blob:none
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: engine/requirements.txt
+
+      - name: Instalar dependências
+        run: pip install -q -r engine/requirements.txt
+
+      - name: Verificar
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GH_SECRETS_PAT: ${{ secrets.GH_SECRETS_PAT }}
+          MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python engine/check_setup.py

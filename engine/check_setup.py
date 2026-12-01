@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+"""Check every piece of the setup and print a ✅/❌ table in Portuguese.
+
+Run it from the Actions tab ("Verificar configuração" → Run workflow) after
+each setup step. It publishes NOTHING: for Instagram it creates a test
+container from the test video and checks that Instagram accepts it, then
+leaves it unpublished (Instagram discards it after 24 h).
+"""
+
+from __future__ import annotations
+
+import os
+import subprocess
+import sys
+from datetime import timedelta
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from steadfast import config  # noqa: E402
+from steadfast.errors import EngineError, StillProcessing  # noqa: E402
+from steadfast.posts import load_queue  # noqa: E402
+from steadfast.util import LOCAL_TZ, summary, utcnow  # noqa: E402
+
+rows: list[tuple[str, str, str]] = []
+
+
+def add(item: str, ok: bool | None, detail: str) -> None:
+    icon = "✅" if ok else ("⏳" if ok is None else "❌")
+    rows.append((item, icon, detail.replace("|", "/").replace("\n", " ")))
+
+
+def check_secrets() -> None:
+    needed = {
+        "IG_ACCESS_TOKEN": "token do Instagram",
+        "YT_CLIENT_ID": "ID do cliente Google",
+        "YT_CLIENT_SECRET": "chave secreta do cliente Google",
+        "YT_REFRESH_TOKEN": "token do YouTube",
+        "GH_SECRETS_PAT": "token do GitHub para renovar o do Instagram",
+    }
+    missing = [f"{name} ({desc})" for name, desc in needed.items() if not config.secret(name)]
+    add("Secrets no GitHub", not missing, "todos cadastrados" if not missing else "faltam: " + ", ".join(missing))
+
+
+def check_pages() -> bool:
+    from steadfast.media import check_media_url
+
+    url = config.media_url(config.TEST_VIDEO_PATH)
+    try:
+        info = check_media_url(url)
+        add("GitHub Pages (vídeos públicos)", True, f"{url} responde {info['content_type']}")
+        return True
+    except EngineError as exc:
+        add("GitHub Pages (vídeos públicos)", False, f"{exc} — ligue o Pages na branch media (passo 1 do guia)")
+        return False
+
+
+def check_instagram(pages_ok: bool) -> None:
+    if not config.instagram_configured():
+        add("Instagram", None, "token ainda não cadastrado")
+        return
+    from steadfast.instagram import Instagram
+
+    ig = Instagram(config.secret("IG_ACCESS_TOKEN") or "")
+    try:
+        me = ig.me()
+        add(
+            "Instagram: conta",
+            me.get("account_type") in ("BUSINESS", "MEDIA_CREATOR", None),
+            f"@{me.get('username')} ({me.get('account_type')}), {me.get('followers_count')} seguidores",
+        )
+    except EngineError as exc:
+        add("Instagram: conta", False, str(exc))
+        return
+    try:
+        limit = ig.publishing_limit()
+        used = limit.get("quota_usage", 0)
+        total = (limit.get("config") or {}).get("quota_total", "?")
+        add("Instagram: permissão de publicar", True, f"{used} de {total} posts usados nas últimas 24 h")
+    except EngineError as exc:
+        add("Instagram: permissão de publicar", False, f"{exc} — falta instagram_business_content_publish?")
+    try:
+        today = utcnow().astimezone(LOCAL_TZ).replace(hour=0, minute=0, second=0, microsecond=0)
+        start = today - timedelta(days=1)
+        ig.get(
+            f"{ig.user_id}/insights",
+            metric="reach",
+            period="day",
+            metric_type="total_value",
+            since=int(start.timestamp()),
+            until=int(today.timestamp()),
+        )
+        add("Instagram: permissão de métricas", True, "consigo ler as métricas da conta")
+    except EngineError as exc:
+        add("Instagram: permissão de métricas", False, f"{exc} — falta instagram_business_manage_insights?")
+    if not pages_ok:
+        add("Instagram: aceita nossos vídeos", None, "depende do GitHub Pages")
+        return
+    try:
+        container = ig.create_reel_container(
+            config.media_url(config.TEST_VIDEO_PATH), {"caption": "teste do motor (não publicado)"}
+        )
+        code = ig.wait_until_ready(container, timeout_s=240)
+        add("Instagram: aceita nossos vídeos", True, f"vídeo de teste processado ({code}); nada foi publicado")
+    except StillProcessing:
+        add("Instagram: aceita nossos vídeos", None, "o Instagram ainda está processando o teste; rode de novo em 5 min")
+    except EngineError as exc:
+        add("Instagram: aceita nossos vídeos", False, str(exc))
+
+
+def check_youtube() -> None:
+    if not config.youtube_configured():
+        add("YouTube", None, "secrets ainda não cadastrados")
+        return
+    from steadfast.youtube import YouTube
+
+    yt = YouTube.from_env()
+    try:
+        channel = yt.channel()
+        stats = channel.get("statistics", {})
+        add(
+            "YouTube: canal",
+            True,
+            f"{channel['snippet']['title']} ({channel['id']}), {stats.get('subscriberCount', '?')} inscritos",
+        )
+    except EngineError as exc:
+        add("YouTube: canal", False, str(exc))
+        return
+    try:
+        today = utcnow().astimezone(LOCAL_TZ).date()
+        yt.channel_daily(today - timedelta(days=7), today)
+        add("YouTube: permissão de métricas", True, "consigo ler o YouTube Analytics")
+    except EngineError as exc:
+        add("YouTube: permissão de métricas", False, f"{exc} — a YouTube Analytics API está ativada no projeto?")
+    add("YouTube: permissão de enviar vídeo", None, "só dá para provar no primeiro envio; o escopo foi pedido no token")
+
+
+def check_pat() -> None:
+    pat = config.secret("GH_SECRETS_PAT")
+    if not pat:
+        add("GitHub: token para renovar o Instagram", None, "GH_SECRETS_PAT ainda não cadastrado")
+        return
+    env = dict(os.environ, GH_TOKEN=pat)
+    try:
+        subprocess.run(
+            ["gh", "secret", "list", "--repo", config.repository()],
+            env=env,
+            check=True,
+            capture_output=True,
+            timeout=60,
+        )
+        add("GitHub: token para renovar o Instagram", True, "consegue mexer nos secrets do repositório")
+    except (subprocess.CalledProcessError, FileNotFoundError, subprocess.TimeoutExpired) as exc:
+        stderr = getattr(exc, "stderr", b"") or b""
+        add(
+            "GitHub: token para renovar o Instagram",
+            False,
+            f"não consegue ler os secrets ({stderr.decode(errors='ignore')[:120] or exc}). "
+            "Confira se o token dá acesso a este repositório com 'Secrets: Read and write'.",
+        )
+
+
+def check_queue() -> None:
+    posts, problems = load_queue()
+    if problems:
+        detail = "; ".join(f"{name}: {', '.join(errs)}" for name, errs in problems.items())
+        add("Fila de posts", False, detail)
+    else:
+        upcoming = [p for p in posts if p.publish_at > utcnow()]
+        add("Fila de posts", True, f"{len(posts)} na fila, {len(upcoming)} agendados para o futuro")
+
+
+def main() -> int:
+    check_secrets()
+    pages_ok = check_pages()
+    check_instagram(pages_ok)
+    check_youtube()
+    check_pat()
+    check_queue()
+    table = "| Item | | Detalhe |\n|---|---|---|\n" + "\n".join(f"| {a} | {b} | {c} |" for a, b, c in rows)
+    failed = any(icon == "❌" for _, icon, _ in rows)
+    head = "## ❌ Tem coisa para ajustar" if failed else "## ✅ Tudo certo até aqui"
+    summary(f"{head}\n\n{table}\n\n✅ ok · ⏳ ainda não configurado ou aguardando · ❌ precisa de ajuste")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,25 @@
+name: Validar fila
+
+# Checks every queue file as soon as it is pushed, long before its publish time.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "engine/queue/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            engine
+          filter: blob:none
+      - name: Validar
+        run: python3 engine/validate_queue.py

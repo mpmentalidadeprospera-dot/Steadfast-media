@@ -1,0 +1,48 @@
+name: Limpar vídeos publicados
+
+# Saturdays 03:13 (Brasília): delete videos already published everywhere from the
+# `media` branch and rewrite that branch as one commit, so the repository stays small.
+on:
+  schedule:
+    - cron: "13 6 * * 6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: motor-media
+  cancel-in-progress: false
+
+jobs:
+  limpar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            engine
+          filter: blob:none
+
+      - name: Baixar a branch media
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone -q --depth 1 --branch media --single-branch \
+            "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" media_wt
+
+      - name: Apagar vídeos já publicados
+        id: clean
+        run: python3 engine/cleanup_media.py --media-dir media_wt
+
+      - name: Reescrever a branch media
+        if: steps.clean.outputs.removed != '0'
+        working-directory: media_wt
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan media-compacta
+          git add -A
+          git commit -q -m "media: limpeza $(date -u +%F)"
+          git push -q --force origin HEAD:media
