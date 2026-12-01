@@ -7,32 +7,39 @@ import math
 from lf import Drawing, arc, bezier, lerp, rect_pts, rrect_pts
 
 
-def bed_scene(ox=0.0, oy=0.0):
-    """A man lying awake in bed, nightstand and alarm clock. Returns (bed, clock)."""
-    d = Drawing()
-    o = lambda pts: [(x + ox, y + oy) for x, y in pts]  # noqa: E731
-    d.add(o(rrect_pts(300, 430, 34, 360, 10)))                              # headboard
-    d.add(o([(334, 640), (1010, 640)]))                                      # mattress top
-    d.add(o([(334, 712), (1010, 712)]))                                      # frame
-    d.add(o([(1010, 560), (1010, 790)]))                                     # footboard
-    d.add(o([(334, 712), (334, 790)]))
-    d.add(o(bezier((350, 640), (340, 588), (470, 578), (478, 636), 24)))     # pillow
-    d.add(o(arc(428, 590, 38, 0, 360, 48)))                                  # head
-    d.add(o(arc(442, 588, 8, 200, 340, 10)))                                 # eye (awake)
-    d.add(o(bezier((478, 606), (560, 520), (760, 548), (860, 566), 40)))     # blanket over body
-    d.add(o(bezier((860, 566), (930, 578), (980, 590), (996, 640), 20)))
-    d.add(o(bezier((520, 620), (600, 600), (700, 612), (760, 600), 20)))     # blanket fold
-    d.add(o(rect_pts(1060, 650, 130, 140)))                                  # nightstand
-    d.add(o([(1060, 700), (1190, 700)]))
+def bed_parts():
+    """A man lying awake in bed, nightstand and alarm clock, as separate parts so
+    they can move (blanket breathing, eye blinking, clock shaking)."""
+    frame = Drawing()
+    frame.add(rrect_pts(300, 430, 34, 360, 10))                               # headboard
+    frame.add([(334, 640), (1010, 640)])                                       # mattress top
+    frame.add([(334, 712), (1010, 712)])                                       # frame
+    frame.add([(1010, 560), (1010, 790)])                                      # footboard
+    frame.add([(334, 712), (334, 790)])
+    frame.add(bezier((350, 640), (340, 588), (470, 578), (478, 636), 24))      # pillow
+    head = Drawing().add(arc(428, 590, 38, 0, 360, 48))
+    blanket = Drawing()
+    blanket.add(bezier((478, 606), (560, 520), (760, 548), (860, 566), 40))
+    blanket.add(bezier((860, 566), (930, 578), (980, 590), (996, 640), 20))
+    blanket.add(bezier((520, 620), (600, 600), (700, 612), (760, 600), 20))
+    stand = Drawing()
+    stand.add(rect_pts(1060, 650, 130, 140))
+    stand.add([(1060, 700), (1190, 700)])
     clock = Drawing()
-    clock.add(o(arc(1125, 592, 44, 0, 360, 60)))
-    clock.add(o([(1125, 592), (1125, 562)]))
-    clock.add(o([(1125, 592), (1146, 604)]))
-    clock.add(o(arc(1093, 548, 14, 180, 360, 14)))
-    clock.add(o(arc(1157, 548, 14, 180, 360, 14)))
-    clock.add(o([(1098, 632), (1088, 648)]))
-    clock.add(o([(1152, 632), (1162, 648)]))
-    return d, clock
+    clock.add(arc(1125, 592, 44, 0, 360, 60))
+    clock.add([(1125, 592), (1125, 562)])
+    clock.add([(1125, 592), (1146, 604)])
+    clock.add(arc(1093, 548, 14, 180, 360, 14))
+    clock.add(arc(1157, 548, 14, 180, 360, 14))
+    clock.add([(1098, 632), (1088, 648)])
+    clock.add([(1152, 632), (1162, 648)])
+    return {"frame": frame, "head": head, "blanket": blanket, "stand": stand, "clock": clock}
+
+
+def eye(open_=1.0):
+    """Open eye = small arc; closing flattens it to a line."""
+    pts = [(434 + 16 * i / 10, 588 - math.sin(math.pi * i / 10) * 7 * open_) for i in range(11)]
+    return Drawing().add(pts)
 
 
 def laurel_on_head(cx=428, cy=590, r=50):

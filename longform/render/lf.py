@@ -1,8 +1,10 @@
 """Drawing kit for The Steadfast long-form videos (1920x1080, skia).
 
-Everything is drawn in code: brand palette, kinetic words that pop in on the
-narration, and line-art drawn by a single point of light (the brand's
-light-painting signature). Scenes are plain functions of absolute time.
+Two themes alternate by section to keep long videos from going visually flat:
+  dark  — warm deep brown, gold light-painting (hooks, quotes, epic moments)
+  light — parchment and ink with gold accents (explanations, lists, examples)
+Colours are module globals swapped by set_theme(), and every helper reads
+them at call time, so a scene simply draws "lf.GOLD" and gets its theme.
 """
 
 from __future__ import annotations
@@ -18,13 +20,44 @@ W, H, FPS = 1920, 1080, 30
 ROOT = Path(__file__).resolve().parent
 FONT_DIR = ROOT / "fonts"
 
-BG = (8, 7, 6)
-GOLD = (201, 168, 76)
-GOLD_HI = (232, 184, 48)
-TEXT = (240, 237, 230)
-DIM = (138, 129, 112)
-CARD = (19, 16, 12)
-LINE = GOLD_HI  # colour of the light-painted line art
+
+@dataclass(frozen=True)
+class Theme:
+    name: str
+    bg: tuple
+    glow_center: tuple
+    gold: tuple
+    gold_hi: tuple
+    text: tuple
+    dim: tuple
+    card: tuple
+    line: tuple
+    glow_k: float        # how much glow helpers add (glow reads as haze on paper)
+    ink_pen: bool        # pen tip: ink dot on paper, point of light on dark
+    grain_alpha: float
+    vignette: tuple
+    vignette_alpha: float
+
+
+THEMES = {
+    "dark": Theme("dark", (24, 19, 14), (78, 59, 33), (226, 186, 92), (247, 200, 70), (250, 244, 232),
+                  (176, 160, 132), (40, 32, 24), (247, 200, 70), 1.0, False, 0.045, (10, 8, 6), 0.8),
+    "light": Theme("light", (238, 229, 210), (252, 248, 238), (168, 118, 28), (178, 112, 8), (30, 25, 19),
+                   (112, 98, 78), (250, 245, 234), (58, 42, 26), 0.32, True, 0.06, (196, 180, 150), 0.55),
+}
+
+TH: Theme = THEMES["dark"]
+BG = GOLD = GOLD_HI = TEXT = DIM = CARD = LINE = (0, 0, 0)
+
+
+def set_theme(name: str) -> Theme:
+    global TH, BG, GOLD, GOLD_HI, TEXT, DIM, CARD, LINE
+    TH = THEMES[name]
+    BG, GOLD, GOLD_HI, TEXT, DIM, CARD, LINE = TH.bg, TH.gold, TH.gold_hi, TH.text, TH.dim, TH.card, TH.line
+    return TH
+
+
+set_theme("dark")
 
 
 def col(rgb, a=1.0):
@@ -56,6 +89,10 @@ def fell(italic=False):
     return _cache[key]
 
 
+def font(tf, size):
+    return skia.Font(tf, size)
+
+
 # ------------------------------------------------------------------ easing
 
 def clamp(x, a=0.0, b=1.0):
@@ -70,6 +107,10 @@ def ease_out(x):
     return 1 - (1 - x) ** 3
 
 
+def ease_in(x):
+    return x**3
+
+
 def ease_in_out(x):
     return 4 * x**3 if x < 0.5 else 1 - (-2 * x + 2) ** 3 / 2
 
@@ -79,8 +120,19 @@ def ease_back(x, s=1.9):
     return 1 + (s + 1) * x**3 + s * x**2
 
 
+def spring(x, freq=3.2, damp=5.0):
+    """0 -> 1 with a damped overshoot (for swinging, landing)."""
+    if x <= 0:
+        return 0.0
+    return 1 - math.exp(-damp * x) * math.cos(2 * math.pi * freq * x)
+
+
 def lerp(a, b, x):
     return a + (b - a) * x
+
+
+def bell(x):
+    return math.sin(math.pi * clamp(x)) ** 2
 
 
 # ------------------------------------------------------------------ paints
@@ -104,59 +156,76 @@ def fill_paint(rgb, a=1.0, blur=0.0):
 # ------------------------------------------------------------------ background
 
 class Backdrop:
-    """Warm radial glow on near-black, drifting gold dust and film grain."""
+    """Dark: warm glow + drifting gold dust. Light: parchment fibres + soft vignette."""
 
     def __init__(self, seed=3):
         rng = np.random.default_rng(seed)
-        self.dust = rng.random((70, 4))  # x, y, size, speed
+        self.dust = rng.random((70, 4))
         self.grain = []
         for _ in range(6):
             noise = (rng.random((H // 2, W // 2)) * 255).astype(np.uint8)
-            rgba = np.dstack([noise, noise, noise, np.full_like(noise, 255)])
-            img = skia.Image.fromarray(rgba, colorType=skia.kRGBA_8888_ColorType)
-            self.grain.append(img)
-        shader = skia.GradientShader.MakeRadial(
-            skia.Point(W * 0.5, H * 0.45), W * 0.75, [col((24, 19, 12)), col(BG)], [0.0, 1.0]
-        )
-        self.glow = skia.Paint(Shader=shader)
+            self.grain.append(_gray_image(noise))
+        # parchment: soft blotches (tiny noise scaled up smoothly) + short faint fibres
+        self.blotches = _gray_image((150 + rng.random((H // 60 + 2, W // 60 + 2)) * 105).astype(np.uint8))
+        self.fibres = _gray_image((185 + rng.random((H // 2, W // 18)) * 70).astype(np.uint8))
+        self._glow = {}
+        self._vig = {}
 
-    def draw(self, c: skia.Canvas, t: float, warmth=1.0):
+    def _glow_paint(self):
+        if TH.name not in self._glow:
+            shader = skia.GradientShader.MakeRadial(
+                skia.Point(W * 0.5, H * 0.46), W * 0.78, [col(TH.glow_center), col(TH.bg)], [0.0, 1.0]
+            )
+            self._glow[TH.name] = skia.Paint(Shader=shader)
+        return self._glow[TH.name]
+
+    def draw(self, c: skia.Canvas, t: float):
         c.clear(col(BG))
-        p = skia.Paint(self.glow)
-        p.setAlphaf(warmth)
-        c.drawRect(skia.Rect(0, 0, W, H), p)
-        for x, y, s, v in self.dust:
-            px = (x * W + t * (6 + 14 * v)) % W
-            py = (y * H - t * (4 + 10 * v)) % H
-            a = 0.10 + 0.18 * (0.5 + 0.5 * math.sin(t * (0.6 + v) + x * 9))
-            c.drawCircle(px, py, 1.0 + 2.2 * s, fill_paint(GOLD, a, blur=1.2 + 2 * s))
+        c.drawRect(skia.Rect(0, 0, W, H), self._glow_paint())
+        if TH.name == "dark":
+            for x, y, s, v in self.dust:
+                px = (x * W + t * (6 + 14 * v)) % W
+                py = (y * H - t * (4 + 10 * v)) % H
+                a = 0.12 + 0.2 * (0.5 + 0.5 * math.sin(t * (0.6 + v) + x * 9))
+                c.drawCircle(px, py, 1.0 + 2.2 * s, fill_paint(GOLD, a, blur=1.2 + 2 * s))
+        else:
+            lin = skia.SamplingOptions(skia.FilterMode.kLinear)
+            for img, alpha in ((self.blotches, 0.09), (self.fibres, 0.09)):
+                p = skia.Paint(BlendMode=skia.BlendMode.kMultiply)
+                p.setAlphaf(alpha)
+                c.drawImageRect(img, skia.Rect(0, 0, W, H), lin, p)
 
     def grain_over(self, c: skia.Canvas, frame: int):
         img = self.grain[frame % len(self.grain)]
         p = skia.Paint(BlendMode=skia.BlendMode.kOverlay)
-        p.setAlphaf(0.045)
+        p.setAlphaf(TH.grain_alpha)
         c.drawImageRect(img, skia.Rect(0, 0, W, H), skia.SamplingOptions(), p)
-        vig = skia.GradientShader.MakeRadial(
-            skia.Point(W / 2, H / 2), W * 0.72, [col(BG, 0.0), col(BG, 0.0), col(BG, 0.85)], [0.0, 0.55, 1.0]
-        )
-        c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=vig))
+        if TH.name not in self._vig:
+            shader = skia.GradientShader.MakeRadial(
+                skia.Point(W / 2, H / 2), W * 0.72,
+                [col(TH.vignette, 0.0), col(TH.vignette, 0.0), col(TH.vignette, TH.vignette_alpha)], [0.0, 0.55, 1.0],
+            )
+            self._vig[TH.name] = skia.Paint(Shader=shader)
+        c.drawRect(skia.Rect(0, 0, W, H), self._vig[TH.name])
+
+
+def _gray_image(arr: np.ndarray) -> skia.Image:
+    rgba = np.dstack([arr, arr, arr, np.full_like(arr, 255)])
+    return skia.Image.fromarray(np.ascontiguousarray(rgba), colorType=skia.kRGBA_8888_ColorType)
 
 
 # ------------------------------------------------------------------ text
 
-def text_width(s, font):
-    return font.measureText(s)
-
-
-def glow_text(c, s, x, y, font, rgb, a=1.0, glow=0.0, align="left"):
-    w = font.measureText(s)
+def glow_text(c, s, x, y, fnt, rgb, a=1.0, glow=0.0, align="left", blur=0.0):
+    w = fnt.measureText(s)
     if align == "center":
         x -= w / 2
     elif align == "right":
         x -= w
-    if glow > 0:
-        c.drawString(s, x, y, font, fill_paint(rgb, a * glow * 0.75, blur=font.getSize() * 0.12))
-    c.drawString(s, x, y, font, fill_paint(rgb, a))
+    g = glow * TH.glow_k
+    if g > 0:
+        c.drawString(s, x, y, fnt, fill_paint(rgb, a * g * 0.75, blur=fnt.getSize() * 0.12))
+    c.drawString(s, x, y, fnt, fill_paint(rgb, a, blur=blur))
     return w
 
 
@@ -168,12 +237,11 @@ class Word:
     gold: bool = False
 
 
-def layout_words(words, font, max_w, line_gap=1.18):
-    """Greedy wrap; returns rows of (word, x_offset_in_row, row_width)."""
-    space = font.measureText(" ")
+def layout_words(words, fnt, max_w, line_gap=1.18):
+    space = fnt.measureText(" ")
     rows, row, w_row = [], [], 0.0
     for wd in words:
-        ww = font.measureText(wd.text)
+        ww = fnt.measureText(wd.text)
         add = ww if not row else w_row + space + ww
         if row and add > max_w:
             rows.append((row, w_row))
@@ -183,41 +251,82 @@ def layout_words(words, font, max_w, line_gap=1.18):
         w_row = add
     if row:
         rows.append((row, w_row))
-    return rows, font.getSize() * line_gap
+    return rows, fnt.getSize() * line_gap
 
 
-def kinetic(c, words, t, cx, cy, font, max_w=1500, rgb=None, gold_rgb=None, pop=0.22, align="center",
-            fade_out_at=None, rise=26, glow_gold=1.0):
-    """Words appear one by one at their spoken time with a small pop."""
+def kinetic(c, words, t, cx, cy, fnt, max_w=1500, rgb=None, gold_rgb=None, pop=0.22, align="center",
+            rise=26, glow_gold=1.0, style="pop", underline=False, alpha=1.0):
+    """Words appear one by one at their spoken time.
+
+    style: pop (scale bounce) | rise (slides up out of a mask) | blur (focus pull)
+    underline: gold words get a hand-drawn underline traced after they land.
+    """
     rgb = TEXT if rgb is None else rgb
     gold_rgb = GOLD_HI if gold_rgb is None else gold_rgb
-    rows, lh = layout_words(words, font, max_w)
-    total_h = lh * len(rows)
-    y0 = cy - total_h / 2 + font.getSize() * 0.8
-    out_a = 1.0 if fade_out_at is None else 1 - prog(t, fade_out_at, 0.35)
+    rows, lh = layout_words(words, fnt, max_w)
+    y0 = cy - lh * len(rows) / 2 + fnt.getSize() * 0.8
+    size = fnt.getSize()
     for r, (row, row_w) in enumerate(rows):
         x0 = cx - row_w / 2 if align == "center" else cx
         y = y0 + r * lh
         for wd, off, ww in row:
-            k = prog(t, wd.start - 0.04, pop)
+            k = prog(t, wd.start - 0.04, pop if style == "pop" else pop * 1.4)
             if k <= 0:
                 continue
-            s = ease_back(k, 2.2) if k < 1 else 1.0
-            a = ease_out(k) * out_a
-            c.save()
-            px, py = x0 + off + ww / 2, y - font.getSize() * 0.3
-            c.translate(px, py + (1 - ease_out(k)) * rise)
-            c.scale(lerp(0.72, 1.0, s), lerp(0.72, 1.0, s))
-            c.translate(-px, -py)
-            glow_text(c, wd.text, x0 + off, y, font, gold_rgb if wd.gold else rgb, a, glow=glow_gold if wd.gold else 0)
-            c.restore()
+            color = gold_rgb if wd.gold else rgb
+            g = glow_gold if wd.gold else 0
+            a = ease_out(k) * alpha
+            if style == "pop":
+                s = ease_back(k, 2.2) if k < 1 else 1.0
+                px, py = x0 + off + ww / 2, y - size * 0.3
+                c.save()
+                c.translate(px, py + (1 - ease_out(k)) * rise)
+                c.scale(lerp(0.72, 1.0, s), lerp(0.72, 1.0, s))
+                c.translate(-px, -py)
+                glow_text(c, wd.text, x0 + off, y, fnt, color, a, glow=g)
+                c.restore()
+            elif style == "rise":
+                c.save()
+                c.clipRect(skia.Rect(x0 + off - 10, y - size * 1.05, x0 + off + ww + 10, y + size * 0.35))
+                glow_text(c, wd.text, x0 + off, y + (1 - ease_out(k)) * size * 1.1, fnt, color, alpha, glow=g)
+                c.restore()
+            else:  # blur
+                glow_text(c, wd.text, x0 + off, y, fnt, color, a, glow=g, blur=(1 - ease_out(k)) * size * 0.18)
+            if underline and wd.gold:
+                u = ease_in_out(prog(t, wd.start + 0.15, 0.35))
+                if u > 0:
+                    pts = [(x0 + off + ww * i / 12, y + size * 0.16 + math.sin(i * 0.9) * 1.6) for i in range(13)]
+                    Drawing().add(pts).draw(c, u, rgb=gold_rgb, width=max(3, size * 0.06), a=alpha, glow=0.6, pen=False)
+
+
+def typewriter(c, words, t, cx, cy, fnt, max_w=1300, rgb=None, gold_rgb=None, caret=True):
+    """Characters appear across each word's spoken time; gold words glow."""
+    rgb = TEXT if rgb is None else rgb
+    gold_rgb = GOLD_HI if gold_rgb is None else gold_rgb
+    rows, lh = layout_words(words, fnt, max_w)
+    y0 = cy - lh * len(rows) / 2 + fnt.getSize() * 0.8
+    last = None
+    for r, (row, row_w) in enumerate(rows):
+        x0 = cx - row_w / 2
+        y = y0 + r * lh
+        for wd, off, ww in row:
+            n = len(wd.text)
+            k = prog(t, wd.start, max(0.12, (wd.end - wd.start) * 0.85))
+            shown = int(round(n * k))
+            if shown <= 0:
+                continue
+            part = wd.text[:shown]
+            glow_text(c, part, x0 + off, y, fnt, gold_rgb if wd.gold else rgb, 1.0, glow=0.9 if wd.gold else 0)
+            last = (x0 + off + fnt.measureText(part), y)
+    if caret and last and (int(t * 2.5) % 2 == 0):
+        c.drawRect(skia.Rect(last[0] + 4, last[1] - fnt.getSize() * 0.75, last[0] + 7, last[1] + 6), fill_paint(GOLD_HI, 0.8))
 
 
 # ------------------------------------------------------------------ light painting
 
 @dataclass
 class Drawing:
-    """Line art as a list of polylines drawn in order by one point of light."""
+    """Line art as polylines traced in order by one point of light (or an ink tip on paper)."""
 
     strokes: list = field(default_factory=list)
 
@@ -225,11 +334,14 @@ class Drawing:
         self.strokes.append([tuple(p) for p in pts])
         return self
 
+    def extend(self, other: "Drawing"):
+        self.strokes += other.strokes
+        return self
+
     def length(self):
         return sum(_poly_len(s) for s in self.strokes)
 
     def draw(self, c, p, rgb=None, width=4.0, a=1.0, glow=1.0, pen=True):
-        """Draw the first p (0..1) of the total length; returns pen position."""
         rgb = LINE if rgb is None else rgb
         total = self.length()
         remaining = total * clamp(p)
@@ -245,8 +357,9 @@ class Drawing:
             for q in pts[1:]:
                 path.lineTo(*q)
             tip = pts[-1]
-        if glow:
-            c.drawPath(path, stroke_paint(rgb, a * 0.55 * glow, width * 3.2, blur=width * 2.2))
+        g = glow * TH.glow_k
+        if g:
+            c.drawPath(path, stroke_paint(rgb, a * 0.55 * g, width * 3.2, blur=width * 2.2))
         c.drawPath(path, stroke_paint(rgb, a, width))
         if pen and tip is not None and 0 < p < 1:
             light_point(c, tip, a)
@@ -255,6 +368,10 @@ class Drawing:
 
 def light_point(c, xy, a=1.0, r=9):
     x, y = xy
+    if TH.ink_pen:
+        c.drawCircle(x, y, r * 2.2, fill_paint(GOLD_HI, 0.25 * a, blur=r))
+        c.drawCircle(x, y, r * 0.75, fill_paint(TEXT, a))
+        return
     c.drawCircle(x, y, r * 3.2, fill_paint(GOLD_HI, 0.35 * a, blur=r * 2.4))
     c.drawCircle(x, y, r * 1.1, fill_paint((255, 236, 180), 0.95 * a, blur=r * 0.5))
     c.drawCircle(x, y, r * 0.45, fill_paint((255, 255, 245), a))
@@ -305,52 +422,101 @@ def rrect_pts(x, y, w, h, r, n=8):
     return pts
 
 
+# ------------------------------------------------------------------ effects
+
+def sparks(c, t, t0, x, y, n=26, seed=1, spread=320, life=0.9):
+    """A burst of gold sparks from (x, y) starting at t0."""
+    k = (t - t0) / life
+    if not 0 < k < 1:
+        return
+    rng = np.random.default_rng(seed)
+    for ang, sp, sz in zip(rng.uniform(0, 2 * math.pi, n), rng.uniform(0.35, 1.0, n), rng.uniform(1.5, 4.0, n)):
+        d = ease_out(k) * spread * sp
+        px, py = x + math.cos(ang) * d, y + math.sin(ang) * d * 0.7 + 60 * k * k
+        c.drawCircle(px, py, sz * (1 - k), fill_paint(GOLD_HI, (1 - k) * 0.95, blur=1.2))
+
+
+def flash(c, t, t0, x, y, strength=1.0, dur=0.5, radius=900):
+    k = (t - t0) / dur
+    if not 0 < k < 1:
+        return
+    a = (1 - k) ** 2 * 0.55 * strength * TH.glow_k
+    shader = skia.GradientShader.MakeRadial(skia.Point(x, y), radius * (0.6 + 0.6 * k),
+                                            [col(GOLD_HI, a), col(GOLD_HI, 0)], [0.0, 1.0])
+    mode = skia.BlendMode.kPlus if TH.name == "dark" else skia.BlendMode.kSrcOver
+    c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=shader, BlendMode=mode))
+
+
+def glints(c, t, pts, seed=4, every=0.9):
+    """Little star glints popping on random points (leaves, edges)."""
+    rng = np.random.default_rng(seed)
+    order = rng.permutation(len(pts))
+    for i, idx in enumerate(order[:18]):
+        ph = ((t + i * every * 0.37) % every) / every
+        if ph > 0.35:
+            continue
+        a = bell(ph / 0.35)
+        x, y = pts[idx]
+        s = 10 * a
+        for dx, dy in ((s, 0), (0, s)):
+            c.drawLine(x - dx, y - dy, x + dx, y + dy, stroke_paint((255, 240, 200), a, 2.2))
+        c.drawCircle(x, y, 6, fill_paint(GOLD_HI, a * 0.6, blur=6))
+
+
 # ------------------------------------------------------------------ UI pieces
 
-def pill(c, x, y, s, font, a=1.0, scale=1.0, gold=False, strike=0.0):
-    tw = font.measureText(s)
-    pad_x, h = 34, font.getSize() * 1.9
+def pill(c, x, y, s, fnt, a=1.0, scale=1.0, gold=False, strike=0.0):
+    tw = fnt.measureText(s)
+    pad_x, h = 36, fnt.getSize() * 1.9
     w = tw + pad_x * 2
     c.save()
     c.translate(x, y)
     c.scale(scale, scale)
     rr = skia.RRect.MakeRectXY(skia.Rect(-w / 2, -h / 2, w / 2, h / 2), h / 2, h / 2)
-    c.drawRRect(rr, fill_paint(CARD, 0.96 * a))
-    c.drawRRect(rr, stroke_paint(GOLD_HI if gold else GOLD, a * (1 if gold else 0.7), 2.5))
+    if TH.name == "light":
+        c.drawRRect(rr.makeOffset(0, 6), fill_paint((90, 70, 40), 0.12 * a, blur=10))
+    c.drawRRect(rr, fill_paint(CARD, 0.97 * a))
+    c.drawRRect(rr, stroke_paint(GOLD_HI if gold else GOLD, a * (1 if gold else 0.75), 2.8))
     if gold:
-        c.drawRRect(rr, stroke_paint(GOLD_HI, a * 0.5, 6, blur=10))
-    glow_text(c, s, 0, font.getSize() * 0.34, font, GOLD_HI if gold else TEXT, a, align="center")
+        c.drawRRect(rr, stroke_paint(GOLD_HI, a * 0.5 * TH.glow_k, 6, blur=10))
+    glow_text(c, s, 0, fnt.getSize() * 0.34, fnt, GOLD_HI if gold else TEXT, a, align="center")
     if strike > 0:
         c.drawLine(-w / 2 + 18, 0, -w / 2 + 18 + (w - 36) * strike, 0, stroke_paint(GOLD_HI, a, 4))
     c.restore()
     return w, h
 
 
-def card(c, x, y, w, h, a=1.0, border=GOLD, glow=0.0):
-    rr = skia.RRect.MakeRectXY(skia.Rect(x, y, x + w, y + h), 22, 22)
+def card(c, x, y, w, h, a=1.0, border=None, glow=0.0):
+    border = GOLD if border is None else border
+    rr = skia.RRect.MakeRectXY(skia.Rect(x, y, x + w, y + h), 24, 24)
+    if TH.name == "light":
+        c.drawRRect(rr.makeOffset(0, 10), fill_paint((90, 70, 40), 0.14 * a, blur=16))
     if glow:
-        c.drawRRect(rr, stroke_paint(GOLD_HI, a * glow * 0.6, 10, blur=18))
-    c.drawRRect(rr, fill_paint(CARD, 0.97 * a))
-    c.drawRRect(rr, stroke_paint(border, a * 0.85, 2.5))
+        c.drawRRect(rr, stroke_paint(GOLD_HI, a * glow * 0.6 * max(TH.glow_k, 0.6), 10, blur=18))
+    c.drawRRect(rr, fill_paint(CARD, 0.98 * a))
+    c.drawRRect(rr, stroke_paint(border, a * 0.9, 2.8))
 
 
-def bubble(c, x, y, s, font, a=1.0, scale=1.0, tail="left", gold=False):
-    tw = font.measureText(s)
-    w, h = tw + 56, font.getSize() * 2.1
+def bubble(c, x, y, s, fnt, a=1.0, scale=1.0, tail="left", gold=False):
+    tw = fnt.measureText(s)
+    w, h = tw + 60, fnt.getSize() * 2.1
     c.save()
     c.translate(x, y)
     c.scale(scale, scale)
-    rr = skia.RRect.MakeRectXY(skia.Rect(-w / 2, -h / 2, w / 2, h / 2), 26, 26)
-    c.drawRRect(rr, fill_paint(CARD, 0.95 * a))
-    c.drawRRect(rr, stroke_paint(GOLD_HI if gold else DIM, a, 2.5))
-    tx = -w / 2 + 40 if tail == "left" else w / 2 - 40
+    rr = skia.RRect.MakeRectXY(skia.Rect(-w / 2, -h / 2, w / 2, h / 2), 28, 28)
+    edge = GOLD_HI if gold else DIM
+    if TH.name == "light":
+        c.drawRRect(rr.makeOffset(0, 6), fill_paint((90, 70, 40), 0.12 * a, blur=10))
+    c.drawRRect(rr, fill_paint(CARD, 0.97 * a))
+    c.drawRRect(rr, stroke_paint(edge, a, 2.8))
+    tx = -w / 2 + 42 if tail == "left" else w / 2 - 42
     path = skia.Path()
-    path.moveTo(tx - 12, h / 2 - 1)
-    path.lineTo(tx + (-8 if tail == "left" else 8), h / 2 + 26)
-    path.lineTo(tx + 12, h / 2 - 1)
-    c.drawPath(path, fill_paint(CARD, 0.95 * a))
-    c.drawPath(path, stroke_paint(GOLD_HI if gold else DIM, a, 2.5))
-    glow_text(c, s, 0, font.getSize() * 0.34, font, GOLD_HI if gold else TEXT, a, align="center", glow=0.6 if gold else 0)
+    path.moveTo(tx - 13, h / 2 - 1)
+    path.lineTo(tx + (-9 if tail == "left" else 9), h / 2 + 28)
+    path.lineTo(tx + 13, h / 2 - 1)
+    c.drawPath(path, fill_paint(CARD, 0.97 * a))
+    c.drawPath(path, stroke_paint(edge, a, 2.8))
+    glow_text(c, s, 0, fnt.getSize() * 0.34, fnt, GOLD_HI if gold else TEXT, a, align="center", glow=0.6 if gold else 0)
     c.restore()
 
 
@@ -358,14 +524,14 @@ def lock_icon(c, x, y, s=1.0, a=1.0, open_=0.0):
     c.save()
     c.translate(x, y)
     c.scale(s, s)
-    body = skia.RRect.MakeRectXY(skia.Rect(-30, -6, 30, 42), 8, 8)
+    body = skia.RRect.MakeRectXY(skia.Rect(-32, -6, 32, 44), 9, 9)
     c.drawRRect(body, fill_paint(GOLD_HI, a))
     sh = skia.Path()
-    for i, (px, py) in enumerate(arc(0, -10 - open_ * 16, 19, 180, 360, 24)):
+    for i, (px, py) in enumerate(arc(0, -10 - open_ * 16, 20, 180, 360, 24)):
         (sh.moveTo if i == 0 else sh.lineTo)(px, py)
-    sh.lineTo(19, -6 - open_ * 16)
-    sh.moveTo(-19, -10 - open_ * 16)
-    sh.lineTo(-19, -6)
-    c.drawPath(sh, stroke_paint(GOLD_HI, a, 7))
-    c.drawCircle(0, 14, 6, fill_paint(CARD, a))
+    sh.lineTo(20, -6 - open_ * 16)
+    sh.moveTo(-20, -10 - open_ * 16)
+    sh.lineTo(-20, -6)
+    c.drawPath(sh, stroke_paint(GOLD_HI, a, 7.5))
+    c.drawCircle(0, 15, 6.5, fill_paint(CARD, a))
     c.restore()

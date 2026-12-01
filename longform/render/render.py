@@ -2,13 +2,18 @@
 """Render the pilot: stills for checking, or the full 1920x1080 video.
 
     python render.py --narr DIR --stills 3.0,9.5,14     # PNG frames to look at
-    python render.py --narr DIR --out pilot.mp4         # full render (+ sound from sound.py)
+    python render.py --narr DIR --transitions            # the middle of every transition
+    python render.py --narr DIR --out pilot.mp4          # full render (sound: sound.py)
+
+Each scene draws in its own theme; transitions composite the outgoing and the
+incoming scene, each rendered complete (background, camera, grain) in its theme.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import subprocess
 import sys
@@ -21,17 +26,82 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import lf  # noqa: E402
 import pilot_scenes  # noqa: E402
-from lf import FPS, H, W, clamp, ease_in_out, prog  # noqa: E402
+from lf import FPS, H, W, bell, clamp, ease_in, ease_in_out, ease_out, prog  # noqa: E402
 
 SCRIPT = Path(__file__).resolve().parents[1] / "pilot" / "script.json"
+DIAG = math.hypot(W, H)
+SAMPLING = skia.SamplingOptions(skia.FilterMode.kLinear)
 
 
 class Film:
     def __init__(self, narr_dir: Path):
         script = json.loads(SCRIPT.read_text())
-        self.scenes, self.cues, self.duration = pilot_scenes.build(narr_dir, script)
+        built = pilot_scenes.build(narr_dir, script)
+        self.scenes = built["scenes"]
+        self.cues = built["cues"]
+        self.duration = built["end"]
+        self.transitions = built["transitions"]
+        self.punches = built["punches"]
         self.back = lf.Backdrop()
-        self.surface = skia.Surface(W, H)
+        self.surf = [skia.Surface(W, H) for _ in range(3)]  # scene A, scene B, output
+
+    # ------------------------------------------------------------ one scene
+
+    def camera(self, s, t):
+        p = ease_in_out(prog(t, s.start, max(s.end - s.start, 0.1)))
+        kind, amt = s.cam.get("kind", "push"), s.cam.get("amount", 0.03)
+        z, tx, ty = 1.0, 0.0, 0.0
+        if kind == "push":
+            z = 1 + amt * p
+        elif kind == "pull":
+            z = 1 + amt * (1 - p)
+        elif kind == "drift":
+            z, tx = 1.025, amt * (p - 0.5) * 2
+        elif kind == "rise":
+            z, ty = 1.025, amt * (1 - p)
+        for pt, strength in self.punches:
+            d = t - pt
+            if 0 <= d < 0.8:
+                z += strength * (1 - math.exp(-d * 40)) * math.exp(-d * 5)
+                if strength >= 0.04:
+                    tx += 6 * math.exp(-d * 9) * math.sin(d * 75)
+                    ty += 4 * math.exp(-d * 9) * math.cos(d * 63)
+        return z, tx, ty
+
+    def draw_scene(self, s, t, n, surf):
+        lf.set_theme(s.theme)
+        c = surf.getCanvas()
+        self.back.draw(c, t)
+        z, tx, ty = self.camera(s, t)
+        c.save()
+        c.translate(W / 2 + tx, H / 2 + ty)
+        c.scale(z, z)
+        c.translate(-W / 2, -H / 2)
+        s.draw(c, t)
+        c.restore()
+        self.back.grain_over(c, n)
+        return surf.makeImageSnapshot()
+
+    # ------------------------------------------------------------ whole frame
+
+    def frame(self, t: float, n: int) -> skia.Surface:
+        out = self.surf[2]
+        c = out.getCanvas()
+        for i, tr in enumerate(self.transitions):
+            t0 = tr["at"] - tr["dur"] / 2
+            if t0 <= t < t0 + tr["dur"]:
+                a = self.draw_scene(self.scenes[i], t, n, self.surf[0])
+                b = self.draw_scene(self.scenes[i + 1], t, n, self.surf[1])
+                self.composite(c, tr, (t - t0) / tr["dur"], a, b, t)
+                break
+        else:
+            s = self.scene_at(t)
+            img = self.draw_scene(s, t, n, self.surf[0])
+            c.drawImage(img, 0, 0)
+        fade = prog(t, self.duration - 0.9, 0.9)
+        if fade > 0:
+            c.drawRect(skia.Rect(0, 0, W, H), lf.fill_paint((6, 5, 4), fade))
+        return out
 
     def scene_at(self, t):
         for s in self.scenes:
@@ -39,29 +109,133 @@ class Film:
                 return s
         return self.scenes[-1]
 
-    def frame(self, t: float, n: int) -> skia.Surface:
-        c = self.surface.getCanvas()
-        self.back.draw(c, t)
-        s = self.scene_at(t)
-        last = s is self.scenes[-1]
-        a_in = 1.0 if s is self.scenes[0] else prog(t, s.start, 0.25)
-        a_out = 1 - prog(t, s.end - (0.9 if last else 0.2), 0.9 if last else 0.2)
-        alpha = clamp(a_in * a_out)
-        z = 1 + 0.03 * ease_in_out(prog(t, s.start, max(s.end - s.start, 0.1)))
+    # ------------------------------------------------------------ transitions
+
+    @staticmethod
+    def _draw(c, img, scale=1.0, alpha=1.0, blur=0.0, cx=W / 2, cy=H / 2):
+        p = skia.Paint()
+        p.setAlphaf(clamp(alpha))
+        if blur > 0.3:
+            p.setImageFilter(skia.ImageFilters.Blur(blur, blur))
         c.save()
-        c.saveLayerAlpha(None, int(255 * alpha))
-        c.translate(W / 2, H / 2)
-        c.scale(z, z)
-        c.translate(-W / 2, -H / 2)
-        s.draw(c, t)
+        c.translate(cx, cy)
+        c.scale(scale, scale)
+        c.translate(-cx, -cy)
+        c.drawImage(img, 0, 0, SAMPLING, p)
         c.restore()
+
+    @staticmethod
+    def _clip_circle(c, x, y, r, img, wobble=0.0, t=0.0):
+        path = skia.Path()
+        if wobble:
+            for k in range(181):
+                th = 2 * math.pi * k / 180
+                rr = r * (1 + wobble * (math.sin(7 * th + t * 3) * 0.6 + math.sin(13 * th - t * 2) * 0.4))
+                (path.moveTo if k == 0 else path.lineTo)(x + rr * math.cos(th), y + rr * math.sin(th))
+            path.close()
+        else:
+            path.addCircle(x, y, max(r, 0.01))
+        c.save()
+        c.clipPath(path, skia.ClipOp.kIntersect, True)
+        c.drawImage(img, 0, 0)
         c.restore()
-        self.back.grain_over(c, n)
-        if last:
-            fade = prog(t, self.duration - 0.9, 0.9)
-            if fade > 0:
-                c.drawRect(skia.Rect(0, 0, W, H), lf.fill_paint(lf.BG, fade))
-        return self.surface
+        return path
+
+    @staticmethod
+    def _soft_circle(c, x, y, r, img, feather=0.3):
+        """Draw img inside a circle whose edge fades out over the outer `feather` fraction of r."""
+        c.saveLayer(skia.Rect(0, 0, W, H), None)
+        c.drawImage(img, 0, 0)
+        mask = skia.GradientShader.MakeRadial(skia.Point(x, y), max(r, 1.0),
+                                              [lf.col((0, 0, 0), 1.0), lf.col((0, 0, 0), 1.0), lf.col((0, 0, 0), 0.0)],
+                                              [0.0, 1 - feather, 1.0])
+        c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=mask, BlendMode=skia.BlendMode.kDstIn))
+        c.restore()
+
+    def composite(self, c, tr, p, a, b, t):
+        kind = tr["kind"]
+        e = ease_in_out(p)
+        gold = (247, 200, 70)
+        if kind == "flash_reveal":
+            x, y = tr.get("pos", (W / 2, H / 2))
+            c.drawImage(a, 0, 0)
+            r = ease_in_out(clamp((p - 0.2) / 0.8)) * DIAG * 1.25
+            if r > 1:
+                self._soft_circle(c, x, y, r, b, feather=0.45)
+            shader = skia.GradientShader.MakeRadial(skia.Point(x, y), DIAG * 0.7,
+                                                    [lf.col((255, 222, 150), 0.95 * bell(p)), lf.col((255, 214, 140), 0.3 * bell(p))], [0, 1])
+            c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=shader, BlendMode=skia.BlendMode.kScreen))
+        elif kind == "zoom_through":
+            # A flies past the camera; B lands from slightly larger (never smaller: no visible frame edge)
+            c.drawImage(b, 0, 0)  # B underneath fills every pixel
+            self._draw(c, b, scale=1.14 - 0.14 * e, alpha=1.0, blur=10 * (1 - e))
+            self._draw(c, a, scale=1 + 0.45 * e, alpha=1 - ease_in(clamp(p * 1.25)), blur=12 * e)
+        elif kind == "iris":
+            x, y = tr.get("pos", (W / 2, H / 2))
+            c.drawImage(b, 0, 0)
+            r = (1 - ease_in_out(p)) * DIAG * 0.62
+            if r > 1:
+                path = self._clip_circle(c, x, y, r, a)
+                c.drawPath(path, lf.stroke_paint(gold, 0.9, 5, blur=6))
+                c.drawPath(path, lf.stroke_paint((255, 240, 200), 0.9, 2))
+            else:
+                lf.set_theme(self.scenes[0].theme)
+                lf.light_point(c, (x, y), 1 - p)
+        elif kind == "light_sweep":
+            x = -260 + (W + 520) * e
+            c.drawImage(a, 0, 0)
+            c.save()
+            c.clipRect(skia.Rect(0, 0, max(x, 0), H))
+            c.drawImage(b, 0, 0)
+            c.restore()
+            band = skia.GradientShader.MakeLinear([skia.Point(x - 160, 0), skia.Point(x + 160, 0)],
+                                                  [lf.col(gold, 0), lf.col((255, 240, 200), 0.85), lf.col(gold, 0)],
+                                                  [0.0, 0.5, 1.0])
+            c.drawRect(skia.Rect(x - 160, 0, x + 160, H), skia.Paint(Shader=band, BlendMode=skia.BlendMode.kPlus))
+        elif kind == "split":
+            self._draw(c, b, scale=1.06 - 0.06 * e)
+            gap = e * H / 2
+            for y0, y1, dy in ((0, H / 2, -gap), (H / 2, H, gap)):
+                c.save()
+                c.translate(0, dy)
+                c.clipRect(skia.Rect(0, y0, W, y1))
+                c.drawImage(a, 0, 0)
+                c.restore()
+            for y in (H / 2 - gap, H / 2 + gap):
+                c.drawLine(0, y, W, y, lf.stroke_paint(gold, 0.9 * (1 - e * 0.5), 3, blur=0))
+                c.drawLine(0, y, W, y, lf.stroke_paint(gold, 0.6, 12, blur=12))
+        elif kind == "blur_dissolve":
+            self._draw(c, a, alpha=1.0, blur=22 * e)
+            self._draw(c, b, alpha=e, blur=22 * (1 - e))
+        elif kind == "ink_spread":
+            x, y = tr.get("pos_ref", {}).get("xy", (W / 2, H / 2))
+            c.drawImage(a, 0, 0)
+            r = ease_in(clamp(p * 1.1)) ** 0.8 * DIAG * 1.05
+            if r > 1:
+                self._clip_circle(c, x, y, r, b, wobble=0.06, t=t)
+        elif kind == "iris_lock":
+            x, y = tr.get("pos", (W / 2, H / 2))
+            # close onto the lock, hold a spark of light, open the next scene from that same point
+            c.clear(lf.col(lf.THEMES["dark"].bg))
+            q1 = clamp(p / 0.5)
+            r1 = (1 - ease_in(q1)) * DIAG
+            if r1 > 1:
+                path = self._clip_circle(c, x, y, r1, a)
+                c.drawPath(path, lf.stroke_paint(gold, 0.9, 5, blur=6))
+                c.drawPath(path, lf.stroke_paint((255, 240, 200), 0.8, 2))
+            q2 = clamp((p - 0.55) / 0.45)
+            if q2 > 0:
+                path = self._clip_circle(c, x, y, ease_out(q2) * DIAG * 1.1, b)
+                c.drawPath(path, lf.stroke_paint(gold, 0.8 * (1 - q2), 5, blur=6))
+            hold = bell(clamp((p - 0.38) / 0.3))
+            if hold > 0:
+                g = skia.GradientShader.MakeRadial(skia.Point(x, y), 90, [lf.col((255, 236, 180), hold), lf.col(gold, 0)], [0, 1])
+                c.drawCircle(x, y, 90, skia.Paint(Shader=g, BlendMode=skia.BlendMode.kPlus))
+        else:
+            self._draw(c, a)
+            self._draw(c, b, alpha=e)
+
+    # ------------------------------------------------------------ outputs
 
     def stills(self, times, out_dir: Path):
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -69,7 +243,10 @@ class Film:
             surf = self.frame(t, int(t * FPS))
             surf.makeImageSnapshot().save(str(out_dir / f"still_{t:06.2f}.png"), skia.kPNG)
 
-    def render(self, out: Path, workdir: Path):
+    def transition_times(self):
+        return [round(tr["at"] - tr["dur"] / 2 + tr["dur"] * f, 3) for tr in self.transitions for f in (0.3, 0.6)]
+
+    def render(self, workdir: Path):
         workdir.mkdir(parents=True, exist_ok=True)
         parts = []
         n_total = int(round(self.duration * FPS))
@@ -96,7 +273,10 @@ class Film:
         listing = workdir / "concat.txt"
         listing.write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
         silent = workdir / "video_silent.mp4"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy", str(silent)], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy",
+                        str(silent)], check=True)
+        themes = [(s.start, s.end, s.theme) for s in self.scenes]
+        (workdir / "cues.json").write_text(json.dumps({"duration": self.duration, "cues": self.cues, "themes": themes}))
         return silent
 
 
@@ -104,17 +284,18 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--narr", required=True, type=Path)
     ap.add_argument("--stills", default="")
-    ap.add_argument("--out", type=Path)
+    ap.add_argument("--transitions", action="store_true")
+    ap.add_argument("--out", action="store_true", help="render the full video into --work")
     ap.add_argument("--work", type=Path, default=Path("work"))
     args = ap.parse_args()
     film = Film(args.narr)
-    print(f"duração {film.duration:.2f}s, {len(film.scenes)} cenas, {len(film.cues)} efeitos")
+    print(f"duração {film.duration:.2f}s, {len(film.scenes)} cenas, {len(film.transitions)} transições, {len(film.cues)} efeitos")
     if args.stills:
         film.stills([float(x) for x in args.stills.split(",")], args.work / "stills")
+    if args.transitions:
+        film.stills(film.transition_times(), args.work / "transitions")
     if args.out:
-        silent = film.render(args.out, args.work)
-        (args.work / "cues.json").write_text(json.dumps({"duration": film.duration, "cues": film.cues}))
-        print(f"vídeo sem som: {silent}")
+        print(f"vídeo sem som: {film.render(args.work)}")
 
 
 if __name__ == "__main__":

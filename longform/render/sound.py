@@ -167,8 +167,63 @@ def lock():
     return stereo(x * 0.6)
 
 
+def spark():
+    n = int(0.5 * SR)
+    x = np.zeros(n)
+    for k in range(14):
+        i = int(RNG.uniform(0, 0.35) * SR)
+        m = int(0.008 * SR)
+        x[i : i + m] += fft_band(RNG.standard_normal(m), 4000, 12000) * np.exp(-np.arange(m) / (0.0012 * SR)) * RNG.uniform(0.2, 0.6)
+    return np.stack([x, np.roll(x, 97)], axis=1) * 0.7 + shimmer(0.5) * 0.4
+
+
+def flash_fx():
+    n = int(0.9 * SR)
+    t = np.arange(n) / SR
+    rise = np.clip(t / 0.4, 0, 1) ** 2 * np.exp(-np.maximum(t - 0.4, 0) / 0.12)
+    x = fft_band(RNG.standard_normal(n), 1500, 12000) * rise * 0.5
+    x += sum(np.sin(2 * np.pi * f * t) for f in (880, 1320, 1760)) * rise * 0.08
+    return np.stack([x, np.roll(x, 211)], axis=1) * 0.55
+
+
+def riser(seconds=0.9):
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    f = 180 + 700 * (t / seconds) ** 2
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * (t / seconds) ** 2 * 0.3
+    x += fft_band(RNG.standard_normal(n), 600, 5000) * (t / seconds) ** 3 * 0.25
+    return stereo(x)
+
+
+def page_fx():
+    n = int(0.55 * SR)
+    t = np.arange(n) / SR
+    x = fft_band(RNG.standard_normal(n), 900, 6500) * (0.4 + 0.6 * np.abs(np.sin(2 * np.pi * 24 * t))) * env(n, 0.03, 0.14) * 0.6
+    pan = np.linspace(-0.6, 0.6, n)
+    return np.stack([x * np.cos((pan + 1) * np.pi / 4), x * np.sin((pan + 1) * np.pi / 4)], axis=1)
+
+
+def ink_fx():
+    n = int(1.0 * SR)
+    t = np.arange(n) / SR
+    swell_ = fft_band(RNG.standard_normal(n), 60, 900) * np.clip(t / 0.6, 0, 1) ** 2 * np.exp(-np.maximum(t - 0.6, 0) / 0.1) * 0.6
+    blub = np.sin(2 * np.pi * (120 * np.exp(-np.maximum(t - 0.55, 0) * 6) + 50) * t) * np.exp(-np.maximum(t - 0.55, 0) / 0.15) * (t > 0.55) * 0.6
+    return stereo(reverb(swell_ + blub, 1.4, 0.3)[:n])
+
+
+def flip_fx():
+    n = int(0.3 * SR)
+    t = np.arange(n) / SR
+    x = fft_band(RNG.standard_normal(n), 700, 5000) * np.exp(-((t - 0.08) ** 2) / 0.0012) * 0.45
+    i = int(0.15 * SR)
+    m = int(0.01 * SR)
+    x[i : i + m] += fft_band(RNG.standard_normal(m), 1500, 7000) * np.exp(-np.arange(m) / (0.002 * SR)) * 0.5
+    return stereo(x)
+
+
 EFFECTS = {"boom": boom, "whoosh": whoosh, "pop": pop, "thud": thud, "shimmer": shimmer, "ticks": ticks,
-           "alarm": alarm, "paper": paper, "scribble": scribble, "swell": swell, "lock": lock}
+           "alarm": alarm, "paper": paper, "scribble": scribble, "swell": swell, "lock": lock,
+           "spark": spark, "flash": flash_fx, "riser": riser, "page": page_fx, "ink": ink_fx, "flip": flip_fx}
 
 
 # ---------------------------------------------------------------- music bed
@@ -196,6 +251,29 @@ def drone(seconds):
     return stereo(x * np.clip(fade, 0, 1))
 
 
+def airy_pad(seconds):
+    """Open, lighter bed for the parchment sections: D-A-E fifths, slow shimmer, no pulse."""
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    for f, a in ((146.83, 0.32), (220.0, 0.3), (293.66, 0.22), (329.63, 0.12), (440.0, 0.1)):
+        for det in (-0.8, 0.8):
+            x += a * np.sin(2 * np.pi * (f + det) * t + RNG.uniform(0, 6))
+    x *= 0.6 + 0.4 * np.sin(2 * np.pi * t / 7.0) ** 2
+    return stereo(x * 0.55)
+
+
+def theme_masks(themes, n, fade=0.6):
+    """Per-sample weights of the dark and light beds, crossfading at theme changes."""
+    dark = np.zeros(n)
+    for start, end, name in themes:
+        if name == "dark":
+            dark[int(start * SR) : int(end * SR)] = 1.0
+    k = int(fade * SR)
+    dark = np.convolve(dark, np.ones(k) / k, mode="same")
+    return dark, 1 - dark
+
+
 # ---------------------------------------------------------------- mix
 
 def mix(narr_dir: Path, cues_file: Path, out: Path):
@@ -219,8 +297,14 @@ def mix(narr_dir: Path, cues_file: Path, out: Path):
     rms = np.sqrt(np.convolve(v**2, np.ones(frame) / frame, mode="same"))
     speech = np.clip(rms / 0.08, 0, 1)
     speech = np.convolve(speech, np.ones(int(0.4 * SR)) / int(0.4 * SR), mode="same")
-    music = drone(n / SR)
-    bus += music * (0.16 * (1 - 0.55 * speech))[:, None]
+    duck = (1 - 0.55 * speech)[:, None]
+    themes = data.get("themes")
+    if themes:
+        dark_w, light_w = theme_masks(themes, n)
+        bus += drone(n / SR) * (0.16 * dark_w)[:, None] * duck
+        bus += airy_pad(n / SR) * (0.12 * light_w)[:, None] * duck
+    else:
+        bus += drone(n / SR) * 0.16 * duck
 
     cache = {}
     for t, kind, gain in data["cues"]:
