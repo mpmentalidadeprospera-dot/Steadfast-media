@@ -231,6 +231,10 @@ def main() -> int:
     failed = any(icon == "❌" for _, icon, _ in rows)
     head = "## ❌ Tem coisa para ajustar" if failed else "## ✅ Tudo certo até aqui"
     summary(f"{head}\n\n{table}\n\n✅ ok · ⏳ ainda não configurado ou aguardando · ❌ precisa de ajuste")
+    if os.getenv("GITHUB_STEP_SUMMARY"):  # also in the log, so it can be read without opening the run page
+        print(head)
+        for item, icon, detail in rows:
+            print(f"{icon} {item}: {detail}")
     return 1 if failed else 0
 
 
