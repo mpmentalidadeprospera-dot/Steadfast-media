@@ -16,7 +16,7 @@ name: Motor
 #   "M H * * 6"    Saturdays      -> limpeza
 on:
   schedule:
-    - cron: "8,38 * * * *"
+    - cron: "7,37, * * * *"
     - cron: "23 9 * * *"
     - cron: "41 12 * * 1"
     - cron: "13 6 * * 6"
