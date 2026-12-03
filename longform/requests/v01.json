@@ -1,0 +1,40 @@
+{
+ "script": "",
+ "variants": [
+  {
+   "name": "v01-c1",
+   "script": "longform/videos/v01/narr/c1.json",
+   "ref": "longform/voices/ref_am_michael.wav",
+   "exaggeration": 0.5,
+   "cfg": 0.4
+  },
+  {
+   "name": "v01-c2",
+   "script": "longform/videos/v01/narr/c2.json",
+   "ref": "longform/voices/ref_am_michael.wav",
+   "exaggeration": 0.5,
+   "cfg": 0.4
+  },
+  {
+   "name": "v01-c3",
+   "script": "longform/videos/v01/narr/c3.json",
+   "ref": "longform/voices/ref_am_michael.wav",
+   "exaggeration": 0.5,
+   "cfg": 0.4
+  },
+  {
+   "name": "v01-c4",
+   "script": "longform/videos/v01/narr/c4.json",
+   "ref": "longform/voices/ref_am_michael.wav",
+   "exaggeration": 0.5,
+   "cfg": 0.4
+  },
+  {
+   "name": "v01-c5",
+   "script": "longform/videos/v01/narr/c5.json",
+   "ref": "longform/voices/ref_am_michael.wav",
+   "exaggeration": 0.5,
+   "cfg": 0.4
+  }
+ ]
+}

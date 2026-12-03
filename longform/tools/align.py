@@ -69,7 +69,7 @@ def main() -> None:
                 "id": line["id"],
                 "script": line["text"],
                 "heard": " ".join(heard),
-                "wer": wer(norm(line["text"]), norm(" ".join(heard))),
+                "wer": wer(norm(line.get("say", line["text"])), norm(" ".join(heard))),
                 "median_f0_hz": None if np.all(np.isnan(f0)) else round(float(np.nanmedian(f0)), 1),
             }
         )

@@ -66,7 +66,7 @@ def main() -> None:
         torch.manual_seed(args.seed + i)
         t1 = time.time()
         wav = model.generate(
-            line["text"],
+            line.get("say", line["text"]),
             audio_prompt_path=args.ref,
             exaggeration=args.exaggeration,
             cfg_weight=args.cfg,
@@ -76,7 +76,10 @@ def main() -> None:
         audio = trim(wav.squeeze(0).cpu().numpy().astype(np.float32), sr)
         sf.write(out / "lines" / f"{line['id']}.wav", audio, sr)
         dur = len(audio) / sr
-        timings.append({"id": line["id"], "text": line["text"], "start": round(cursor, 3), "end": round(cursor + dur, 3)})
+        entry = {"id": line["id"], "text": line["text"], "start": round(cursor, 3), "end": round(cursor + dur, 3)}
+        if "say" in line:
+            entry["say"] = line["say"]
+        timings.append(entry)
         pieces.append(audio)
         pause = float(line.get("pause_after", 0.4))
         pieces.append(np.zeros(int(pause * sr), dtype=np.float32))

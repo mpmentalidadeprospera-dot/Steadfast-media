@@ -54,7 +54,7 @@ jobs:
           python3 - "$req" >> "$GITHUB_OUTPUT" <<'EOF'
           import json, sys
           d = json.load(open(sys.argv[1]))
-          print("script=" + d["script"])
+          print("script=" + d.get("script", ""))
           print("matrix=" + json.dumps({"include": d["variants"]}))
           EOF
 
@@ -89,7 +89,7 @@ jobs:
 
       - name: Narrar
         env:
-          SCRIPT: ${{ needs.plan.outputs.script }}
+          SCRIPT: ${{ matrix.script || needs.plan.outputs.script }}
           NAME: ${{ matrix.name }}
           REF: ${{ matrix.ref }}
           EXAG: ${{ matrix.exaggeration }}

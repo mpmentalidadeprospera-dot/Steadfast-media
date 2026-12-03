@@ -1,0 +1,157 @@
+{
+ "title": "v01 c2",
+ "lines": [
+  {
+   "id": "c2_01",
+   "text": "Rule one.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "c2_02",
+   "text": "Know what you're getting up for.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "c2_03",
+   "text": "Read his first line again.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "c2_04",
+   "text": "\"In the morning when thou risest unwillingly, let this thought be present,—I am rising to the work of a human being.\"",
+   "pause_after": 1.0,
+   "say": "In the morning when thou risest unwillingly, let this thought be present. I am rising to the work of a human being."
+  },
+  {
+   "id": "c2_05",
+   "text": "He doesn't say \"I must get up.\"",
+   "pause_after": 0.3
+  },
+  {
+   "id": "c2_06",
+   "text": "He says what he's getting up for.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "c2_07",
+   "text": "That's the whole difference.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "c2_08",
+   "text": "\"Get up\" is an order, and the voice can argue with an order.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "c2_09",
+   "text": "\"I'm getting up to do this\" is a reason.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "c2_10",
+   "text": "A reason is much harder to argue with.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "c2_11",
+   "text": "Remember how this video started.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "c2_12",
+   "text": "You don't lack discipline. You lack a reason to suffer.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "c2_13",
+   "text": "Then Marcus looks around for proof.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "c2_14",
+   "text": "\"Dost thou not see the little plants, the little birds, the ants, the spiders, the bees working together to put in order their several parts of the universe?\"",
+   "pause_after": 1.0
+  },
+  {
+   "id": "c2_15",
+   "text": "The bee doesn't wake up and negotiate.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "c2_16",
+   "text": "The spider doesn't wait until it feels like weaving.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "c2_17",
+   "text": "Every living thing does the work it was made for.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "c2_18",
+   "text": "Only man lies in bed and debates his own nature.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "c2_19",
+   "text": "So here is rule one in practice.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "c2_20",
+   "text": "Tonight, before you sleep, write one sentence: \"Tomorrow I'm getting up to…\"",
+   "pause_after": 0.5,
+   "say": "Tonight, before you sleep, write one sentence. Tomorrow, I'm getting up to."
+  },
+  {
+   "id": "c2_21",
+   "text": "And finish it with something real.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "c2_22",
+   "text": "Not \"be productive.\" Something with a name.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "c2_23",
+   "text": "Write the first page. Train before work. Finish the proposal.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "c2_24",
+   "text": "Put that sentence next to your alarm.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "c2_25",
+   "text": "Because at six in the morning, you won't have the energy to find a reason.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "c2_26",
+   "text": "You'll only have the energy to read one.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "c2_27",
+   "text": "The reason has to be chosen by the man you are at night, for the man you'll be in the morning.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "c2_28",
+   "text": "But even with a reason, the voice will still talk.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "c2_29",
+   "text": "And this is where most men make the mistake that costs them everything.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "c2_30",
+   "text": "They argue back.",
+   "pause_after": 1.5
+  }
+ ]
+}
