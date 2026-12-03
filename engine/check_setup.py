@@ -168,10 +168,16 @@ def check_pat() -> None:
 
 
 def check_clock() -> None:
-    """Has GitHub actually fired the scheduled jobs in motor.yml recently?"""
+    """Is something firing motor.yml every ~30 min?
+
+    The main clock is external (cron-job.org calls workflow_dispatch with a key that can
+    only start this repo's workflows); GitHub's own schedule stays as a backup, since it
+    proved to fire only a few times a day on this repo.
+    """
+    name = "Relógio do motor"
     token, repo = os.getenv("GITHUB_TOKEN"), os.getenv("GITHUB_REPOSITORY")
     if not token or not repo:
-        add("Relógio do motor (agendamentos)", None, "só dá para conferir rodando no GitHub")
+        add(name, None, "só dá para conferir rodando no GitHub")
         return
     import requests
 
@@ -179,33 +185,30 @@ def check_clock() -> None:
         resp = requests.get(
             f"https://api.github.com/repos/{repo}/actions/workflows/motor.yml/runs",
             headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
-            params={"event": "schedule", "per_page": 5},
+            params={"per_page": 30},
             timeout=30,
         )
         resp.raise_for_status()
-        runs = resp.json().get("workflow_runs", [])
+        runs = [r for r in resp.json().get("workflow_runs", []) if r.get("event") in ("schedule", "workflow_dispatch")]
     except requests.RequestException as exc:
-        add("Relógio do motor (agendamentos)", None, f"não consegui consultar: {exc}")
+        add(name, None, f"não consegui consultar: {exc}")
         return
     if not runs:
-        add(
-            "Relógio do motor (agendamentos)",
-            False,
-            "o GitHub ainda não disparou nenhuma rotina agendada. Faça o passo 7 do guia "
-            "e rode esta verificação de novo daqui a 1 hora.",
-        )
+        add(name, False, "nenhuma rotina rodou ainda. Confira os despertadores no cron-job.org (passo 7 do guia).")
         return
     from steadfast.util import parse_time
 
-    last = parse_time(runs[0]["created_at"])
-    hours = (utcnow() - last).total_seconds() / 3600
-    if hours <= 3:
-        add("Relógio do motor (agendamentos)", True, f"última rotina agendada há {hours * 60:.0f} min")
+    last = runs[0]
+    minutes = (utcnow() - parse_time(last["created_at"])).total_seconds() / 60
+    source = "agenda do GitHub" if last["event"] == "schedule" else "relógio externo"
+    if minutes <= 90:
+        add(name, True, f"última rotina há {minutes:.0f} min ({source})")
     else:
         add(
-            "Relógio do motor (agendamentos)",
+            name,
             False,
-            f"a última rotina agendada foi há {hours:.0f} h; deveria rodar a cada 30 min. Refaça o passo 7 do guia.",
+            f"a última rotina foi há {minutes / 60:.0f} h; deveria rodar a cada 30 min. "
+            "Confira no cron-job.org se os despertadores estão ativos e se a chave relogio-motor venceu (passo 7).",
         )
 
 

@@ -173,6 +173,18 @@ e-mail. Cada rede é independente: se o Instagram falhar, o YouTube sai mesmo as
 - **Token recusado:** o post fica esperando na fila; não gasta tentativas. Refaça o token e rode *Verificar configuração*.
 - **Testar sem publicar:** `python3 engine/publish.py --dry-run` (precisa dos secrets no ambiente).
 
+## Relógio do motor
+
+A agenda do próprio GitHub (`schedule` no motor.yml) se mostrou irregular neste repositório: em 03/12/2026 rodou 2 vezes num dia em vez de ~48, com até 2h23 de atraso. Por isso o relógio principal é **externo**: três despertadores no cron-job.org (conta do Everson) chamam `POST /repos/mpmentalidadeprospera-dot/Steadfast-media/actions/workflows/motor.yml/dispatches` com uma chave fine-grained `relogio-motor` que só tem *Actions: read and write* neste repositório:
+
+| Despertador | Quando (America/Sao_Paulo) | Corpo |
+|---|---|---|
+| Motor - publicar | `7,37 * * * *` | `{"ref":"main","inputs":{"tarefa":"publicar"}}` |
+| Motor - metricas | todo dia 06:23 | `{"ref":"main","inputs":{"tarefa":"metricas"}}` |
+| Motor - limpeza | `13 3 * * 6` | `{"ref":"main","inputs":{"tarefa":"limpeza"}}` |
+
+Cabeçalhos: `Authorization: Bearer <chave>`, `Accept: application/vnd.github+json`, `X-GitHub-Api-Version: 2022-11-28` (essa versão sai do ar em 10/03/2028; trocar antes), `Content-Type: application/json`. A agenda do GitHub continua no motor.yml como reserva; rodar duas vezes não duplica post (concorrência + trava de duplicado). O `check_setup` dá ✅ no relógio se o motor rodou nos últimos 90 min, por qualquer um dos dois.
+
 ## Instagram: dois modos de acesso
 
 O motor escolhe o modo pelo começo do `IG_ACCESS_TOKEN`:
