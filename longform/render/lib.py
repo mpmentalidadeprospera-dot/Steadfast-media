@@ -182,9 +182,12 @@ class Shot:
             if k <= 0:
                 return
             s = strength * k * (1 - pulse + pulse * math.sin(t * 5.3) * math.sin(t * 2.1 + 1))
-            col = lf.GOLD_HI if rgb is None else rgb
-            g = lf.skia.GradientShader.MakeRadial(lf.skia.Point(x, y), r, [lf.col(col, s), lf.col(col, 0)], [0, 1])
-            c.drawCircle(x, y, r, lf.skia.Paint(Shader=g))
+            light = lf.TH.ink_pen  # parchment: a warm wash of light, never a dark blot
+            col = ((255, 206, 110) if light else lf.GOLD_HI) if rgb is None else rgb
+            g = lf.skia.GradientShader.MakeRadial(lf.skia.Point(x, y), r, [lf.col(col, s * (0.7 if light else 1)), lf.col(col, 0)],
+                                                  [0, 1])
+            c.drawCircle(x, y, r, lf.skia.Paint(Shader=g, BlendMode=lf.skia.BlendMode.kMultiply if False else
+                                                (lf.skia.BlendMode.kScreen if light else lf.skia.BlendMode.kSrcOver)))
         return self.add(layer)
 
     def scene(self):

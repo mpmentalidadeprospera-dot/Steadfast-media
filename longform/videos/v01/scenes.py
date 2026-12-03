@@ -129,7 +129,7 @@ def build(narr_dir: Path, script: dict):
     sh.text("c1_13", 960, 170, "mid", only=range(0, 2), style="blur", out=L("c1_14")["start"])
     sh.typed("c1_13", 690, 560, "hand", max_w=430, only=range(3, 13))
     sh.text("c1_14", 960, 170, "mid", style="blur", out=L("c1_15")["start"] - 0.05)
-    words15 = T.w("c1_15")
+    words15 = lib.smart(T.w("c1_15"))
 
     def voice_hand(c, t, s0=s0, s1=s1):
         k = prog(t, words15[0].start, 0.2)
@@ -501,10 +501,10 @@ def build(narr_dir: Path, script: dict):
 
     def judge(c, t, s0=s0, s1=s1):
         r = ease_in_out(prog(t, t_judge - 0.3, 1.4))
-        d = art.judge_chair(960, 900, 0.95, rise=r)
+        d = art.judge_chair(960, 950, 0.8, rise=r)
         d.draw(c, ease_out(prog(t, s0 + 0.05, 1.2)), width=4.5, pen=prog(t, s0 + 0.05, 1.2) < 1)
     sh.add(judge)
-    sh.glow_spot(960, 380, 260, at("c3_17", "deciding."), strength=0.35)
+    sh.glow_spot(960, 520, 260, at("c3_17", "deciding."), strength=0.35)
     sh.text("c3_14", 960, 170, "mid", gold=("position.",), out=L("c3_15")["start"] - 0.05)
     sh.text("c3_15", 960, 170, "mid", gold=("judge's", "chair."), out=L("c3_16")["start"] - 0.05)
     sh.text("c3_16", 960, 170, "mid", out=L("c3_17")["start"] - 0.05)
@@ -520,7 +520,7 @@ def build(narr_dir: Path, script: dict):
     sh = Shot(T, "Q6", s0, s1, "dark", {"kind": "push", "amount": 0.03})
     sh.text("c3_18", 960, 170, "mid", gold=("fanatic.",), out=L("c3_19")["start"] - 0.05)
     sh.text("c3_19", 960, 170, "mid", only=range(0, 6), out=L("c3_21")["start"] - 0.1)
-    w19 = T.w("c3_19")
+    w19 = lib.smart(T.w("c3_19"))
     sh.add(lambda c, t, s0=s0, s1=s1: lf.typewriter(c, w19[6:], t, 760, 420, F("voice"), max_w=760, rgb=lf.DIM, caret=False)
            if t < L("c3_21")["start"] - 0.1 else None)
     sh.text("c3_20", 1250, 560, "big", only=range(3, 6), gold=("necessary.\"",), out=L("c3_21")["start"] - 0.1)
