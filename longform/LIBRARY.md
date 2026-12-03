@@ -4,6 +4,15 @@ Catálogo de tudo que a máquina sabe fazer, e de onde cada peça já foi usada.
 
 Códigos dos vídeos: **P** = piloto (abertura de 1 min), **01** = "The 3 Rules Marcus Aurelius Used to Get Out of Bed".
 
+## Regra de imersão (pedido do Everson, 03/12/2026)
+
+Num vídeo longo, narração com texto cansa e imagem retém. A partir do vídeo #2:
+
+- Quase sempre uma imagem ou ilustração em cena, com um elemento visual novo a cada 4 a 6 segundos. O texto na tela fica só com a frase-chave.
+- Pessoa citada → a estátua, o busto ou a moeda dela (Marco Aurélio, Sêneca, Epicteto). Roma → ruínas, relevos, legiões, mapas, colunas, pergaminhos. Virada de página para revelar esses elementos.
+- Fotos reais de acervos abertos (Met Museum e Art Institute of Chicago, CC0; Wikimedia Commons livre), baixadas por workflow para `longform/assets/<id>/` com JSON de licença. Os créditos vão na descrição.
+- Tratamento da marca: duotom dourado ou sépia, gravura em traços desenhada pela caneta, Ken Burns lento, paralaxe e máscaras. Imagem gerada por IA não entra como visual principal.
+
 ## Como um vídeo é feito
 
 1. `videos/vNN/script.json`: o roteiro, uma linha por frase (`id`, `text`, `pause_after`, e `say` quando a fala difere da tela).
@@ -92,6 +101,7 @@ boom, whoosh, pop, thud, shimmer, ticks, alarm, paper, scribble, swell, lock, sp
 
 ## Ideias para as próximas semanas
 
+- Pipeline de imagens (prioridade do sábado 05/12): workflow de download com licenças, catálogo de assets, tratamentos duotom, gravura, Ken Burns e paralaxe, e a transição de virar página.
 - Cenários com profundidade (camadas em paralaxe), mapas que se desenham com a câmera viajando, personagens com gesto depois de desenhados (pedido do Everson para o estilo de caneta de luz).
 - Nova paleta para um capítulo especial (ex.: azul-noite e prata para cenas de madrugada).
 - Transições novas: virar página, recorte em forma de objeto, rasgo de papel.
