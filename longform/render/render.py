@@ -33,10 +33,23 @@ DIAG = math.hypot(W, H)
 SAMPLING = skia.SamplingOptions(skia.FilterMode.kLinear)
 
 
+def load_video(video: str | None):
+    """The pilot by default, or longform/videos/<video>/ (script.json + scenes.py)."""
+    if not video:
+        return json.loads(SCRIPT.read_text()), pilot_scenes.build
+    import importlib.util
+
+    folder = Path(__file__).resolve().parents[1] / "videos" / video
+    spec = importlib.util.spec_from_file_location(f"scenes_{video}", folder / "scenes.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return json.loads((folder / "script.json").read_text()), mod.build
+
+
 class Film:
-    def __init__(self, narr_dir: Path):
-        script = json.loads(SCRIPT.read_text())
-        built = pilot_scenes.build(narr_dir, script)
+    def __init__(self, narr_dir: Path, video: str | None = None):
+        script, build = load_video(video)
+        built = build(narr_dir, script)
         self.scenes = built["scenes"]
         self.cues = built["cues"]
         self.duration = built["end"]
@@ -246,14 +259,22 @@ class Film:
     def transition_times(self):
         return [round(tr["at"] - tr["dur"] / 2 + tr["dur"] * f, 3) for tr in self.transitions for f in (0.3, 0.6)]
 
-    def render(self, workdir: Path):
-        workdir.mkdir(parents=True, exist_ok=True)
-        parts = []
+    def scene_bounds(self):
         n_total = int(round(self.duration * FPS))
         bounds = [(s.name, int(round(s.start * FPS)), int(round(s.end * FPS))) for s in self.scenes]
         bounds[-1] = (bounds[-1][0], bounds[-1][1], n_total)
-        for name, f0, f1 in bounds:
+        return bounds
+
+    def render(self, workdir: Path, part_of: tuple[int, int] | None = None):
+        """Render every scene to its own file, then join them. part_of=(i, n) renders only the
+        scenes i, i+n, i+2n... (to split the work across processes or machines); join with concat()."""
+        workdir.mkdir(parents=True, exist_ok=True)
+        for idx, (name, f0, f1) in enumerate(self.scene_bounds()):
+            if part_of and idx % part_of[1] != part_of[0]:
+                continue
             part = workdir / f"scene_{name}.mp4"
+            if part.exists() and part_of:
+                continue
             tmp = workdir / f"scene_{name}.tmp.mp4"
             cmd = [
                 "ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS),
@@ -268,8 +289,16 @@ class Film:
             if proc.wait() != 0:
                 raise SystemExit(f"ffmpeg falhou na cena {name}")
             os.replace(tmp, part)
-            parts.append(part)
             print(f"cena {name}: {f1 - f0} quadros", flush=True)
+        if part_of:
+            return None
+        return self.concat(workdir)
+
+    def concat(self, workdir: Path):
+        parts = [workdir / f"scene_{name}.mp4" for name, _, _ in self.scene_bounds()]
+        missing = [p.name for p in parts if not p.exists()]
+        if missing:
+            raise SystemExit(f"faltam cenas: {missing}")
         listing = workdir / "concat.txt"
         listing.write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
         silent = workdir / "video_silent.mp4"
@@ -287,15 +316,23 @@ def main():
     ap.add_argument("--transitions", action="store_true")
     ap.add_argument("--out", action="store_true", help="render the full video into --work")
     ap.add_argument("--work", type=Path, default=Path("work"))
+    ap.add_argument("--video", default=None, help="folder name under longform/videos (default: the pilot)")
+    ap.add_argument("--part", default=None, help="i/n: render only every n-th scene starting at i (parallel runs)")
+    ap.add_argument("--concat", action="store_true", help="join the scene files already in --work")
     args = ap.parse_args()
-    film = Film(args.narr)
+    film = Film(args.narr, args.video)
     print(f"duração {film.duration:.2f}s, {len(film.scenes)} cenas, {len(film.transitions)} transições, {len(film.cues)} efeitos")
     if args.stills:
         film.stills([float(x) for x in args.stills.split(",")], args.work / "stills")
     if args.transitions:
         film.stills(film.transition_times(), args.work / "transitions")
     if args.out:
-        print(f"vídeo sem som: {film.render(args.work)}")
+        part = tuple(int(x) for x in args.part.split("/")) if args.part else None
+        result = film.render(args.work, part)
+        if result:
+            print(f"vídeo sem som: {result}")
+    if args.concat:
+        print(f"vídeo sem som: {film.concat(args.work)}")
 
 
 if __name__ == "__main__":

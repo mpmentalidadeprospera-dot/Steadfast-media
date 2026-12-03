@@ -106,7 +106,7 @@ def ring_arcs(c, t, cx, cy, strength):
             c.drawPath(path, lf.stroke_paint(lf.GOLD_HI, 0.85 * strength * (0.55 + 0.45 * math.sin(t * 30 + k)), 4))
 
 
-def build(narr_dir: Path, script: dict):
+def build(narr_dir: Path, script: dict, end_at: float | None = None):
     T = Timing(narr_dir, script)
     L = T.line
     cues: list = []
@@ -513,7 +513,7 @@ def build(narr_dir: Path, script: dict):
 
     # ===================================================================== J · dark
     j0 = b_ij
-    end = T.duration + 1.6
+    end = T.duration + 1.6 if end_at is None else end_at
     line_d = lf.Drawing().add([(540, 615), (1380, 615)])
     cue(j0 + 0.3, "shimmer", 0.6)
     cue(j0 + 0.75, "boom", 0.75)

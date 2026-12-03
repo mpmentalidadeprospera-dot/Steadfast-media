@@ -158,3 +158,353 @@ def handwriting(x0, y0, width, lines=6, gap=46, seed=5):
             pts.append((x, y_))
         d.add(pts)
     return d
+
+
+# ====================================================================== library v1 (long-form #1)
+# Every piece below takes a centre (cx, cy) and a scale s, so scenes can place and
+# size it freely. Pieces that move are returned as parts (dict) that can be drawn
+# separately. Keep them refined: clean curves, real proportions, no caricature.
+
+def _sc(cx, cy, s):
+    return lambda x, y: (cx + x * s, cy + y * s)
+
+
+def _poly(f, pts):
+    return [f(x, y) for x, y in pts]
+
+
+def pillow_face(cx=700, cy=560, s=1.0):
+    """A soft pillow with a calm face: the voice that keeps you in bed. Parts move:
+    'smile' can be swapped for 'frown', 'eyes' for 'slits' (the mask slipping)."""
+    f = _sc(cx, cy, s)
+    body = Drawing()
+    body.add(_poly(f, bezier((-260, -90), (-120, -150), (120, -150), (260, -90), 40)))
+    body.add(_poly(f, bezier((260, -90), (310, -30), (310, 50), (260, 110), 30)))
+    body.add(_poly(f, bezier((260, 110), (120, 160), (-120, 160), (-260, 110), 40)))
+    body.add(_poly(f, bezier((-260, 110), (-310, 50), (-310, -30), (-260, -90), 30)))
+    for sx in (-1, 1):                                              # corner tufts
+        body.add(_poly(f, bezier((sx * 255, -95), (sx * 285, -120), (sx * 300, -112), (sx * 292, -86), 10)))
+        body.add(_poly(f, bezier((sx * 255, 115), (sx * 285, 140), (sx * 300, 132), (sx * 292, 106), 10)))
+    body.add(_poly(f, bezier((-200, -40), (-120, -10), (-60, 30), (-40, 90), 20)))  # crease
+    eyes = Drawing()
+    for ex in (-70, 70):
+        eyes.add(_poly(f, [(ex - 28 + 56 * i / 12, -8 + math.sin(math.pi * i / 12) * 14) for i in range(13)]))
+    slits = Drawing()
+    for ex, tilt in ((-70, 10), (70, -10)):
+        slits.add(_poly(f, [(ex - 30, -4 - tilt), (ex + 30, -4 + tilt)]))
+    smile = Drawing().add(_poly(f, [(-46 + 92 * i / 16, 46 + math.sin(math.pi * i / 16) * 22) for i in range(17)]))
+    frown = Drawing().add(_poly(f, [(-40 + 80 * i / 16, 62 - math.sin(math.pi * i / 16) * 14) for i in range(17)]))
+    return {"body": body, "eyes": eyes, "slits": slits, "smile": smile, "frown": frown}
+
+
+def tent_with_lamp(cx=1300, cy=640, s=1.0):
+    """A Roman army tent at night (ridge tent seen at three-quarters) with an oil lamp in the open door."""
+    f = _sc(cx, cy, s)
+    d = Drawing()
+    d.add(_poly(f, [(-360, 200), (620, 200)]))                                  # ground
+    d.add(_poly(f, [(-250, 200), (0, -150), (250, 200)]))                      # front gable
+    d.add(_poly(f, [(0, -150), (330, -150)]))                                   # ridge
+    d.add(_poly(f, [(330, -150), (580, 200)]))                                  # back edge
+    d.add(_poly(f, [(250, 200), (580, 200)]))
+    for k in (1, 2):                                                            # seams on the side
+        x = 330 * k / 3
+        d.add(_poly(f, [(x, -150), (250 + x, 200)]))
+    d.add(_poly(f, [(0, -150), (0, -196)]))                                     # pole tip
+    d.add(_poly(f, bezier((-10, -100), (-50, 0), (-70, 120), (-95, 200), 16)))  # door flaps
+    d.add(_poly(f, bezier((10, -100), (50, 0), (70, 120), (95, 200), 16)))
+    d.add(_poly(f, [(-250, 200), (-330, 236)]))                                 # guy ropes
+    d.add(_poly(f, [(580, 200), (650, 232)]))
+    lamp = Drawing()
+    lamp.add(_poly(f, bezier((-34, 172), (-28, 146), (28, 146), (40, 162), 12)))
+    lamp.add(_poly(f, [(40, 162), (56, 154)]))
+    lamp.add(_poly(f, [(-34, 172), (38, 172)]))
+    return {"tent": d, "lamp": lamp, "flame_xy": f(56, 140)}
+
+
+def river_map(x0=160, x1=1760, cy=560, seed=3):
+    """The Danube frontier: a meandering river, the dashed limes and small forts."""
+    river = Drawing()
+    pts, y = [], cy
+    for k in range(0, 161):
+        x = lerp(x0, x1, k / 160)
+        y = cy + 70 * math.sin(k * 0.07) + 28 * math.sin(k * 0.19 + 1.2)
+        pts.append((x, y))
+    river.add(pts)
+    river.add([(px, py + 22) for px, py in pts])
+    limes = Drawing()
+    for k in range(0, 160, 6):
+        a, b = pts[k], pts[min(k + 3, 160)]
+        limes.add([(a[0], a[1] - 60), (b[0], b[1] - 60)])
+    forts = Drawing()
+    for k in (30, 75, 118, 150):
+        fx, fy = pts[k][0], pts[k][1] - 95
+        forts.add(rect_pts(fx - 14, fy - 14, 28, 28))
+        forts.add([(fx - 14, fy - 14), (fx - 14, fy - 22), (fx - 7, fy - 22), (fx - 7, fy - 14)])
+        forts.add([(fx + 7, fy - 14), (fx + 7, fy - 22), (fx + 14, fy - 22), (fx + 14, fy - 14)])
+    return {"river": river, "limes": limes, "forts": forts, "pts": pts}
+
+
+def question_mark(cx=960, cy=520, s=1.0):
+    f = _sc(cx, cy, s)
+    d = Drawing()
+    hook = arc(0, -120, 110, 200, 405, 50)
+    d.add(_poly(f, hook))
+    d.add(_poly(f, bezier(hook[-1], (60, -10), (0, 0), (0, 70), 20)))
+    d.add(_poly(f, arc(0, 150, 16, 0, 360, 24)))
+    return d
+
+
+def plant(cx, base_y, s=1.0):
+    f = _sc(cx, base_y, s)
+    d = Drawing()
+    d.add(_poly(f, bezier((0, 0), (8, -60), (-10, -120), (6, -190), 30)))
+    for (y, side, ln) in ((-60, 1, 70), (-105, -1, 80), (-150, 1, 64), (-185, -1, 46)):
+        x = 4 * math.sin(y)
+        d.add(_poly(f, _leaf((x, y), (x + side * ln, y - ln * 0.55), 14)))
+    d.add(_poly(f, [(-50, 0), (50, 0)]))
+    return d
+
+
+def bird(cx, cy, s=1.0, flap=0.0):
+    """A bird in flight seen from the front: two long curved wings meeting at the body.
+    flap in [-1, 1] raises or lowers the wing tips."""
+    f = _sc(cx, cy, s)
+    d = Drawing()
+    tip_y = -60 * flap
+    for side in (-1, 1):
+        d.add(_poly(f, bezier((0, 0), (side * 40, -50 - 20 * flap), (side * 110, -40 - 30 * flap), (side * 170, tip_y), 24)))
+        d.add(_poly(f, bezier((side * 170, tip_y), (side * 120, -10 - 20 * flap), (side * 50, -6), (0, 10), 24)))
+    d.add(_poly(f, arc(0, 2, 9, 0, 360, 14)))
+    return d
+
+
+def ant(cx, cy, s=1.0, step=0.0):
+    f = _sc(cx, cy, s)
+    d = Drawing()
+    for (x, rx, ry) in ((-30, 16, 11), (0, 11, 8), (28, 13, 11)):
+        d.add(_poly(f, arc(x, 0, rx, 0, 360, 20, rx=rx, ry=ry)))
+    for i, lx in enumerate((-8, 0, 8)):
+        sw = 6 * math.sin(step * 2 * math.pi + i * 2.1)
+        d.add(_poly(f, [(lx, 4), (lx - 14 + sw, 18), (lx - 20 + sw, 26)]))
+        d.add(_poly(f, [(lx, 4), (lx + 14 - sw, 18), (lx + 20 - sw, 26)]))
+    d.add(_poly(f, bezier((38, -6), (48, -22), (56, -26), (64, -22), 8)))
+    d.add(_poly(f, bezier((36, -8), (42, -26), (48, -32), (56, -32), 8)))
+    return d
+
+
+def spider_web(cx=1400, cy=480, r=260, spokes=12, turns=9):
+    d = Drawing()
+    for k in range(spokes):
+        a = 2 * math.pi * k / spokes
+        d.add([(cx, cy), (cx + math.cos(a) * r, cy + math.sin(a) * r)])
+    spiral = []
+    for k in range(spokes * turns + 1):
+        a = 2 * math.pi * k / spokes
+        rr = r * (0.12 + 0.86 * k / (spokes * turns))
+        sag = 0.96 if k % 2 else 1.0
+        spiral.append((cx + math.cos(a) * rr * sag, cy + math.sin(a) * rr * sag))
+    d.add(spiral)
+    return d
+
+
+def spider(cx, cy, s=1.0):
+    f = _sc(cx, cy, s)
+    d = Drawing()
+    d.add(_poly(f, arc(0, 14, 16, 0, 360, 20, rx=14, ry=18)))
+    d.add(_poly(f, arc(0, -10, 9, 0, 360, 16)))
+    for side in (-1, 1):
+        for i, ang in enumerate((-40, -10, 20, 50)):
+            a = math.radians(ang)
+            k1 = (side * 26 * math.cos(a), -2 + 26 * math.sin(a) - 10)
+            k2 = (side * 48 * math.cos(a), 20 + 30 * math.sin(a))
+            d.add(_poly(f, [(side * 6, 4), k1, k2]))
+    return d
+
+
+def honeycomb(cx=520, cy=520, r=58):
+    d = Drawing()
+    cells = [(0, 0)] + [(math.cos(math.radians(30 + 60 * k)) * r * 1.74, math.sin(math.radians(30 + 60 * k)) * r * 1.74)
+                        for k in range(6)]
+    for (x, y) in cells:
+        d.add([(cx + x + math.cos(math.radians(60 * k)) * r, cy + y + math.sin(math.radians(60 * k)) * r)
+               for k in range(7)])
+    return d
+
+
+def bee(cx, cy, s=1.0, wing=0.0):
+    f = _sc(cx, cy, s)
+    d = Drawing()
+    d.add(_poly(f, arc(0, 0, 30, 0, 360, 30, rx=34, ry=22)))
+    for x in (-10, 6, 20):
+        d.add(_poly(f, [(x, -21), (x - 4, 21)]))
+    d.add(_poly(f, arc(-42, -2, 12, 0, 360, 16)))
+    d.add(_poly(f, [(34, 0), (46, 2)]))
+    lift = 10 * math.sin(wing * 2 * math.pi)
+    d.add(_poly(f, arc(-6, -34 - lift, 20, 0, 360, 22, rx=16, ry=24)))
+    d.add(_poly(f, arc(14, -30 - lift, 16, 0, 360, 22, rx=12, ry=20)))
+    return d
+
+
+def table_and_chairs(cx=960, floor=820, s=1.0):
+    f = _sc(cx, floor, s)
+    d = Drawing()
+    d.add(_poly(f, [(-560, 0), (560, 0)]))
+    d.add(_poly(f, [(-210, -200), (210, -200)]))
+    d.add(_poly(f, [(-210, -186), (210, -186)]))
+    for x in (-180, 180):
+        d.add(_poly(f, [(x, -186), (x, 0)]))
+    for side in (-1, 1):
+        sx = side * 380
+        d.add(_poly(f, [(sx - side * 70, -150), (sx + side * 70, -150)]))                 # seat
+        d.add(_poly(f, [(sx + side * 70, -150), (sx + side * 74, -360)]))                 # back
+        d.add(_poly(f, [(sx - side * 66, -150), (sx - side * 66, 0)]))
+        d.add(_poly(f, [(sx + side * 66, -150), (sx + side * 66, 0)]))
+    return d
+
+
+def judge_chair(cx=960, floor=860, s=1.0, rise=1.0):
+    """A chair of judgement on a stepped dais; rise in [0, 1] lifts it up the steps."""
+    f = _sc(cx, floor, s)
+    d = Drawing()
+    d.add(_poly(f, [(-560, 0), (560, 0)]))
+    step_h = (50 + 150 * rise) / 3
+    for k in range(3):
+        y0, y1 = -k * step_h, -(k + 1) * step_h
+        w = 330 - k * 70
+        d.add(_poly(f, [(-w, y0), (-w, y1), (w, y1), (w, y0)]))
+    top = -3 * step_h
+    seat = top - 130
+    d.add(_poly(f, [(-150, seat), (150, seat)]))                                 # seat
+    d.add(_poly(f, [(-150, seat + 18), (150, seat + 18)]))
+    for x in (-130, 130):                                                       # legs
+        d.add(_poly(f, [(x, seat + 18), (x, top)]))
+    d.add(_poly(f, [(-120, seat)] + arc(0, seat - 300, 120, 180, 360, 30) + [(120, seat)]))  # high back, arched
+    d.add(_poly(f, [(-80, seat - 40)] + arc(0, seat - 280, 80, 180, 360, 24) + [(80, seat - 40)]))  # back panel
+    for side in (-1, 1):                                                        # armrests
+        d.add(_poly(f, [(side * 120, seat - 120), (side * 190, seat - 120), (side * 190, seat)]))
+        d.add(_poly(f, arc(side * 190, seat - 120, 12, 0, 360, 14)))
+    return d
+
+
+def jar(cx, base_y, s=1.0):
+    """A tall glass jar (open top). Returns (drawing, inner rect x0, x1, y_bottom, y_top)."""
+    f = _sc(cx, base_y, s)
+    d = Drawing()
+    d.add(_poly(f, [(-110, -380), (-110, -40)] + bezier((-110, -40), (-110, 0), (-90, 0), (-70, 0), 8)[1:]
+               + [(70, 0)] + bezier((70, 0), (90, 0), (110, 0), (110, -40), 8)[1:] + [(110, -380)]))
+    d.add(_poly(f, [(-124, -380), (124, -380)]))
+    x0, y0 = f(-104, -6)
+    x1, y1 = f(104, -374)
+    return d, (x0, x1, y0, y1)
+
+
+def lathe(cx=960, cy=560, s=1.0):
+    """A lathe seen from the front: bed, headstock, tailstock, tool rest and a vase being turned
+    between the two centres (axis at y=30)."""
+    f = _sc(cx, cy, s)
+    d = Drawing()
+    d.add(_poly(f, [(-420, 140), (420, 140)]))
+    d.add(_poly(f, [(-420, 168), (420, 168)]))
+    for x in (-380, 380):
+        d.add(_poly(f, [(x, 168), (x - 30, 330)]))
+        d.add(_poly(f, [(x, 168), (x + 30, 330)]))
+    d.add(_poly(f, rect_pts(-370, -60, 120, 200)))                              # headstock
+    d.add(_poly(f, arc(-310, 30, 36, 0, 360, 24)))                              # pulley
+    d.add(_poly(f, rect_pts(270, -10, 100, 150)))                               # tailstock
+    d.add(_poly(f, [(-250, 30), (-215, 30)]))
+    d.add(_poly(f, [(215, 30), (270, 30)]))
+
+    def r(x):
+        u = (x + 215) / 430
+        return 34 + 70 * math.sin(math.pi * u ** 0.85) * (1 - 0.35 * u) + 10 * math.sin(u * 9)
+
+    xs = [-215 + 430 * i / 60 for i in range(61)]
+    bowl = Drawing()
+    bowl.add(_poly(f, [(x, 30 - r(x)) for x in xs]))
+    bowl.add(_poly(f, [(x, 30 + r(x)) for x in xs]))
+    rest = Drawing().add(_poly(f, [(-140, 128), (90, 128), (120, 140)]))
+    return {"lathe": d, "bowl": bowl, "rest": rest, "tool_tip": f(60, 30 + r(60)), "profile": (f, r, xs)}
+
+
+def flame(cx, base_y, s=1.0, flicker=0.0):
+    f = _sc(cx, base_y, s)
+    w = 1 + 0.08 * math.sin(flicker * 9)
+    d = Drawing()
+    d.add(_poly(f, bezier((0, 0), (-90 * w, -40), (-40, -150), (6 * w, -260), 30)))
+    d.add(_poly(f, bezier((6 * w, -260), (40, -160), (95 * w, -60), (0, 0), 30)))
+    d.add(_poly(f, bezier((0, -20), (-40, -50), (-10, -110), (4, -150), 16)))
+    return d
+
+
+def tree(cx=960, base_y=900, s=1.0, depth=5, seed=11):
+    """A young oak drawn trunk-first, so its progress reads as growth."""
+    import random
+
+    rnd = random.Random(seed)
+    d = Drawing()
+    d.add([(cx - 160 * s, base_y), (cx + 160 * s, base_y)])
+
+    def branch(x, y, ang, ln, k):
+        x2, y2 = x + math.cos(ang) * ln, y + math.sin(ang) * ln
+        mx, my = (x + x2) / 2 + rnd.uniform(-8, 8) * s, (y + y2) / 2
+        d.add(bezier((x, y), (mx, my), (mx, my), (x2, y2), 10))
+        if k > 0:
+            for da in (-0.42, 0.38):
+                branch(x2, y2, ang + da + rnd.uniform(-0.12, 0.12), ln * rnd.uniform(0.66, 0.76), k - 1)
+        else:
+            d.add(_leaf((x2, y2), (x2 + math.cos(ang) * 22 * s, y2 + math.sin(ang) * 22 * s), 7 * s))
+
+    branch(cx, base_y, -math.pi / 2, 200 * s, depth)
+    return d
+
+
+def sunrise(cx=960, horizon=760, r=210):
+    d = Drawing()
+    d.add([(cx - 760, horizon), (cx + 760, horizon)])
+    d.add(arc(cx, horizon, r, 180, 360, 60))
+    rays = Drawing()
+    for k in range(9):
+        a = math.radians(190 + k * 20)
+        rays.add([(cx + math.cos(a) * (r + 40), horizon + math.sin(a) * (r + 40)),
+                  (cx + math.cos(a) * (r + 120), horizon + math.sin(a) * (r + 120))])
+    return {"sun": d, "rays": rays}
+
+
+def paper_plane(cx, cy, s=1.0, ang=0.0):
+    pts = [(-90, 10), (110, -30), (-40, 60), (-20, 20), (-90, 10)]
+    fold = [(110, -30), (-20, 20)]
+    ca, sa = math.cos(ang), math.sin(ang)
+    rot = lambda p: (cx + (p[0] * ca - p[1] * sa) * s, cy + (p[0] * sa + p[1] * ca) * s)
+    return Drawing().add([rot(p) for p in pts]).add([rot(p) for p in fold])
+
+
+def bell_icon(cx, cy, s=1.0):
+    f = _sc(cx, cy, s)
+    d = Drawing()
+    d.add(_poly(f, bezier((-60, 50), (-50, 30), (-50, -60), (0, -70), 20)))
+    d.add(_poly(f, bezier((0, -70), (50, -60), (50, 30), (60, 50), 20)))
+    d.add(_poly(f, [(-70, 50), (70, 50)]))
+    d.add(_poly(f, arc(0, 64, 12, 0, 180, 12)))
+    d.add(_poly(f, arc(0, -78, 8, 0, 360, 12)))
+    return d
+
+
+def sparkle(cx, cy, r=40):
+    """The brand's four-pointed sparkle ornament."""
+    pts = []
+    for k in range(9):
+        a = math.radians(k * 45 - 90)
+        rr = r if k % 2 == 0 else r * 0.22
+        pts.append((cx + math.cos(a) * rr, cy + math.sin(a) * rr))
+    return Drawing().add(pts)
+
+
+def moon_and_sun(cx=960, cy=520, gap=420):
+    d = Drawing()
+    d.add(arc(cx - gap, cy, 70, 40, 320, 40))
+    d.add(bezier((cx - gap + 54, cy - 45), (cx - gap + 5, cy - 40), (cx - gap + 5, cy + 40), (cx - gap + 54, cy + 45), 20))
+    d.add(arc(cx + gap, cy, 62, 0, 360, 40))
+    for k in range(8):
+        a = math.radians(k * 45)
+        d.add([(cx + gap + math.cos(a) * 82, cy + math.sin(a) * 82), (cx + gap + math.cos(a) * 112, cy + math.sin(a) * 112)])
+    return d
