@@ -144,8 +144,14 @@ def run(dry_run: bool = False) -> int:
                     result = clients["instagram"].publish_reel(post.video_url, post.instagram, ns)  # type: ignore[attr-defined]
                     link = result.get("permalink") or ""
                 else:
-                    result = clients["youtube"].upload(post.video_url, post.youtube)  # type: ignore[attr-defined]
+                    thumb = post.youtube.get("thumbnail")
+                    result = clients["youtube"].upload(  # type: ignore[attr-defined]
+                        post.video_url, post.youtube, config.media_url(thumb) if thumb else None)
                     link = result.get("url") or ""
+                    if result.get("thumbnail_warning"):
+                        open_issue(f"🖼️ Motor: thumbnail de {post.id} não entrou",
+                                   f"O vídeo subiu ({link}), mas {result['thumbnail_warning']}. "
+                                   "Dá para pôr a thumbnail à mão no YouTube Studio.")
                 ns.update(result)
                 if result.get("privacy_mismatch"):
                     open_issue(

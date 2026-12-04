@@ -21,7 +21,7 @@ from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
 
 from . import config
-from .errors import AuthError, PermanentError, TransientError
+from .errors import AuthError, EngineError, PermanentError, TransientError
 from .util import iso, log, parse_time, register_secret, utcnow
 
 TRANSIENT_REASONS = {
@@ -186,14 +186,41 @@ class YouTube:
                 return video
         return None
 
-    def upload(self, video_url: str, block: dict[str, Any]) -> dict:
+    @staticmethod
+    def watch_url(video_id: str, block: dict[str, Any]) -> str:
+        if block.get("kind") == "long":
+            return f"https://www.youtube.com/watch?v={video_id}"
+        return f"https://youtube.com/shorts/{video_id}"
+
+    def set_thumbnail(self, video_id: str, thumb_url: str) -> str | None:
+        """Custom thumbnail. Returns a warning instead of failing: the video is already up, and the
+        usual cause (channel not verified for custom thumbnails) is fixed outside the API."""
+        try:
+            resp = requests.get(thumb_url, timeout=60)
+            resp.raise_for_status()
+        except requests.RequestException as exc:
+            return f"não consegui baixar a thumbnail ({exc})"
+        suffix = ".png" if thumb_url.lower().endswith(".png") else ".jpg"
+        handle = tempfile.NamedTemporaryFile(suffix=suffix, delete=False)
+        with handle:
+            handle.write(resp.content)
+        try:
+            media = MediaFileUpload(handle.name, mimetype="image/png" if suffix == ".png" else "image/jpeg")
+            self._call(self.data.thumbnails().set(videoId=video_id, media_body=media))
+            return None
+        except (EngineError, HttpError) as exc:
+            return f"o YouTube recusou a thumbnail ({exc}); se for permissão, verifique o canal em youtube.com/verify"
+        finally:
+            Path(handle.name).unlink(missing_ok=True)
+
+    def upload(self, video_url: str, block: dict[str, Any], thumb_url: str | None = None) -> dict:
         title = block["title"].strip()
         existing = self.find_recent_by_title(title)
         if existing:
             log(f"  já existe no canal um vídeo com esse título ({existing['id']}); não vou subir de novo")
             return {
                 "video_id": existing["id"],
-                "url": f"https://youtube.com/shorts/{existing['id']}",
+                "url": self.watch_url(existing["id"], block),
                 "published_at": existing.get("published_at") or iso(utcnow()),
             }
         local = self.download(video_url)
@@ -232,9 +259,14 @@ class YouTube:
         video_id = response["id"]
         result = {
             "video_id": video_id,
-            "url": f"https://youtube.com/shorts/{video_id}",
+            "url": self.watch_url(video_id, block),
             "published_at": iso(utcnow()),
         }
+        if thumb_url:
+            warning = self.set_thumbnail(video_id, thumb_url)
+            if warning:
+                result["thumbnail_warning"] = warning
+                log(f"  ⚠️ thumbnail: {warning}")
         requested = body["status"]["privacyStatus"]
         got = (response.get("status") or {}).get("privacyStatus")
         if got and got != requested:

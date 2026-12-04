@@ -117,6 +117,8 @@ entre o horário marcado e ~40 min depois.
 | `instagram.thumb_offset_ms` | — | quadro da capa, em milissegundos |
 | `youtube.title` | sim, se YT | até 100 caracteres, sem `<` `>` |
 | `youtube.category_id` | — | `"27"` Educação (padrão) |
+| `youtube.kind` | — | `"long"` para vídeo longo (horizontal, até 60 min, link `watch?v=`); padrão `"short"` |
+| `youtube.thumbnail` | — | caminho `.jpg`/`.png` na branch media (1280×720, até 2 MB). Se o YouTube recusar, o vídeo sobe mesmo assim e abre uma issue |
 | `"enabled": false` | — | em qualquer rede, desliga só aquela rede para este post |
 
 ## Formato do `engine/data/tiktok/posts.json`

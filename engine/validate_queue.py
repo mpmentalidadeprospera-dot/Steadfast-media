@@ -30,6 +30,9 @@ def main(argv: list[str] | None = None) -> int:
         for post in posts:
             if not (args.media_dir / post.video).exists():
                 problems.setdefault(f"{post.id}.json", []).append(f"vídeo não encontrado: {post.video}")
+            thumb = post.youtube.get("thumbnail") if post.enabled("youtube") else None
+            if thumb and not (args.media_dir / thumb).exists():
+                problems.setdefault(f"{post.id}.json", []).append(f"thumbnail não encontrada: {thumb}")
 
     lines = []
     for post in posts:

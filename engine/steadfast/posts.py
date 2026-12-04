@@ -108,8 +108,13 @@ def validate_raw(raw: dict[str, Any], filename_stem: str | None = None) -> list[
         errors.append("`publish_at` ausente ou fora do formato ISO 8601")
 
     duration = raw.get("duration_s")
-    if duration is not None and not (isinstance(duration, (int, float)) and 3 <= duration <= 180):
-        errors.append("`duration_s` deve ser um número entre 3 e 180 (segundos)")
+    long_video = (raw.get("youtube") or {}).get("kind") == "long"
+    max_dur = 3600 if long_video else 180
+    if duration is not None and not (isinstance(duration, (int, float)) and 3 <= duration <= max_dur):
+        errors.append(f"`duration_s` deve ser um número entre 3 e {max_dur} (segundos)")
+    ig_on = bool(raw.get("instagram")) and (raw.get("instagram") or {}).get("enabled", True) is not False
+    if long_video and ig_on:
+        errors.append("vídeo longo (youtube.kind = long) não vai para o Instagram: use \"instagram\": {\"enabled\": false}")
 
     networks = [n for n in ("instagram", "youtube", "tiktok") if raw.get(n)]
     if not networks:
@@ -153,6 +158,11 @@ def validate_raw(raw: dict[str, Any], filename_stem: str | None = None) -> list[
             errors.append("youtube.tags tem que ser uma lista de textos")
         elif sum(len(t) + (2 if " " in t else 0) for t in tags) + max(len(tags) - 1, 0) > YT_TAGS_MAX_CHARS:
             errors.append(f"youtube.tags passou de {YT_TAGS_MAX_CHARS} caracteres somados")
+        if yt.get("kind", "short") not in ("short", "long"):
+            errors.append("youtube.kind deve ser 'short' (padrão) ou 'long'")
+        thumb = yt.get("thumbnail")
+        if thumb is not None and not (isinstance(thumb, str) and re.match(r"^[\w./-]+\.(jpg|jpeg|png)$", thumb)):
+            errors.append("youtube.thumbnail deve ser um caminho .jpg/.png dentro da branch media")
         category = yt.get("category_id", "27")
         if not (isinstance(category, str) and category.isdigit()):
             errors.append("youtube.category_id deve ser texto numérico, ex.: \"27\" (Educação)")

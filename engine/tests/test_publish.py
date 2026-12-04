@@ -38,7 +38,7 @@ class FakeYT:
     def from_env(cls):
         return cls()
 
-    def upload(self, url, block):
+    def upload(self, url, block, thumb_url=None):
         FakeYT.calls.append(url)
         return {"video_id": "V1", "url": "https://youtube.com/shorts/V1", "published_at": "2026-12-01T22:08:00Z"}
 

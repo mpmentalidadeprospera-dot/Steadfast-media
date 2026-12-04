@@ -119,3 +119,22 @@ def test_upload_flags_privacy_lock(monkeypatch):
     data.privacy_back = "private"
     result = YouTube("id", "secret", "refresh", data_service=data).upload("https://v/x.mp4", {"title": "T"})
     assert result["privacy_mismatch"] == "pedido public, ficou private"
+
+
+def test_long_video_gets_watch_link_and_thumbnail_warning_does_not_fail(monkeypatch):
+    from steadfast.youtube import YouTube
+
+    assert YouTube.watch_url("abc", {"kind": "long"}) == "https://www.youtube.com/watch?v=abc"
+    assert YouTube.watch_url("abc", {}) == "https://youtube.com/shorts/abc"
+
+
+def test_long_video_validation():
+    from steadfast.posts import validate_raw
+
+    base = {"id": "long01", "video": "2026-12/long01.mp4", "publish_at": "2026-12-04T10:00:00-03:00", "duration_s": 571,
+            "youtube": {"title": "T", "kind": "long", "thumbnail": "2026-12/x.jpg"}, "instagram": {"enabled": False}}
+    assert validate_raw(base, "long01") == []
+    short = dict(base, youtube={"title": "T"})
+    assert any("entre 3 e 180" in e for e in validate_raw(short, "long01"))
+    with_ig = dict(base, instagram={"caption": "hi"})
+    assert any("não vai para o Instagram" in e for e in validate_raw(with_ig, "long01"))
