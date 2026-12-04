@@ -1,0 +1,38 @@
+# Variedade: nenhum vídeo longo pode parecer feito em série
+
+Regra do Everson (04/12/2026): com um vídeo longo por dia, o Claude é responsável por não deixar o conteúdo se repetir nem virar problema de monetização. O YouTube barra a monetização de conteúdo inautêntico: produzido em massa, repetitivo, feito de molde, com variações mínimas. A defesa é variação sincera e real. Trocar palavras não basta.
+
+**Antes de escrever cada roteiro**, confira o registro no fim deste arquivo e cumpra as regras abaixo. **Depois de agendar**, acrescente uma linha. Se uma regra não puder ser cumprida, troque o ângulo do vídeo. Não publique "quase igual".
+
+## Regras, olhando os últimos 7 vídeos longos
+
+1. **Formato do roteiro:** nenhum formato mais de 2 vezes, e nunca o mesmo formato em dois dias seguidos (catálogo abaixo).
+2. **Filósofo:** o mesmo pensador no máximo 3 vezes. Em dias seguidos, só se o formato e o tema forem bem diferentes.
+3. **Tema:** cada vídeo traz uma ideia própria que um espectador do vídeo anterior ainda não ouviu. Não refaça o mesmo conselho com outro título.
+4. **Título:** a mesma estrutura (por exemplo, "The N Rules X Used to Y") no máximo 1 vez a cada 4 vídeos.
+5. **Gancho:** o tipo de gancho não se repete em dias seguidos.
+6. **CTA de inscrição:** a posição é fixa (logo depois da promessa), mas a frase muda em todo vídeo e retoma a palavra da promessa daquele vídeo. A frase do envio e a do encerramento também mudam.
+7. **Visual:** mundo e paleta, transições principais, estilo de texto e trilha diferentes dos 3 vídeos anteriores (Regra Zero). Cenas e desenhos novos da biblioteca entram toda semana.
+8. **Valor verdadeiro:** toda citação é exata, de tradução em domínio público, e o roteiro explica e aplica, sem frase de efeito vazia. Cada vídeo tem pelo menos um elemento que só ele tem: uma história, um experimento mental, um caso concreto ou uma prática nova.
+9. **Auditoria de sábado:** veja os 7 vídeos da semana lado a lado (títulos, thumbnails, primeiros 30 s, estrutura). Se parecerem feitos em série, diga ao Everson o que repetiu e o que muda.
+
+## Catálogo de formatos (todos no estilo do #1)
+
+| Formato | Como é |
+|---|---|
+| Regras ou práticas numeradas | 3 a 5 regras com loop na última (o #1) |
+| História real | Um episódio da vida do filósofo contado como narrativa: Marco Aurélio na peste e na guerra, Sêneca no exílio na Córsega, Epicteto escravo |
+| Carta comentada | Uma carta de Sêneca (Gummere) lida e aplicada trecho a trecho |
+| Um conceito a fundo | Dicotomia do controle, amor fati, premeditatio malorum, a visão de cima: o conceito, um experimento mental e a prática |
+| Mito × verdade | O que o estoicismo não é (frieza, passividade, "não sentir nada") |
+| Um dia aplicado | 24 horas de um homem comum aplicando uma ideia, hora a hora |
+| Duelo de ideias | Dois estoicos, ou um estoico e o senso comum, sobre o mesmo problema |
+| Diagnóstico | "Sinais de que…", com explicação e saída estoica para cada sinal |
+
+Tipos de gancho: afirmação contraintuitiva, cena com contagem, pergunta direta, história no meio da ação, citação que choca, número que incomoda.
+
+## Registro
+
+| Vídeo | Data | Formato | Filósofo | Tema | Estrutura do título | Gancho | Visual (temas, transições principais, trilha) | Frase do CTA |
+|---|---|---|---|---|---|---|---|---|
+| v01 | 04/12 | Regras numeradas (3) | Marco Aurélio (Meditações V.1) | Disciplina, levantar da cama | "The 3 Rules [Pessoa] Used to [Ação]" | Afirmação contraintuitiva ("You don't lack discipline") | Escuro + pergaminho; iris, zoom_through, light_sweep, blur_dissolve, split; trilha padrão escuro/claro do sound.py | "If you lose that war most mornings, subscribe. Every week, one Stoic practice to win it." |

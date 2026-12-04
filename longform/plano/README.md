@@ -9,6 +9,8 @@ Desde 04/12/2026, o Everson quer **um vídeo longo horizontal por dia**, além d
 | **Rotina de sábado** | Escreve o plano da semana seguinte (domingo a sábado) neste formato e pede **um** ok. Com o ok, marca `"aprovado": true`, produz os 7 Shorts e o vídeo longo de domingo. |
 | **Tarefa diária de vídeo longo** (03:17) | Produz o vídeo do dia seguinte que estiver aprovado aqui. Cada sessão faz um vídeo só, para dividir o uso. |
 
+Ao montar a semana, distribua formatos, filósofos, títulos e ganchos seguindo [../VARIEDADE.md](../VARIEDADE.md).
+
 Se um vídeo não passar na revisão de qualidade, o dia fica sem vídeo longo (`"status": "pulado"`, com o motivo). Melhor pular um dia do que publicar um vídeo fraco.
 
 ## Arquivo `plano/AAAA-MM-DD.json`
