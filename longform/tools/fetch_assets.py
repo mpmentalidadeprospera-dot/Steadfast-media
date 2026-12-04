@@ -3,7 +3,8 @@
 
     python fetch_assets.py --query "Marcus Aurelius" --limit 12 --out assets/
 
-Sources (both CC0, no attribution required, but we credit them anyway in the description):
+Sources (only public domain / CC0; we credit them anyway in the video description):
+  - Wikimedia Commons (files marked public domain or CC0)
   - The Metropolitan Museum of Art Open Access (collectionapi.metmuseum.org)
   - Art Institute of Chicago (api.artic.edu, IIIF images)
 Each image lands in <out>/<source>-<id>/ as image.jpg (longest side <= 2400 px) and meta.json.
@@ -21,7 +22,9 @@ from pathlib import Path
 import requests
 from PIL import Image
 
-UA = {"User-Agent": "SteadfastMedia/1.0 (github.com/mpmentalidadeprospera-dot/Steadfast-media)"}
+UA = {"User-Agent": "SteadfastMedia/1.0 (github.com/mpmentalidadeprospera-dot/Steadfast-media)",
+      "AIC-User-Agent": "SteadfastMedia (github.com/mpmentalidadeprospera-dot/Steadfast-media)"}
+OPEN = ("public domain", "pd", "cc0", "cc-zero", "cc zero")
 MAX_SIDE = 2400
 
 
@@ -47,6 +50,9 @@ def met(query: str, limit: int, out: Path) -> int:
     r = requests.get("https://collectionapi.metmuseum.org/public/collection/v1/search",
                      params={"q": query, "hasImages": "true"}, headers=UA, timeout=30)
     print(f"met '{query}': HTTP {r.status_code}, {r.headers.get('content-type')}, {len(r.content)} bytes")
+    if r.status_code != 200:
+        print("  " + r.text[:400].replace("\n", " "))
+        return 0
     try:
         ids = (r.json().get("objectIDs") or [])[: limit * 4]
     except ValueError:
@@ -91,7 +97,7 @@ def aic(query: str, limit: int, out: Path) -> int:
             break
         if not a.get("is_public_domain") or not a.get("image_id"):
             continue
-        url = f"https://www.artic.edu/iiif/2/{a['image_id']}/full/1686,/0/default.jpg"
+        url = f"https://www.artic.edu/iiif/2/{a['image_id']}/full/843,/0/default.jpg"
         meta = {"source": "Art Institute of Chicago", "license": "CC0 1.0", "id": a["id"], "title": a.get("title", ""),
                 "date": a.get("date_display", ""), "medium": a.get("medium_display", ""),
                 "page": f"https://www.artic.edu/artworks/{a['id']}", "query": query}
@@ -99,11 +105,38 @@ def aic(query: str, limit: int, out: Path) -> int:
     return n
 
 
+def commons(query: str, limit: int, out: Path) -> int:
+    """Wikimedia Commons, only files marked public domain or CC0 (no share-alike strings attached)."""
+    r = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=30, params={
+        "action": "query", "format": "json", "generator": "search", "gsrsearch": f"filetype:bitmap {query}",
+        "gsrnamespace": 6, "gsrlimit": limit * 6, "prop": "imageinfo", "iiprop": "url|extmetadata|size",
+        "iiurlwidth": MAX_SIDE})
+    pages = sorted((r.json().get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
+    print(f"commons '{query}': {len(pages)} arquivos")
+    n = 0
+    for pg in pages:
+        if n >= limit:
+            break
+        info = (pg.get("imageinfo") or [{}])[0]
+        em = info.get("extmetadata", {})
+        lic = em.get("LicenseShortName", {}).get("value", "")
+        if not lic.lower().startswith(OPEN) or info.get("width", 0) < 900:
+            continue
+        artist = em.get("Artist", {}).get("value", "")
+        import re
+        meta = {"source": "Wikimedia Commons", "license": lic, "id": pg["pageid"], "title": pg["title"].removeprefix("File:"),
+                "author": re.sub("<[^>]+>", "", artist).strip()[:120], "date": em.get("DateTimeOriginal", {}).get("value", "")[:40],
+                "page": info.get("descriptionurl", ""), "query": query}
+        n += save(out, f"wc-{pg['pageid']}", info.get("thumburl") or info["url"], meta)
+        time.sleep(0.3)
+    return n
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--query", action="append", required=True, help="repeatable")
     ap.add_argument("--limit", type=int, default=10, help="per query and source")
-    ap.add_argument("--sources", default="met,aic")
+    ap.add_argument("--sources", default="commons,met,aic")
     ap.add_argument("--out", type=Path, default=Path("assets"))
     args = ap.parse_args()
     total = 0
@@ -112,6 +145,8 @@ def main() -> None:
             total += met(q, args.limit, args.out)
         if "aic" in args.sources:
             total += aic(q, args.limit, args.out)
+        if "commons" in args.sources:
+            total += commons(q, args.limit, args.out)
     print(f"total novas: {total}")
 
 
