@@ -1,0 +1,15 @@
+{
+ "title": "v01 cta",
+ "lines": [
+  {
+   "id": "cta_01",
+   "text": "If you lose that war most mornings, subscribe.",
+   "pause_after": 0.35
+  },
+  {
+   "id": "cta_02",
+   "text": "Every week, one Stoic practice to win it.",
+   "pause_after": 0.8
+  }
+ ]
+}

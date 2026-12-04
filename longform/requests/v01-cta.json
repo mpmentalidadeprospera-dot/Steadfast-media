@@ -1,0 +1,26 @@
+{
+ "script": "",
+ "variants": [
+  {
+   "name": "v01-cta-a",
+   "script": "longform/videos/v01/narr/cta.json",
+   "ref": "longform/voices/ref_am_michael.wav",
+   "exaggeration": 0.5,
+   "cfg": 0.4
+  },
+  {
+   "name": "v01-cta-b",
+   "script": "longform/videos/v01/narr/cta.json",
+   "ref": "longform/voices/ref_am_michael.wav",
+   "exaggeration": 0.5,
+   "cfg": 0.4
+  },
+  {
+   "name": "v01-cta-c",
+   "script": "longform/videos/v01/narr/cta.json",
+   "ref": "longform/voices/ref_am_michael.wav",
+   "exaggeration": 0.5,
+   "cfg": 0.4
+  }
+ ]
+}
