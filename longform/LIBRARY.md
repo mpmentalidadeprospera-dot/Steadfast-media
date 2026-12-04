@@ -6,6 +6,7 @@ Códigos dos vídeos: **P** = piloto (abertura de 1 min), **01** = "The 3 Rules 
 
 ## Regras fixas de roteiro e tela (Everson, 03/12/2026)
 
+- **Título e thumbnail (obrigatório, desde 04/12):** siga [TITULOS_E_THUMBS.md](TITULOS_E_THUMBS.md). Título impactante desde as primeiras palavras, com 10 candidatos e notas; thumbnail impossível de não clicar, com um rosto real, um elemento de tensão e 1 a 3 palavras que complementam o título. Faça 3 variações e teste no tamanho do celular com `tools/thumb_check.py`.
 - **Variedade (obrigatório, desde 04/12):** antes de escrever cada roteiro, confira e cumpra [VARIEDADE.md](VARIEDADE.md), que tem as regras anti-repetição para os últimos 7 vídeos, o catálogo de formatos e o registro. Depois de agendar, acrescente a linha do vídeo no registro. Com vídeo todo dia, é isso que protege a monetização.
 - **Formato:** manter o formato do vídeo #1 (roteiro, tema, desenhos de traço, ~10 min). Ele revisou o vídeo inteiro e aprovou. A biblioteca continua crescendo dentro desse formato para não repetir.
 - **CTA de inscrição logo depois da promessa:** o pedido entra logo depois da introdução, quando ela promete as regras e diz que a última é a mais importante. A curiosidade está no auge e ninguém sai num pedido curto. No #1: "If you lose that war most mornings, subscribe. Every week, one Stoic practice to win it." (~7 s), com o loop aberto na tela (a carta III trancada) e um botão de inscrição desenhado no traço da marca, que "aperta" na palavra *subscribe*. No fim fica só o pedido de envio e a chamada para o próximo vídeo.
