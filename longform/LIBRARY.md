@@ -36,6 +36,7 @@ Num vídeo longo, narração com texto cansa e imagem retém. Quando ele reativa
 | Pergaminho (explicações) | `lf.THEMES["light"]` | P, 01 |
 | Raios de luz vindos de cima | `lib.rays` | P, 01 |
 | Brilho pulsante de lâmpada ou chama | `Shot.glow_spot` | 01 |
+| Ferro: noite cor de ardósia com dourado de forja | `lf.THEMES["iron"]` | 02 |
 
 ## Tipos de cena (render/lib.py)
 
@@ -60,6 +61,14 @@ Num vídeo longo, narração com texto cansa e imagem retém. Quando ele reativa
 | Nascer do sol | sol subindo atrás do horizonte | 01 (F8) |
 | Recapitulação em cartas | 3 cartas acendendo uma a uma | 01 (Z1) |
 | Tela final | assinatura à esquerda, direita livre para os elementos do YouTube | 01 (Z4) |
+| `chapter_card` | abertura de capítulo: rótulo espaçado, título em 'forja' e corrente forjada elo a elo (o último brilha) | 02 (A1, B1, C1) |
+| Corrente que estica, treme e parte | `chain()` no scenes.py do 02 (elos caem com gravidade, os de cima somem) | 02 (H1, H3, P1, Z1) |
+| Três correntes penduradas | promessa e recapitulação: rótulo em cada uma, partem juntas | 02 (P1, Z1) |
+| CTA de corrente | pílula de inscrição desenhada; um elo ao lado se abre na palavra | 02 (P1) |
+| Contador de rounds | número subindo de 1 a 30 durante a fala | 02 (B4) |
+| Folha em duas colunas | o que é meu x o que nunca foi; a coluna da direita some | 02 (A9) |
+| Viagem no mapa | navio seguindo a rota tracejada entre duas costas | 02 (C5) |
+| Cadeado que encolhe | o medo diminuindo até não dirigir | 02 (C12) |
 
 ## Estilos de texto (lf.kinetic / lf.typewriter)
 
@@ -71,6 +80,7 @@ Num vídeo longo, narração com texto cansa e imagem retém. Quando ele reativa
 | typewriter (citações) | P, 01 |
 | letra da voz (Fell reto, cor apagada, inclinada) | 01 (I4, Q6) |
 | sublinhado à mão nas palavras douradas | P |
+| forge (a palavra cai incandescente e esfria, com assentamento de martelo) | 02 |
 
 ## Transições (render/render.py → composite)
 
@@ -84,6 +94,7 @@ Num vídeo longo, narração com texto cansa e imagem retém. Quando ele reativa
 | blur_dissolve | mudança calma | P, 01 |
 | ink_spread (da ponta da pena) | claro → escuro a partir de um ponto | P, 01 |
 | iris_lock | fecha num ponto e abre no mesmo ponto | P |
+| bars (grades de ferro descem, travam e sobem revelando a cena seguinte; só movimento vertical) | abertura de capítulo | 02 |
 
 Regra fixa: nenhuma transição desliza para o lado.
 
@@ -102,10 +113,13 @@ Regra fixa: nenhuma transição desliza para o lado.
 | mesa com duas cadeiras · cadeira do juiz em estrado | 01 |
 | jarra · torno com vaso · chama · árvore crescendo | 01 |
 | nascer do sol · avião de papel · sino · lua e sol · ornamento de 4 pontas | 01 |
+| elos de corrente (um Drawing por elo) · grilhão com argola | 02 |
+| navio romano · ondas · mapa Itália–Épiro com rota | 02 |
+| pergaminho enrolado · folha em duas colunas · celular · ampulheta | 02 |
 
 ## Efeitos sonoros (render/sound.py)
 
-boom, whoosh, pop, thud, shimmer, ticks, alarm, paper, scribble, swell, lock, spark, flash, riser, page, ink, flip. Trilha: drone grave no escuro e pad aberto no pergaminho, cruzando na troca de tema.
+boom, whoosh, pop, thud, shimmer, ticks, alarm, paper, scribble, swell, lock, spark, flash, riser, page, ink, flip, chain (corrente chacoalhando, 02), clang (barra de ferro caindo, 02). Trilha: drone grave no escuro, pad aberto no pergaminho e, desde o 02, um leito frio em lá menor com batida dupla de coração no tema ferro; cruzam na troca de tema.
 
 ## Ideias para as próximas semanas
 

@@ -30,7 +30,7 @@
   },
   {
    "id": "h06",
-   "text": "“You will break my leg.”",
+   "text": "\"You will break my leg.\"",
    "pause_after": 0.8,
    "say": "You will break my leg."
   },
@@ -51,7 +51,7 @@
   },
   {
    "id": "h10",
-   "text": "“Did I not tell you that you would break it?”",
+   "text": "\"Did I not tell you that you would break it?\"",
    "pause_after": 1.0,
    "say": "Did I not tell you that you would break it?"
   },
@@ -172,7 +172,7 @@
   },
   {
    "id": "a15",
-   "text": "“Of things some are in our power, and others are not.”",
+   "text": "\"Of things some are in our power, and others are not.\"",
    "pause_after": 0.9,
    "say": "Of things some are in our power, and others are not."
   },
@@ -268,13 +268,13 @@
   },
   {
    "id": "b09",
-   "text": "“Remember that it is not he who reviles you or strikes you, who insults you,",
+   "text": "\"Remember that it is not he who reviles you or strikes you, who insults you,",
    "pause_after": 0.2,
    "say": "Remember that it is not he who reviles you or strikes you, who insults you,"
   },
   {
    "id": "b10",
-   "text": "but it is your opinion about these things as being insulting.”",
+   "text": "but it is your opinion about these things as being insulting.\"",
    "pause_after": 1.0,
    "say": "but it is your opinion about these things as being insulting."
   },
@@ -305,7 +305,7 @@
   },
   {
    "id": "b16",
-   "text": "“When then a man irritates you, you must know that it is your own opinion which has irritated you.",
+   "text": "\"When then a man irritates you, you must know that it is your own opinion which has irritated you.",
    "pause_after": 0.3,
    "say": "When then a man irritates you, you must know that it is your own opinion which has irritated you."
   },
@@ -316,7 +316,7 @@
   },
   {
    "id": "b18",
-   "text": "For if you once gain time and delay, you will more easily master yourself.”",
+   "text": "For if you once gain time and delay, you will more easily master yourself.\"",
    "pause_after": 0.9,
    "say": "For if you once gain time and delay, you will more easily master yourself."
   },
@@ -452,19 +452,19 @@
   },
   {
    "id": "c14",
-   "text": "“I must be put in chains. Must I then also lament?”",
+   "text": "\"I must be put in chains. Must I then also lament?\"",
    "pause_after": 0.6,
    "say": "I must be put in chains. Must I then also lament?"
   },
   {
    "id": "c15",
-   "text": "“But I will put you in chains. Man, what are you talking about? Me, in chains?",
+   "text": "\"But I will put you in chains. Man, what are you talking about? Me, in chains?",
    "pause_after": 0.4,
    "say": "But I will put you in chains. Man, what are you talking about? Me, in chains?"
   },
   {
    "id": "c16",
-   "text": "You may fetter my leg, but my will not even Zeus himself can overpower.”",
+   "text": "You may fetter my leg, but my will not even Zeus himself can overpower.\"",
    "pause_after": 1.0,
    "say": "You may fetter my leg, but my will not even Zeus himself can overpower."
   },
@@ -485,13 +485,13 @@
   },
   {
    "id": "c20",
-   "text": "“Let death and exile and every other thing which appears dreadful be daily before your eyes; but most of all death:",
+   "text": "\"Let death and exile and every other thing which appears dreadful be daily before your eyes; but most of all death:",
    "pause_after": 0.3,
    "say": "Let death and exile and every other thing which appears dreadful be daily before your eyes; but most of all death:"
   },
   {
    "id": "c21",
-   "text": "and you will never think of anything mean nor will you desire anything extravagantly.”",
+   "text": "and you will never think of anything mean nor will you desire anything extravagantly.\"",
    "pause_after": 0.9,
    "say": "and you will never think of anything mean nor will you desire anything extravagantly."
   },
@@ -572,7 +572,7 @@
   },
   {
    "id": "z07",
-   "text": "“Men are disturbed not by the things which happen, but by the opinions about the things.”",
+   "text": "\"Men are disturbed not by the things which happen, but by the opinions about the things.\"",
    "pause_after": 0.9,
    "say": "Men are disturbed not by the things which happen, but by the opinions about the things."
   },

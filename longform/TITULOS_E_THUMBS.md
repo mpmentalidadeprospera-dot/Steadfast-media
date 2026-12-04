@@ -37,3 +37,4 @@ Aos sábados, compare a CTR (taxa de cliques das impressões) de cada vídeo com
 | Vídeo | Título | Elemento da thumbnail | Texto da thumbnail | CTR 7 dias | Nota |
 |---|---|---|---|---|---|
 | v01 | The 3 Rules Marcus Aurelius Used to Get Out of Bed | Cabeça de bronze, luz dramática | NOT YET. | (preencher) | |
+| v02 | Epictetus Was a Slave. He Was Freer Than You. | Gravura de Epicteto (Bonnart, c. 1700) em dourado, corrente partida atravessando o rosto | FREE? | (preencher) | variações A "ARE YOU?" e B "OWNED." guardadas em videos/v02/thumbs |

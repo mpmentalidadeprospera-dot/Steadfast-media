@@ -44,6 +44,9 @@ THEMES = {
                   (176, 160, 132), (40, 32, 24), (247, 200, 70), 1.0, False, 0.045, (10, 8, 6), 0.8),
     "light": Theme("light", (238, 229, 210), (252, 248, 238), (168, 118, 28), (178, 112, 8), (30, 25, 19),
                    (112, 98, 78), (250, 245, 234), (58, 42, 26), 0.32, True, 0.06, (196, 180, 150), 0.55),
+    # iron: cold slate night with forge-gold light (long-form #2, the chains)
+    "iron": Theme("iron", (17, 19, 23), (52, 58, 68), (222, 184, 98), (248, 202, 82), (236, 238, 242),
+                  (150, 157, 168), (30, 34, 40), (248, 202, 82), 0.95, False, 0.05, (6, 7, 9), 0.85),
 }
 
 TH: Theme = THEMES["dark"]
@@ -258,7 +261,8 @@ def kinetic(c, words, t, cx, cy, fnt, max_w=1500, rgb=None, gold_rgb=None, pop=0
             rise=26, glow_gold=1.0, style="pop", underline=False, alpha=1.0):
     """Words appear one by one at their spoken time.
 
-    style: pop (scale bounce) | rise (slides up out of a mask) | blur (focus pull)
+    style: pop (scale bounce) | rise (slides up out of a mask) | blur (focus pull) |
+           forge (each word lands white-hot and cools to its colour, with a small hammer settle)
     underline: gold words get a hand-drawn underline traced after they land.
     """
     rgb = TEXT if rgb is None else rgb
@@ -289,6 +293,19 @@ def kinetic(c, words, t, cx, cy, fnt, max_w=1500, rgb=None, gold_rgb=None, pop=0
                 c.save()
                 c.clipRect(skia.Rect(x0 + off - 10, y - size * 1.05, x0 + off + ww + 10, y + size * 0.35))
                 glow_text(c, wd.text, x0 + off, y + (1 - ease_out(k)) * size * 1.1, fnt, color, alpha, glow=g)
+                c.restore()
+            elif style == "forge":
+                heat = 1 - clamp((t - wd.start) / 0.7)
+                hot = (255, 236, 190)
+                col_now = tuple(int(lerp(cc, hc, heat ** 1.5)) for cc, hc in zip(color, hot))
+                drop = (1 - ease_out(clamp(k * 1.6))) * size * 0.22
+                px, py = x0 + off + ww / 2, y - size * 0.3
+                sc = lerp(1.12, 1.0, ease_out(clamp(k * 1.4)))
+                c.save()
+                c.translate(px, py - drop)
+                c.scale(sc, sc)
+                c.translate(-px, -py)
+                glow_text(c, wd.text, x0 + off, y, fnt, col_now, min(1.0, k * 2.5) * alpha, glow=max(g, 0.9 * heat))
                 c.restore()
             else:  # blur
                 glow_text(c, wd.text, x0 + off, y, fnt, color, a, glow=g, blur=(1 - ease_out(k)) * size * 0.18)

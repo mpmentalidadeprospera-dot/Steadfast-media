@@ -508,3 +508,142 @@ def moon_and_sun(cx=960, cy=520, gap=420):
         a = math.radians(k * 45)
         d.add([(cx + gap + math.cos(a) * 82, cy + math.sin(a) * 82), (cx + gap + math.cos(a) * 112, cy + math.sin(a) * 112)])
     return d
+
+
+# ------------------------------------------------------------ long-form #2 (Epictetus, the chains)
+
+def chain_links(x0, y0, x1, y1, link=58, w=26):
+    """An iron chain from (x0, y0) to (x1, y1), one Drawing per link (alternating face-on ovals and
+    edge-on bars), so links can fall, shake or snap one by one."""
+    L = math.hypot(x1 - x0, y1 - y0)
+    n = max(2, int(L / (link * 0.72)))
+    ux, uy = (x1 - x0) / L, (y1 - y0) / L
+    px, py = -uy, ux
+    links = []
+    for i in range(n):
+        cx, cy = x0 + ux * (i + 0.5) * L / n, y0 + uy * (i + 0.5) * L / n
+        d = Drawing()
+        if i % 2 == 0:
+            pts = []
+            for k in range(29):
+                a = 2 * math.pi * k / 28
+                ex, ey = math.cos(a) * link / 2, math.sin(a) * w / 2
+                pts.append((cx + ux * ex + px * ey, cy + uy * ex + py * ey))
+            d.add(pts)
+            inner = []
+            for k in range(29):
+                a = 2 * math.pi * k / 28
+                ex, ey = math.cos(a) * (link / 2 - 11), math.sin(a) * (w / 2 - 8)
+                inner.append((cx + ux * ex + px * ey, cy + uy * ex + py * ey))
+            d.add(inner)
+        else:
+            hl = link / 2
+            d.add([(cx - ux * hl - px * 4, cy - uy * hl - py * 4), (cx + ux * hl - px * 4, cy + uy * hl - py * 4)])
+            d.add([(cx - ux * hl + px * 4, cy - uy * hl + py * 4), (cx + ux * hl + px * 4, cy + uy * hl + py * 4)])
+        links.append(d)
+    return links
+
+
+def shackle(cx, cy, s=1.0):
+    """An ankle cuff with its hinge and ring: the chain on the leg."""
+    f = _sc(cx, cy, s)
+    d = Drawing()
+    d.add(_poly(f, arc(0, 0, 90, 200, 520, 60, ry=52)))
+    d.add(_poly(f, arc(0, 0, 70, 200, 520, 60, ry=36)))
+    d.add(_poly(f, [(-84, -20), (-84, 20)]))
+    ring = Drawing().add(_poly(f, arc(118, 18, 22, 0, 360, 24)))
+    return {"cuff": d, "ring": ring}
+
+
+def ship(cx, cy, s=1.0):
+    """A Roman merchant ship under one square sail, with oars and a stern post."""
+    f = _sc(cx, cy, s)
+    hull = Drawing()
+    hull.add(_poly(f, bezier((-230, 0), (-150, 70), (150, 70), (230, -10), 40)))
+    hull.add(_poly(f, [(-230, 0), (230, -10)]))
+    hull.add(_poly(f, bezier((230, -10), (260, -40), (262, -80), (240, -100), 14)))
+    mast = Drawing().add(_poly(f, [(0, 0), (0, -260)])).add(_poly(f, [(-120, -230), (120, -230)]))
+    sail = Drawing()
+    sail.add(_poly(f, [(-118, -228), (-128, -70)]))
+    sail.add(_poly(f, bezier((-128, -70), (-40, -40), (40, -40), (128, -70), 20)))
+    sail.add(_poly(f, [(128, -70), (118, -228)]))
+    oars = Drawing()
+    for k in range(6):
+        x = -150 + k * 55
+        oars.add(_poly(f, [(x, 30), (x - 40, 110)]))
+    return {"hull": hull, "mast": mast, "sail": sail, "oars": oars}
+
+
+def waves(x0, x1, y, n=5, amp=10, rows=3, gap=46, seed=3):
+    d = Drawing()
+    for r in range(rows):
+        yy = y + r * gap
+        off = (r * 37 + seed * 11) % 60
+        pts = [(x, yy + amp * math.sin((x + off) / 40.0)) for x in range(int(x0), int(x1) + 1, 12)]
+        d.add(pts)
+    return d
+
+
+def sea_map(x0=220, x1=1700, cy=560):
+    """Italy's heel on the left, the coast of Epirus on the right, the sea between,
+    and a dashed course from Rome's side to Nicopolis."""
+    left = Drawing()
+    left.add(bezier((x0, cy - 360), (x0 + 120, cy - 220), (x0 + 210, cy - 40), (x0 + 330, cy + 120), 40))
+    left.add(bezier((x0 + 330, cy + 120), (x0 + 380, cy + 190), (x0 + 330, cy + 260), (x0 + 250, cy + 300), 20))
+    right = Drawing()
+    right.add(bezier((x1, cy - 380), (x1 - 160, cy - 260), (x1 - 300, cy - 120), (x1 - 330, cy + 40), 40))
+    right.add(bezier((x1 - 330, cy + 40), (x1 - 360, cy + 140), (x1 - 300, cy + 260), (x1 - 200, cy + 380), 30))
+    rome, nico = (x0 + 140, cy - 210), (x1 - 330, cy + 40)
+    course = Drawing()
+    pts = bezier(rome, (x0 + 520, cy - 380), (x1 - 640, cy - 200), nico, 60)
+    for k in range(0, len(pts) - 2, 3):
+        course.add(pts[k:k + 2])
+    return {"left": left, "right": right, "course": course, "rome": rome, "nicopolis": nico}
+
+
+def scroll(cx, cy, w=520, h=300):
+    """An unrolled scroll with its two rolled ends and ruled lines: the handbook."""
+    d = Drawing()
+    d.add([(cx - w / 2, cy - h / 2), (cx + w / 2, cy - h / 2)])
+    d.add([(cx - w / 2, cy + h / 2), (cx + w / 2, cy + h / 2)])
+    for sx in (-1, 1):
+        x = cx + sx * w / 2
+        d.add(arc(x, cy, 26, 0, 360, 24, ry=h / 2 + 18))
+        d.add(arc(x, cy - h / 2 - 18, 26, 180, 360, 12, ry=10))
+    lines = Drawing()
+    for k in range(6):
+        y = cy - h / 2 + 50 + k * 40
+        lines.add([(cx - w / 2 + 60, y), (cx + w / 2 - 60 - (k % 3) * 40, y)])
+    return {"scroll": d, "lines": lines}
+
+
+def two_columns(cx=960, cy=560, w=900, h=560):
+    """A sheet split in two with a hand-ruled line: what is mine, what never was."""
+    sheet = Drawing().add(rrect_pts(cx - w / 2, cy - h / 2, w, h, 14))
+    divider = Drawing().add([(cx + 3 * math.sin(k) , cy - h / 2 + 40 + k * (h - 80) / 20) for k in range(21)])
+    left, right = Drawing(), Drawing()
+    for k in range(5):
+        y = cy - h / 2 + 150 + k * 70
+        left.add([(cx - w / 2 + 50, y), (cx - 50 - (k % 2) * 60, y)])
+        right.add([(cx + 50, y), (cx + w / 2 - 50 - ((k + 1) % 2) * 80, y)])
+    return {"sheet": sheet, "divider": divider, "left": left, "right": right}
+
+
+def phone(cx, cy, s=1.0):
+    f = _sc(cx, cy, s)
+    d = Drawing().add(_poly(f, rrect_pts(-110, -220, 220, 440, 30)))
+    d.add(_poly(f, [(-30, -196), (30, -196)]))
+    return d
+
+
+def hourglass(cx, cy, s=1.0):
+    f = _sc(cx, cy, s)
+    frame = Drawing()
+    frame.add(_poly(f, [(-110, -200), (110, -200)])).add(_poly(f, [(-110, 200), (110, 200)]))
+    frame.add(_poly(f, [(-95, -200), (-95, 200)])).add(_poly(f, [(95, -200), (95, 200)]))
+    glass = Drawing()
+    glass.add(_poly(f, bezier((-70, -190), (-70, -60), (-12, -30), (-10, 0), 20)))
+    glass.add(_poly(f, bezier((-10, 0), (-12, 30), (-70, 60), (-70, 190), 20)))
+    glass.add(_poly(f, bezier((70, -190), (70, -60), (12, -30), (10, 0), 20)))
+    glass.add(_poly(f, bezier((10, 0), (12, 30), (70, 60), (70, 190), 20)))
+    return {"frame": frame, "glass": glass}

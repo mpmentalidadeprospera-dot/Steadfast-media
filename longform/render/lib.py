@@ -215,9 +215,10 @@ def rays(c, t, a, x=960, y=-120):
 CITATION = "Marcus Aurelius, Meditations V.1  ·  translated by George Long (1862)"
 
 
-def quote_shot(T, name, start, end, lids, gold=(), size="quote", y=500, max_w=1340, intro=None, cam=None, cite_y=None):
+def quote_shot(T, name, start, end, lids, gold=(), size="quote", y=500, max_w=1340, intro=None, cam=None, cite_y=None,
+               cite=CITATION, theme="dark"):
     """Dark, rays from above, a big quotation mark, the citation, and the quote typed at the speed it is read."""
-    s = Shot(T, name, start, end, "dark", cam or {"kind": "push", "amount": 0.03})
+    s = Shot(T, name, start, end, theme, cam or {"kind": "push", "amount": 0.03})
     lid_list = [lids] if isinstance(lids, str) else list(lids)
 
     def bg(c, t):
@@ -230,7 +231,7 @@ def quote_shot(T, name, start, end, lids, gold=(), size="quote", y=500, max_w=13
     s.typed(lid_list, 960, y, size, gold=gold, max_w=max_w, strip=True)
     # Who is speaking shows up with the first word and stays to the end of the shot (time to read it).
     first = T.w(lid_list[0])[0].start
-    s.label(CITATION, first - 0.1, 960, cite_y or min(1000, y + 300), "small")
+    s.label(cite, first - 0.1, 960, cite_y or min(1000, y + 300), "small")
     return s
 
 
@@ -289,3 +290,26 @@ def liquid(c, x0, x1, y_bottom, y_top, level, t, rgb=None, a=0.5, overflow=0.0):
         for side, xx in ((-1, x0 - 8), (1, x1 + 8)):
             ln = (y_bottom - y_top) * overflow
             c.drawRect(lf.skia.Rect(xx - 5, y_top, xx + 5, y_top + ln), lf.fill_paint(rgb, a * 0.9))
+
+
+def chapter_card(T, name, start, end, lid, label, theme="iron", cam=None):
+    """Chapter opener (long-form #2): a tracked label, the title struck in 'forge' text and an iron chain
+    forged link by link under it; the last link glows."""
+    import art
+    s = Shot(T, name, start, end, theme, cam or {"kind": "pull", "amount": 0.04})
+    s.label(label, start + 0.15, 960, 400, "label", rgb=lf.GOLD, glow=0.4)
+    s.text(lid, 960, 590, "title", style="forge", max_w=1700)
+    links = art.chain_links(600, 760, 1320, 760, link=60, w=26)
+
+    def chain(c, t):
+        k = prog(t, start + 0.3, 1.3)
+        n = len(links)
+        for i, d in enumerate(links):
+            p = clamp(k * n - i)
+            if p <= 0:
+                break
+            hot = i == n - 1
+            d.draw(c, p, width=4, a=1.0, glow=1.0 if hot else 0.6, pen=False,
+                   rgb=(255, 232, 180) if hot and p >= 1 else None)
+    s.add(chain)
+    return s

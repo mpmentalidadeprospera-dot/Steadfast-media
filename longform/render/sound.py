@@ -221,9 +221,35 @@ def flip_fx():
     return stereo(x)
 
 
+def chain(seconds=0.9):
+    """Links of an iron chain rattling: short inharmonic metallic ticks."""
+    n = int(seconds * SR)
+    x = np.zeros(n)
+    rng = np.random.default_rng(7)
+    for k in range(9):
+        i = int(rng.uniform(0, seconds * 0.75) * SR)
+        m = min(n - i, int(0.18 * SR))
+        tt = np.arange(m) / SR
+        for f, a in ((2140, 0.5), (3390, 0.35), (5210, 0.25), (1260, 0.3)):
+            x[i:i + m] += a * np.sin(2 * np.pi * f * rng.uniform(0.95, 1.05) * tt) * np.exp(-tt / 0.03)
+    return stereo(reverb(x * 0.35, 0.8, 0.2), 0.1)
+
+
+def clang(seconds=2.4):
+    """A heavy iron gate or bar landing: low inharmonic ring with a hard attack."""
+    n = int(seconds * SR)
+    tt = np.arange(n) / SR
+    x = np.zeros(n)
+    for f, a, d in ((96, 0.6, 0.9), (183, 0.45, 0.7), (412, 0.3, 0.45), (690, 0.2, 0.3), (1130, 0.12, 0.18)):
+        x += a * np.sin(2 * np.pi * f * tt) * np.exp(-tt / d)
+    x[: int(0.01 * SR)] += RNG.normal(0, 0.6, int(0.01 * SR))
+    return stereo(reverb(x * 0.5, 1.8, 0.3))
+
+
 EFFECTS = {"boom": boom, "whoosh": whoosh, "pop": pop, "thud": thud, "shimmer": shimmer, "ticks": ticks,
            "alarm": alarm, "paper": paper, "scribble": scribble, "swell": swell, "lock": lock,
-           "spark": spark, "flash": flash_fx, "riser": riser, "page": page_fx, "ink": ink_fx, "flip": flip_fx}
+           "spark": spark, "flash": flash_fx, "riser": riser, "page": page_fx, "ink": ink_fx, "flip": flip_fx,
+           "chain": chain, "clang": clang}
 
 
 # ---------------------------------------------------------------- music bed
@@ -263,15 +289,44 @@ def airy_pad(seconds):
     return stereo(x * 0.55)
 
 
-def theme_masks(themes, n, fade=0.6):
-    """Per-sample weights of the dark and light beds, crossfading at theme changes."""
-    dark = np.zeros(n)
-    for start, end, name in themes:
-        if name == "dark":
-            dark[int(start * SR) : int(end * SR)] = 1.0
+def iron_bed(seconds):
+    """Cold A-minor bed for the iron world: low A and E, a minor third that comes and goes,
+    a slow double heartbeat and a thin bowed high note. Darker and colder than the D drone."""
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    for f, a in ((55.0, 0.5), (82.41, 0.32), (110.0, 0.22), (130.81, 0.12)):
+        for det in (-0.4, 0.4):
+            x += a * np.sin(2 * np.pi * (f + det) * t + RNG.uniform(0, 6))
+    x *= 0.6 + 0.4 * np.sin(2 * np.pi * t / 13.0) ** 2
+    high = 0.05 * np.sin(2 * np.pi * 440.0 * t) * (0.5 + 0.5 * np.sin(2 * np.pi * t * 5.5)) * np.sin(2 * np.pi * t / 17.0) ** 2
+    pulse = np.zeros(n)
+    k = 0.0
+    while k < seconds:
+        for off, g in ((0.0, 0.7), (0.24, 0.45)):
+            i = int((k + off) * SR)
+            if i >= n:
+                break
+            m = min(n - i, int(0.6 * SR))
+            tt = np.arange(m) / SR
+            pulse[i:i + m] += g * np.sin(2 * np.pi * (55 * np.exp(-tt * 3) + 38) * tt) * np.exp(-tt / 0.18)
+        k += 1.7
+    x = x * 0.6 + pulse * 0.45 + high
+    fade = np.minimum(1, np.minimum(t / 2.5, (seconds - t) / 2.0))
+    return stereo(x * np.clip(fade, 0, 1))
+
+
+def theme_masks(themes, n, fade=0.6, names=("dark", "light", "iron")):
+    """Per-sample weights of each theme's bed, crossfading at theme changes (unknown themes use light)."""
     k = int(fade * SR)
-    dark = np.convolve(dark, np.ones(k) / k, mode="same")
-    return dark, 1 - dark
+    out = {}
+    for nm in names:
+        w = np.zeros(n)
+        for start, end, name in themes:
+            if name == nm or (nm == "light" and name not in names):
+                w[int(start * SR) : int(end * SR)] = 1.0
+        out[nm] = np.convolve(w, np.ones(k) / k, mode="same")
+    return out
 
 
 # ---------------------------------------------------------------- mix
@@ -300,9 +355,13 @@ def mix(narr_dir: Path, cues_file: Path, out: Path):
     duck = (1 - 0.55 * speech)[:, None]
     themes = data.get("themes")
     if themes:
-        dark_w, light_w = theme_masks(themes, n)
-        bus += drone(n / SR) * (0.16 * dark_w)[:, None] * duck
-        bus += airy_pad(n / SR) * (0.12 * light_w)[:, None] * duck
+        w = theme_masks(themes, n)
+        if w["dark"].any():
+            bus += drone(n / SR) * (0.16 * w["dark"])[:, None] * duck
+        if w["light"].any():
+            bus += airy_pad(n / SR) * (0.12 * w["light"])[:, None] * duck
+        if w["iron"].any():
+            bus += iron_bed(n / SR) * (0.17 * w["iron"])[:, None] * duck
     else:
         bus += drone(n / SR) * 0.16 * duck
 

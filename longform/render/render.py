@@ -217,6 +217,27 @@ class Film:
             for y in (H / 2 - gap, H / 2 + gap):
                 c.drawLine(0, y, W, y, lf.stroke_paint(gold, 0.9 * (1 - e * 0.5), 3, blur=0))
                 c.drawLine(0, y, W, y, lf.stroke_paint(gold, 0.6, 12, blur=12))
+        elif kind == "bars":
+            # iron bars fall over the outgoing scene, lock, then lift off the incoming one (vertical only)
+            n_bars, bw = 11, 26
+            down = ease_in(clamp(p / 0.45))
+            up = ease_in_out(clamp((p - 0.55) / 0.45))
+            c.drawImage(a if p < 0.5 else b, 0, 0)
+            if 0.42 < p < 0.62:
+                c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Color=lf.col((8, 9, 11), 0.55 * bell(clamp((p - 0.42) / 0.2)))))
+            y_off = -H * (1 - down) - H * up
+            for i in range(n_bars):
+                x = (i + 0.5) * W / n_bars
+                lag = (i % 3) * 0.04
+                yy = y_off - H * lag * (1 - down) * 2
+                r = skia.Rect(x - bw / 2, yy, x + bw / 2, yy + H)
+                c.drawRect(r, skia.Paint(Color=lf.col((22, 24, 28), 0.96)))
+                c.drawRect(skia.Rect(x - bw / 2, yy, x - bw / 2 + 6, yy + H), skia.Paint(Color=lf.col(gold, 0.55)))
+                c.drawRect(r, lf.stroke_paint(gold, 0.35, 2))
+            for yb in (H * 0.12, H * 0.88):
+                yy = yb + y_off
+                c.drawRect(skia.Rect(0, yy - 14, W, yy + 14), skia.Paint(Color=lf.col((22, 24, 28), 0.96)))
+                c.drawLine(0, yy - 14, W, yy - 14, lf.stroke_paint(gold, 0.5, 2))
         elif kind == "blur_dissolve":
             self._draw(c, a, alpha=1.0, blur=22 * e)
             self._draw(c, b, alpha=e, blur=22 * (1 - e))
