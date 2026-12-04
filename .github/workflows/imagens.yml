@@ -46,6 +46,7 @@ jobs:
       - name: Publicar na branch assets
         run: |
           cd ../assets
+          git sparse-checkout disable 2>/dev/null || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python3 - <<'PY'
