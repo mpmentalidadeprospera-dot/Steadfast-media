@@ -216,10 +216,9 @@ CITATION = "Marcus Aurelius, Meditations V.1  ·  translated by George Long (186
 
 
 def quote_shot(T, name, start, end, lids, gold=(), size="quote", y=500, max_w=1340, intro=None, cam=None, cite_y=None):
-    """Dark, rays from above, a big quotation mark, the quote typed at the speed it is read, then the citation."""
+    """Dark, rays from above, a big quotation mark, the citation, and the quote typed at the speed it is read."""
     s = Shot(T, name, start, end, "dark", cam or {"kind": "push", "amount": 0.03})
     lid_list = [lids] if isinstance(lids, str) else list(lids)
-    last = T.w(lid_list[-1])[-1].end
 
     def bg(c, t):
         a = prog(t, start + 0.1, 0.6)
@@ -229,7 +228,9 @@ def quote_shot(T, name, start, end, lids, gold=(), size="quote", y=500, max_w=13
     if intro:
         s.text(intro, 960, 170, "mid", style="blur", out=T.line(lid_list[0])["start"] + 0.3)
     s.typed(lid_list, 960, y, size, gold=gold, max_w=max_w, strip=True)
-    s.label(CITATION, last + 0.2, 960, cite_y or min(1000, y + 300), "small")
+    # Who is speaking shows up with the first word and stays to the end of the shot (time to read it).
+    first = T.w(lid_list[0])[0].start
+    s.label(CITATION, first - 0.1, 960, cite_y or min(1000, y + 300), "small")
     return s
 
 

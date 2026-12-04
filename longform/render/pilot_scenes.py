@@ -423,7 +423,6 @@ def build(narr_dir: Path, script: dict, end_at: float | None = None):
     # ===================================================================== H · dark
     h0 = b_gh
     words10 = T.w("s10", gold=("work", "of", "a", "human", "being."))
-    t_last = words10[-1].end
     b_hi = bounds("s11")
 
     def draw_h(c, t):
@@ -438,7 +437,7 @@ def build(narr_dir: Path, script: dict, end_at: float | None = None):
             c.drawPath(path, lf.fill_paint(lf.GOLD_HI, 0.035 * a, blur=40))
         glow_text(c, "“", 270, 430, font(fell(False), 320), lf.GOLD, a * 0.55, glow=0.5)
         typewriter(c, words10, t, 960, 500, f_quote, max_w=1300)
-        cit = prog(t, t_last + 0.2, 0.6)
+        cit = prog(t, words10[0].start - 0.1, 0.6)   # who is speaking, before the words
         glow_text(c, "Marcus Aurelius, Meditations V.1  ·  translated by George Long (1862)", 960, 800, f_small, lf.DIM,
                   cit, align="center")
 
@@ -461,6 +460,53 @@ def build(narr_dir: Path, script: dict, end_at: float | None = None):
     punches += [(t_third + 0.1, 0.03), (t_never, 0.04)]
     xs = (520, 960, 1400)
     CW, CH, CY = 400, 500, 575
+
+    # Optional subscribe CTA right after the promise (long-form #1 on): the locked rule III stays on
+    # screen while the ask plays, so the open loop keeps holding attention through it.
+    has_cta = "cta_01" in T.lines
+    if has_cta:
+        t_c1, t_c2, t_c2e = L("cta_01")["start"], L("cta_02")["start"], L("cta_02")["end"]
+        t_sub = T.at("cta_01", "subscribe.")
+        bell = art.bell_icon(0, 0, 0.34)
+        cue(t_c1 - 0.15, "swell", 0.45)
+        cue(t_sub, "pop", 0.9)
+        cue(t_sub + 0.12, "shimmer", 0.4)
+        punches.append((t_sub, 0.025))
+
+    def draw_cta(c, t):
+        a = ease_out(prog(t, t_c1 - 0.15, 0.4)) * (1 - prog(t, t_c2e + 0.05, 0.3))
+        if a <= 0:
+            return
+        PW, PH, PY = 420, 96, 170
+        PX = 960 - 48            # pill + bell centred as a group
+        press = prog(t, t_sub - 0.04, 0.16)
+        dip = 1 - 0.07 * math.sin(math.pi * press)
+        reveal = ease_in_out(prog(t, t_c1 - 0.15, 0.55))
+        c.save()
+        c.translate(PX, PY)
+        c.scale(dip, dip)
+        c.save()
+        c.clipRect(lf.skia.Rect(-PW / 2 * reveal - 6, -PH, PW / 2 * reveal + 6, PH))
+        rr = lf.skia.RRect.MakeRectXY(lf.skia.Rect(-PW / 2, -PH / 2, PW / 2, PH / 2), PH / 2, PH / 2)
+        if press > 0:
+            c.drawRRect(rr, lf.fill_paint(lf.GOLD, 0.95 * a * press))
+        c.drawRRect(rr, lf.stroke_paint(lf.GOLD_HI, a, 3))
+        ink = tuple(int(lerp(g, b_, press)) for g, b_ in zip(lf.GOLD_HI, lf.BG))
+        label, track = "SUBSCRIBE", 9
+        total = sum(f_label.measureText(ch) + track for ch in label) - track
+        x = -total / 2
+        for ch in label:
+            glow_text(c, ch, x, 11, f_label, ink, a, glow=0.4 * (1 - press))
+            x += f_label.measureText(ch) + track
+        c.restore()
+        ring = 14 * math.sin((t - t_sub) * 22) * math.exp(-(t - t_sub) * 3.2) if t > t_sub else 0
+        c.save()
+        c.translate(PW / 2 + 78, -4)
+        c.rotate(ring)
+        bell.draw(c, ease_in_out(prog(t, t_c1 + 0.15, 0.6)), rgb=lf.GOLD_HI, width=3.5, a=a, pen=False)
+        c.restore()
+        c.restore()
+        lf.sparks(c, t, t_sub, PX, PY, n=18, seed=11, spread=240)
 
     def draw_i(c, t):
         head_out = prog(t, t_s12 - 0.15, 0.3)
@@ -505,7 +551,15 @@ def build(narr_dir: Path, script: dict, end_at: float | None = None):
                     lock_icon(c, 0, -CH / 2 - 4, s=ease_back(lk, 2.5) * 1.15, a=clamp(lk * 2))
             c.restore()
         lf.sparks(c, t, t_third + 0.1, xs[2], CY - CH / 2, n=24, seed=8, spread=260)
-        kinetic(c, T.w("s12", gold=("never", "change.")), t, 960, 920, f_mid, max_w=1560, style="rise")
+        s12_a = (1 - prog(t, t_c1 - 0.3, 0.3)) if has_cta else 1.0
+        kinetic(c, T.w("s12", gold=("never", "change.")), t, 960, 920, f_mid, max_w=1560, style="rise",
+                alpha=s12_a)
+        if has_cta:
+            kinetic(c, T.w("cta_01", gold=("subscribe.",)), t, 960, 920, f_mid, max_w=1560, style="rise",
+                    alpha=1 - prog(t, t_c2 - 0.25, 0.25))
+            kinetic(c, T.w("cta_02", gold=("win", "it.")), t, 960, 920, f_mid, max_w=1560, style="rise",
+                    alpha=1 - prog(t, t_c2e + 0.05, 0.3))
+            draw_cta(c, t)
 
     scenes.append(Scene("I", i0, b_ij, draw_i, "light", {"kind": "still", "amount": 0}))
     transitions.append({"kind": "iris_lock", "at": b_ij, "dur": 0.9, "pos": (xs[2], CY - CH / 2 + 10)})

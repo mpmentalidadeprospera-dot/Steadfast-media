@@ -4,9 +4,15 @@ Catálogo de tudo que a máquina sabe fazer, e de onde cada peça já foi usada.
 
 Códigos dos vídeos: **P** = piloto (abertura de 1 min), **01** = "The 3 Rules Marcus Aurelius Used to Get Out of Bed".
 
-## Regra de imersão (pedido do Everson, 03/12/2026)
+## Regras fixas de roteiro e tela (Everson, 03/12/2026)
 
-Num vídeo longo, narração com texto cansa e imagem retém. A partir do vídeo #2:
+- **Formato:** manter o formato do vídeo #1 (roteiro, tema, desenhos de traço, ~10 min). Ele revisou o vídeo inteiro e aprovou. A biblioteca continua crescendo dentro desse formato para não repetir.
+- **CTA de inscrição logo depois da promessa:** o pedido entra logo depois da introdução, quando ela promete as regras e diz que a última é a mais importante. A curiosidade está no auge e ninguém sai num pedido curto. No #1: "If you lose that war most mornings, subscribe. Every week, one Stoic practice to win it." (~7 s), com o loop aberto na tela (a carta III trancada) e um botão de inscrição desenhado no traço da marca, que "aperta" na palavra *subscribe*. No fim fica só o pedido de envio e a chamada para o próximo vídeo.
+- **Citações:** a referência (autor, obra, tradução) aparece junto com a primeira palavra da citação e fica até a cena sair, para dar tempo de ler (`lib.quote_shot` já faz isso).
+
+## Regra de imersão (EM PAUSA desde 03/12/2026: o Everson pediu para manter o formato do #1 por enquanto)
+
+Num vídeo longo, narração com texto cansa e imagem retém. Quando ele reativar:
 
 - Quase sempre uma imagem ou ilustração em cena, com um elemento visual novo a cada 4 a 6 segundos. O texto na tela fica só com a frase-chave.
 - Pessoa citada → a estátua, o busto ou a moeda dela (Marco Aurélio, Sêneca, Epicteto). Roma → ruínas, relevos, legiões, mapas, colunas, pergaminhos. Virada de página para revelar esses elementos.

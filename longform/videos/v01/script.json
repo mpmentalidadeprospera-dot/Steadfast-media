@@ -1,7 +1,7 @@
 {
  "title": "The 3 Rules Marcus Aurelius Used to Get Out of Bed",
  "language": "en",
- "notes": "Long-form #1. Intro = pilot lines s01-s13 (narration reused from the pilot). Quotes: Meditations V.1, George Long (1862), public domain. 'say' = text sent to the voice when it differs from the on-screen text.",
+ "notes": "Long-form #1. Intro = pilot lines s01-s13 (narration reused from the pilot). Quotes: Meditations V.1, George Long (1862), public domain. 'say' = text sent to the voice when it differs from the on-screen text. cta_01/cta_02 = subscribe ask after the promise (inserted 03/12, take v01-cta-a, +7.7 s).",
  "lines": [
   {
    "id": "s01",
@@ -61,6 +61,16 @@
   {
    "id": "s12",
    "text": "And the third one is the reason most men never change.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "cta_01",
+   "text": "If you lose that war most mornings, subscribe.",
+   "pause_after": 0.35
+  },
+  {
+   "id": "cta_02",
+   "text": "Every week, one Stoic practice to win it.",
    "pause_after": 0.8
   },
   {

@@ -697,7 +697,7 @@ def build(narr_dir: Path, script: dict):
     sh.text("c4_15", 960, 200, "mid", style="blur", out=L("c4_16")["start"] - 0.05)
     sh.add(lambda c, t, s0=s0, s1=s1: lib.rays(c, t, prog(t, L("c4_16")["start"] - 0.3, 1.0)))
     sh.text("c4_16", 960, 520, "quote_l", gold=("lovest", "not", "thyself,"), style="blur", max_w=1500)
-    sh.label(lib.CITATION, T.w("c4_16")[-1].end + 0.2, 960, 920, "small")
+    sh.label(lib.CITATION, L("c4_16")["start"] - 0.1, 960, 920, "small")
     sh.fx("flash", at("c4_16", "lovest"), 960, 470, strength=0.5)
     cue(at("c4_16", "lovest"), "boom", 0.8)
     punches.append((at("c4_16", "lovest"), 0.04))
