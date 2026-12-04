@@ -1,0 +1,131 @@
+{
+ "title": "v02 c2",
+ "lines": [
+  {
+   "id": "a01",
+   "text": "The first chain.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "a02",
+   "text": "Epictetus was born around the year fifty, in Hierapolis, a Greek city in what is now Turkey.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "a03",
+   "text": "Nobody knows how he became a slave.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "a04",
+   "text": "We only know whose slave he was.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "a05",
+   "text": "Epaphroditus. A former slave himself, who rose to serve the emperor Nero.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "a06",
+   "text": "The most dangerous house, in the most dangerous city in the world.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "a07",
+   "text": "And the leg?",
+   "pause_after": 0.3
+  },
+  {
+   "id": "a08",
+   "text": "Some ancient writers say his master broke it. Others say he was simply lame from a young age.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "a09",
+   "text": "Either way, he limped for the rest of his life.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "a10",
+   "text": "Think about what he could not choose.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "a11",
+   "text": "His master. His body. His city. His name. Even whether he lived through the day.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "a12",
+   "text": "So he went looking for the one thing that was still his.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "a13",
+   "text": "Somehow, while still a slave, he studied with Musonius Rufus, the most respected Stoic teacher in Rome.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "a14",
+   "text": "And what he learned became the first sentence of the handbook of his teaching.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "a15",
+   "text": "“Of things some are in our power, and others are not.”",
+   "pause_after": 0.9,
+   "say": "Of things some are in our power, and others are not."
+  },
+  {
+   "id": "a16",
+   "text": "That's it. That's the whole first chain.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "a17",
+   "text": "Your boss, your past, the economy, what people think of you. Not in your power.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "a18",
+   "text": "Your judgment, your effort, your next move. Always in your power.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "a19",
+   "text": "Here's how to use it. Tonight, take whatever is weighing on you.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "a20",
+   "text": "Write it down, and split it in two. What part of this is mine? What part never was?",
+   "pause_after": 0.5
+  },
+  {
+   "id": "a21",
+   "text": "Then put all your strength into the first part. And let the second one go.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "a22",
+   "text": "Most men spend the whole day pulling on the first pile, and ignoring the second.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "a23",
+   "text": "Epictetus couldn't afford that. He had nothing in the first pile.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "a24",
+   "text": "But knowing this is easy.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "a25",
+   "text": "The second chain is where almost everyone fails, because it doesn't look like a chain at all.",
+   "pause_after": 1.0
+  }
+ ]
+}

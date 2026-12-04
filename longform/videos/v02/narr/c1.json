@@ -1,0 +1,102 @@
+{
+ "title": "v02 c1",
+ "lines": [
+  {
+   "id": "h01",
+   "text": "Rome. Sometime in the first century.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "h02",
+   "text": "A master is twisting his slave's leg.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "h03",
+   "text": "Slowly. Just to see what he'll do.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "h04",
+   "text": "The slave doesn't beg. He doesn't scream.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "h05",
+   "text": "He looks at his master, almost smiling, and says:",
+   "pause_after": 0.3
+  },
+  {
+   "id": "h06",
+   "text": "“You will break my leg.”",
+   "pause_after": 0.8,
+   "say": "You will break my leg."
+  },
+  {
+   "id": "h07",
+   "text": "The master keeps twisting.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "h08",
+   "text": "And the leg breaks.",
+   "pause_after": 0.9
+  },
+  {
+   "id": "h09",
+   "text": "And the slave says only this:",
+   "pause_after": 0.3
+  },
+  {
+   "id": "h10",
+   "text": "“Did I not tell you that you would break it?”",
+   "pause_after": 1.0,
+   "say": "Did I not tell you that you would break it?"
+  },
+  {
+   "id": "h11",
+   "text": "That slave was Epictetus.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "h12",
+   "text": "His name, in Greek, means acquired. Bought. Property.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "h13",
+   "text": "And decades later, the most powerful man in the world would learn freedom from him.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "p01",
+   "text": "This is the story of a man held by three chains.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "p02",
+   "text": "His body. Other people's words. And fear.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "p03",
+   "text": "He broke all three.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "p04",
+   "text": "And the third chain is the one you put on yourself, every single morning.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "k01",
+   "text": "If other people's words still own you, subscribe.",
+   "pause_after": 0.35
+  },
+  {
+   "id": "k02",
+   "text": "Every week, we break one more chain.",
+   "pause_after": 0.9
+  }
+ ]
+}

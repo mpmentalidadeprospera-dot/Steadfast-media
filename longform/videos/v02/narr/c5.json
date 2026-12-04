@@ -1,0 +1,66 @@
+{
+ "title": "v02 c5",
+ "lines": [
+  {
+   "id": "z01",
+   "text": "Three chains.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "z02",
+   "text": "What you can't control.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "z03",
+   "text": "What people say.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "z04",
+   "text": "What you're afraid to lose.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "z05",
+   "text": "He broke all three the same way.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "z06",
+   "text": "He stopped placing his worth anywhere a master, a critic or an emperor could reach.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "z07",
+   "text": "“Men are disturbed not by the things which happen, but by the opinions about the things.”",
+   "pause_after": 0.9,
+   "say": "Men are disturbed not by the things which happen, but by the opinions about the things."
+  },
+  {
+   "id": "z08",
+   "text": "He was a slave, and he was free.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "z09",
+   "text": "You are free.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "z10",
+   "text": "So who's really in chains?",
+   "pause_after": 1.2
+  },
+  {
+   "id": "z11",
+   "text": "Send this to the man who is still replaying something someone said last week.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "z12",
+   "text": "Tomorrow, another Stoic. Another chain.",
+   "pause_after": 1.0
+  }
+ ]
+}

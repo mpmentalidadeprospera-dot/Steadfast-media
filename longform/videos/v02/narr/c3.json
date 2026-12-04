@@ -1,0 +1,164 @@
+{
+ "title": "v02 c3",
+ "lines": [
+  {
+   "id": "b01",
+   "text": "The second chain.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "b02",
+   "text": "Someone says something to you.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "b03",
+   "text": "In a meeting. In a comment. In a text from someone who knows exactly where it hurts.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "b04",
+   "text": "It takes them three seconds.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "b05",
+   "text": "And you carry it for three days.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "b06",
+   "text": "You replay it in the shower. You win the argument at two in the morning.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "b07",
+   "text": "Round thirty of a fight they don't even know is happening.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "b08",
+   "text": "Epictetus had an answer for this. It's chapter twenty of the handbook.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "b09",
+   "text": "“Remember that it is not he who reviles you or strikes you, who insults you,",
+   "pause_after": 0.2,
+   "say": "Remember that it is not he who reviles you or strikes you, who insults you,"
+  },
+  {
+   "id": "b10",
+   "text": "but it is your opinion about these things as being insulting.”",
+   "pause_after": 1.0,
+   "say": "but it is your opinion about these things as being insulting."
+  },
+  {
+   "id": "b11",
+   "text": "Read that again.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "b12",
+   "text": "The words came from them. The wound came from you.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "b13",
+   "text": "That doesn't mean it doesn't sting. The first sting is natural.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "b14",
+   "text": "But everything after the sting, the story, the replay, the revenge you rehearse, that part is yours.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "b15",
+   "text": "And in the very next lines, he tells you what to do with it.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "b16",
+   "text": "“When then a man irritates you, you must know that it is your own opinion which has irritated you.",
+   "pause_after": 0.3,
+   "say": "When then a man irritates you, you must know that it is your own opinion which has irritated you."
+  },
+  {
+   "id": "b17",
+   "text": "Therefore especially try not to be carried away by the appearance.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "b18",
+   "text": "For if you once gain time and delay, you will more easily master yourself.”",
+   "pause_after": 0.9,
+   "say": "For if you once gain time and delay, you will more easily master yourself."
+  },
+  {
+   "id": "b19",
+   "text": "Gain time.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "b20",
+   "text": "That's the whole technique.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "b21",
+   "text": "Don't answer in the same minute. Don't answer in the same mood.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "b22",
+   "text": "One breath. Then another. Then decide.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "b23",
+   "text": "And change one sentence in how you talk to yourself.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "b24",
+   "text": "Not: he made me angry. But: my opinion is making me angry.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "b25",
+   "text": "The first sentence makes you a victim. The second one gives you the key back.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "b26",
+   "text": "Because the man who can make you angry with one sentence doesn't need chains.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "b27",
+   "text": "He already owns you.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "b28",
+   "text": "Epictetus was owned by law.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "b29",
+   "text": "Most of us are owned by choice.",
+   "pause_after": 0.9
+  },
+  {
+   "id": "b30",
+   "text": "But words weren't the chain that almost broke him.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "b31",
+   "text": "That one came with an emperor's name on it.",
+   "pause_after": 1.0
+  }
+ ]
+}

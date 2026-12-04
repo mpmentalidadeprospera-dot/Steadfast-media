@@ -1,0 +1,160 @@
+{
+ "title": "v02 c4",
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The third chain.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "c02",
+   "text": "At some point, we don't know how, Epictetus became free.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "c03",
+   "text": "He began teaching philosophy in Rome.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "c04",
+   "text": "Then a new emperor rose. Domitian.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "c05",
+   "text": "A man who feared his critics so much that he banished the philosophers from Rome.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "c06",
+   "text": "And Epictetus's old master, Epaphroditus? Domitian later had him put to death.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "c07",
+   "text": "Epictetus lost everything again. His students. His city. His home.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "c08",
+   "text": "He crossed the sea, to a city in Greece called Nicopolis.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "c09",
+   "text": "This is where most men break.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "c10",
+   "text": "Not from pain. From fear.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "c11",
+   "text": "Fear of losing the job. The money. The approval. The place in the room.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "c12",
+   "text": "Fear is the chain you put on yourself. Nobody has to lock it.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "c13",
+   "text": "Epictetus answered it in one of his lectures, as a conversation with a tyrant.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "c14",
+   "text": "“I must be put in chains. Must I then also lament?”",
+   "pause_after": 0.6,
+   "say": "I must be put in chains. Must I then also lament?"
+  },
+  {
+   "id": "c15",
+   "text": "“But I will put you in chains. Man, what are you talking about? Me, in chains?",
+   "pause_after": 0.4,
+   "say": "But I will put you in chains. Man, what are you talking about? Me, in chains?"
+  },
+  {
+   "id": "c16",
+   "text": "You may fetter my leg, but my will not even Zeus himself can overpower.”",
+   "pause_after": 1.0,
+   "say": "You may fetter my leg, but my will not even Zeus himself can overpower."
+  },
+  {
+   "id": "c17",
+   "text": "A tyrant can take your leg. Your city. Your freedom to move.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "c18",
+   "text": "He cannot take the one thing from that first sentence: your judgment.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "c19",
+   "text": "And for fear, he gave his students a strange daily practice.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "c20",
+   "text": "“Let death and exile and every other thing which appears dreadful be daily before your eyes; but most of all death:",
+   "pause_after": 0.3,
+   "say": "Let death and exile and every other thing which appears dreadful be daily before your eyes; but most of all death:"
+  },
+  {
+   "id": "c21",
+   "text": "and you will never think of anything mean nor will you desire anything extravagantly.”",
+   "pause_after": 0.9,
+   "say": "and you will never think of anything mean nor will you desire anything extravagantly."
+  },
+  {
+   "id": "c22",
+   "text": "Not to make you gloomy. To shrink the fear until it can't steer you.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "c23",
+   "text": "A man who has already looked at losing everything can't be controlled by the threat of it.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "c24",
+   "text": "So in exile, with nothing, Epictetus did the only thing he controlled.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "c25",
+   "text": "He opened a school.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "c26",
+   "text": "He taught there until he was an old man. He never wrote a single word.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "c27",
+   "text": "A student named Arrian wrote down his lectures.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "c28",
+   "text": "And decades later, those notes reached a young man who would become emperor.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "c29",
+   "text": "Marcus Aurelius thanked his teacher for sharing his own copy of the discourses of Epictetus.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "c30",
+   "text": "The most powerful man in the world learned freedom from a slave.",
+   "pause_after": 1.0
+  }
+ ]
+}
