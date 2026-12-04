@@ -31,6 +31,7 @@ def save(out: Path, key: str, url: str, meta: dict) -> bool:
         return False
     r = requests.get(url, headers=UA, timeout=60)
     if r.status_code != 200 or not r.headers.get("content-type", "").startswith("image"):
+        print(f"  {key}: imagem HTTP {r.status_code} {r.headers.get('content-type')}")
         return False
     img = Image.open(io.BytesIO(r.content)).convert("RGB")
     img.thumbnail((MAX_SIDE, MAX_SIDE))
@@ -45,13 +46,25 @@ def save(out: Path, key: str, url: str, meta: dict) -> bool:
 def met(query: str, limit: int, out: Path) -> int:
     r = requests.get("https://collectionapi.metmuseum.org/public/collection/v1/search",
                      params={"q": query, "hasImages": "true"}, headers=UA, timeout=30)
-    ids = (r.json().get("objectIDs") or [])[: limit * 4]
+    print(f"met '{query}': HTTP {r.status_code}, {r.headers.get('content-type')}, {len(r.content)} bytes")
+    try:
+        ids = (r.json().get("objectIDs") or [])[: limit * 4]
+    except ValueError:
+        print(r.text[:300])
+        return 0
+    print(f"met '{query}': {len(ids)} ids")
     n = 0
     for oid in ids:
         if n >= limit:
             break
-        o = requests.get(f"https://collectionapi.metmuseum.org/public/collection/v1/objects/{oid}", headers=UA, timeout=30).json()
+        ro = requests.get(f"https://collectionapi.metmuseum.org/public/collection/v1/objects/{oid}", headers=UA, timeout=30)
+        try:
+            o = ro.json()
+        except ValueError:
+            print(f"  {oid}: HTTP {ro.status_code} sem JSON")
+            continue
         if not o.get("isPublicDomain") or not o.get("primaryImage"):
+            print(f"  {oid}: pulado (domínio público={o.get('isPublicDomain')}, imagem={bool(o.get('primaryImage'))})")
             continue
         meta = {"source": "The Metropolitan Museum of Art", "license": "CC0 1.0 (Open Access)", "id": oid,
                 "title": o.get("title", ""), "date": o.get("objectDate", ""), "culture": o.get("culture", ""),
@@ -65,8 +78,15 @@ def aic(query: str, limit: int, out: Path) -> int:
     r = requests.get("https://api.artic.edu/api/v1/artworks/search",
                      params={"q": query, "limit": limit * 3, "fields": "id,title,image_id,is_public_domain,date_display,medium_display"},
                      headers=UA, timeout=30)
+    print(f"aic '{query}': HTTP {r.status_code}")
+    try:
+        data = r.json().get("data", [])
+    except ValueError:
+        print(r.text[:300])
+        return 0
+    print(f"aic '{query}': {len(data)} obras")
     n = 0
-    for a in r.json().get("data", []):
+    for a in data:
         if n >= limit:
             break
         if not a.get("is_public_domain") or not a.get("image_id"):
