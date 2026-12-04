@@ -1,0 +1,61 @@
+name: Imagens (acervos abertos)
+
+# Baixa imagens CC0 de museus (Met, Art Institute of Chicago) para os vídeos longos,
+# cada uma com meta.json de licença, e publica na branch "assets".
+on:
+  workflow_dispatch:
+    inputs:
+      queries:
+        description: "Buscas separadas por ponto e vírgula (ex.: Marcus Aurelius; Roman coin; Roman relief)"
+        required: true
+      limit:
+        description: "Máximo por busca e por acervo"
+        default: "8"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: imagens
+  cancel-in-progress: false
+
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: longform/tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pillow
+      - name: Trazer o acervo atual
+        run: |
+          git fetch origin assets:assets 2>/dev/null && git worktree add ../assets assets || { git worktree add --orphan -b assets ../assets; }
+      - name: Baixar
+        env:
+          QUERIES: ${{ inputs.queries }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          args=()
+          IFS=';' read -ra qs <<< "$QUERIES"
+          for q in "${qs[@]}"; do q="$(echo "$q" | xargs)"; [ -n "$q" ] && args+=(--query "$q"); done
+          python longform/tools/fetch_assets.py "${args[@]}" --limit "$LIMIT" --out ../assets/img
+      - name: Publicar na branch assets
+        run: |
+          cd ../assets
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 - <<'PY'
+          import json, pathlib
+          rows = []
+          for m in sorted(pathlib.Path("img").glob("*/meta.json")):
+              d = json.loads(m.read_text())
+              rows.append(f"| {m.parent.name} | {d['title'][:60]} | {d.get('date','')} | {d['source']} | {d['license']} | {d.get('page','')} |")
+          pathlib.Path("CATALOGO.md").write_text("# Acervo de imagens\n\n| id | título | data | fonte | licença | página |\n|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n")
+          PY
+          git add -A
+          git commit -m "Imagens: ${{ inputs.queries }}" || echo "nada novo"
+          git push origin assets
