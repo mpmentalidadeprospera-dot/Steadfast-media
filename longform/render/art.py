@@ -84,11 +84,11 @@ def laurel_wreath(cx=960, cy=470, r=300):
     return d
 
 
-def balance(cx=960, top=380, beam=660, tilt_deg=0.0):
-    """A balance scale. Returns (frame, left_pan_center, right_pan_center, drawing)."""
+def balance(cx=960, top=380, beam=660, tilt_deg=0.0, base_y=820):
+    """A balance scale. Returns (drawing, left_pan_center, right_pan_center). base_y: top of the foot."""
     d = Drawing()
-    d.add([(cx, top - 20), (cx, 820)])
-    d.add([(cx - 120, 840), (cx + 120, 840), (cx + 70, 820), (cx - 70, 820), (cx - 120, 840)])
+    d.add([(cx, top - 20), (cx, base_y)])
+    d.add([(cx - 120, base_y + 20), (cx + 120, base_y + 20), (cx + 70, base_y), (cx - 70, base_y), (cx - 120, base_y + 20)])
     d.add(arc(cx, top - 34, 14, 0, 360, 20))
     t = math.radians(tilt_deg)
     lx, ly = cx - math.cos(t) * beam / 2, top - math.sin(t) * beam / 2

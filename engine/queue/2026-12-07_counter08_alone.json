@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-07_counter08_alone",
+  "video": "2026-12/2026-12-07_counter08_alone.mp4",
+  "duration_s": 19,
+  "publish_at": "2026-12-07T10:00:00-03:00",
+  "theme": "solitude",
+  "format": "the-counter-w2",
+  "hook": "Alone for 4 hours. 41 phone checks.",
+  "instagram": {
+    "caption": "Alone for 4 hours. 41 phone checks.\n\nSeneca, Letter 10: a philosopher met a young man walking alone and asked what he was doing. “I am communing with myself.” The answer: “Pray be careful, then… you are communing with a bad man!”\n\nAlone isn't the problem. Alone with a feed is. Tonight, put the phone face down for one hour and see who's left in the room.\n\nHow many times did you check it today? Be honest below.\n\nThe one who's alone with his phone every night came to mind? Send him this.\n\nThe Counter, Rep 08. One Stoic rep a day.",
+    "share_to_feed": true,
+    "thumb_offset_ms": 0,
+    "trial": null,
+    "enabled": false,
+    "via": "metricool",
+    "nota": "Motor sem acesso ao Instagram (issue #1, 'API access blocked'): o reel sai pelo Metricool, no mesmo post do TikTok."
+  },
+  "youtube": {
+    "title": "Alone for 4 hours. 41 phone checks. – Seneca | The Counter, Rep 08",
+    "description": "Alone for 4 hours. 41 phone checks.\n\nSeneca, Letter 10: a philosopher met a young man walking alone and asked what he was doing. “I am communing with myself.” The answer: “Pray be careful, then… you are communing with a bad man!”\n\nAlone isn't the problem. Alone with a feed is. Tonight, put the phone face down for one hour and see who's left in the room.\n\nHow many times did you check it today? Be honest below.\n\nThe one who's alone with his phone every night came to mind? Send him this.\n\nThe Counter, Rep 08. One Stoic rep a day.\n\n#stoicism #seneca #shorts",
+    "tags": [
+      "stoicism",
+      "seneca",
+      "loneliness",
+      "phone addiction",
+      "self improvement",
+      "the counter"
+    ],
+    "category_id": "27"
+  },
+  "tiktok": {
+    "via": "metricool",
+    "scheduled_at": "2026-12-05T10:35:00-03:00",
+    "caption": "Alone for 4 hours. 41 phone checks. Who are you alone with? #stoicism #seneca #phoneaddiction #selfimprovement",
+    "metricool_id": 455414742,
+    "metricool_uuid": "6603687436807326233"
+  }
+}

@@ -346,7 +346,7 @@ def mask_reveal(T, name, start, end, t_reveal, x=960, y=520, s=1.0, theme="stage
         if k <= 0:
             return
         fall = ease_in(prog(t, t_reveal, 0.85)) if t >= t_reveal else 0.0
-        a = 1 - clamp((fall - 0.55) / 0.45)
+        a = 1 - clamp((fall - 0.22) / 0.38)   # gone before it can cross the text under the face
         if a <= 0:
             return
         c.save()
