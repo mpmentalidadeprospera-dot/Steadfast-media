@@ -8,7 +8,8 @@
     "Domingo terá dois envios longos no YouTube: o #3 às 10:00 e a compilação 'The Counter, Week 1' às 18:00 (agendada em 30/11). Mantida, mas não faço compilação da semana 2: com longo todo dia, ela só disputaria views com eles.",
     "Retenção do #1 no trecho do pedido de inscrição (0:52–1:00): a curva ainda não saiu (o YouTube atrasa 48–72 h). A tarefa diária de segunda confere e anota em REFERENCIAS.md.",
     "Metricool (TikTok): dezembro usa 7 de 20 até domingo; os 6 Shorts levam a 13.",
-    "Auditoria de variedade (VARIEDADE.md, regra 9): 7 formatos diferentes, filósofos alternados (Marco 3, Sêneca 2, Epicteto 2), nenhum gancho do mesmo tipo em dias seguidos, nenhuma estrutura de título repetida a menos de 4 vídeos. O que se repete de propósito: a promessa com loop e o pedido de inscrição logo depois (regra fixa do #1). Rostos das thumbnails: Marco 3x (#3, #6, #9 com elementos diferentes), Sêneca 1x, cabeças romanas anônimas 2x, mármore rachado 1x."
+    "Auditoria de variedade (VARIEDADE.md, regra 9): 7 formatos diferentes, filósofos alternados (Marco 3, Sêneca 2, Epicteto 2), nenhum gancho do mesmo tipo em dias seguidos, nenhuma estrutura de título repetida a menos de 4 vídeos. O que se repete de propósito: a promessa com loop e o pedido de inscrição logo depois (regra fixa do #1). Rostos das thumbnails: Marco 3x (#3, #6, #9 com elementos diferentes), Sêneca 1x, cabeças romanas anônimas 2x, mármore rachado 1x.",
+    "05/12: thumbnails em fase de testes (pedido do Everson): cada longo testa uma combinação diferente de imagem, cor, composição, elemento, texto e fonte; nenhuma vira regra antes da CTR mostrar (longform/TITULOS_E_THUMBS.md)."
   ],
   "longos": [
     {
@@ -47,7 +48,7 @@
         "Epictetus, Encheiridion XXIII (George Long, 1877): \"If it should ever happen to you to be turned to externals in order to please some person, you must know that you have lost your purpose in life.\""
       ],
       "mundo": "Palco (tema stage novo: veludo vinho, ribalta, holofote) alternado com pergaminho; cortina, máscara, marionete, contagem, videira; trilha: valsa lenta em ré menor",
-      "thumbnail": "Busto real de Marco Aurélio (mármore, acervo de licença livre) com uma máscara de teatro sorridente, em traço dourado, cobrindo metade do rosto; texto 'THE MASK'. Variações: B '11 YESES', C 'STOP SMILING.'",
+      "thumbnail": "EM USO: v3 B 'YES MAN.' (mármore branco em P&B · amarelo + branco no escuro · rosto de um lado · cordas de marionete · 2 palavras · Anton); vidIQ 83. Antes: v1 'THE MASK' e v2 bronze dourado, recusadas.",
       "roteiro": "longform/videos/v03/script.json (completo) + shots.json (lista de cenas pronta)",
       "hora": "10:00",
       "status": "agendado (05/12): YouTube pelo motor, 06/12 10:00 (sai às 10:07); 8:39, thumbnail A",
@@ -86,7 +87,7 @@
         "Letter 10.4: \"…pray for a sound mind and for good health, first of soul and then of body.\""
       ],
       "mundo": "Noite azul e prata (tema novo a criar: night), estrada fora de Atenas, janela iluminada; trilha nova (noturno)",
-      "thumbnail": "Cabeça de mármore de um jovem romano (acervo CC0: o rapaz da história de Crates) em luz azul fria, com um segundo perfil escuro atrás dele, colado; texto 'BAD COMPANY'. (O retrato de Sêneca fica para o #7, para não repetir rosto.)",
+      "thumbnail": "teste: duotom azul frio · dois perfis lado a lado · texto branco 'BAD COMPANY' · serifada pesada (Newsreader) | conceito original: Cabeça de mármore de um jovem romano (acervo CC0: o rapaz da história de Crates) em luz azul fria, com um segundo perfil escuro atrás dele, colado; texto 'BAD COMPANY'. (O retrato de Sêneca fica para o #7, para não repetir rosto.)",
       "hora": "10:00",
       "status": "planejado"
     },
@@ -119,7 +120,7 @@
         "Seneca, Letter 63.1 (Gummere): \"Let not the eyes be dry when we have lost a friend, nor let them overflow. We may weep, but we must not wail.\""
       ],
       "mundo": "Mármore frio (tema novo a criar): estátua que racha e o homem que sai dela; trilha nova (cordas frias que aquecem)",
-      "thumbnail": "Rosto de mármore romano (acervo CC0) com uma rachadura e uma única lágrima dourada; texto 'NOT A STATUE'.",
+      "thumbnail": "teste: close extremo nos olhos · pedra clara com texto preto · rachadura e lágrima dourada · 'NOT A STATUE' · Anton preto | conceito original: Rosto de mármore romano (acervo CC0) com uma rachadura e uma única lágrima dourada; texto 'NOT A STATUE'.",
       "hora": "10:00",
       "status": "planejado"
     },
@@ -151,7 +152,7 @@
         "Meditations XI.18: \"Eighth, consider how much more pain is brought on us by the anger and vexation caused by such acts than by the acts themselves, at which we are angry and vexed.\""
       ],
       "mundo": "Arena de areia e bronze (tema novo a criar); placar de rounds; trilha nova (percussão seca)",
-      "thumbnail": "Cabeça de bronze de Marco Aurélio (estátua equestre do Capitólio, foto de licença livre) com um punho cerrado desenhado em traço que se abre; texto 'NOT LIKE HIM.'",
+      "thumbnail": "teste: bronze na cor real · fundo vermelho forte, texto branco · rosto no centro, texto em cima · punho em traço · 'NOT LIKE HIM.' · escrita à mão (pincel) | conceito original: Cabeça de bronze de Marco Aurélio (estátua equestre do Capitólio, foto de licença livre) com um punho cerrado desenhado em traço que se abre; texto 'NOT LIKE HIM.'",
       "hora": "10:00",
       "status": "planejado"
     },
@@ -186,7 +187,7 @@
         "To Helvia XI: \"It is the mind which makes men rich: this it is that accompanies them into exile…\""
       ],
       "mundo": "Costa rochosa de ilha (tema novo a criar: mar cinza-esverdeado, penhasco, torre); trilha nova (vento e cordas graves)",
-      "thumbnail": "Retrato de Sêneca da herma dupla de Berlim (o único com o nome dele inscrito; foto de licença livre) com o mar escuro atrás e um risco de ilha no horizonte; texto '8 YEARS ALONE'.",
+      "thumbnail": "teste: cena sem rosto grande (mar escuro, ilha pequena) · dourado + marfim · muito espaço vazio · número grande '8 YEARS ALONE' · serifada | conceito original: Retrato de Sêneca da herma dupla de Berlim (o único com o nome dele inscrito; foto de licença livre) com o mar escuro atrás e um risco de ilha no horizonte; texto '8 YEARS ALONE'.",
       "hora": "10:00",
       "status": "planejado"
     },
@@ -218,7 +219,7 @@
         "Epictetus, Encheiridion XV (George Long, 1877): \"Remember that in life you ought to behave as at a banquet. Suppose that something is carried round and is opposite to you. Stretch out your hand and take a portion with decency. Suppose that it passes by you. Do not detain it. Suppose that it is not yet come to you. Do not send your desire forward to it, but wait till it is opposite to you.\""
       ],
       "mundo": "Banquete à luz de velas (tema novo a criar): mesa longa, travessas que passam, relógio do dia; trilha nova (alaúde)",
-      "thumbnail": "Cabeça de mármore romana (acervo CC0) olhando de lado para uma travessa dourada que passa; texto 'NOT YOUR PLATE.'",
+      "thumbnail": "teste: mármore na cor real + travessa · fundo verde-escuro, amarelo · dois elementos lado a lado · círculo vermelho na travessa · 'NOT YOUR PLATE.' · Anton | conceito original: Cabeça de mármore romana (acervo CC0) olhando de lado para uma travessa dourada que passa; texto 'NOT YOUR PLATE.'",
       "hora": "10:00",
       "status": "planejado"
     },
@@ -252,7 +253,7 @@
         "Meditations II.11: \"Since it is possible that thou mayest depart from life this very moment, regulate every act and thought accordingly.\""
       ],
       "mundo": "Céu de crepúsculo (tema novo a criar: dusk, sol que se põe, primeiras estrelas); trilha nova (sino distante)",
-      "thumbnail": "Busto de mármore de Marco Aurélio metade na sombra, uma vela acesa em traço dourado ao lado; texto 'BONUS ROUND'.",
+      "thumbnail": "teste: mármore metade na sombra · preto + laranja de vela · rosto no centro · vela acesa · 'BONUS ROUND' · escrita à mão | conceito original: Busto de mármore de Marco Aurélio metade na sombra, uma vela acesa em traço dourado ao lado; texto 'BONUS ROUND'.",
       "hora": "10:00",
       "status": "planejado"
     }

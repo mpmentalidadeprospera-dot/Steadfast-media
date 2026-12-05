@@ -50,7 +50,25 @@ O que flopou no mesmo período (Stoic Saga, 0,3–0,5x): "Nobody Cares About You
 
 ## Créditos do vidIQ (conectado em 05/12/2026)
 
-Plano com 150 créditos por mês, que renovam no dia 5. Regra do Everson: nunca esgotar o mês. Use no máximo 80% (120 créditos por ciclo), cerca de 30 por semana, e guarde 30 de reserva. Antes de gastar, rode `vidiq_balance` (não custa nada). As ferramentas que mais rendem são `vidiq_score_thumbnail` (5), `vidiq_outliers` (5), `vidiq_similar_thumbnails` (5) e `vidiq_title_thumbnail_wins` (5).
+O plano tem 150 créditos por ciclo, renovados no dia 5. O Everson pediu que eles sejam divididos pelo mês inteiro, para o que precisarmos, sem faltar. Um único caixa para todas as sessões (longos, Shorts, reels): toda sessão que gastar anota aqui.
+
+**Ciclo de 05/12/2026 a 04/01/2027**
+
+| Semana | Outliers de longos (`vidiq_outliers`) | Outliers de Shorts/Reels/TikTok (`vidiq_instagram_tiktok_outlier_search`) | Notas de thumbnail (`vidiq_score_thumbnail`) | Achados (`vidiq_title_thumbnail_wins` ou `vidiq_similar_thumbnails`) | Total |
+|---|---|---|---|---|---|
+| 05–11/12 | 0 | 0 | 20 (já usados) | 0 | 20 |
+| 12–18/12 | 10 | 5 | 10 | 5 | 30 |
+| 19–25/12 | 10 | 5 | 10 | 0 | 25 |
+| 26/12–01/01 | 10 | 5 | 10 | 5 | 30 |
+| 02–04/01 | 10 | 5 | 10 | 0 | 25 |
+| **Reserva** | | | | | **20** |
+| **Ciclo** | | | | | **150** |
+
+Regras:
+- Antes de cada uso, rode `vidiq_balance` (não custa nada) e confira se a semana ainda tem saldo na linha certa.
+- Uma linha da semana que sobrar pode ser usada mais adiante no mesmo ciclo. A reserva só é usada em caso urgente, avisando o Everson.
+- Ferramentas grátis primeiro: as páginas públicas do vidiq.com e do outlierkit.com, o `feed_compare.py` e o workflow "Imagens" com `yt:ID` não gastam créditos.
+- No dia 5 de cada mês, monte a tabela do ciclo novo com o mesmo desenho, ajustando as linhas ao que mais rendeu.
 
 | Data | Uso | Créditos | Saldo |
 |---|---|---|---|
