@@ -711,6 +711,38 @@ _MOVES = {
 }
 
 
+def _pick_drawing(obj, pt, sid, name):
+    """What a drawing function returned -> something sh.art can draw. Functions return a Drawing, a dict of
+    parts, or a tuple (Drawing, anchor points...). Without 'part', a dict draws all its parts together and a
+    tuple draws its Drawing."""
+    if pt is not None:
+        if not isinstance(obj, dict) or pt not in obj:
+            raise ShotListError(f"[{sid}] '{name}' não tem a parte '{pt}'"
+                                + (f" (partes: {', '.join(obj)})" if isinstance(obj, dict) else ""))
+        return obj[pt]
+    if hasattr(obj, "draw"):
+        return obj
+    if isinstance(obj, tuple):
+        for x in obj:
+            if hasattr(x, "draw"):
+                return x
+    if isinstance(obj, dict):
+        merged = [v for v in obj.values() if hasattr(v, "draw")]
+        if merged:
+            return merged[0] if len(merged) == 1 else _Merged(merged)
+    raise ShotListError(f"[{sid}] '{name}' não devolveu um desenho")
+
+
+class _Merged:
+    """Several Drawings drawn as one, with progress shared across them."""
+    def __init__(self, ds):
+        self.ds = ds
+
+    def draw(self, c, p, **kw):
+        for d in self.ds:
+            d.draw(c, p, **kw)
+
+
 def _shot_from_spec(sp, ctx: _Ctx):
     T, tm = ctx.T, ctx.tm
     s0, s1 = ctx.s0, ctx.s1
@@ -775,7 +807,7 @@ def _shot_from_spec(sp, ctx: _Ctx):
         ax, ay = d.get("anchor", (960, 540))
         xf = (lambda c, t, mv=_MOVES[move], ax=ax, ay=ay: mv(c, t, ax, ay)) if move else None
         for i, pt in enumerate(parts):
-            dr = obj[pt] if pt is not None else obj
+            dr = _pick_drawing(obj, pt, sp["id"], d["draw"])
             if isinstance(dr, list):
                 for j, piece in enumerate(dr):
                     sh.art(piece, t0 + j * d.get("each", 0.15), d.get("dur", 0.3), width=d.get("width", 4.5),
