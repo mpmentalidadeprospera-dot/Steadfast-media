@@ -23,6 +23,8 @@ Num vídeo longo, narração com texto cansa e imagem retém. Quando ele reativa
 
 ## Como um vídeo é feito
 
+0. **Retenção (desde 05/12/2026):** siga a adaptação para longos no fim de [../shorts/REGRAS_RETENCAO.md](../shorts/REGRAS_RETENCAO.md): a primeira frase já é o gancho, algo muda na tela nos primeiros 0,2 s, algo novo a cada 4–6 s, laços abertos e um final que puxa o próximo vídeo.
+
 1. `videos/vNN/script.json`: o roteiro, uma linha por frase (`id`, `text`, `pause_after`, e `say` quando a fala difere da tela).
 2. `requests/vNN.json` dispara a narração no GitHub (`narracao.yml`), em trechos paralelos. `tools/join_narr.py` junta os trechos.
 3. `videos/vNN/shots.json`: a **lista de cenas** (seção abaixo), convertida em cenas por `render/lib.py` (`build_shotlist`). Desde o #3 é o padrão: nada de `scenes.py` escrito à mão (o #1 e o #2 ficaram assim). Código que nenhum tipo cobre vai num `videos/vNN/extra.py` curto, chamado por `"py"`.

@@ -13,8 +13,8 @@ from tc_w2 import *
 EP = 13
 FIG_Z = 2.0; WALL_Z = FIG_Z + 0.75
 X0 = -0.95
-T_RESET = 3.0
-RUN = (3.3, 8.9)
+T_RESET = 0.25                               # 05/12: the count starts at once (was 3.0 s of still frame)
+RUN = (0.7, 8.9)
 N = 49
 u_ = np.linspace(0, 1, N)
 COUNT_T = RUN[0] + (RUN[1] - RUN[0]) * (1 - (1 - u_) ** 1.8)

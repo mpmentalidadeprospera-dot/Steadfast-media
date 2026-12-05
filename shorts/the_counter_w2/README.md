@@ -4,6 +4,8 @@ Shorts verticais (1080×1920, 30 fps) no formato caneta de luz, com a casca da s
 (`tc_shell2.py`): segunda virada visual perto dos 10 s, citação por cima da cena em movimento, chamada final curta
 ("Send it to him.", ~1,6 s), 18–22 s no total.
 
+**05/12/2026:** aplicada a regra 2 de [../REGRAS_RETENCAO.md](../REGRAS_RETENCAO.md). O contador vira em 0,25 s (`T_RESET`) e a contagem começa em 0,7 s (`RUN`), embaixo do gancho. Antes eram 3 s de quadro parado. As 6 Reps foram re-renderizadas e trocadas na fila.
+
 | Arquivo | O que é |
 |---|---|
 | `tc_shell2.py` | casca v2: `init_shell2`, `shell_text2`, `schedule()` (tempos que cumprem a regra de leitura) |

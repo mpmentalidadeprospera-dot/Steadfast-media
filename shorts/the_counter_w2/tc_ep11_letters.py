@@ -12,8 +12,8 @@ from tc_w2 import *
 EP = 11
 FIG_Z = 2.0; WALL_Z = FIG_Z + 0.70
 X0 = -0.60
-T_RESET = 3.0
-RUN = (3.3, 8.4)
+T_RESET = 0.25                               # 05/12: the count starts at once (was 3.0 s of still frame)
+RUN = (0.85, 8.4)
 N = 7
 DROP_T = np.linspace(RUN[0], RUN[1] - 0.5, N)          # each letter leaves the slot
 FALL = 0.55

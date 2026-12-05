@@ -12,8 +12,8 @@ from tc_w2 import *
 EP = 9
 FIG_Z = 2.0; WALL_Z = FIG_Z + 1.6
 PH = 0.42                                    # plinth height
-T_RESET = 3.0
-RUN = (3.3, 9.0)
+T_RESET = 0.25                               # 05/12: the count starts at once (was 3.0 s of still frame)
+RUN = (0.7, 9.0)
 N = 9
 COUNT_T = np.linspace(RUN[0] + 0.3, RUN[1], N)
 TURN = 9.7

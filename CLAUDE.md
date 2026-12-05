@@ -12,6 +12,7 @@ Este projeto usa o Graphify para economizar tokens: em vez de ler os arquivos um
 ## Shorts
 
 - O código dos Shorts da série The Counter a partir da semana 2 está em `shorts/the_counter_w2/` (README explica as dependências, que ficam no planner `studio/`).
+- **Base de toda produção de vídeo curto (Shorts, Reels, TikTok), desde 05/12/2026:** [shorts/REGRAS_RETENCAO.md](shorts/REGRAS_RETENCAO.md). São 7 regras de retenção (frase impossível de ignorar, visual chocante em 0,2 s, texto rápido sem explicação, final aberto, não concluir tudo, ritmo acelerado, padrões visuais), com metas medidas toda semana e checklist antes de renderizar. Nos longos, vale a adaptação no fim do arquivo.
 
 ## Autonomia e melhoria contínua (pedido do Everson, 05/12/2026)
 
