@@ -1,0 +1,126 @@
+{
+  "mean_wer": 0.042,
+  "worst": [
+    {
+      "id": "a03",
+      "script": "Not because you weighed it. Because the silence after a request feels dangerous.",
+      "heard": "Not because you waited. Because the silence after a request feels dangerous.",
+      "wer": 0.154,
+      "median_f0_hz": 130.1
+    },
+    {
+      "id": "a01",
+      "script": "Sign one. Your yes comes before your thinking.",
+      "heard": "Sign 1. Your yes comes before your thinking.",
+      "wer": 0.125,
+      "median_f0_hz": 128.6
+    },
+    {
+      "id": "a01b",
+      "script": "Friday, six p.m. A text: can you help me move on Saturday? It's your first free day in weeks. You type sure before you've finished reading.",
+      "heard": "Friday, 6 PM. A text, can you help me move on Saturday? It's your first free day in weeks. You type sure before you've finished reading.",
+      "wer": 0.111,
+      "median_f0_hz": 122.8
+    }
+  ],
+  "lines": [
+    {
+      "id": "a01",
+      "script": "Sign one. Your yes comes before your thinking.",
+      "heard": "Sign 1. Your yes comes before your thinking.",
+      "wer": 0.125,
+      "median_f0_hz": 128.6
+    },
+    {
+      "id": "a01b",
+      "script": "Friday, six p.m. A text: can you help me move on Saturday? It's your first free day in weeks. You type sure before you've finished reading.",
+      "heard": "Friday, 6 PM. A text, can you help me move on Saturday? It's your first free day in weeks. You type sure before you've finished reading.",
+      "wer": 0.111,
+      "median_f0_hz": 122.8
+    },
+    {
+      "id": "a02",
+      "script": "Someone asks, and before the question is even finished, your mouth has already agreed.",
+      "heard": "Someone asks, and before the question is even finished, your mouth has already agreed.",
+      "wer": 0.0,
+      "median_f0_hz": 112.6
+    },
+    {
+      "id": "a03",
+      "script": "Not because you weighed it. Because the silence after a request feels dangerous.",
+      "heard": "Not because you waited. Because the silence after a request feels dangerous.",
+      "wer": 0.154,
+      "median_f0_hz": 130.1
+    },
+    {
+      "id": "a04",
+      "script": "So you fill it. With yes.",
+      "heard": "So, you fill it with yes.",
+      "wer": 0.0,
+      "median_f0_hz": 125.0
+    },
+    {
+      "id": "a05",
+      "script": "Epictetus, the former slave whose lectures shaped Marcus, warned about exactly this.",
+      "heard": "Epictetus, the former slave whose lecture shaped Marcus, warned about exactly this.",
+      "wer": 0.083,
+      "median_f0_hz": 120.7
+    },
+    {
+      "id": "a06",
+      "script": "\"If it should ever happen to you to be turned to externals in order to please some person, you must know that you have lost your purpose in life.\"",
+      "heard": "If it should ever happen to you to be turned to externals in order to please some person, you must know that you have lost your purpose in life.",
+      "wer": 0.0,
+      "median_f0_hz": 125.7
+    },
+    {
+      "id": "a07",
+      "script": "Lost your purpose. Not because helping is wrong.",
+      "heard": "Lost your purpose. Not because helping is wrong.",
+      "wer": 0.0,
+      "median_f0_hz": 120.0
+    },
+    {
+      "id": "a08",
+      "script": "Because a yes you didn't choose isn't yours. It belongs to whoever asked.",
+      "heard": "Because a yes you didn't choose isn't yours. It belongs to whoever asked.",
+      "wer": 0.0,
+      "median_f0_hz": 127.1
+    },
+    {
+      "id": "a09",
+      "script": "The way out is almost embarrassingly simple.",
+      "heard": "The way out is almost embarrassingly simple.",
+      "wer": 0.0,
+      "median_f0_hz": 114.3
+    },
+    {
+      "id": "a10",
+      "script": "Put three seconds between the question and the answer.",
+      "heard": "Put 3 seconds between the question and the answer.",
+      "wer": 0.111,
+      "median_f0_hz": 124.2
+    },
+    {
+      "id": "a11",
+      "script": "Say, let me check. Then actually check. Do I want this? Do I have room for it?",
+      "heard": "Say, let me check. Then actually check. Do I want this? Do I have room for it?",
+      "wer": 0.0,
+      "median_f0_hz": 130.9
+    },
+    {
+      "id": "a12",
+      "script": "If the answer is yes, say yes. Now it's a gift. If it isn't, say no. Now it's honest.",
+      "heard": "If the answer is yes, say yes. Now it's a gift. If it isn't, say no. Now it's honest.",
+      "wer": 0.0,
+      "median_f0_hz": 127.1
+    },
+    {
+      "id": "a13",
+      "script": "Either way, your answer finally belongs to you.",
+      "heard": "Either way, your answer finally belongs to you.",
+      "wer": 0.0,
+      "median_f0_hz": 117.9
+    }
+  ]
+}

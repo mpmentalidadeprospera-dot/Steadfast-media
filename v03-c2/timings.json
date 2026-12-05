@@ -1,0 +1,90 @@
+{
+  "stats": {
+    "voice": "ref_am_michael",
+    "sample_rate": 24000,
+    "duration_s": 66.88,
+    "model_load_s": 6.7,
+    "generation_s": 335.0,
+    "seconds_of_compute_per_second_of_audio": 5.58,
+    "settings": {
+      "exaggeration": 0.5,
+      "cfg_weight": 0.4,
+      "temperature": 0.8
+    }
+  },
+  "lines": [
+    {
+      "id": "m01",
+      "text": "First, the line that started this.",
+      "start": 0.4,
+      "end": 2.943
+    },
+    {
+      "id": "m02",
+      "text": "Book Eleven of the Meditations. Marcus Aurelius is writing himself a list of rules for dealing with people who offend him.",
+      "start": 3.343,
+      "end": 10.76
+    },
+    {
+      "id": "m03",
+      "text": "Number nine is this.",
+      "start": 11.16,
+      "end": 12.817
+    },
+    {
+      "id": "m04",
+      "text": "\"A good disposition is invincible if it be genuine, and not an affected smile and acting a part.\"",
+      "start": 13.317,
+      "end": 20.212,
+      "say": "A good disposition is invincible, if it be genuine. And not an affected smile, and acting a part."
+    },
+    {
+      "id": "m05",
+      "text": "Invincible. If it's genuine.",
+      "start": 21.212,
+      "end": 23.531
+    },
+    {
+      "id": "m05b",
+      "text": "And notice where he wrote it. Not in a speech. In a private notebook, to himself. The most powerful man in the world needed the reminder.",
+      "start": 24.131,
+      "end": 34.865
+    },
+    {
+      "id": "m06",
+      "text": "Marcus is not telling you to be less kind. He's warning you that two different things look identical from the outside.",
+      "start": 35.465,
+      "end": 43.395
+    },
+    {
+      "id": "m07",
+      "text": "One is kindness. It comes from strength. You give because you choose to.",
+      "start": 43.795,
+      "end": 49.281
+    },
+    {
+      "id": "m08",
+      "text": "The other is niceness. It comes from fear. You give because you're afraid not to.",
+      "start": 49.681,
+      "end": 56.544
+    },
+    {
+      "id": "m09",
+      "text": "From across the room, they wear the same smile.",
+      "start": 57.044,
+      "end": 59.8
+    },
+    {
+      "id": "m10",
+      "text": "But one is a face. The other is a mask.",
+      "start": 60.1,
+      "end": 63.421
+    },
+    {
+      "id": "m11",
+      "text": "Here's how to tell which one you're wearing.",
+      "start": 64.021,
+      "end": 66.084
+    }
+  ]
+}

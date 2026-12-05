@@ -1,0 +1,942 @@
+[
+ {
+  "word": "Sign",
+  "start": 0.0,
+  "end": 0.8
+ },
+ {
+  "word": "1.",
+  "start": 0.8,
+  "end": 1.32
+ },
+ {
+  "word": "Your",
+  "start": 1.76,
+  "end": 1.84
+ },
+ {
+  "word": "yes",
+  "start": 1.84,
+  "end": 2.26
+ },
+ {
+  "word": "comes",
+  "start": 2.26,
+  "end": 2.76
+ },
+ {
+  "word": "before",
+  "start": 2.76,
+  "end": 3.14
+ },
+ {
+  "word": "your",
+  "start": 3.14,
+  "end": 3.34
+ },
+ {
+  "word": "thinking.",
+  "start": 3.34,
+  "end": 3.7
+ },
+ {
+  "word": "Friday,",
+  "start": 4.68,
+  "end": 4.68
+ },
+ {
+  "word": "6",
+  "start": 5.16,
+  "end": 5.4
+ },
+ {
+  "word": "PM.",
+  "start": 5.4,
+  "end": 5.8
+ },
+ {
+  "word": "A",
+  "start": 6.74,
+  "end": 6.74
+ },
+ {
+  "word": "text,",
+  "start": 6.74,
+  "end": 7.1
+ },
+ {
+  "word": "can",
+  "start": 7.46,
+  "end": 7.52
+ },
+ {
+  "word": "you",
+  "start": 7.52,
+  "end": 7.64
+ },
+ {
+  "word": "help",
+  "start": 7.64,
+  "end": 7.82
+ },
+ {
+  "word": "me",
+  "start": 7.82,
+  "end": 8.0
+ },
+ {
+  "word": "move",
+  "start": 8.0,
+  "end": 8.18
+ },
+ {
+  "word": "on",
+  "start": 8.18,
+  "end": 8.44
+ },
+ {
+  "word": "Saturday?",
+  "start": 8.44,
+  "end": 8.74
+ },
+ {
+  "word": "It's",
+  "start": 9.34,
+  "end": 9.54
+ },
+ {
+  "word": "your",
+  "start": 9.54,
+  "end": 9.7
+ },
+ {
+  "word": "first",
+  "start": 9.7,
+  "end": 9.96
+ },
+ {
+  "word": "free",
+  "start": 9.96,
+  "end": 10.3
+ },
+ {
+  "word": "day",
+  "start": 10.3,
+  "end": 10.5
+ },
+ {
+  "word": "in",
+  "start": 10.5,
+  "end": 10.66
+ },
+ {
+  "word": "weeks.",
+  "start": 10.66,
+  "end": 10.92
+ },
+ {
+  "word": "You",
+  "start": 11.44,
+  "end": 11.52
+ },
+ {
+  "word": "type",
+  "start": 11.52,
+  "end": 11.76
+ },
+ {
+  "word": "sure",
+  "start": 11.76,
+  "end": 12.1
+ },
+ {
+  "word": "before",
+  "start": 12.1,
+  "end": 12.46
+ },
+ {
+  "word": "you've",
+  "start": 12.46,
+  "end": 12.7
+ },
+ {
+  "word": "finished",
+  "start": 12.7,
+  "end": 12.96
+ },
+ {
+  "word": "reading.",
+  "start": 12.96,
+  "end": 13.32
+ },
+ {
+  "word": "Someone",
+  "start": 14.0,
+  "end": 14.26
+ },
+ {
+  "word": "asks,",
+  "start": 14.26,
+  "end": 14.6
+ },
+ {
+  "word": "and",
+  "start": 15.1,
+  "end": 15.2
+ },
+ {
+  "word": "before",
+  "start": 15.2,
+  "end": 15.46
+ },
+ {
+  "word": "the",
+  "start": 15.46,
+  "end": 15.64
+ },
+ {
+  "word": "question",
+  "start": 15.64,
+  "end": 15.92
+ },
+ {
+  "word": "is",
+  "start": 15.92,
+  "end": 16.18
+ },
+ {
+  "word": "even",
+  "start": 16.18,
+  "end": 16.38
+ },
+ {
+  "word": "finished,",
+  "start": 16.38,
+  "end": 16.84
+ },
+ {
+  "word": "your",
+  "start": 17.18,
+  "end": 17.3
+ },
+ {
+  "word": "mouth",
+  "start": 17.3,
+  "end": 17.62
+ },
+ {
+  "word": "has",
+  "start": 17.62,
+  "end": 17.86
+ },
+ {
+  "word": "already",
+  "start": 17.86,
+  "end": 18.26
+ },
+ {
+  "word": "agreed.",
+  "start": 18.26,
+  "end": 18.68
+ },
+ {
+  "word": "Not",
+  "start": 19.34,
+  "end": 19.58
+ },
+ {
+  "word": "because",
+  "start": 19.58,
+  "end": 19.94
+ },
+ {
+  "word": "you",
+  "start": 19.94,
+  "end": 20.22
+ },
+ {
+  "word": "waited.",
+  "start": 20.22,
+  "end": 20.52
+ },
+ {
+  "word": "Because",
+  "start": 21.2,
+  "end": 21.5
+ },
+ {
+  "word": "the",
+  "start": 21.5,
+  "end": 21.76
+ },
+ {
+  "word": "silence",
+  "start": 21.76,
+  "end": 22.16
+ },
+ {
+  "word": "after",
+  "start": 22.16,
+  "end": 22.62
+ },
+ {
+  "word": "a",
+  "start": 22.62,
+  "end": 22.84
+ },
+ {
+  "word": "request",
+  "start": 22.84,
+  "end": 23.32
+ },
+ {
+  "word": "feels",
+  "start": 23.32,
+  "end": 23.86
+ },
+ {
+  "word": "dangerous.",
+  "start": 23.86,
+  "end": 24.46
+ },
+ {
+  "word": "So,",
+  "start": 25.02,
+  "end": 25.34
+ },
+ {
+  "word": "you",
+  "start": 25.72,
+  "end": 25.92
+ },
+ {
+  "word": "fill",
+  "start": 25.92,
+  "end": 26.16
+ },
+ {
+  "word": "it",
+  "start": 26.16,
+  "end": 26.48
+ },
+ {
+  "word": "with",
+  "start": 26.48,
+  "end": 26.96
+ },
+ {
+  "word": "yes.",
+  "start": 26.96,
+  "end": 27.56
+ },
+ {
+  "word": "Epictetus,",
+  "start": 28.46,
+  "end": 29.14
+ },
+ {
+  "word": "the",
+  "start": 29.52,
+  "end": 29.6
+ },
+ {
+  "word": "former",
+  "start": 29.6,
+  "end": 29.94
+ },
+ {
+  "word": "slave",
+  "start": 29.94,
+  "end": 30.34
+ },
+ {
+  "word": "whose",
+  "start": 30.34,
+  "end": 30.7
+ },
+ {
+  "word": "lecture",
+  "start": 30.7,
+  "end": 31.14
+ },
+ {
+  "word": "shaped",
+  "start": 31.14,
+  "end": 31.58
+ },
+ {
+  "word": "Marcus,",
+  "start": 31.58,
+  "end": 32.06
+ },
+ {
+  "word": "warned",
+  "start": 32.44,
+  "end": 32.78
+ },
+ {
+  "word": "about",
+  "start": 32.78,
+  "end": 33.12
+ },
+ {
+  "word": "exactly",
+  "start": 33.12,
+  "end": 33.66
+ },
+ {
+  "word": "this.",
+  "start": 33.66,
+  "end": 34.38
+ },
+ {
+  "word": "If",
+  "start": 34.92,
+  "end": 35.1
+ },
+ {
+  "word": "it",
+  "start": 35.1,
+  "end": 35.26
+ },
+ {
+  "word": "should",
+  "start": 35.26,
+  "end": 35.42
+ },
+ {
+  "word": "ever",
+  "start": 35.42,
+  "end": 35.78
+ },
+ {
+  "word": "happen",
+  "start": 35.78,
+  "end": 36.16
+ },
+ {
+  "word": "to",
+  "start": 36.16,
+  "end": 36.42
+ },
+ {
+  "word": "you",
+  "start": 36.42,
+  "end": 36.62
+ },
+ {
+  "word": "to",
+  "start": 36.62,
+  "end": 36.76
+ },
+ {
+  "word": "be",
+  "start": 36.76,
+  "end": 36.92
+ },
+ {
+  "word": "turned",
+  "start": 36.92,
+  "end": 37.22
+ },
+ {
+  "word": "to",
+  "start": 37.22,
+  "end": 37.52
+ },
+ {
+  "word": "externals",
+  "start": 37.52,
+  "end": 38.16
+ },
+ {
+  "word": "in",
+  "start": 38.16,
+  "end": 38.58
+ },
+ {
+  "word": "order",
+  "start": 38.58,
+  "end": 38.82
+ },
+ {
+  "word": "to",
+  "start": 38.82,
+  "end": 39.04
+ },
+ {
+  "word": "please",
+  "start": 39.04,
+  "end": 39.3
+ },
+ {
+  "word": "some",
+  "start": 39.3,
+  "end": 39.6
+ },
+ {
+  "word": "person,",
+  "start": 39.6,
+  "end": 40.04
+ },
+ {
+  "word": "you",
+  "start": 40.4,
+  "end": 40.58
+ },
+ {
+  "word": "must",
+  "start": 40.58,
+  "end": 40.84
+ },
+ {
+  "word": "know",
+  "start": 40.84,
+  "end": 41.18
+ },
+ {
+  "word": "that",
+  "start": 41.18,
+  "end": 41.38
+ },
+ {
+  "word": "you",
+  "start": 41.38,
+  "end": 41.54
+ },
+ {
+  "word": "have",
+  "start": 41.54,
+  "end": 41.72
+ },
+ {
+  "word": "lost",
+  "start": 41.72,
+  "end": 42.1
+ },
+ {
+  "word": "your",
+  "start": 42.1,
+  "end": 42.44
+ },
+ {
+  "word": "purpose",
+  "start": 42.44,
+  "end": 42.84
+ },
+ {
+  "word": "in",
+  "start": 42.84,
+  "end": 43.14
+ },
+ {
+  "word": "life.",
+  "start": 43.14,
+  "end": 43.46
+ },
+ {
+  "word": "Lost",
+  "start": 45.06,
+  "end": 45.2
+ },
+ {
+  "word": "your",
+  "start": 45.2,
+  "end": 45.44
+ },
+ {
+  "word": "purpose.",
+  "start": 45.44,
+  "end": 45.8
+ },
+ {
+  "word": "Not",
+  "start": 46.46,
+  "end": 46.66
+ },
+ {
+  "word": "because",
+  "start": 46.66,
+  "end": 47.04
+ },
+ {
+  "word": "helping",
+  "start": 47.04,
+  "end": 47.4
+ },
+ {
+  "word": "is",
+  "start": 47.4,
+  "end": 47.78
+ },
+ {
+  "word": "wrong.",
+  "start": 47.78,
+  "end": 48.12
+ },
+ {
+  "word": "Because",
+  "start": 48.64,
+  "end": 48.98
+ },
+ {
+  "word": "a",
+  "start": 48.98,
+  "end": 49.3
+ },
+ {
+  "word": "yes",
+  "start": 49.3,
+  "end": 49.58
+ },
+ {
+  "word": "you",
+  "start": 49.58,
+  "end": 49.96
+ },
+ {
+  "word": "didn't",
+  "start": 49.96,
+  "end": 50.38
+ },
+ {
+  "word": "choose",
+  "start": 50.38,
+  "end": 50.72
+ },
+ {
+  "word": "isn't",
+  "start": 50.72,
+  "end": 51.26
+ },
+ {
+  "word": "yours.",
+  "start": 51.26,
+  "end": 51.52
+ },
+ {
+  "word": "It",
+  "start": 52.08,
+  "end": 52.24
+ },
+ {
+  "word": "belongs",
+  "start": 52.24,
+  "end": 52.6
+ },
+ {
+  "word": "to",
+  "start": 52.6,
+  "end": 52.96
+ },
+ {
+  "word": "whoever",
+  "start": 52.96,
+  "end": 53.26
+ },
+ {
+  "word": "asked.",
+  "start": 53.26,
+  "end": 53.7
+ },
+ {
+  "word": "The",
+  "start": 54.62,
+  "end": 54.82
+ },
+ {
+  "word": "way",
+  "start": 54.82,
+  "end": 55.0
+ },
+ {
+  "word": "out",
+  "start": 55.0,
+  "end": 55.28
+ },
+ {
+  "word": "is",
+  "start": 55.28,
+  "end": 55.54
+ },
+ {
+  "word": "almost",
+  "start": 55.54,
+  "end": 55.88
+ },
+ {
+  "word": "embarrassingly",
+  "start": 55.88,
+  "end": 56.7
+ },
+ {
+  "word": "simple.",
+  "start": 56.7,
+  "end": 57.08
+ },
+ {
+  "word": "Put",
+  "start": 57.94,
+  "end": 58.02
+ },
+ {
+  "word": "3",
+  "start": 58.02,
+  "end": 58.36
+ },
+ {
+  "word": "seconds",
+  "start": 58.36,
+  "end": 58.84
+ },
+ {
+  "word": "between",
+  "start": 58.84,
+  "end": 59.2
+ },
+ {
+  "word": "the",
+  "start": 59.2,
+  "end": 59.38
+ },
+ {
+  "word": "question",
+  "start": 59.38,
+  "end": 59.76
+ },
+ {
+  "word": "and",
+  "start": 59.76,
+  "end": 60.18
+ },
+ {
+  "word": "the",
+  "start": 60.18,
+  "end": 60.3
+ },
+ {
+  "word": "answer.",
+  "start": 60.3,
+  "end": 60.62
+ },
+ {
+  "word": "Say,",
+  "start": 61.2,
+  "end": 61.42
+ },
+ {
+  "word": "let",
+  "start": 61.54,
+  "end": 61.7
+ },
+ {
+  "word": "me",
+  "start": 61.7,
+  "end": 61.86
+ },
+ {
+  "word": "check.",
+  "start": 61.86,
+  "end": 62.12
+ },
+ {
+  "word": "Then",
+  "start": 62.58,
+  "end": 62.84
+ },
+ {
+  "word": "actually",
+  "start": 62.84,
+  "end": 63.34
+ },
+ {
+  "word": "check.",
+  "start": 63.34,
+  "end": 63.68
+ },
+ {
+  "word": "Do",
+  "start": 64.06,
+  "end": 64.24
+ },
+ {
+  "word": "I",
+  "start": 64.24,
+  "end": 64.4
+ },
+ {
+  "word": "want",
+  "start": 64.4,
+  "end": 64.64
+ },
+ {
+  "word": "this?",
+  "start": 64.64,
+  "end": 64.92
+ },
+ {
+  "word": "Do",
+  "start": 65.26,
+  "end": 65.36
+ },
+ {
+  "word": "I",
+  "start": 65.36,
+  "end": 65.48
+ },
+ {
+  "word": "have",
+  "start": 65.48,
+  "end": 65.68
+ },
+ {
+  "word": "room",
+  "start": 65.68,
+  "end": 65.88
+ },
+ {
+  "word": "for",
+  "start": 65.88,
+  "end": 66.22
+ },
+ {
+  "word": "it?",
+  "start": 66.22,
+  "end": 66.42
+ },
+ {
+  "word": "If",
+  "start": 66.84,
+  "end": 67.08
+ },
+ {
+  "word": "the",
+  "start": 67.08,
+  "end": 67.26
+ },
+ {
+  "word": "answer",
+  "start": 67.26,
+  "end": 67.6
+ },
+ {
+  "word": "is",
+  "start": 67.6,
+  "end": 67.84
+ },
+ {
+  "word": "yes,",
+  "start": 67.84,
+  "end": 68.16
+ },
+ {
+  "word": "say",
+  "start": 68.74,
+  "end": 68.9
+ },
+ {
+  "word": "yes.",
+  "start": 68.9,
+  "end": 69.32
+ },
+ {
+  "word": "Now",
+  "start": 70.04,
+  "end": 70.42
+ },
+ {
+  "word": "it's",
+  "start": 70.42,
+  "end": 70.84
+ },
+ {
+  "word": "a",
+  "start": 70.84,
+  "end": 70.96
+ },
+ {
+  "word": "gift.",
+  "start": 70.96,
+  "end": 71.2
+ },
+ {
+  "word": "If",
+  "start": 71.7,
+  "end": 71.84
+ },
+ {
+  "word": "it",
+  "start": 71.84,
+  "end": 71.96
+ },
+ {
+  "word": "isn't,",
+  "start": 71.96,
+  "end": 72.34
+ },
+ {
+  "word": "say",
+  "start": 72.54,
+  "end": 72.66
+ },
+ {
+  "word": "no.",
+  "start": 72.66,
+  "end": 72.96
+ },
+ {
+  "word": "Now",
+  "start": 73.48,
+  "end": 73.72
+ },
+ {
+  "word": "it's",
+  "start": 73.72,
+  "end": 74.18
+ },
+ {
+  "word": "honest.",
+  "start": 74.18,
+  "end": 74.66
+ },
+ {
+  "word": "Either",
+  "start": 75.4,
+  "end": 75.56
+ },
+ {
+  "word": "way,",
+  "start": 75.56,
+  "end": 75.98
+ },
+ {
+  "word": "your",
+  "start": 76.32,
+  "end": 76.42
+ },
+ {
+  "word": "answer",
+  "start": 76.42,
+  "end": 76.76
+ },
+ {
+  "word": "finally",
+  "start": 76.76,
+  "end": 77.2
+ },
+ {
+  "word": "belongs",
+  "start": 77.2,
+  "end": 77.74
+ },
+ {
+  "word": "to",
+  "start": 77.74,
+  "end": 78.06
+ },
+ {
+  "word": "you.",
+  "start": 78.06,
+  "end": 78.3
+ }
+]

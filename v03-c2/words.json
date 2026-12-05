@@ -1,0 +1,772 @@
+[
+ {
+  "word": "First,",
+  "start": 0.0,
+  "end": 0.74
+ },
+ {
+  "word": "the",
+  "start": 1.18,
+  "end": 1.38
+ },
+ {
+  "word": "line",
+  "start": 1.38,
+  "end": 1.64
+ },
+ {
+  "word": "that",
+  "start": 1.64,
+  "end": 1.96
+ },
+ {
+  "word": "started",
+  "start": 1.96,
+  "end": 2.34
+ },
+ {
+  "word": "this.",
+  "start": 2.34,
+  "end": 2.9
+ },
+ {
+  "word": "Book",
+  "start": 3.52,
+  "end": 3.6
+ },
+ {
+  "word": "11",
+  "start": 3.6,
+  "end": 4.04
+ },
+ {
+  "word": "of",
+  "start": 4.04,
+  "end": 4.4
+ },
+ {
+  "word": "the",
+  "start": 4.4,
+  "end": 4.54
+ },
+ {
+  "word": "Meditations,",
+  "start": 4.54,
+  "end": 5.14
+ },
+ {
+  "word": "Marcus",
+  "start": 5.98,
+  "end": 6.18
+ },
+ {
+  "word": "Aurelius",
+  "start": 6.18,
+  "end": 6.72
+ },
+ {
+  "word": "is",
+  "start": 6.72,
+  "end": 6.92
+ },
+ {
+  "word": "writing",
+  "start": 6.92,
+  "end": 7.18
+ },
+ {
+  "word": "himself",
+  "start": 7.18,
+  "end": 7.58
+ },
+ {
+  "word": "a",
+  "start": 7.58,
+  "end": 7.84
+ },
+ {
+  "word": "list",
+  "start": 7.84,
+  "end": 8.02
+ },
+ {
+  "word": "of",
+  "start": 8.02,
+  "end": 8.26
+ },
+ {
+  "word": "rules",
+  "start": 8.26,
+  "end": 8.54
+ },
+ {
+  "word": "for",
+  "start": 8.54,
+  "end": 8.84
+ },
+ {
+  "word": "dealing",
+  "start": 8.84,
+  "end": 9.04
+ },
+ {
+  "word": "with",
+  "start": 9.04,
+  "end": 9.28
+ },
+ {
+  "word": "people",
+  "start": 9.28,
+  "end": 9.54
+ },
+ {
+  "word": "who",
+  "start": 9.54,
+  "end": 9.8
+ },
+ {
+  "word": "offend",
+  "start": 9.8,
+  "end": 10.12
+ },
+ {
+  "word": "him.",
+  "start": 10.12,
+  "end": 10.54
+ },
+ {
+  "word": "Number",
+  "start": 11.48,
+  "end": 11.48
+ },
+ {
+  "word": "9",
+  "start": 11.48,
+  "end": 11.9
+ },
+ {
+  "word": "is",
+  "start": 11.9,
+  "end": 12.22
+ },
+ {
+  "word": "this,",
+  "start": 12.22,
+  "end": 12.58
+ },
+ {
+  "word": "A",
+  "start": 13.4,
+  "end": 13.46
+ },
+ {
+  "word": "good",
+  "start": 13.46,
+  "end": 13.66
+ },
+ {
+  "word": "disposition",
+  "start": 13.66,
+  "end": 14.22
+ },
+ {
+  "word": "is",
+  "start": 14.22,
+  "end": 14.64
+ },
+ {
+  "word": "invincible,",
+  "start": 14.64,
+  "end": 15.18
+ },
+ {
+  "word": "if",
+  "start": 15.42,
+  "end": 15.7
+ },
+ {
+  "word": "it",
+  "start": 15.7,
+  "end": 15.8
+ },
+ {
+  "word": "be",
+  "start": 15.8,
+  "end": 16.0
+ },
+ {
+  "word": "genuine,",
+  "start": 16.0,
+  "end": 16.4
+ },
+ {
+  "word": "and",
+  "start": 16.84,
+  "end": 17.1
+ },
+ {
+  "word": "not",
+  "start": 17.1,
+  "end": 17.28
+ },
+ {
+  "word": "an",
+  "start": 17.28,
+  "end": 17.46
+ },
+ {
+  "word": "affected",
+  "start": 17.46,
+  "end": 17.88
+ },
+ {
+  "word": "smile",
+  "start": 17.88,
+  "end": 18.38
+ },
+ {
+  "word": "and",
+  "start": 18.38,
+  "end": 19.04
+ },
+ {
+  "word": "acting",
+  "start": 19.04,
+  "end": 19.56
+ },
+ {
+  "word": "apart,",
+  "start": 19.56,
+  "end": 20.04
+ },
+ {
+  "word": "invincible,",
+  "start": 21.32,
+  "end": 21.76
+ },
+ {
+  "word": "if",
+  "start": 22.42,
+  "end": 22.58
+ },
+ {
+  "word": "it's",
+  "start": 22.58,
+  "end": 22.84
+ },
+ {
+  "word": "genuine,",
+  "start": 22.84,
+  "end": 23.3
+ },
+ {
+  "word": "and",
+  "start": 24.08,
+  "end": 24.58
+ },
+ {
+  "word": "notice",
+  "start": 24.58,
+  "end": 24.98
+ },
+ {
+  "word": "where",
+  "start": 24.98,
+  "end": 25.52
+ },
+ {
+  "word": "he",
+  "start": 25.52,
+  "end": 25.74
+ },
+ {
+  "word": "wrote",
+  "start": 25.74,
+  "end": 25.98
+ },
+ {
+  "word": "it,",
+  "start": 25.98,
+  "end": 26.44
+ },
+ {
+  "word": "not",
+  "start": 26.78,
+  "end": 27.06
+ },
+ {
+  "word": "in",
+  "start": 27.06,
+  "end": 27.36
+ },
+ {
+  "word": "a",
+  "start": 27.36,
+  "end": 27.48
+ },
+ {
+  "word": "speech,",
+  "start": 27.48,
+  "end": 27.78
+ },
+ {
+  "word": "in",
+  "start": 28.3,
+  "end": 28.68
+ },
+ {
+  "word": "a",
+  "start": 28.68,
+  "end": 28.8
+ },
+ {
+  "word": "private",
+  "start": 28.8,
+  "end": 29.2
+ },
+ {
+  "word": "notebook",
+  "start": 29.2,
+  "end": 29.66
+ },
+ {
+  "word": "to",
+  "start": 29.66,
+  "end": 30.14
+ },
+ {
+  "word": "himself,",
+  "start": 30.14,
+  "end": 30.56
+ },
+ {
+  "word": "the",
+  "start": 31.28,
+  "end": 31.4
+ },
+ {
+  "word": "most",
+  "start": 31.4,
+  "end": 31.64
+ },
+ {
+  "word": "powerful",
+  "start": 31.64,
+  "end": 32.12
+ },
+ {
+  "word": "man",
+  "start": 32.12,
+  "end": 32.5
+ },
+ {
+  "word": "in",
+  "start": 32.5,
+  "end": 32.78
+ },
+ {
+  "word": "the",
+  "start": 32.78,
+  "end": 32.9
+ },
+ {
+  "word": "world",
+  "start": 32.9,
+  "end": 33.28
+ },
+ {
+  "word": "needed",
+  "start": 33.28,
+  "end": 33.86
+ },
+ {
+  "word": "the",
+  "start": 33.86,
+  "end": 34.26
+ },
+ {
+  "word": "reminder.",
+  "start": 34.26,
+  "end": 34.72
+ },
+ {
+  "word": "Marcus",
+  "start": 35.64,
+  "end": 35.88
+ },
+ {
+  "word": "is",
+  "start": 35.88,
+  "end": 36.28
+ },
+ {
+  "word": "not",
+  "start": 36.28,
+  "end": 36.52
+ },
+ {
+  "word": "telling",
+  "start": 36.52,
+  "end": 36.92
+ },
+ {
+  "word": "you",
+  "start": 36.92,
+  "end": 37.24
+ },
+ {
+  "word": "to",
+  "start": 37.24,
+  "end": 37.46
+ },
+ {
+  "word": "be",
+  "start": 37.46,
+  "end": 37.62
+ },
+ {
+  "word": "less",
+  "start": 37.62,
+  "end": 37.88
+ },
+ {
+  "word": "kind,",
+  "start": 37.88,
+  "end": 38.26
+ },
+ {
+  "word": "he's",
+  "start": 38.72,
+  "end": 39.1
+ },
+ {
+  "word": "warning",
+  "start": 39.1,
+  "end": 39.4
+ },
+ {
+  "word": "you",
+  "start": 39.4,
+  "end": 39.76
+ },
+ {
+  "word": "that",
+  "start": 39.76,
+  "end": 40.14
+ },
+ {
+  "word": "two",
+  "start": 40.14,
+  "end": 40.46
+ },
+ {
+  "word": "different",
+  "start": 40.46,
+  "end": 40.86
+ },
+ {
+  "word": "things",
+  "start": 40.86,
+  "end": 41.22
+ },
+ {
+  "word": "look",
+  "start": 41.22,
+  "end": 41.56
+ },
+ {
+  "word": "identical",
+  "start": 41.56,
+  "end": 42.14
+ },
+ {
+  "word": "from",
+  "start": 42.14,
+  "end": 42.58
+ },
+ {
+  "word": "the",
+  "start": 42.58,
+  "end": 42.72
+ },
+ {
+  "word": "outside.",
+  "start": 42.72,
+  "end": 43.2
+ },
+ {
+  "word": "One",
+  "start": 44.04,
+  "end": 44.34
+ },
+ {
+  "word": "is",
+  "start": 44.34,
+  "end": 44.62
+ },
+ {
+  "word": "kindness,",
+  "start": 44.62,
+  "end": 45.12
+ },
+ {
+  "word": "it",
+  "start": 45.7,
+  "end": 45.88
+ },
+ {
+  "word": "comes",
+  "start": 45.88,
+  "end": 46.14
+ },
+ {
+  "word": "from",
+  "start": 46.14,
+  "end": 46.46
+ },
+ {
+  "word": "strength,",
+  "start": 46.46,
+  "end": 46.92
+ },
+ {
+  "word": "you",
+  "start": 47.42,
+  "end": 47.56
+ },
+ {
+  "word": "give",
+  "start": 47.56,
+  "end": 47.88
+ },
+ {
+  "word": "because",
+  "start": 47.88,
+  "end": 48.28
+ },
+ {
+  "word": "you",
+  "start": 48.28,
+  "end": 48.48
+ },
+ {
+  "word": "choose",
+  "start": 48.48,
+  "end": 48.8
+ },
+ {
+  "word": "to,",
+  "start": 48.8,
+  "end": 49.16
+ },
+ {
+  "word": "the",
+  "start": 49.74,
+  "end": 49.88
+ },
+ {
+  "word": "other",
+  "start": 49.88,
+  "end": 50.22
+ },
+ {
+  "word": "is",
+  "start": 50.22,
+  "end": 50.9
+ },
+ {
+  "word": "niceness,",
+  "start": 50.9,
+  "end": 51.52
+ },
+ {
+  "word": "it",
+  "start": 52.06,
+  "end": 52.26
+ },
+ {
+  "word": "comes",
+  "start": 52.26,
+  "end": 52.56
+ },
+ {
+  "word": "from",
+  "start": 52.56,
+  "end": 52.9
+ },
+ {
+  "word": "fear,",
+  "start": 52.9,
+  "end": 53.28
+ },
+ {
+  "word": "you",
+  "start": 53.9,
+  "end": 54.14
+ },
+ {
+  "word": "give",
+  "start": 54.14,
+  "end": 54.52
+ },
+ {
+  "word": "because",
+  "start": 54.52,
+  "end": 54.94
+ },
+ {
+  "word": "you're",
+  "start": 54.94,
+  "end": 55.3
+ },
+ {
+  "word": "afraid",
+  "start": 55.3,
+  "end": 55.72
+ },
+ {
+  "word": "not",
+  "start": 55.72,
+  "end": 56.1
+ },
+ {
+  "word": "to.",
+  "start": 56.1,
+  "end": 56.46
+ },
+ {
+  "word": "From",
+  "start": 56.46,
+  "end": 57.42
+ },
+ {
+  "word": "across",
+  "start": 57.42,
+  "end": 57.74
+ },
+ {
+  "word": "the",
+  "start": 57.74,
+  "end": 57.98
+ },
+ {
+  "word": "room",
+  "start": 57.98,
+  "end": 58.24
+ },
+ {
+  "word": "they",
+  "start": 58.24,
+  "end": 58.48
+ },
+ {
+  "word": "wear",
+  "start": 58.48,
+  "end": 58.66
+ },
+ {
+  "word": "the",
+  "start": 58.66,
+  "end": 58.84
+ },
+ {
+  "word": "same",
+  "start": 58.84,
+  "end": 59.18
+ },
+ {
+  "word": "smile,",
+  "start": 59.18,
+  "end": 59.66
+ },
+ {
+  "word": "but",
+  "start": 60.12,
+  "end": 60.5
+ },
+ {
+  "word": "one",
+  "start": 60.5,
+  "end": 60.82
+ },
+ {
+  "word": "is",
+  "start": 60.82,
+  "end": 61.06
+ },
+ {
+  "word": "a",
+  "start": 61.06,
+  "end": 61.2
+ },
+ {
+  "word": "face,",
+  "start": 61.2,
+  "end": 61.52
+ },
+ {
+  "word": "the",
+  "start": 61.86,
+  "end": 62.04
+ },
+ {
+  "word": "other",
+  "start": 62.04,
+  "end": 62.32
+ },
+ {
+  "word": "is",
+  "start": 62.32,
+  "end": 62.64
+ },
+ {
+  "word": "a",
+  "start": 62.64,
+  "end": 62.78
+ },
+ {
+  "word": "mask.",
+  "start": 62.78,
+  "end": 63.26
+ },
+ {
+  "word": "Here's",
+  "start": 64.22,
+  "end": 64.38
+ },
+ {
+  "word": "how",
+  "start": 64.38,
+  "end": 64.5
+ },
+ {
+  "word": "to",
+  "start": 64.5,
+  "end": 64.6
+ },
+ {
+  "word": "tell",
+  "start": 64.6,
+  "end": 64.84
+ },
+ {
+  "word": "which",
+  "start": 64.84,
+  "end": 65.14
+ },
+ {
+  "word": "one",
+  "start": 65.14,
+  "end": 65.44
+ },
+ {
+  "word": "you're",
+  "start": 65.44,
+  "end": 65.74
+ },
+ {
+  "word": "wearing.",
+  "start": 65.74,
+  "end": 65.98
+ }
+]

@@ -1,0 +1,112 @@
+{
+  "mean_wer": 0.053,
+  "worst": [
+    {
+      "id": "c11",
+      "script": "You're not responsible for his choice. Only for your honesty.",
+      "heard": "You are not responsible for his choice, only for your honesty.",
+      "wer": 0.2,
+      "median_f0_hz": 133.1
+    },
+    {
+      "id": "c05",
+      "script": "\"...if, as opportunity offers, thou gently admonishest him and calmly correctest his errors...\"",
+      "heard": "If, as opportunity offers, thou gently admonishes him and calmly corrects his errors.",
+      "wer": 0.154,
+      "median_f0_hz": 126.4
+    },
+    {
+      "id": "c03",
+      "script": "You call it keeping the peace. It isn't peace. It's silence with a smile on it.",
+      "heard": "You call it keeping the peace. It is in peace. It's silence with a smile on it.",
+      "wer": 0.125,
+      "median_f0_hz": 125.0
+    }
+  ],
+  "lines": [
+    {
+      "id": "c01",
+      "script": "Sign three. You keep the peace by keeping the truth to yourself.",
+      "heard": "Sign 3. You keep the peace by keeping the truth to yourself.",
+      "wer": 0.083,
+      "median_f0_hz": 133.5
+    },
+    {
+      "id": "c02",
+      "script": "Your friend's plan is a mistake, and you nod. Your boss is wrong in the meeting, and you agree.",
+      "heard": "Your friend's plan is a mistake, and you nod. Your boss is wrong in the meeting, and you agree.",
+      "wer": 0.0,
+      "median_f0_hz": 115.2
+    },
+    {
+      "id": "c03",
+      "script": "You call it keeping the peace. It isn't peace. It's silence with a smile on it.",
+      "heard": "You call it keeping the peace. It is in peace. It's silence with a smile on it.",
+      "wer": 0.125,
+      "median_f0_hz": 125.0
+    },
+    {
+      "id": "c03b",
+      "script": "Picture the friend you respect most. Not the one who agrees with everything. The one who told you the hard thing once, and was right. That's the one you trust.",
+      "heard": "Picture the friend you respect most. Not the one who agrees with everything, the one who told you the hard thing once and was right. That's the one you trust. And",
+      "wer": 0.033,
+      "median_f0_hz": 119.3
+    },
+    {
+      "id": "c04",
+      "script": "And here's what most people miss. Marcus doesn't stop at the affected smile. In the same passage, he says what genuine kindness does.",
+      "heard": "here's what most people miss. Marcus doesn't stop at the affected smile. In the same passage, he says what genuine kindness does.",
+      "wer": 0.043,
+      "median_f0_hz": 136.3
+    },
+    {
+      "id": "c05",
+      "script": "\"...if, as opportunity offers, thou gently admonishest him and calmly correctest his errors...\"",
+      "heard": "If, as opportunity offers, thou gently admonishes him and calmly corrects his errors.",
+      "wer": 0.154,
+      "median_f0_hz": 126.4
+    },
+    {
+      "id": "c06",
+      "script": "Gently. Calmly. But he corrects.",
+      "heard": "Gently, calmly. But he corrects.",
+      "wer": 0.0,
+      "median_f0_hz": 150.8
+    },
+    {
+      "id": "c07",
+      "script": "For Marcus, telling a man the truth was part of being kind to him.",
+      "heard": "For Marcus, telling a man the truth was part of being kind to him.",
+      "wer": 0.0,
+      "median_f0_hz": 126.4
+    },
+    {
+      "id": "c08",
+      "script": "The nice man protects himself. The kind man protects the other person, even from his own mistake.",
+      "heard": "The nice man protects himself. The kind man protects the other person, even from his own mistake.",
+      "wer": 0.0,
+      "median_f0_hz": 130.1
+    },
+    {
+      "id": "c09",
+      "script": "The way out: say the true thing once, calmly, without an edge.",
+      "heard": "The way out, say the true thing once, calmly, without an edge.",
+      "wer": 0.0,
+      "median_f0_hz": 123.2
+    },
+    {
+      "id": "c10",
+      "script": "I don't think that's a good idea, and here's why. Then let him decide.",
+      "heard": "I don't think that's a good idea, and here's why. Then let him decide.",
+      "wer": 0.0,
+      "median_f0_hz": 121.4
+    },
+    {
+      "id": "c11",
+      "script": "You're not responsible for his choice. Only for your honesty.",
+      "heard": "You are not responsible for his choice, only for your honesty.",
+      "wer": 0.2,
+      "median_f0_hz": 133.1
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "stats": {
+    "voice": "ref_am_michael",
+    "sample_rate": 24000,
+    "duration_s": 51.56,
+    "model_load_s": 6.0,
+    "generation_s": 361.7,
+    "seconds_of_compute_per_second_of_audio": 7.94,
+    "settings": {
+      "exaggeration": 0.5,
+      "cfg_weight": 0.4,
+      "temperature": 0.8
+    }
+  },
+  "lines": [
+    {
+      "id": "z01",
+      "text": "So, the four signs one more time.",
+      "start": 0.4,
+      "end": 2.74
+    },
+    {
+      "id": "z02",
+      "text": "Your yes comes before your thinking. You apologize for what isn't yours. You hide the truth to keep the peace. And you keep score.",
+      "start": 3.04,
+      "end": 12.207
+    },
+    {
+      "id": "z03",
+      "text": "Nice is a mask you wear so they'll like you.",
+      "start": 12.807,
+      "end": 15.765
+    },
+    {
+      "id": "z04",
+      "text": "Kind is a face you show because of who you are.",
+      "start": 16.065,
+      "end": 19.152
+    },
+    {
+      "id": "z05",
+      "text": "And Marcus was right. Only one of them is invincible.",
+      "start": 19.552,
+      "end": 22.681
+    },
+    {
+      "id": "z05b",
+      "text": "This week, try one thing. One honest no. Just one. Watch the people who matter. They don't leave. They lean in.",
+      "start": 23.481,
+      "end": 31.901
+    },
+    {
+      "id": "z06",
+      "text": "If a man came to mind while you watched this, the one who says yes to everyone and smiles through all of it, send him this.",
+      "start": 32.701,
+      "end": 40.961
+    },
+    {
+      "id": "z07",
+      "text": "Tomorrow: a philosopher stops a young man walking alone, and tells him he's in bad company.",
+      "start": 41.561,
+      "end": 47.987
+    },
+    {
+      "id": "z08",
+      "text": "Take off the mask.",
+      "start": 48.587,
+      "end": 50.361
+    }
+  ]
+}

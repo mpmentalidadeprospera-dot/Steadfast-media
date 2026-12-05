@@ -1,0 +1,112 @@
+{
+  "mean_wer": 0.034,
+  "worst": [
+    {
+      "id": "m03",
+      "script": "Number nine is this.",
+      "heard": "Number 9 is this,",
+      "wer": 0.25,
+      "median_f0_hz": 111.3
+    },
+    {
+      "id": "m04",
+      "script": "\"A good disposition is invincible if it be genuine, and not an affected smile and acting a part.\"",
+      "heard": "A good disposition is invincible, if it be genuine, and not an affected smile and acting apart,",
+      "wer": 0.111,
+      "median_f0_hz": 121.4
+    },
+    {
+      "id": "m02",
+      "script": "Book Eleven of the Meditations. Marcus Aurelius is writing himself a list of rules for dealing with people who offend him.",
+      "heard": "Book 11 of the Meditations, Marcus Aurelius is writing himself a list of rules for dealing with people who offend him.",
+      "wer": 0.048,
+      "median_f0_hz": 123.2
+    }
+  ],
+  "lines": [
+    {
+      "id": "m01",
+      "script": "First, the line that started this.",
+      "heard": "First, the line that started this.",
+      "wer": 0.0,
+      "median_f0_hz": 126.8
+    },
+    {
+      "id": "m02",
+      "script": "Book Eleven of the Meditations. Marcus Aurelius is writing himself a list of rules for dealing with people who offend him.",
+      "heard": "Book 11 of the Meditations, Marcus Aurelius is writing himself a list of rules for dealing with people who offend him.",
+      "wer": 0.048,
+      "median_f0_hz": 123.2
+    },
+    {
+      "id": "m03",
+      "script": "Number nine is this.",
+      "heard": "Number 9 is this,",
+      "wer": 0.25,
+      "median_f0_hz": 111.3
+    },
+    {
+      "id": "m04",
+      "script": "\"A good disposition is invincible if it be genuine, and not an affected smile and acting a part.\"",
+      "heard": "A good disposition is invincible, if it be genuine, and not an affected smile and acting apart,",
+      "wer": 0.111,
+      "median_f0_hz": 121.4
+    },
+    {
+      "id": "m05",
+      "script": "Invincible. If it's genuine.",
+      "heard": "invincible, if it's genuine,",
+      "wer": 0.0,
+      "median_f0_hz": 116.6
+    },
+    {
+      "id": "m05b",
+      "script": "And notice where he wrote it. Not in a speech. In a private notebook, to himself. The most powerful man in the world needed the reminder.",
+      "heard": "and notice where he wrote it, not in a speech, in a private notebook to himself, the most powerful man in the world needed the reminder.",
+      "wer": 0.0,
+      "median_f0_hz": 122.1
+    },
+    {
+      "id": "m06",
+      "script": "Marcus is not telling you to be less kind. He's warning you that two different things look identical from the outside.",
+      "heard": "Marcus is not telling you to be less kind, he's warning you that two different things look identical from the outside.",
+      "wer": 0.0,
+      "median_f0_hz": 119.3
+    },
+    {
+      "id": "m07",
+      "script": "One is kindness. It comes from strength. You give because you choose to.",
+      "heard": "One is kindness, it comes from strength, you give because you choose to,",
+      "wer": 0.0,
+      "median_f0_hz": 127.9
+    },
+    {
+      "id": "m08",
+      "script": "The other is niceness. It comes from fear. You give because you're afraid not to.",
+      "heard": "the other is niceness, it comes from fear, you give because you're afraid not to.",
+      "wer": 0.0,
+      "median_f0_hz": 132.4
+    },
+    {
+      "id": "m09",
+      "script": "From across the room, they wear the same smile.",
+      "heard": "From across the room they wear the same smile,",
+      "wer": 0.0,
+      "median_f0_hz": 118.6
+    },
+    {
+      "id": "m10",
+      "script": "But one is a face. The other is a mask.",
+      "heard": "but one is a face, the other is a mask.",
+      "wer": 0.0,
+      "median_f0_hz": 142.3
+    },
+    {
+      "id": "m11",
+      "script": "Here's how to tell which one you're wearing.",
+      "heard": "Here's how to tell which one you're wearing.",
+      "wer": 0.0,
+      "median_f0_hz": 117.3
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "stats": {
+    "voice": "ref_am_michael",
+    "sample_rate": 24000,
+    "duration_s": 64.13,
+    "model_load_s": 7.7,
+    "generation_s": 621.3,
+    "seconds_of_compute_per_second_of_audio": 11.17,
+    "settings": {
+      "exaggeration": 0.5,
+      "cfg_weight": 0.4,
+      "temperature": 0.8
+    }
+  },
+  "lines": [
+    {
+      "id": "h01",
+      "text": "This week, you said yes eleven times.",
+      "start": 0.4,
+      "end": 3.177
+    },
+    {
+      "id": "h02",
+      "text": "Yes to the extra shift. Yes to the favor. Yes to the plan you didn't want.",
+      "start": 3.677,
+      "end": 8.513
+    },
+    {
+      "id": "h03",
+      "text": "Four of those, you actually meant.",
+      "start": 9.013,
+      "end": 11.215
+    },
+    {
+      "id": "h04",
+      "text": "The other seven, you said for one reason.",
+      "start": 11.815,
+      "end": 14.453
+    },
+    {
+      "id": "h05",
+      "text": "You were afraid of what would happen if you said no.",
+      "start": 14.753,
+      "end": 17.445
+    },
+    {
+      "id": "h05b",
+      "text": "You told yourself you were being generous. But generosity doesn't feel like dread.",
+      "start": 18.245,
+      "end": 23.54
+    },
+    {
+      "id": "h06",
+      "text": "Everyone around you calls you a nice guy.",
+      "start": 24.14,
+      "end": 26.299
+    },
+    {
+      "id": "h07",
+      "text": "Almost two thousand years ago, a Roman emperor wrote that real kindness is invincible.",
+      "start": 26.699,
+      "end": 33.039
+    },
+    {
+      "id": "h08",
+      "text": "But he added a condition.",
+      "start": 33.439,
+      "end": 35.213
+    },
+    {
+      "id": "h09",
+      "text": "And most nice men fail it every single day.",
+      "start": 35.513,
+      "end": 39.165
+    },
+    {
+      "id": "p01",
+      "text": "In this video, you'll see the four signs that you're nice instead of kind.",
+      "start": 39.965,
+      "end": 45.26
+    },
+    {
+      "id": "p02",
+      "text": "Each one comes with the Stoic way out.",
+      "start": 45.56,
+      "end": 48.252
+    },
+    {
+      "id": "p03",
+      "text": "And the fourth sign is the reason people stop respecting you,",
+      "start": 48.652,
+      "end": 52.176
+    },
+    {
+      "id": "p04",
+      "text": "even after you've given them everything.",
+      "start": 52.376,
+      "end": 54.737
+    },
+    {
+      "id": "k01",
+      "text": "If you're the nice one everyone counts on, subscribe.",
+      "start": 55.537,
+      "end": 58.944
+    },
+    {
+      "id": "k02",
+      "text": "Every week, one Stoic practice to be kind instead.",
+      "start": 59.244,
+      "end": 63.227
+    }
+  ]
+}

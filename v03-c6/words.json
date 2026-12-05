@@ -1,0 +1,1262 @@
+[
+ {
+  "word": "And",
+  "start": 0.0,
+  "end": 0.58
+ },
+ {
+  "word": "now,",
+  "start": 0.58,
+  "end": 0.98
+ },
+ {
+  "word": "the",
+  "start": 1.28,
+  "end": 1.44
+ },
+ {
+  "word": "fourth",
+  "start": 1.44,
+  "end": 1.7
+ },
+ {
+  "word": "sign,",
+  "start": 1.7,
+  "end": 2.16
+ },
+ {
+  "word": "the",
+  "start": 2.5,
+  "end": 2.62
+ },
+ {
+  "word": "one",
+  "start": 2.62,
+  "end": 2.8
+ },
+ {
+  "word": "that",
+  "start": 2.8,
+  "end": 3.02
+ },
+ {
+  "word": "costs",
+  "start": 3.02,
+  "end": 3.46
+ },
+ {
+  "word": "you",
+  "start": 3.46,
+  "end": 3.9
+ },
+ {
+  "word": "respect.",
+  "start": 3.9,
+  "end": 4.46
+ },
+ {
+  "word": "You",
+  "start": 5.2,
+  "end": 5.4
+ },
+ {
+  "word": "keep",
+  "start": 5.4,
+  "end": 5.64
+ },
+ {
+  "word": "score.",
+  "start": 5.64,
+  "end": 6.06
+ },
+ {
+  "word": "You'd",
+  "start": 6.76,
+  "end": 7.08
+ },
+ {
+  "word": "never",
+  "start": 7.08,
+  "end": 7.4
+ },
+ {
+  "word": "say",
+  "start": 7.4,
+  "end": 7.7
+ },
+ {
+  "word": "it",
+  "start": 7.7,
+  "end": 7.82
+ },
+ {
+  "word": "out",
+  "start": 7.82,
+  "end": 7.96
+ },
+ {
+  "word": "loud,",
+  "start": 7.96,
+  "end": 8.28
+ },
+ {
+  "word": "but",
+  "start": 8.82,
+  "end": 9.06
+ },
+ {
+  "word": "somewhere",
+  "start": 9.06,
+  "end": 9.44
+ },
+ {
+  "word": "inside,",
+  "start": 9.44,
+  "end": 10.08
+ },
+ {
+  "word": "there's",
+  "start": 10.54,
+  "end": 10.78
+ },
+ {
+  "word": "a",
+  "start": 10.78,
+  "end": 10.9
+ },
+ {
+  "word": "ledger.",
+  "start": 10.9,
+  "end": 11.16
+ },
+ {
+  "word": "I",
+  "start": 11.78,
+  "end": 11.92
+ },
+ {
+  "word": "drove",
+  "start": 11.92,
+  "end": 12.16
+ },
+ {
+  "word": "into",
+  "start": 12.16,
+  "end": 12.42
+ },
+ {
+  "word": "the",
+  "start": 12.42,
+  "end": 12.6
+ },
+ {
+  "word": "airport,",
+  "start": 12.6,
+  "end": 12.94
+ },
+ {
+  "word": "I",
+  "start": 13.54,
+  "end": 13.7
+ },
+ {
+  "word": "covered",
+  "start": 13.7,
+  "end": 13.92
+ },
+ {
+  "word": "her",
+  "start": 13.92,
+  "end": 14.14
+ },
+ {
+  "word": "shift,",
+  "start": 14.14,
+  "end": 14.4
+ },
+ {
+  "word": "I",
+  "start": 14.88,
+  "end": 15.12
+ },
+ {
+  "word": "listened",
+  "start": 15.12,
+  "end": 15.38
+ },
+ {
+  "word": "for",
+  "start": 15.38,
+  "end": 15.64
+ },
+ {
+  "word": "two",
+  "start": 15.64,
+  "end": 15.9
+ },
+ {
+  "word": "hours,",
+  "start": 15.9,
+  "end": 16.3
+ },
+ {
+  "word": "and",
+  "start": 16.84,
+  "end": 17.02
+ },
+ {
+  "word": "when",
+  "start": 17.02,
+  "end": 17.22
+ },
+ {
+  "word": "nothing",
+  "start": 17.22,
+  "end": 17.52
+ },
+ {
+  "word": "comes",
+  "start": 17.52,
+  "end": 17.88
+ },
+ {
+  "word": "back,",
+  "start": 17.88,
+  "end": 18.3
+ },
+ {
+  "word": "the",
+  "start": 18.84,
+  "end": 19.0
+ },
+ {
+  "word": "resentment",
+  "start": 19.0,
+  "end": 19.4
+ },
+ {
+  "word": "arrives.",
+  "start": 19.4,
+  "end": 20.06
+ },
+ {
+  "word": "Here's",
+  "start": 21.04,
+  "end": 21.44
+ },
+ {
+  "word": "how",
+  "start": 21.44,
+  "end": 21.58
+ },
+ {
+  "word": "to",
+  "start": 21.58,
+  "end": 21.74
+ },
+ {
+  "word": "know",
+  "start": 21.74,
+  "end": 21.96
+ },
+ {
+  "word": "if",
+  "start": 21.96,
+  "end": 22.2
+ },
+ {
+  "word": "you",
+  "start": 22.2,
+  "end": 22.4
+ },
+ {
+  "word": "keep",
+  "start": 22.4,
+  "end": 22.64
+ },
+ {
+  "word": "score.",
+  "start": 22.64,
+  "end": 23.0
+ },
+ {
+  "word": "Notice",
+  "start": 23.62,
+  "end": 23.94
+ },
+ {
+  "word": "what",
+  "start": 23.94,
+  "end": 24.24
+ },
+ {
+  "word": "you",
+  "start": 24.24,
+  "end": 24.4
+ },
+ {
+  "word": "feel",
+  "start": 24.4,
+  "end": 24.7
+ },
+ {
+  "word": "when",
+  "start": 24.7,
+  "end": 24.98
+ },
+ {
+  "word": "someone",
+  "start": 24.98,
+  "end": 25.34
+ },
+ {
+  "word": "forgets",
+  "start": 25.34,
+  "end": 25.78
+ },
+ {
+  "word": "to",
+  "start": 25.78,
+  "end": 25.98
+ },
+ {
+  "word": "thank",
+  "start": 25.98,
+  "end": 26.2
+ },
+ {
+  "word": "you.",
+  "start": 26.2,
+  "end": 26.52
+ },
+ {
+  "word": "If",
+  "start": 26.52,
+  "end": 27.06
+ },
+ {
+  "word": "it",
+  "start": 27.06,
+  "end": 27.18
+ },
+ {
+  "word": "stings",
+  "start": 27.18,
+  "end": 27.54
+ },
+ {
+  "word": "for",
+  "start": 27.54,
+  "end": 27.8
+ },
+ {
+  "word": "days,",
+  "start": 27.8,
+  "end": 28.14
+ },
+ {
+  "word": "the",
+  "start": 28.54,
+  "end": 28.64
+ },
+ {
+  "word": "favor",
+  "start": 28.64,
+  "end": 28.9
+ },
+ {
+  "word": "was",
+  "start": 28.9,
+  "end": 29.32
+ },
+ {
+  "word": "alone.",
+  "start": 29.32,
+  "end": 29.72
+ },
+ {
+  "word": "This",
+  "start": 30.56,
+  "end": 30.8
+ },
+ {
+  "word": "is",
+  "start": 30.8,
+  "end": 31.02
+ },
+ {
+  "word": "why",
+  "start": 31.02,
+  "end": 31.3
+ },
+ {
+  "word": "people",
+  "start": 31.3,
+  "end": 31.6
+ },
+ {
+  "word": "stop",
+  "start": 31.6,
+  "end": 31.9
+ },
+ {
+  "word": "respecting",
+  "start": 31.9,
+  "end": 32.44
+ },
+ {
+  "word": "the",
+  "start": 32.44,
+  "end": 32.66
+ },
+ {
+  "word": "nice",
+  "start": 32.66,
+  "end": 32.9
+ },
+ {
+  "word": "guy.",
+  "start": 32.9,
+  "end": 33.16
+ },
+ {
+  "word": "Not",
+  "start": 33.92,
+  "end": 34.04
+ },
+ {
+  "word": "because",
+  "start": 34.04,
+  "end": 34.4
+ },
+ {
+  "word": "he",
+  "start": 34.4,
+  "end": 34.62
+ },
+ {
+  "word": "gives",
+  "start": 34.62,
+  "end": 34.86
+ },
+ {
+  "word": "too",
+  "start": 34.86,
+  "end": 35.18
+ },
+ {
+  "word": "much,",
+  "start": 35.18,
+  "end": 35.56
+ },
+ {
+  "word": "because",
+  "start": 36.04,
+  "end": 36.34
+ },
+ {
+  "word": "they",
+  "start": 36.34,
+  "end": 36.6
+ },
+ {
+  "word": "can",
+  "start": 36.6,
+  "end": 36.82
+ },
+ {
+  "word": "feel",
+  "start": 36.82,
+  "end": 37.14
+ },
+ {
+  "word": "the",
+  "start": 37.14,
+  "end": 37.36
+ },
+ {
+  "word": "invoice.",
+  "start": 37.36,
+  "end": 37.8
+ },
+ {
+  "word": "Every",
+  "start": 38.66,
+  "end": 38.98
+ },
+ {
+  "word": "favor",
+  "start": 38.98,
+  "end": 39.44
+ },
+ {
+  "word": "comes",
+  "start": 39.44,
+  "end": 39.84
+ },
+ {
+  "word": "with",
+  "start": 39.84,
+  "end": 40.1
+ },
+ {
+  "word": "a",
+  "start": 40.1,
+  "end": 40.34
+ },
+ {
+  "word": "small,",
+  "start": 40.34,
+  "end": 40.7
+ },
+ {
+  "word": "invisible",
+  "start": 41.14,
+  "end": 41.64
+ },
+ {
+  "word": "bill,",
+  "start": 41.64,
+  "end": 42.04
+ },
+ {
+  "word": "and",
+  "start": 42.46,
+  "end": 42.68
+ },
+ {
+  "word": "nobody",
+  "start": 42.68,
+  "end": 43.06
+ },
+ {
+  "word": "respects",
+  "start": 43.06,
+  "end": 43.62
+ },
+ {
+  "word": "a",
+  "start": 43.62,
+  "end": 44.0
+ },
+ {
+  "word": "debt",
+  "start": 44.0,
+  "end": 44.22
+ },
+ {
+  "word": "collector",
+  "start": 44.22,
+  "end": 44.62
+ },
+ {
+  "word": "who",
+  "start": 44.62,
+  "end": 44.86
+ },
+ {
+  "word": "smiles",
+  "start": 44.86,
+  "end": 45.26
+ },
+ {
+  "word": "like",
+  "start": 45.26,
+  "end": 45.8
+ },
+ {
+  "word": "a",
+  "start": 45.8,
+  "end": 45.96
+ },
+ {
+  "word": "friend.",
+  "start": 45.96,
+  "end": 46.2
+ },
+ {
+  "word": "In",
+  "start": 47.14,
+  "end": 47.4
+ },
+ {
+  "word": "Book",
+  "start": 47.4,
+  "end": 47.56
+ },
+ {
+  "word": "5,",
+  "start": 47.56,
+  "end": 48.12
+ },
+ {
+  "word": "Marcus",
+  "start": 48.58,
+  "end": 48.76
+ },
+ {
+  "word": "describes",
+  "start": 48.76,
+  "end": 49.28
+ },
+ {
+  "word": "three",
+  "start": 49.28,
+  "end": 49.66
+ },
+ {
+  "word": "kinds",
+  "start": 49.66,
+  "end": 49.98
+ },
+ {
+  "word": "of",
+  "start": 49.98,
+  "end": 50.22
+ },
+ {
+  "word": "men",
+  "start": 50.22,
+  "end": 50.42
+ },
+ {
+  "word": "who",
+  "start": 50.42,
+  "end": 50.84
+ },
+ {
+  "word": "do",
+  "start": 50.84,
+  "end": 51.14
+ },
+ {
+  "word": "someone",
+  "start": 51.14,
+  "end": 51.62
+ },
+ {
+  "word": "a",
+  "start": 51.62,
+  "end": 51.8
+ },
+ {
+  "word": "good",
+  "start": 51.8,
+  "end": 52.02
+ },
+ {
+  "word": "turn.",
+  "start": 52.02,
+  "end": 52.44
+ },
+ {
+  "word": "The",
+  "start": 52.44,
+  "end": 53.18
+ },
+ {
+  "word": "first",
+  "start": 53.18,
+  "end": 53.48
+ },
+ {
+  "word": "writes",
+  "start": 53.48,
+  "end": 53.9
+ },
+ {
+  "word": "it",
+  "start": 53.9,
+  "end": 54.1
+ },
+ {
+  "word": "down",
+  "start": 54.1,
+  "end": 54.4
+ },
+ {
+  "word": "as",
+  "start": 54.4,
+  "end": 54.74
+ },
+ {
+  "word": "a",
+  "start": 54.74,
+  "end": 55.0
+ },
+ {
+  "word": "favor",
+  "start": 55.0,
+  "end": 55.32
+ },
+ {
+  "word": "ode,",
+  "start": 55.32,
+  "end": 55.86
+ },
+ {
+  "word": "the",
+  "start": 56.42,
+  "end": 56.46
+ },
+ {
+  "word": "second",
+  "start": 56.46,
+  "end": 56.84
+ },
+ {
+  "word": "says",
+  "start": 56.84,
+  "end": 57.2
+ },
+ {
+  "word": "nothing,",
+  "start": 57.2,
+  "end": 57.6
+ },
+ {
+  "word": "but",
+  "start": 57.78,
+  "end": 58.06
+ },
+ {
+  "word": "quietly",
+  "start": 58.06,
+  "end": 58.48
+ },
+ {
+  "word": "thinks",
+  "start": 58.48,
+  "end": 58.9
+ },
+ {
+  "word": "of",
+  "start": 58.9,
+  "end": 59.14
+ },
+ {
+  "word": "you",
+  "start": 59.14,
+  "end": 59.32
+ },
+ {
+  "word": "as",
+  "start": 59.32,
+  "end": 59.64
+ },
+ {
+  "word": "his",
+  "start": 59.64,
+  "end": 59.88
+ },
+ {
+  "word": "debtor,",
+  "start": 59.88,
+  "end": 60.14
+ },
+ {
+  "word": "and",
+  "start": 60.78,
+  "end": 61.04
+ },
+ {
+  "word": "the",
+  "start": 61.04,
+  "end": 61.22
+ },
+ {
+  "word": "third,",
+  "start": 61.22,
+  "end": 61.54
+ },
+ {
+  "word": "and",
+  "start": 62.02,
+  "end": 62.22
+ },
+ {
+  "word": "the",
+  "start": 62.22,
+  "end": 62.46
+ },
+ {
+  "word": "third.",
+  "start": 62.46,
+  "end": 62.76
+ },
+ {
+  "word": "He",
+  "start": 63.28,
+  "end": 63.44
+ },
+ {
+  "word": "is",
+  "start": 63.44,
+  "end": 63.58
+ },
+ {
+  "word": "like",
+  "start": 63.58,
+  "end": 63.78
+ },
+ {
+  "word": "a",
+  "start": 63.78,
+  "end": 63.98
+ },
+ {
+  "word": "vine",
+  "start": 63.98,
+  "end": 64.28
+ },
+ {
+  "word": "which",
+  "start": 64.28,
+  "end": 64.64
+ },
+ {
+  "word": "has",
+  "start": 64.64,
+  "end": 64.82
+ },
+ {
+  "word": "produced",
+  "start": 64.82,
+  "end": 65.18
+ },
+ {
+  "word": "grapes",
+  "start": 65.18,
+  "end": 65.52
+ },
+ {
+  "word": "and",
+  "start": 65.52,
+  "end": 66.0
+ },
+ {
+  "word": "seeks",
+  "start": 66.0,
+  "end": 66.22
+ },
+ {
+  "word": "for",
+  "start": 66.22,
+  "end": 66.46
+ },
+ {
+  "word": "nothing",
+  "start": 66.46,
+  "end": 66.8
+ },
+ {
+  "word": "more,",
+  "start": 66.8,
+  "end": 67.28
+ },
+ {
+  "word": "after",
+  "start": 67.6,
+  "end": 67.98
+ },
+ {
+  "word": "it",
+  "start": 67.98,
+  "end": 68.14
+ },
+ {
+  "word": "has",
+  "start": 68.14,
+  "end": 68.26
+ },
+ {
+  "word": "once",
+  "start": 68.26,
+  "end": 68.62
+ },
+ {
+  "word": "produced",
+  "start": 68.62,
+  "end": 69.02
+ },
+ {
+  "word": "its",
+  "start": 69.02,
+  "end": 69.38
+ },
+ {
+  "word": "proper",
+  "start": 69.38,
+  "end": 69.78
+ },
+ {
+  "word": "fruit.",
+  "start": 69.78,
+  "end": 70.18
+ },
+ {
+  "word": "A",
+  "start": 71.52,
+  "end": 71.74
+ },
+ {
+  "word": "vine",
+  "start": 71.74,
+  "end": 72.02
+ },
+ {
+  "word": "doesn't",
+  "start": 72.02,
+  "end": 72.48
+ },
+ {
+  "word": "send",
+  "start": 72.48,
+  "end": 72.8
+ },
+ {
+  "word": "the",
+  "start": 72.8,
+  "end": 73.22
+ },
+ {
+  "word": "grapes",
+  "start": 73.22,
+  "end": 73.52
+ },
+ {
+  "word": "a",
+  "start": 73.52,
+  "end": 73.7
+ },
+ {
+  "word": "bill.",
+  "start": 73.7,
+  "end": 73.92
+ },
+ {
+  "word": "Making",
+  "start": 74.5,
+  "end": 74.8
+ },
+ {
+  "word": "grapes",
+  "start": 74.8,
+  "end": 75.18
+ },
+ {
+  "word": "is",
+  "start": 75.18,
+  "end": 75.42
+ },
+ {
+  "word": "simply",
+  "start": 75.42,
+  "end": 75.76
+ },
+ {
+  "word": "what",
+  "start": 75.76,
+  "end": 76.04
+ },
+ {
+  "word": "a",
+  "start": 76.04,
+  "end": 76.14
+ },
+ {
+  "word": "vine",
+  "start": 76.14,
+  "end": 76.4
+ },
+ {
+  "word": "does.",
+  "start": 76.4,
+  "end": 76.76
+ },
+ {
+  "word": "That's",
+  "start": 76.76,
+  "end": 77.9
+ },
+ {
+  "word": "the",
+  "start": 77.9,
+  "end": 78.04
+ },
+ {
+  "word": "kind",
+  "start": 78.04,
+  "end": 78.32
+ },
+ {
+  "word": "man.",
+  "start": 78.32,
+  "end": 78.68
+ },
+ {
+  "word": "He",
+  "start": 79.14,
+  "end": 79.36
+ },
+ {
+  "word": "gives,",
+  "start": 79.36,
+  "end": 79.68
+ },
+ {
+  "word": "and",
+  "start": 80.1,
+  "end": 80.2
+ },
+ {
+  "word": "then",
+  "start": 80.2,
+  "end": 80.34
+ },
+ {
+  "word": "he",
+  "start": 80.34,
+  "end": 80.52
+ },
+ {
+  "word": "moves",
+  "start": 80.52,
+  "end": 80.72
+ },
+ {
+  "word": "on",
+  "start": 80.72,
+  "end": 81.06
+ },
+ {
+  "word": "to",
+  "start": 81.06,
+  "end": 81.26
+ },
+ {
+  "word": "the",
+  "start": 81.26,
+  "end": 81.38
+ },
+ {
+  "word": "next",
+  "start": 81.38,
+  "end": 81.64
+ },
+ {
+  "word": "good",
+  "start": 81.64,
+  "end": 81.8
+ },
+ {
+  "word": "act.",
+  "start": 81.8,
+  "end": 82.08
+ },
+ {
+  "word": "The",
+  "start": 82.54,
+  "end": 82.7
+ },
+ {
+  "word": "giving",
+  "start": 82.7,
+  "end": 82.94
+ },
+ {
+  "word": "was",
+  "start": 82.94,
+  "end": 83.36
+ },
+ {
+  "word": "the",
+  "start": 83.36,
+  "end": 83.54
+ },
+ {
+  "word": "point.",
+  "start": 83.54,
+  "end": 83.78
+ },
+ {
+  "word": "The",
+  "start": 84.7,
+  "end": 84.84
+ },
+ {
+  "word": "way",
+  "start": 84.84,
+  "end": 85.06
+ },
+ {
+  "word": "out,",
+  "start": 85.06,
+  "end": 85.42
+ },
+ {
+  "word": "before",
+  "start": 85.68,
+  "end": 86.0
+ },
+ {
+  "word": "any",
+  "start": 86.0,
+  "end": 86.38
+ },
+ {
+  "word": "favor,",
+  "start": 86.38,
+  "end": 86.76
+ },
+ {
+  "word": "ask",
+  "start": 87.26,
+  "end": 87.52
+ },
+ {
+  "word": "one",
+  "start": 87.52,
+  "end": 87.96
+ },
+ {
+  "word": "question.",
+  "start": 87.96,
+  "end": 88.44
+ },
+ {
+  "word": "If",
+  "start": 88.98,
+  "end": 89.18
+ },
+ {
+  "word": "they",
+  "start": 89.18,
+  "end": 89.34
+ },
+ {
+  "word": "never",
+  "start": 89.34,
+  "end": 89.7
+ },
+ {
+  "word": "thank",
+  "start": 89.7,
+  "end": 90.0
+ },
+ {
+  "word": "me,",
+  "start": 90.0,
+  "end": 90.3
+ },
+ {
+  "word": "will",
+  "start": 90.62,
+  "end": 90.7
+ },
+ {
+  "word": "I",
+  "start": 90.7,
+  "end": 90.88
+ },
+ {
+  "word": "still",
+  "start": 90.88,
+  "end": 91.18
+ },
+ {
+  "word": "be",
+  "start": 91.18,
+  "end": 91.42
+ },
+ {
+  "word": "glad",
+  "start": 91.42,
+  "end": 91.78
+ },
+ {
+  "word": "I",
+  "start": 91.78,
+  "end": 92.0
+ },
+ {
+  "word": "did",
+  "start": 92.0,
+  "end": 92.2
+ },
+ {
+  "word": "this?",
+  "start": 92.2,
+  "end": 92.52
+ },
+ {
+  "word": "If",
+  "start": 93.02,
+  "end": 93.26
+ },
+ {
+  "word": "yes,",
+  "start": 93.26,
+  "end": 93.56
+ },
+ {
+  "word": "give",
+  "start": 94.14,
+  "end": 94.26
+ },
+ {
+  "word": "freely.",
+  "start": 94.26,
+  "end": 94.84
+ },
+ {
+  "word": "If",
+  "start": 94.84,
+  "end": 95.62
+ },
+ {
+  "word": "no,",
+  "start": 95.62,
+  "end": 95.94
+ },
+ {
+  "word": "say",
+  "start": 96.46,
+  "end": 96.56
+ },
+ {
+  "word": "no,",
+  "start": 96.56,
+  "end": 96.94
+ },
+ {
+  "word": "and",
+  "start": 97.32,
+  "end": 97.52
+ },
+ {
+  "word": "keep",
+  "start": 97.52,
+  "end": 97.82
+ },
+ {
+  "word": "your",
+  "start": 97.82,
+  "end": 98.24
+ },
+ {
+  "word": "respect,",
+  "start": 98.24,
+  "end": 98.74
+ },
+ {
+  "word": "and",
+  "start": 99.26,
+  "end": 99.52
+ },
+ {
+  "word": "theirs.",
+  "start": 99.52,
+  "end": 99.92
+ }
+]

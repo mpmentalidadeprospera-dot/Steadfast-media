@@ -1,0 +1,102 @@
+{
+  "stats": {
+    "voice": "ref_am_michael",
+    "sample_rate": 24000,
+    "duration_s": 79.25,
+    "model_load_s": 8.9,
+    "generation_s": 756.1,
+    "seconds_of_compute_per_second_of_audio": 10.5,
+    "settings": {
+      "exaggeration": 0.5,
+      "cfg_weight": 0.4,
+      "temperature": 0.8
+    }
+  },
+  "lines": [
+    {
+      "id": "a01",
+      "text": "Sign one. Your yes comes before your thinking.",
+      "start": 0.4,
+      "end": 3.796
+    },
+    {
+      "id": "a01b",
+      "text": "Friday, six p.m. A text: can you help me move on Saturday? It's your first free day in weeks. You type sure before you've finished reading.",
+      "start": 4.296,
+      "end": 13.441
+    },
+    {
+      "id": "a02",
+      "text": "Someone asks, and before the question is even finished, your mouth has already agreed.",
+      "start": 13.941,
+      "end": 18.863
+    },
+    {
+      "id": "a03",
+      "text": "Not because you weighed it. Because the silence after a request feels dangerous.",
+      "start": 19.163,
+      "end": 24.681
+    },
+    {
+      "id": "a04",
+      "text": "So you fill it. With yes.",
+      "start": 24.981,
+      "end": 27.812
+    },
+    {
+      "id": "a05",
+      "text": "Epictetus, the former slave whose lectures shaped Marcus, warned about exactly this.",
+      "start": 28.412,
+      "end": 34.357
+    },
+    {
+      "id": "a06",
+      "text": "\"If it should ever happen to you to be turned to externals in order to please some person, you must know that you have lost your purpose in life.\"",
+      "start": 34.757,
+      "end": 43.593,
+      "say": "If it should ever happen to you to be turned to externals in order to please some person, you must know that you have lost your purpose in life."
+    },
+    {
+      "id": "a07",
+      "text": "Lost your purpose. Not because helping is wrong.",
+      "start": 44.593,
+      "end": 48.299
+    },
+    {
+      "id": "a08",
+      "text": "Because a yes you didn't choose isn't yours. It belongs to whoever asked.",
+      "start": 48.599,
+      "end": 53.925
+    },
+    {
+      "id": "a09",
+      "text": "The way out is almost embarrassingly simple.",
+      "start": 54.525,
+      "end": 57.292
+    },
+    {
+      "id": "a10",
+      "text": "Put three seconds between the question and the answer.",
+      "start": 57.592,
+      "end": 60.753
+    },
+    {
+      "id": "a11",
+      "text": "Say, let me check. Then actually check. Do I want this? Do I have room for it?",
+      "start": 61.153,
+      "end": 66.491
+    },
+    {
+      "id": "a12",
+      "text": "If the answer is yes, say yes. Now it's a gift. If it isn't, say no. Now it's honest.",
+      "start": 66.891,
+      "end": 74.916
+    },
+    {
+      "id": "a13",
+      "text": "Either way, your answer finally belongs to you.",
+      "start": 75.316,
+      "end": 78.445
+    }
+  ]
+}

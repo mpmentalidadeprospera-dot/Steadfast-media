@@ -1,0 +1,140 @@
+{
+  "mean_wer": 0.018,
+  "worst": [
+    {
+      "id": "h01",
+      "script": "This week, you said yes eleven times.",
+      "heard": "This week, you said yes 11 times.",
+      "wer": 0.143,
+      "median_f0_hz": 119.7
+    },
+    {
+      "id": "h07",
+      "script": "Almost two thousand years ago, a Roman emperor wrote that real kindness is invincible.",
+      "heard": "Almost 2 ,000 years ago, a Roman emperor wrote that real kindness is invincible.",
+      "wer": 0.143,
+      "median_f0_hz": 132.4
+    },
+    {
+      "id": "h02",
+      "script": "Yes to the extra shift. Yes to the favor. Yes to the plan you didn't want.",
+      "heard": "Yes to the extra shift. Yes to the favor. Yes to the plan you didn't want.",
+      "wer": 0.0,
+      "median_f0_hz": 127.1
+    }
+  ],
+  "lines": [
+    {
+      "id": "h01",
+      "script": "This week, you said yes eleven times.",
+      "heard": "This week, you said yes 11 times.",
+      "wer": 0.143,
+      "median_f0_hz": 119.7
+    },
+    {
+      "id": "h02",
+      "script": "Yes to the extra shift. Yes to the favor. Yes to the plan you didn't want.",
+      "heard": "Yes to the extra shift. Yes to the favor. Yes to the plan you didn't want.",
+      "wer": 0.0,
+      "median_f0_hz": 127.1
+    },
+    {
+      "id": "h03",
+      "script": "Four of those, you actually meant.",
+      "heard": "Four of those you actually meant.",
+      "wer": 0.0,
+      "median_f0_hz": 120.7
+    },
+    {
+      "id": "h04",
+      "script": "The other seven, you said for one reason.",
+      "heard": "The other seven you said for one reason.",
+      "wer": 0.0,
+      "median_f0_hz": 128.6
+    },
+    {
+      "id": "h05",
+      "script": "You were afraid of what would happen if you said no.",
+      "heard": "You were afraid of what would happen if you said no.",
+      "wer": 0.0,
+      "median_f0_hz": 125.7
+    },
+    {
+      "id": "h05b",
+      "script": "You told yourself you were being generous. But generosity doesn't feel like dread.",
+      "heard": "You told yourself you were being generous, but generosity doesn't feel like dread.",
+      "wer": 0.0,
+      "median_f0_hz": 124.2
+    },
+    {
+      "id": "h06",
+      "script": "Everyone around you calls you a nice guy.",
+      "heard": "Everyone around you calls you a nice guy.",
+      "wer": 0.0,
+      "median_f0_hz": 115.9
+    },
+    {
+      "id": "h07",
+      "script": "Almost two thousand years ago, a Roman emperor wrote that real kindness is invincible.",
+      "heard": "Almost 2 ,000 years ago, a Roman emperor wrote that real kindness is invincible.",
+      "wer": 0.143,
+      "median_f0_hz": 132.4
+    },
+    {
+      "id": "h08",
+      "script": "But he added a condition.",
+      "heard": "But he added a condition,",
+      "wer": 0.0,
+      "median_f0_hz": 142.3
+    },
+    {
+      "id": "h09",
+      "script": "And most nice men fail it every single day.",
+      "heard": "and most nice men fail it every single day.",
+      "wer": 0.0,
+      "median_f0_hz": 120.0
+    },
+    {
+      "id": "p01",
+      "script": "In this video, you'll see the four signs that you're nice instead of kind.",
+      "heard": "In this video, you'll see the four signs that you're nice instead of kind.",
+      "wer": 0.0,
+      "median_f0_hz": 133.9
+    },
+    {
+      "id": "p02",
+      "script": "Each one comes with the Stoic way out.",
+      "heard": "Each one comes with the stoic way out.",
+      "wer": 0.0,
+      "median_f0_hz": 132.0
+    },
+    {
+      "id": "p03",
+      "script": "And the fourth sign is the reason people stop respecting you,",
+      "heard": "And the fourth sign is the reason people stop respecting you,",
+      "wer": 0.0,
+      "median_f0_hz": 119.3
+    },
+    {
+      "id": "p04",
+      "script": "even after you've given them everything.",
+      "heard": "even after you've given them everything.",
+      "wer": 0.0,
+      "median_f0_hz": 125.3
+    },
+    {
+      "id": "k01",
+      "script": "If you're the nice one everyone counts on, subscribe.",
+      "heard": "If you're the nice one everyone counts on, subscribe.",
+      "wer": 0.0,
+      "median_f0_hz": 134.7
+    },
+    {
+      "id": "k02",
+      "script": "Every week, one Stoic practice to be kind instead.",
+      "heard": "Every week, one stoic practice to be kind instead.",
+      "wer": 0.0,
+      "median_f0_hz": 122.8
+    }
+  ]
+}

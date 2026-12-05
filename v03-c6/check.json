@@ -1,0 +1,147 @@
+{
+  "mean_wer": 0.081,
+  "worst": [
+    {
+      "id": "d11",
+      "script": "And the third.",
+      "heard": "and the third, and the third.",
+      "wer": 1.0,
+      "median_f0_hz": 146.0
+    },
+    {
+      "id": "d04",
+      "script": "I drove him to the airport. I covered her shift. I listened for two hours.",
+      "heard": "I drove into the airport, I covered her shift, I listened for two hours,",
+      "wer": 0.133,
+      "median_f0_hz": 116.6
+    },
+    {
+      "id": "d09",
+      "script": "In Book Five, Marcus describes three kinds of men who do someone a good turn.",
+      "heard": "In Book 5, Marcus describes three kinds of men who do someone a good turn. The",
+      "wer": 0.133,
+      "median_f0_hz": 130.9
+    }
+  ],
+  "lines": [
+    {
+      "id": "d01",
+      "script": "And now, the fourth sign. The one that costs you respect.",
+      "heard": "And now, the fourth sign, the one that costs you respect.",
+      "wer": 0.0,
+      "median_f0_hz": 127.1
+    },
+    {
+      "id": "d02",
+      "script": "You keep score.",
+      "heard": "You keep score.",
+      "wer": 0.0,
+      "median_f0_hz": 137.0
+    },
+    {
+      "id": "d03",
+      "script": "You'd never say it out loud. But somewhere inside, there's a ledger.",
+      "heard": "You'd never say it out loud, but somewhere inside, there's a ledger.",
+      "wer": 0.0,
+      "median_f0_hz": 116.9
+    },
+    {
+      "id": "d04",
+      "script": "I drove him to the airport. I covered her shift. I listened for two hours.",
+      "heard": "I drove into the airport, I covered her shift, I listened for two hours,",
+      "wer": 0.133,
+      "median_f0_hz": 116.6
+    },
+    {
+      "id": "d05",
+      "script": "And when nothing comes back, the resentment arrives.",
+      "heard": "and when nothing comes back, the resentment arrives.",
+      "wer": 0.0,
+      "median_f0_hz": 114.6
+    },
+    {
+      "id": "d05b",
+      "script": "Here's how to know if you keep score. Notice what you feel when someone forgets to thank you. If it stings for days, the favor was a loan.",
+      "heard": "Here's how to know if you keep score. Notice what you feel when someone forgets to thank you. If it stings for days, the favor was alone.",
+      "wer": 0.071,
+      "median_f0_hz": 123.5
+    },
+    {
+      "id": "d06",
+      "script": "This is why people stop respecting the nice guy.",
+      "heard": "This is why people stop respecting the nice guy.",
+      "wer": 0.0,
+      "median_f0_hz": 123.5
+    },
+    {
+      "id": "d07",
+      "script": "Not because he gives too much. Because they can feel the invoice.",
+      "heard": "Not because he gives too much, because they can feel the invoice.",
+      "wer": 0.0,
+      "median_f0_hz": 124.2
+    },
+    {
+      "id": "d08",
+      "script": "Every favor comes with a small, invisible bill. And nobody respects a debt collector who smiles like a friend.",
+      "heard": "Every favor comes with a small, invisible bill, and nobody respects a debt collector who smiles like a friend.",
+      "wer": 0.0,
+      "median_f0_hz": 119.7
+    },
+    {
+      "id": "d09",
+      "script": "In Book Five, Marcus describes three kinds of men who do someone a good turn.",
+      "heard": "In Book 5, Marcus describes three kinds of men who do someone a good turn. The",
+      "wer": 0.133,
+      "median_f0_hz": 130.9
+    },
+    {
+      "id": "d10",
+      "script": "The first writes it down as a favor owed. The second says nothing, but quietly thinks of you as his debtor.",
+      "heard": "The first writes it down as a favor ode, the second says nothing, but quietly thinks of you as his debtor,",
+      "wer": 0.048,
+      "median_f0_hz": 125.7
+    },
+    {
+      "id": "d11",
+      "script": "And the third.",
+      "heard": "and the third, and the third.",
+      "wer": 1.0,
+      "median_f0_hz": 146.0
+    },
+    {
+      "id": "d12",
+      "script": "\"...he is like a vine which has produced grapes, and seeks for nothing more after it has once produced its proper fruit.\"",
+      "heard": "He is like a vine which has produced grapes and seeks for nothing more, after it has once produced its proper fruit.",
+      "wer": 0.0,
+      "median_f0_hz": 134.3
+    },
+    {
+      "id": "d13",
+      "script": "A vine doesn't send the grapes a bill. Making grapes is simply what a vine does.",
+      "heard": "A vine doesn't send the grapes a bill. Making grapes is simply what a vine does.",
+      "wer": 0.0,
+      "median_f0_hz": 122.8
+    },
+    {
+      "id": "d14",
+      "script": "That's the kind man. He gives, and then he moves on to the next good act. The giving was the point.",
+      "heard": "That's the kind man. He gives, and then he moves on to the next good act. The giving was the point.",
+      "wer": 0.0,
+      "median_f0_hz": 126.8
+    },
+    {
+      "id": "d15",
+      "script": "The way out: before any favor, ask one question. If they never thank me, will I still be glad I did this?",
+      "heard": "The way out, before any favor, ask one question. If they never thank me, will I still be glad I did this?",
+      "wer": 0.0,
+      "median_f0_hz": 127.9
+    },
+    {
+      "id": "d16",
+      "script": "If yes, give freely. If no, say no, and keep your respect. And theirs.",
+      "heard": "If yes, give freely. If no, say no, and keep your respect, and theirs.",
+      "wer": 0.0,
+      "median_f0_hz": 114.6
+    }
+  ]
+}

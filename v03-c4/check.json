@@ -1,0 +1,112 @@
+{
+  "mean_wer": 0.042,
+  "worst": [
+    {
+      "id": "b11",
+      "script": "Same politeness. No payment.",
+      "heard": "Sane politeness. No payment.",
+      "wer": 0.25,
+      "median_f0_hz": 146.0
+    },
+    {
+      "id": "b01",
+      "script": "Sign two. You apologize for things that aren't yours.",
+      "heard": "Sign 2. You apologize for things that aren't yours.",
+      "wer": 0.111,
+      "median_f0_hz": 122.5
+    },
+    {
+      "id": "b05",
+      "script": "Marcus noticed the strange logic behind it, and wrote it down in Book Twelve.",
+      "heard": "Marcus noticed the strange logic behind it and wrote it down in Book 12.",
+      "wer": 0.071,
+      "median_f0_hz": 131.6
+    }
+  ],
+  "lines": [
+    {
+      "id": "b01",
+      "script": "Sign two. You apologize for things that aren't yours.",
+      "heard": "Sign 2. You apologize for things that aren't yours.",
+      "wer": 0.111,
+      "median_f0_hz": 122.5
+    },
+    {
+      "id": "b02",
+      "script": "Sorry, quick question. Sorry to bother you. Sorry, I just think maybe.",
+      "heard": "Sorry, quick question. Sorry to bother you. Sorry, I just think, maybe.",
+      "wer": 0.0,
+      "median_f0_hz": 108.2
+    },
+    {
+      "id": "b03",
+      "script": "Most nice men say sorry a dozen times a day, and almost never for something they did wrong.",
+      "heard": "Most nice men say sorry a dozen times a day and almost never for something they did wrong.",
+      "wer": 0.0,
+      "median_f0_hz": 115.9
+    },
+    {
+      "id": "b03b",
+      "script": "Here's a test. Tomorrow, keep a tally on your phone every time you say sorry. Most men stop counting around noon, because the number embarrasses them.",
+      "heard": "Here's a test. Tomorrow, keep a tally on your phone every time you say sorry. Most men stop counting around noon because the number embarrasses them.",
+      "wer": 0.0,
+      "median_f0_hz": 118.6
+    },
+    {
+      "id": "b04",
+      "script": "Each one is a small payment. You're paying people not to be annoyed with you.",
+      "heard": "Each one is a small payment. You're paying people not to be annoyed with you.",
+      "wer": 0.0,
+      "median_f0_hz": 128.2
+    },
+    {
+      "id": "b05",
+      "script": "Marcus noticed the strange logic behind it, and wrote it down in Book Twelve.",
+      "heard": "Marcus noticed the strange logic behind it and wrote it down in Book 12.",
+      "wer": 0.071,
+      "median_f0_hz": 131.6
+    },
+    {
+      "id": "b06",
+      "script": "\"I have often wondered how it is that every man loves himself more than all the rest of men, but yet sets less value on his own opinion of himself than on the opinion of others.\"",
+      "heard": "I have often wondered how it is that every man loves himself more than all the rest of men, but yet sets less value on his own opinion of himself than on the opinion of others.",
+      "wer": 0.0,
+      "median_f0_hz": 126.4
+    },
+    {
+      "id": "b07",
+      "script": "That's the engine of niceness. You trust their opinion of you more than your own.",
+      "heard": "That's the engine of niceness. You trust their opinion of you more than your own. So",
+      "wer": 0.067,
+      "median_f0_hz": 121.0
+    },
+    {
+      "id": "b08",
+      "script": "So every frown in the room feels like a verdict.",
+      "heard": "So every frown in the room feels like a verdict.",
+      "wer": 0.0,
+      "median_f0_hz": 124.2
+    },
+    {
+      "id": "b09",
+      "script": "The way out: keep your apologies for your actual mistakes, and replace the rest.",
+      "heard": "The way out, keep your apologies for your actual mistakes and replace the rest.",
+      "wer": 0.0,
+      "median_f0_hz": 135.1
+    },
+    {
+      "id": "b10",
+      "script": "Not sorry for the wait. Thank you for waiting. Not sorry to bother you. Got a minute?",
+      "heard": "Not sorry for the wait. Thank you for waiting. Not sorry to bother you. Got a minute?",
+      "wer": 0.0,
+      "median_f0_hz": 135.5
+    },
+    {
+      "id": "b11",
+      "script": "Same politeness. No payment.",
+      "heard": "Sane politeness. No payment.",
+      "wer": 0.25,
+      "median_f0_hz": 146.0
+    }
+  ]
+}

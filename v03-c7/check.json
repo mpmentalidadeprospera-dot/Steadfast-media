@@ -1,0 +1,91 @@
+{
+  "mean_wer": 0.014,
+  "worst": [
+    {
+      "id": "z06",
+      "script": "If a man came to mind while you watched this, the one who says yes to everyone and smiles through all of it, send him this.",
+      "heard": "If a man came to mind while you watch this, the one who says yes to everyone and smiles to all of it, send him this.",
+      "wer": 0.077,
+      "median_f0_hz": 123.2
+    },
+    {
+      "id": "z05b",
+      "script": "This week, try one thing. One honest no. Just one. Watch the people who matter. They don't leave. They lean in.",
+      "heard": "This week, try one thing. One honest no. Just one. One. Watch the people who matter. They don't leave. They lean in.",
+      "wer": 0.048,
+      "median_f0_hz": 117.9
+    },
+    {
+      "id": "z01",
+      "script": "So, the four signs one more time.",
+      "heard": "So, the four signs one more time.",
+      "wer": 0.0,
+      "median_f0_hz": 114.9
+    }
+  ],
+  "lines": [
+    {
+      "id": "z01",
+      "script": "So, the four signs one more time.",
+      "heard": "So, the four signs one more time.",
+      "wer": 0.0,
+      "median_f0_hz": 114.9
+    },
+    {
+      "id": "z02",
+      "script": "Your yes comes before your thinking. You apologize for what isn't yours. You hide the truth to keep the peace. And you keep score.",
+      "heard": "Your yes comes before your thinking. You apologize for what isn't yours. You hide the truth to keep the peace. And you keep score.",
+      "wer": 0.0,
+      "median_f0_hz": 127.1
+    },
+    {
+      "id": "z03",
+      "script": "Nice is a mask you wear so they'll like you.",
+      "heard": "Nice is a mask you wear so they'll like you.",
+      "wer": 0.0,
+      "median_f0_hz": 119.3
+    },
+    {
+      "id": "z04",
+      "script": "Kind is a face you show because of who you are.",
+      "heard": "Kind is a face you show because of who you are.",
+      "wer": 0.0,
+      "median_f0_hz": 110.7
+    },
+    {
+      "id": "z05",
+      "script": "And Marcus was right. Only one of them is invincible.",
+      "heard": "And Marcus was right. Only one of them is invincible.",
+      "wer": 0.0,
+      "median_f0_hz": 123.9
+    },
+    {
+      "id": "z05b",
+      "script": "This week, try one thing. One honest no. Just one. Watch the people who matter. They don't leave. They lean in.",
+      "heard": "This week, try one thing. One honest no. Just one. One. Watch the people who matter. They don't leave. They lean in.",
+      "wer": 0.048,
+      "median_f0_hz": 117.9
+    },
+    {
+      "id": "z06",
+      "script": "If a man came to mind while you watched this, the one who says yes to everyone and smiles through all of it, send him this.",
+      "heard": "If a man came to mind while you watch this, the one who says yes to everyone and smiles to all of it, send him this.",
+      "wer": 0.077,
+      "median_f0_hz": 123.2
+    },
+    {
+      "id": "z07",
+      "script": "Tomorrow: a philosopher stops a young man walking alone, and tells him he's in bad company.",
+      "heard": "Tomorrow, a philosopher stops a young man walking alone and tells him he's in bad company.",
+      "wer": 0.0,
+      "median_f0_hz": 116.6
+    },
+    {
+      "id": "z08",
+      "script": "Take off the mask.",
+      "heard": "Take off the mask.",
+      "wer": 0.0,
+      "median_f0_hz": 108.8
+    }
+  ]
+}

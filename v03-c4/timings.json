@@ -1,0 +1,90 @@
+{
+  "stats": {
+    "voice": "ref_am_michael",
+    "sample_rate": 24000,
+    "duration_s": 73.86,
+    "model_load_s": 9.0,
+    "generation_s": 720.2,
+    "seconds_of_compute_per_second_of_audio": 10.66,
+    "settings": {
+      "exaggeration": 0.5,
+      "cfg_weight": 0.4,
+      "temperature": 0.8
+    }
+  },
+  "lines": [
+    {
+      "id": "b01",
+      "text": "Sign two. You apologize for things that aren't yours.",
+      "start": 0.4,
+      "end": 4.287
+    },
+    {
+      "id": "b02",
+      "text": "Sorry, quick question. Sorry to bother you. Sorry, I just think maybe.",
+      "start": 4.787,
+      "end": 9.58
+    },
+    {
+      "id": "b03",
+      "text": "Most nice men say sorry a dozen times a day, and almost never for something they did wrong.",
+      "start": 9.98,
+      "end": 16.309
+    },
+    {
+      "id": "b03b",
+      "text": "Here's a test. Tomorrow, keep a tally on your phone every time you say sorry. Most men stop counting around noon, because the number embarrasses them.",
+      "start": 16.709,
+      "end": 26.399
+    },
+    {
+      "id": "b04",
+      "text": "Each one is a small payment. You're paying people not to be annoyed with you.",
+      "start": 26.899,
+      "end": 31.361
+    },
+    {
+      "id": "b05",
+      "text": "Marcus noticed the strange logic behind it, and wrote it down in Book Twelve.",
+      "start": 31.861,
+      "end": 36.527
+    },
+    {
+      "id": "b06",
+      "text": "\"I have often wondered how it is that every man loves himself more than all the rest of men, but yet sets less value on his own opinion of himself than on the opinion of others.\"",
+      "start": 36.927,
+      "end": 48.579,
+      "say": "I have often wondered how it is that every man loves himself more than all the rest of men, but yet sets less value on his own opinion of himself, than on the opinion of others."
+    },
+    {
+      "id": "b07",
+      "text": "That's the engine of niceness. You trust their opinion of you more than your own.",
+      "start": 49.579,
+      "end": 54.809
+    },
+    {
+      "id": "b08",
+      "text": "So every frown in the room feels like a verdict.",
+      "start": 55.109,
+      "end": 58.217
+    },
+    {
+      "id": "b09",
+      "text": "The way out: keep your apologies for your actual mistakes, and replace the rest.",
+      "start": 58.717,
+      "end": 64.215
+    },
+    {
+      "id": "b10",
+      "text": "Not sorry for the wait. Thank you for waiting. Not sorry to bother you. Got a minute?",
+      "start": 64.515,
+      "end": 69.767
+    },
+    {
+      "id": "b11",
+      "text": "Same politeness. No payment.",
+      "start": 70.067,
+      "end": 73.057
+    }
+  ]
+}

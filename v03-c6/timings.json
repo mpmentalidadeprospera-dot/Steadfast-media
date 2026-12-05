@@ -1,0 +1,120 @@
+{
+  "stats": {
+    "voice": "ref_am_michael",
+    "sample_rate": 24000,
+    "duration_s": 101.07,
+    "model_load_s": 8.9,
+    "generation_s": 975.7,
+    "seconds_of_compute_per_second_of_audio": 10.57,
+    "settings": {
+      "exaggeration": 0.5,
+      "cfg_weight": 0.4,
+      "temperature": 0.8
+    }
+  },
+  "lines": [
+    {
+      "id": "d01",
+      "text": "And now, the fourth sign. The one that costs you respect.",
+      "start": 0.4,
+      "end": 4.692
+    },
+    {
+      "id": "d02",
+      "text": "You keep score.",
+      "start": 5.192,
+      "end": 6.252
+    },
+    {
+      "id": "d03",
+      "text": "You'd never say it out loud. But somewhere inside, there's a ledger.",
+      "start": 6.852,
+      "end": 11.368
+    },
+    {
+      "id": "d04",
+      "text": "I drove him to the airport. I covered her shift. I listened for two hours.",
+      "start": 11.668,
+      "end": 16.483
+    },
+    {
+      "id": "d05",
+      "text": "And when nothing comes back, the resentment arrives.",
+      "start": 16.883,
+      "end": 20.417
+    },
+    {
+      "id": "d05b",
+      "text": "Here's how to know if you keep score. Notice what you feel when someone forgets to thank you. If it stings for days, the favor was a loan.",
+      "start": 20.917,
+      "end": 29.903
+    },
+    {
+      "id": "d06",
+      "text": "This is why people stop respecting the nice guy.",
+      "start": 30.403,
+      "end": 33.287
+    },
+    {
+      "id": "d07",
+      "text": "Not because he gives too much. Because they can feel the invoice.",
+      "start": 33.587,
+      "end": 38.039
+    },
+    {
+      "id": "d08",
+      "text": "Every favor comes with a small, invisible bill. And nobody respects a debt collector who smiles like a friend.",
+      "start": 38.439,
+      "end": 46.357
+    },
+    {
+      "id": "d09",
+      "text": "In Book Five, Marcus describes three kinds of men who do someone a good turn.",
+      "start": 46.957,
+      "end": 52.572
+    },
+    {
+      "id": "d10",
+      "text": "The first writes it down as a favor owed. The second says nothing, but quietly thinks of you as his debtor.",
+      "start": 52.872,
+      "end": 60.343
+    },
+    {
+      "id": "d11",
+      "text": "And the third.",
+      "start": 60.743,
+      "end": 62.859
+    },
+    {
+      "id": "d12",
+      "text": "\"...he is like a vine which has produced grapes, and seeks for nothing more after it has once produced its proper fruit.\"",
+      "start": 63.259,
+      "end": 70.335,
+      "say": "He is like a vine which has produced grapes, and seeks for nothing more, after it has once produced its proper fruit."
+    },
+    {
+      "id": "d13",
+      "text": "A vine doesn't send the grapes a bill. Making grapes is simply what a vine does.",
+      "start": 71.335,
+      "end": 77.013
+    },
+    {
+      "id": "d14",
+      "text": "That's the kind man. He gives, and then he moves on to the next good act. The giving was the point.",
+      "start": 77.413,
+      "end": 83.977
+    },
+    {
+      "id": "d15",
+      "text": "The way out: before any favor, ask one question. If they never thank me, will I still be glad I did this?",
+      "start": 84.477,
+      "end": 92.663
+    },
+    {
+      "id": "d16",
+      "text": "If yes, give freely. If no, say no, and keep your respect. And theirs.",
+      "start": 93.063,
+      "end": 100.171
+    }
+  ]
+}

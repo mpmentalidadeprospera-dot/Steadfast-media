@@ -1,0 +1,90 @@
+{
+  "stats": {
+    "voice": "ref_am_michael",
+    "sample_rate": 24000,
+    "duration_s": 73.61,
+    "model_load_s": 5.7,
+    "generation_s": 521.2,
+    "seconds_of_compute_per_second_of_audio": 7.73,
+    "settings": {
+      "exaggeration": 0.5,
+      "cfg_weight": 0.4,
+      "temperature": 0.8
+    }
+  },
+  "lines": [
+    {
+      "id": "c01",
+      "text": "Sign three. You keep the peace by keeping the truth to yourself.",
+      "start": 0.4,
+      "end": 5.321
+    },
+    {
+      "id": "c02",
+      "text": "Your friend's plan is a mistake, and you nod. Your boss is wrong in the meeting, and you agree.",
+      "start": 5.821,
+      "end": 11.137
+    },
+    {
+      "id": "c03",
+      "text": "You call it keeping the peace. It isn't peace. It's silence with a smile on it.",
+      "start": 11.437,
+      "end": 16.679
+    },
+    {
+      "id": "c03b",
+      "text": "Picture the friend you respect most. Not the one who agrees with everything. The one who told you the hard thing once, and was right. That's the one you trust.",
+      "start": 17.179,
+      "end": 26.996
+    },
+    {
+      "id": "c04",
+      "text": "And here's what most people miss. Marcus doesn't stop at the affected smile. In the same passage, he says what genuine kindness does.",
+      "start": 27.496,
+      "end": 35.959
+    },
+    {
+      "id": "c05",
+      "text": "\"...if, as opportunity offers, thou gently admonishest him and calmly correctest his errors...\"",
+      "start": 36.359,
+      "end": 43.232,
+      "say": "If, as opportunity offers, thou gently admonishest him, and calmly correctest his errors."
+    },
+    {
+      "id": "c06",
+      "text": "Gently. Calmly. But he corrects.",
+      "start": 44.232,
+      "end": 47.425
+    },
+    {
+      "id": "c07",
+      "text": "For Marcus, telling a man the truth was part of being kind to him.",
+      "start": 47.825,
+      "end": 52.064
+    },
+    {
+      "id": "c08",
+      "text": "The nice man protects himself. The kind man protects the other person, even from his own mistake.",
+      "start": 52.364,
+      "end": 58.768
+    },
+    {
+      "id": "c09",
+      "text": "The way out: say the true thing once, calmly, without an edge.",
+      "start": 59.268,
+      "end": 63.549
+    },
+    {
+      "id": "c10",
+      "text": "I don't think that's a good idea, and here's why. Then let him decide.",
+      "start": 63.849,
+      "end": 68.664
+    },
+    {
+      "id": "c11",
+      "text": "You're not responsible for his choice. Only for your honesty.",
+      "start": 68.964,
+      "end": 72.808
+    }
+  ]
+}
