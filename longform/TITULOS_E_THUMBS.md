@@ -38,3 +38,4 @@ Aos sábados, compare a CTR (taxa de cliques das impressões) de cada vídeo com
 |---|---|---|---|---|---|
 | v01 | The 3 Rules Marcus Aurelius Used to Get Out of Bed | Cabeça de bronze, luz dramática | NOT YET. | (preencher) | |
 | v02 | Epictetus Was a Slave. He Was Freer Than You. | Gravura de Epicteto (Bonnart, c. 1700) em dourado, corrente partida atravessando o rosto | FREE? | (preencher) | variações A "ARE YOU?" e B "OWNED." guardadas em videos/v02/thumbs |
+| v03 | You're Not Kind. You're Afraid. | Cabeça de mármore de Marco (Heraklion, CC0), metade coberta por máscara de teatro sorridente em traço dourado | THE MASK | (preencher) | variações B "11 YESES" e C "STOP SMILING." em videos/v03/thumbs |
