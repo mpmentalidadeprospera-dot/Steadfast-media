@@ -15,10 +15,10 @@
      "chip": [
       {"s": "nice guy", "at": "h06:nice", "x": 1000, "y": 420, "gold": true}],
      "text": [
-      "h04 x=1340 y=360 mid max_w=900 out=h05-0.1",
-      "h05 x=1340 y=560 big max_w=900 gold=afraid out=h05b-0.1",
-      "h05b x=1340 y=560 mid max_w=900 gold=dread. out=h06-0.1",
-      "h06 x=1340 y=640 big max_w=900 rise"]},
+      "h04 x=1340 y=330 mid max_w=900 out=h05-0.1",
+      "h05 x=1340 y=500 big max_w=900 gold=afraid out=h06-0.1",
+      "h05b x=1340 y=700 mid max_w=900 gold=dread. out=h06-0.1",
+      "h06 x=1340 y=600 big max_w=900 rise"]},
     {"id": "H3", "theme": "dark", "cam": "push:0.05", "from": "h07", "to": "curtain 1.1",
      "art": [
       {"draw": "laurel_wreath", "args": [960, 470, 230], "at": "+0.1", "dur": 1.4, "width": 4, "move": "pulse", "anchor": [960, 470]}],
@@ -88,7 +88,11 @@
       "m11 y=150 mid spot gold=wearing."],
      "chip": [
       {"s": "kindness", "at": "m06:two", "x": 360, "y": 300, "gold": true},
-      {"s": "niceness", "at": "m06:identical", "x": 1560, "y": 300}]},
+      {"s": "niceness", "at": "m06:identical", "x": 1560, "y": 300}],
+     "glow": [
+      {"x": 360, "y": 330, "r": 160, "at": "m07:choose", "strength": 0.35},
+      {"x": 1560, "y": 330, "r": 160, "at": "m08:afraid", "strength": 0.3},
+      {"x": 960, "y": 520, "r": 300, "at": "m09:smile.", "strength": 0.3}]},
     {"id": "A0", "theme": "stage", "cam": "pull:0.05", "from": "a01", "to": "flash_reveal 0.7",
      "art": [
       {"draw": "theatre_mask", "args": [960, 370, 0.5], "parts": ["ribbons", "face", "eyes", "mouth"], "at": "+0.15", "dur": 0.9, "stagger": 0.15, "pen": false, "move": "float"}],
@@ -162,7 +166,9 @@
       {"s": "Got a minute?", "at": "b10:Got", "x": 1280, "y": 600, "gold": true}],
      "text": [
       "b09 y=175 mid max_w=1600 gold=actual|mistakes, out=b10-0.1",
-      "b11 y=860 big rise gold=No|payment."]},
+      "b11 y=860 big rise gold=No|payment."],
+     "glow": [
+      {"x": 1280, "y": 520, "r": 260, "at": "b11", "strength": 0.35}]},
     {"id": "C0", "theme": "stage", "cam": "pull:0.05", "from": "c01", "to": "blur_dissolve 0.7",
      "art": [
       {"draw": "theatre_mask", "args": [960, 370, 0.5], "parts": ["ribbons", "face", "eyes", "mouth"], "at": "+0.15", "dur": 0.9, "stagger": 0.15, "pen": false, "move": "float"}],
@@ -177,7 +183,7 @@
      "art": [
       {"draw": "theatre_mask", "args": [960, 470, 0.55], "parts": ["face", "eyes", "mouth"], "at": "c03:silence", "dur": 0.9, "pen": false}],
      "text": [
-      "c02 y=175 mid max_w=1700 out=c03-0.1",
+      "c02 y=175 mid max_w=1700",
       "c03 y=860 mid max_w=1500 gold=silence|smile"]},
     {"id": "C2", "theme": "dark", "cam": "push:0.05", "from": "c03b", "to": "light_sweep 0.8",
      "art": [
@@ -318,18 +324,20 @@
       ["z02:score.", "boom", 0.6]]},
     {"id": "Z2", "theme": "stage", "from": "z03", "to": "light_sweep 0.8", "type": "mask", "args": {"reveal": "z04:face-0.2", "x": 960, "y": 520, "s": 0.85, "mood_after": 1.0, "draw": "+0.1"},
      "text": [
-      "z03 y=150 mid gold=mask out=z04-0.1",
-      "z04 y=150 mid gold=face out=z05-0.1"],
+      "z03 y=150 mid gold=mask out=z05-0.1",
+      "z04 y=880 mid gold=face out=z05:invincible.-0.25"],
      "slam": [
       {"s": "invincible.", "at": "z05:invincible.-0.15", "x": 960, "y": 960, "size": "big"}],
      "chip": [
-      {"s": "so they'll like you", "at": "z03:like", "x": 960, "y": 250, "out": "z04"},
-      {"s": "because of who you are", "at": "z04:because", "x": 960, "y": 250}]},
+      {"s": "so they'll like you", "at": "z03:like", "x": 960, "y": 250, "out": "z05-0.1"},
+      {"s": "because of who you are", "at": "z04:because", "x": 960, "y": 780, "gold": true, "out": "z05:invincible.-0.25"}]},
     {"id": "Z3", "theme": "light", "cam": "push:0.05", "from": "z05b", "to": "iris 0.8 960,520",
      "chip": [
       {"s": "No.", "at": "z05b:no.", "x": 960, "y": 500, "gold": true, "size": "big"}],
      "text": [
-      "z05b y=850 mid max_w=1500 gold=One|honest|lean"]},
+      "z05b y=850 mid max_w=1500 gold=One|honest|lean"],
+     "glow": [
+      {"x": 960, "y": 500, "r": 260, "at": "z05b:lean", "strength": 0.4}]},
     {"id": "Z4", "theme": "dark", "cam": "push:0.03", "from": "z06", "to": "blur_dissolve 0.7", "py": "send_plane",
      "art": [
       {"draw": "man_standing", "args": [1500, 930, 0.6], "parts": ["body", "head"], "at": "z07:walking", "dur": 0.9, "stagger": 0.5, "pen": false, "move": "drift"}],
