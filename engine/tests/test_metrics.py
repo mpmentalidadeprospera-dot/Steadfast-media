@@ -54,6 +54,10 @@ def seed(engine_tmp):
             ],
         },
     )
+    write_json(data / "youtube" / "retention" / "V1.json",
+               [{"elapsedVideoTimeRatio": 0.01, "audienceWatchRatio": 1.18},
+                {"elapsedVideoTimeRatio": 0.5, "audienceWatchRatio": 0.7},
+                {"elapsedVideoTimeRatio": 1.0, "audienceWatchRatio": 0.41}])
     write_json(data / "instagram" / "followers_daily.json", {"2026-11-24": {"followers": 100}, "2026-12-02": {"followers": 130}})
 
 
@@ -70,6 +74,8 @@ def test_unified_rows(engine_tmp, monkeypatch):
     assert ig["published_local"] == "2026-12-01 19:07"
     assert yt["hook_pct"] == 75.0 and yt["watch_pct"] == 68.2 and yt["followers_gained"] == 5
     assert tt["full_watch_pct"] == 21.0 and tt["share_pct"] == 1.5
+    assert yt["full_watch_pct"] == 41.0 and yt["rewatch_pct"] == 18.0
+    assert ig["rewatch_pct"] is None
 
 
 def test_write_outputs(engine_tmp, monkeypatch):

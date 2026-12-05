@@ -39,6 +39,7 @@ UNIFIED_COLUMNS = [
     "watch_pct",
     "hook_pct",
     "full_watch_pct",
+    "rewatch_pct",
     "engagement_pct",
     "share_pct",
     "save_pct",
@@ -66,6 +67,23 @@ def _pct(part: Any, whole: Any) -> float | None:
     if p is None or not w:
         return None
     return round(100 * p / w, 2)
+
+
+def _curve_stats(video_id: str, duration: float | None) -> tuple[float | None, float | None]:
+    """From a saved YouTube retention curve: % of viewers still there at the end (the "VTR" creators talk
+    about) and, for Shorts, % who replay the start (the "rewatch"; the curve opens above 100% when people loop)."""
+    curve = read_json(DATA / "youtube" / "retention" / f"{video_id}.json", default=None)
+    if not curve or not isinstance(curve, list):
+        return None, None
+    pts = sorted((p for p in curve if isinstance(p, dict) and p.get("audienceWatchRatio") is not None),
+                 key=lambda p: p.get("elapsedVideoTimeRatio", 0))
+    if not pts:
+        return None, None
+    end = round(100 * float(pts[-1]["audienceWatchRatio"]), 2)
+    rewatch = None
+    if duration is not None and duration <= 180:
+        rewatch = round(max(0.0, 100 * (float(pts[0]["audienceWatchRatio"]) - 1)), 2)
+    return end, rewatch
 
 
 def _as_percent(value: Any) -> float | None:
@@ -266,6 +284,7 @@ def unified_rows() -> list[dict[str, Any]]:
                 "watch_pct": _pct(avg_watch, duration),
                 "hook_pct": round(100 - skip, 2) if skip is not None else None,
                 "full_watch_pct": None,
+                "rewatch_pct": None,
                 "engagement_pct": _pct(interactions, views),
                 "share_pct": _pct(m.get("shares"), views),
                 "save_pct": _pct(m.get("saved"), views),
@@ -284,6 +303,7 @@ def unified_rows() -> list[dict[str, Any]]:
         views = _num(a.get("views")) if a else _num(video.get("views_public"))
         duration = _num(video.get("duration_s")) or _num(info.get("duration_s"))
         interactions = sum(_num(a.get(k)) or 0 for k in ("likes", "comments", "shares"))
+        end_pct, rewatch_pct = _curve_stats(str(video["id"]), duration)
         gained = None
         if a.get("subscribersGained") is not None:
             gained = (_num(a.get("subscribersGained")) or 0) - (_num(a.get("subscribersLost")) or 0)
@@ -306,7 +326,8 @@ def unified_rows() -> list[dict[str, Any]]:
                 "avg_watch_s": _num(a.get("averageViewDuration")),
                 "watch_pct": _num(a.get("averageViewPercentage")),
                 "hook_pct": _pct(a.get("engagedViews"), a.get("views")),
-                "full_watch_pct": None,
+                "full_watch_pct": end_pct,
+                "rewatch_pct": rewatch_pct,
                 "engagement_pct": _pct(interactions, views),
                 "share_pct": _pct(a.get("shares"), views),
                 "save_pct": None,
@@ -344,6 +365,7 @@ def unified_rows() -> list[dict[str, Any]]:
                 "watch_pct": _pct(avg_watch, duration),
                 "hook_pct": None,
                 "full_watch_pct": _as_percent(video.get("full_video_watched_rate")),
+                "rewatch_pct": None,
                 "engagement_pct": _pct(interactions, views),
                 "share_pct": _pct(video.get("shares"), views),
                 "save_pct": None,
@@ -436,13 +458,13 @@ def write_report(rows: list[dict[str, Any]]) -> str:
         _followers_line("TikTok", "tiktok/followers_daily.json", "followers"),
         "",
         "## Últimos 30 dias por rede",
-        "| Rede | Posts | Views | Média de views | Gancho médio | Retenção média | Compart. por 100 views |",
-        "|---|---|---|---|---|---|---|",
+        "| Rede | Posts | Views | Média de views | Gancho médio | Retenção média | Chegam ao fim | Reveem | Compart. por 100 views |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for network in ("instagram", "youtube", "tiktok"):
         sub = [r for r in recent if r["network"] == network]
         if not sub:
-            lines.append(f"| {network} | 0 | — | — | — | — | — |")
+            lines.append(f"| {network} | 0 | — | — | — | — | — | — | — |")
             continue
         views = [_num(r.get("views")) or 0 for r in sub]
 
@@ -452,27 +474,33 @@ def write_report(rows: list[dict[str, Any]]) -> str:
 
         lines.append(
             f"| {network} | {len(sub)} | {_fmt(sum(views))} | {_fmt(sum(views) / len(sub))} | "
-            f"{_fmt(avg('hook_pct'), '%')} | {_fmt(avg('watch_pct'), '%')} | {_fmt(avg('share_pct'), '%')} |"
+            f"{_fmt(avg('hook_pct'), '%')} | {_fmt(avg('watch_pct'), '%')} | {_fmt(avg('full_watch_pct'), '%')} | "
+            f"{_fmt(avg('rewatch_pct'), '%')} | {_fmt(avg('share_pct'), '%')} |"
         )
 
     top = sorted(recent, key=lambda r: _num(r.get("views")) or 0, reverse=True)[:10]
     lines += [
         "",
         "## Top 10 dos últimos 30 dias",
-        "| Data | Rede | Post | Views | Gancho | Retenção | Compart. | Salv. |",
-        "|---|---|---|---|---|---|---|---|",
+        "| Data | Rede | Post | Views | Gancho | Retenção | Fim | Reveem | Compart. | Salv. |",
+        "|---|---|---|---|---|---|---|---|---|---|",
     ]
     for r in top:
         title = (r.get("hook") or r.get("title") or r.get("post_key") or "").replace("|", "/")[:60]
         link = f"[{title or 'abrir'}]({r['url']})" if r.get("url") else title
         lines.append(
             f"| {(r.get('published_local') or '')[:10]} | {r['network']} | {link} | {_fmt(r.get('views'))} | "
-            f"{_fmt(r.get('hook_pct'), '%')} | {_fmt(r.get('watch_pct'), '%')} | {_fmt(r.get('shares'))} | {_fmt(r.get('saves'))} |"
+            f"{_fmt(r.get('hook_pct'), '%')} | {_fmt(r.get('watch_pct'), '%')} | {_fmt(r.get('full_watch_pct'), '%')} | "
+            f"{_fmt(r.get('rewatch_pct'), '%')} | {_fmt(r.get('shares'))} | {_fmt(r.get('saves'))} |"
         )
     lines += [
         "",
         "**Como ler:** *Gancho* = % de quem não pulou nos primeiros segundos (Instagram: 100 − taxa de pulo; "
-        "YouTube: views engajadas ÷ views). *Retenção* = quanto do vídeo, em média, foi assistido.",
+        "YouTube: views engajadas ÷ views), o \"HCR\" dos criadores, referência 70%+. *Retenção* = quanto do vídeo, "
+        "em média, foi assistido. *Chegam ao fim* = % que ainda assiste no último segundo (YouTube: curva de retenção; "
+        "TikTok: vídeo assistido inteiro), o \"VTR\", referência 65%+ em Shorts. *Reveem* = % que volta ao começo "
+        "num Short (a curva abre acima de 100%), o \"RPR\", referência 15–25%. As referências são de mercado, "
+        "não oficiais: servem para comparar, não como meta fechada.",
         "",
     ]
     text = "\n".join(lines)
