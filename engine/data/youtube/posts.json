@@ -1,15 +1,39 @@
 {
-  "collected_at": "2026-12-05T09:23:28Z",
+  "collected_at": "2026-12-05T18:12:27Z",
   "channel": "The Steadfast",
   "videos": [
+    {
+      "id": "V0k8tBnwAmk",
+      "title": "Epictetus Was a Slave. He Was Freer Than You.",
+      "published_at": "2026-12-05T13:08:01Z",
+      "duration_s": 509.0,
+      "privacy": "public",
+      "views_public": 4,
+      "likes_public": 1,
+      "comments_public": 0,
+      "analytics": {},
+      "traffic_sources": {}
+    },
+    {
+      "id": "Oj88AdA1pFU",
+      "title": "You broke your word to yourself 5 times. – Seneca | The Counter, Rep 06",
+      "published_at": "2026-12-05T13:04:19Z",
+      "duration_s": 17.0,
+      "privacy": "public",
+      "views_public": 890,
+      "likes_public": 19,
+      "comments_public": 0,
+      "analytics": {},
+      "traffic_sources": {}
+    },
     {
       "id": "Oz9vCZtSUkQ",
       "title": "The 3 Rules Marcus Aurelius Used to Get Out of Bed",
       "published_at": "2026-12-04T13:07:56Z",
       "duration_s": 579.0,
       "privacy": "public",
-      "views_public": 131,
-      "likes_public": 5,
+      "views_public": 142,
+      "likes_public": 6,
       "comments_public": 0,
       "analytics": {},
       "traffic_sources": {}
@@ -20,8 +44,8 @@
       "published_at": "2026-12-04T13:04:27Z",
       "duration_s": 17.0,
       "privacy": "public",
-      "views_public": 27,
-      "likes_public": 0,
+      "views_public": 28,
+      "likes_public": 2,
       "comments_public": 0,
       "analytics": {},
       "traffic_sources": {}
