@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-05T01:19:20Z",
+  "collected_at": "2026-12-05T09:23:28Z",
   "channel": "The Steadfast",
   "videos": [
     {
@@ -8,8 +8,8 @@
       "published_at": "2026-12-04T13:07:56Z",
       "duration_s": 579.0,
       "privacy": "public",
-      "views_public": 84,
-      "likes_public": 4,
+      "views_public": 131,
+      "likes_public": 5,
       "comments_public": 0,
       "analytics": {},
       "traffic_sources": {}
@@ -20,7 +20,7 @@
       "published_at": "2026-12-04T13:04:27Z",
       "duration_s": 17.0,
       "privacy": "public",
-      "views_public": 25,
+      "views_public": 27,
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {},
@@ -89,9 +89,10 @@
         "subscribersLost": 0
       },
       "traffic_sources": {
-        "SHORTS": 320,
+        "SHORTS": 317,
         "YT_OTHER_PAGE": 10,
         "YT_SEARCH": 2,
+        "NOTIFICATION": 2,
         "YT_CHANNEL": 1,
         "NO_LINK_OTHER": 0
       }
