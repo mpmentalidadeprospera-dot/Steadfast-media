@@ -48,6 +48,24 @@ O que flopou no mesmo período (Stoic Saga, 0,3–0,5x): "Nobody Cares About You
 4. **Memento mori em dezembro**: Daily Stoic a 1.042 views/h e Stoic Journal com "before another year disappears" → nosso #9 no sábado 12/12.
 5. **Duração**: a Stoic Wisdom Quotes (8:42 de média) mostra que ~9–10 min cabem no nicho. Não há pressa de alongar antes de ver a nossa retenção.
 
+## Thumbnails dos outliers (05/12/2026)
+
+Baixadas pelo workflow "Imagens" com `yt:VIDEOID` para `refs/` na branch `assets` (só estudo). Compare as nossas com `tools/feed_compare.py`.
+
+| Vídeo | Canal | Views | O que a thumbnail faz |
+|---|---|---|---|
+| ZkAcGAJRnQs "Why Being Too Nice Destroys Your Respect" | Stoic Saga | 53 mil (10,8x) | estátua de imperador com a mão de "pare" na câmera, manto azul; "STOP BEING / NICE / THEY DON'T RESPECT IT" em branco e amarelo |
+| YQGb1Lt2xpQ "Why Being Too Nice Costs You Your Self Respect" | Stoic Journal | 19 mil | estátua em preto e branco com a mão de "pare"; "STOP BEING NICE / THEY WON'T RESPECT YOU" |
+| tbIUsxUoq50 "7 Stoic Lessons to Stop Being Nice…" | Stoic Journal | 24 mil | rosto de estátua furioso, enorme; "F*CK BEING NICE" |
+| B5K0S8jErCw "Learn To Love Yourself More Than Anyone Else" | Stoic Saga | 347 mil | estátua sentada, cabeça baixa; "LOVE YOURSELF FIRST" ocupando metade |
+| mrOcqn5tbb8 "10 Stoic Rules to Let Go of Someone" | Stoic Saga | 222 mil | estátua apontando para fora; "GET THEM OUT OF YOUR HEAD" |
+| sx2CBR0O6RY "10 Stoic Principles So That NOTHING Can AFFECT YOU" | Stoic Journal | 1,4 mi | estátua calma no meio, duas figuras gritando dos lados; "DON'T LET ANYTHING AFFECT YOU" |
+| LGXRpbDuDGE, -IlG32Pb43g, p2KHo95Qknk | Einzelgänger | 3,8–4,7 mi | desenho simples de um personagem em fundo escuro, 2 palavras de ordem ("DON'T CARE", "DON'T TRY", "DON'T CLING") |
+| a5koY9UwJD8 "Stop Being Too Nice…" (coreano, dublado) | Dr. Han's Mind Repair | 2 mi com 134 mil inscritos | cena ilustrada com uma seta vermelha e duas linhas grandes de texto |
+| GcCFX4vXhtM "Why Good Men Get Disrespected" | Hera | 9,5 mil com 626 inscritos | rosto real grande + adesivo branco "GROW A SPINE!" |
+
+**Padrão:** rosto grande e claro de um lado, 2 a 4 palavras de ordem enormes do outro, condensadas, branco + amarelo, fundo preto. No tema "too nice", o gesto da mão de "pare" aparece nos dois maiores. Nossas v1 (#1 "NOT YET.", #2 "FREE?", #3 "THE MASK") tinham serifada, imagem mais escura e texto menor. A partir do #3 v2 seguimos o padrão com a nossa imagem (estátua real em CC0, dourado da marca). Regras em [TITULOS_E_THUMBS.md](TITULOS_E_THUMBS.md).
+
 ## Outliers que importam (dez/2026, levantamento de 03/12)
 
 **Einzelgänger**
