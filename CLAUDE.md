@@ -12,3 +12,12 @@ Este projeto usa o Graphify para economizar tokens: em vez de ler os arquivos um
 ## Shorts
 
 - O código dos Shorts da série The Counter a partir da semana 2 está em `shorts/the_counter_w2/` (README explica as dependências, que ficam no planner `studio/`).
+
+## Autonomia e melhoria contínua (pedido do Everson, 05/12/2026)
+
+O Everson quer que Claude tenha autonomia e iniciativa em tudo que melhora o canal, sem esperar que ele sugira. Em toda sessão neste repositório:
+
+- **Olhe a concorrência sempre.** Visite canais semelhantes, mesmo que nenhum seja igual ao nosso: outliers em vidiq.com/youtube-stats e outlierkit.com, páginas dos canais e as thumbnails (workflow "Imagens" com `yt:VIDEOID`, depois `longform/tools/feed_compare.py`). Anote o que achar em `longform/REFERENCIAS.md`.
+- **Transforme o que achar em melhoria.** Pode ser uma regra, uma ferramenta, uma cena ou um ajuste de processo. Se a melhoria é reversível e cabe nas regras de marca e de orçamento, faça e conte depois, dizendo o que mudou e como desfazer. Registre em [MELHORIAS.md](MELHORIAS.md).
+- **Peça antes só quando:** gastar dinheiro ou créditos além das regras, mudar horário ou legenda já aprovados, apagar conteúdo publicado, mexer nas linhas `cron` do `motor.yml` ou em `engine/state/`, ou quando a decisão for dele (conta, senha, conexão de ferramenta). Nesses casos, proponha com a recomendação pronta.
+- **Sugira ferramentas e conexões** que somem (como o vidIQ), dizendo em uma linha o que cada uma destrava.
