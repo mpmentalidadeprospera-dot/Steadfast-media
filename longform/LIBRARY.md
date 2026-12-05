@@ -2,7 +2,7 @@
 
 Catálogo de tudo que a máquina sabe fazer, e de onde cada peça já foi usada. Serve para que nenhum vídeo repita a combinação do anterior. A rotina de sábado amplia esta biblioteca toda semana (mínimo: 2 tipos de cena, 1 transição, 1 estilo de texto, 3 desenhos, 1 variação de cenário ou paleta) e registra aqui.
 
-Códigos dos vídeos: **P** = piloto (abertura de 1 min), **01** = "The 3 Rules Marcus Aurelius Used to Get Out of Bed".
+Códigos dos vídeos: **P** = piloto (abertura de 1 min), **01** = "The 3 Rules Marcus Aurelius Used to Get Out of Bed", **02** = "Epictetus Was a Slave. He Was Freer Than You.", **03** = "You're Not Kind. You're Afraid." (planejado para 06/12; itens marcados *03* entraram na biblioteca em 05/12 e já estão na lista de cenas dele).
 
 ## Regras fixas de roteiro e tela (Everson, 03/12/2026)
 
@@ -25,8 +25,32 @@ Num vídeo longo, narração com texto cansa e imagem retém. Quando ele reativa
 
 1. `videos/vNN/script.json`: o roteiro, uma linha por frase (`id`, `text`, `pause_after`, e `say` quando a fala difere da tela).
 2. `requests/vNN.json` dispara a narração no GitHub (`narracao.yml`), em trechos paralelos. `tools/join_narr.py` junta os trechos.
-3. `videos/vNN/scenes.py`: a lista de cenas, montada com `render/lib.py` (Shot e tipos prontos) e `render/art.py` (desenhos).
-4. `render/render.py --video vNN --narr DIR --out --work DIR [--part i/n]`, depois `--concat`, `sound.py` e mux com loudnorm -14 LUFS.
+3. `videos/vNN/shots.json`: a **lista de cenas** (seção abaixo), convertida em cenas por `render/lib.py` (`build_shotlist`). Desde o #3 é o padrão: nada de `scenes.py` escrito à mão (o #1 e o #2 ficaram assim). Código que nenhum tipo cobre vai num `videos/vNN/extra.py` curto, chamado por `"py"`.
+4. `render/render.py --video vNN --narr DIR --check` mostra os avisos de retenção da lista (tela parada, cena longa, leitura, transição repetida, tema escuro demais). Corrija antes de renderizar.
+5. `render/render.py --video vNN --narr DIR --out --work DIR [--part i/n]`, depois `--concat`, `sound.py` e mux com loudnorm -14 LUFS.
+
+## Lista de cenas (`videos/vNN/shots.json`) — desde 05/12/2026
+
+Um arquivo curto por vídeo: cada cena diz o tema, a câmera, o tipo, as linhas do roteiro, os desenhos, os cues e a transição para a próxima. `lib.build_shotlist` transforma isso nas cenas que o `render.py` desenha. O #3 inteiro (39 cenas, ~9 min) tem 345 linhas; o `scenes.py` do #1 tinha 933. Teste de fidelidade: as cenas I1–I3 do #1 reescritas como lista (`videos/v01/shots_I1-I3.json`) dão os mesmos quadros, pixel a pixel (diferença 0,000 em 7 stills).
+
+Formate sempre com `python3 longform/tools/shots_fmt.py videos/vNN/shots.json` (uma cena por bloco, um item por linha).
+
+```json
+{"id": "I1", "theme": "light", "cam": "drift:-18", "from": "c1_01", "to": "iris 0.8 620,600",
+ "art": [{"draw": "pillow_face", "args": [620, 600, 1.15], "part": "body", "at": "+0.1", "dur": 1.4, "move": "breathe", "anchor": [620, 600]}],
+ "text": ["c1_01 y=175 mid blur out=c1_04-0.2", "c1_03 x=1420 y=640 big rise gold=reasonable. out=c1_04-0.2"],
+ "bubble": [{"s": "never.", "at": "c1_04:never.", "x": 1080, "y": 330, "strike": "c1_04:never.+0.45"}],
+ "cues": [["c1_03:reasonable.", "pop", 0.8]]}
+```
+
+- **Início e fim:** `from` = a linha em que a cena começa (a cena abre 0,35 s antes dela); o fim é o início da cena seguinte. A primeira cena usa `"start": 0`; a última vai até o fim da narração + `end_pad` (12 s de tela final).
+- **Tempo** em qualquer campo: `"c1_04"` (início da linha), `"c1_04>"` (fim da linha), `"c1_04:never."` (palavra), `"c1_04:the#2"` (2ª ocorrência), `"+0.4"` (depois do início da cena), `"end-0.5"`, sempre com `+x`/`-x` opcional. Palavra que não existe na linha dá erro na hora, não um quadro errado.
+- **`to`** (obrigatório, menos na última): `"tipo duração x,y"`. O som da transição entra sozinho.
+- **`cam`**: `push:0.05`, `pull:0.04`, `drift:-18`, `rise:40`.
+- **`type`** + `args` usa um tipo pronto: `quote` (`lines`, `cite`, `gold`, `intro`, `y`, `size`), `rule_card`, `chapter`, `mask`, `strings`, `tally`, `subscribe`, `endcard`. Sem `type`, a cena é só camadas.
+- **Camadas:** `text` (atalho `"LINHA y=175 mid blur out=… gold=a|b only=0:8 x=… max_w=…"`), `typed`, `label`, `slam`, `chip`, `bubble`, `art` (`draw` = função do `art.py`, `args`, `kw`, `part`/`parts`, `at`, `dur` ou `to`, `stagger`, `each` para listas, `width`, `pen`, `glow`, `color`, `move` = breathe | float | sway | pulse | drift, `anchor`), `glow`, `fx`, `cues`, `punch`, `py`.
+- **Sons automáticos:** slam = boom + tranco de câmera; chip e balão = pop; desenho com caneta ≥ 0,8 s = scribble; `"quiet": true` desliga.
+- **Avisos (`--check`):** mais de 6 s sem nada novo na tela, cena com mais de 24 s (`"long_ok": true` quando a cena se move o tempo todo), texto que sai antes do tempo de leitura (0,5 s + 0,27 s por palavra), a mesma transição duas vezes seguidas, 6 cenas seguidas no mesmo tema, 90 s sem cena clara.
 
 ## Temas e cenários
 
@@ -37,6 +61,7 @@ Num vídeo longo, narração com texto cansa e imagem retém. Quando ele reativa
 | Raios de luz vindos de cima | `lib.rays` | P, 01 |
 | Brilho pulsante de lâmpada ou chama | `Shot.glow_spot` | 01 |
 | Ferro: noite cor de ardósia com dourado de forja | `lf.THEMES["iron"]` | 02 |
+| Palco: veludo cor de vinho, luz de ribalta subindo do chão e um cone de holofote que balança devagar | `lf.THEMES["stage"]` + `Backdrop._stage_light` | 03 |
 
 ## Tipos de cena (render/lib.py)
 
@@ -69,6 +94,11 @@ Num vídeo longo, narração com texto cansa e imagem retém. Quando ele reativa
 | Folha em duas colunas | o que é meu x o que nunca foi; a coluna da direita some | 02 (A9) |
 | Viagem no mapa | navio seguindo a rota tracejada entre duas costas | 02 (C5) |
 | Cadeado que encolhe | o medo diminuindo até não dirigir | 02 (C12) |
+| `mask_reveal` (`"type": "mask"`) | máscara de teatro sorridente, sólida, sobre um rosto; na palavra ela cai girando e o rosto verdadeiro aparece | 03 (M4, Z2) |
+| `strings_shot` (`"type": "strings"`) | homem pendurado em cordas de marionete, balançando com a cruzeta; cada corda estala na sua palavra (faíscas) e, sem a última, ele fica de pé sozinho e acende | 03 (A4) |
+| `tally_shot` (`"type": "tally"`) | contagem que se vê: risquinhos em grupos de 5 batidos no ritmo, com o número subindo em cima | 03 (H1, B2) |
+| `subscribe_shot` (`"type": "subscribe"`) | o pedido de inscrição logo depois da promessa: loop trancado no alto, sino desenhado e botão que aperta na palavra *subscribe* | 03 (K1) |
+| `endcard_shot` (`"type": "endcard"`) | última frase grande, depois a assinatura à esquerda e a direita livre para a tela final do YouTube | 03 (Z5) |
 
 ## Estilos de texto (lf.kinetic / lf.typewriter)
 
@@ -81,6 +111,7 @@ Num vídeo longo, narração com texto cansa e imagem retém. Quando ele reativa
 | letra da voz (Fell reto, cor apagada, inclinada) | 01 (I4, Q6) |
 | sublinhado à mão nas palavras douradas | P |
 | forge (a palavra cai incandescente e esfria, com assentamento de martelo) | 02 |
+| spot (cada palavra é acesa por um pequeno holofote: abre uma poça de luz sobre ela, que se apaga e deixa a palavra) | 03 |
 
 ## Transições (render/render.py → composite)
 
@@ -95,6 +126,7 @@ Num vídeo longo, narração com texto cansa e imagem retém. Quando ele reativa
 | ink_spread (da ponta da pena) | claro → escuro a partir de um ponto | P, 01 |
 | iris_lock | fecha num ponto e abre no mesmo ponto | P |
 | bars (grades de ferro descem, travam e sobem revelando a cena seguinte; só movimento vertical) | abertura de capítulo | 02 |
+| curtain (cortina de veludo cai do alto com franja dourada, quica no chão e sobe na cena seguinte; só vertical) | abertura de capítulo no mundo palco | 03 |
 
 Regra fixa: nenhuma transição desliza para o lado.
 
@@ -116,14 +148,20 @@ Regra fixa: nenhuma transição desliza para o lado.
 | elos de corrente (um Drawing por elo) · grilhão com argola | 02 |
 | navio romano · ondas · mapa Itália–Épiro com rota | 02 |
 | pergaminho enrolado · folha em duas colunas · celular · ampulheta | 02 |
+| homem de pé (`man_standing`, 7,5 cabeças, contorno limpo, com pontos de mão, cabeça e joelho para cordas e gestos) | 03 |
+| máscara de teatro clássica (`theatre_mask`, sorri ou chora, com fitas; contorno para preencher) | 03 |
+| rosto de frente (`face_profile_front`, cansado ou firme) · cruzeta de marionete (`marionette_control`) | 03 |
+| proscênio (`stage_frame`: arco, sanefa com borlas, cortinas com dobras, chão e ribalta) · risquinhos de contagem (`tally`) | 03 |
+| videira com treliça, folhas recortadas, gavinhas e cacho (`vine`, um desenho por uva) | 03 |
 
 ## Efeitos sonoros (render/sound.py)
 
-boom, whoosh, pop, thud, shimmer, ticks, alarm, paper, scribble, swell, lock, spark, flash, riser, page, ink, flip, chain (corrente chacoalhando, 02), clang (barra de ferro caindo, 02). Trilha: drone grave no escuro, pad aberto no pergaminho e, desde o 02, um leito frio em lá menor com batida dupla de coração no tema ferro; cruzam na troca de tema.
+boom, whoosh, pop, thud, shimmer, ticks, alarm, paper, scribble, swell, lock, spark, flash, riser, page, ink, flip, chain (corrente chacoalhando, 02), clang (barra de ferro caindo, 02), curtain (veludo caindo e baque, 03), snap (corda cortada, 03). Trilha: drone grave no escuro, pad aberto no pergaminho, um leito frio em lá menor com batida dupla de coração no tema ferro (02) e, desde o 03, uma valsa lenta de cordas pinçadas em ré menor (i–VI–iv–V) sobre ré e lá graves no tema palco; cruzam na troca de tema.
 
 ## Ideias para as próximas semanas
 
-- Pipeline de imagens (prioridade do sábado 05/12): workflow de download com licenças, catálogo de assets, tratamentos duotom, gravura, Ken Burns e paralaxe, e a transição de virar página.
+- Pipeline de imagens: em pausa desde 03/12 (o Everson pediu para manter o formato do #1). Retomar só quando ele pedir.
+- Mundos que a semana de 06/12 pede e ainda não existem (a tarefa diária cria, com stills): noite azul e prata (Sêneca, carta 10), mármore frio (Epicteto, a estátua), arena de areia e bronze (duelo), costa rochosa de ilha (exílio de Sêneca), banquete à luz de velas (Epicteto, Manual 15), céu de crepúsculo (memento mori).
 - Cenários com profundidade (camadas em paralaxe), mapas que se desenham com a câmera viajando, personagens com gesto depois de desenhados (pedido do Everson para o estilo de caneta de luz).
 - Nova paleta para um capítulo especial (ex.: azul-noite e prata para cenas de madrugada).
 - Transições novas: virar página, recorte em forma de objeto, rasgo de papel.

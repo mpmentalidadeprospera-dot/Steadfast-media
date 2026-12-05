@@ -1,0 +1,58 @@
+{
+  "_": "Teste de conversão (05/12/2026): as cenas I1-I3 do vídeo #1, escritas à mão em scenes.py (~75 linhas), aqui como lista de cenas. Mesmos stills.",
+  "shots": [
+    {"id": "I1", "theme": "light", "cam": "drift:-18", "from": "c1_01", "to": "iris 0.8 620,600",
+     "art": [
+      {"draw": "pillow_face", "args": [620, 600, 1.15], "part": "body", "at": "+0.1", "dur": 1.4, "width": 5, "move": "breathe", "anchor": [620, 600]},
+      {"draw": "pillow_face", "args": [620, 600, 1.15], "part": "eyes", "at": "+1.3", "dur": 0.5, "pen": false, "move": "breathe", "anchor": [620, 600]},
+      {"draw": "pillow_face", "args": [620, 600, 1.15], "part": "smile", "at": "+1.6", "dur": 0.5, "pen": false, "move": "breathe", "anchor": [620, 600]}],
+     "text": [
+      "c1_01 y=175 mid blur out=c1_04-0.2",
+      "c1_02 x=1420 y=470 mid max_w=780 out=c1_04-0.2",
+      "c1_03 x=1420 y=640 big rise gold=reasonable. out=c1_04-0.2"],
+     "bubble": [
+      {"s": "never.", "at": "c1_04:never.", "x": 1080, "y": 330, "strike": "c1_04:never.+0.45", "out": "c1_05+0.2"},
+      {"s": "not yet.", "at": "c1_04:not", "x": 1120, "y": 420, "gold": true, "out": "c1_05+0.2"}],
+     "chip": [
+      {"s": "You slept badly.", "at": "c1_05:badly.-0.15", "x": 1430, "y": 320, "wob": 0.02},
+      {"s": "Ten more minutes.", "at": "c1_05:ten-0.15", "x": 1430, "y": 470, "gold": true, "wob": 0.02},
+      {"s": "Train tonight instead.", "at": "c1_05:train-0.15", "x": 1430, "y": 620, "wob": 0.02}],
+     "cues": [
+      ["c1_03:reasonable.", "pop", 0.8]]},
+    {"id": "I2", "theme": "dark", "cam": "push:0.05", "from": "c1_06", "to": "split 0.8",
+     "art": [
+      {"draw": "pillow_face", "args": [960, 560, 1.35], "part": "body", "at": "+0", "dur": 0.01, "width": 5, "pen": false},
+      {"draw": "pillow_face", "args": [960, 560, 1.35], "parts": ["eyes", "smile"], "at": "+0", "dur": 0.01, "pen": false, "out": "c1_08:enemy"},
+      {"draw": "pillow_face", "args": [960, 560, 1.35], "parts": ["slits", "frown"], "at": "c1_08:enemy+0.1", "dur": 0.35, "width": 5, "pen": false}],
+     "text": [
+      "c1_06 y=175 mid gold=kindness. out=c1_08-0.1",
+      "c1_07 y=880 big rise gold=wins. out=c1_08-0.1",
+      "c1_08 y=175 mid only=0:8 gold=enemy"],
+     "slam": [
+      {"s": "on your side.", "at": "c1_08:side.-0.25", "x": 960, "y": 930, "size": "huge"}],
+     "cues": [
+      ["c1_08:enemy+0.1", "thud", 0.9]],
+     "punch": [
+      ["c1_08:enemy+0.1", 0.04]]},
+    {"id": "I3", "theme": "light", "cam": "push:0.06", "from": "c1_09", "to": "ink_spread 0.85 1214.72,606.8",
+     "art": [
+      {"draw": "river_map", "args": [140, 1780, 800], "part": "river", "at": "+0.1", "dur": 2.2, "width": 4},
+      {"draw": "river_map", "args": [140, 1780, 800], "part": "limes", "at": "+1.2", "dur": 1.4, "width": 3, "pen": false},
+      {"draw": "river_map", "args": [140, 1780, 800], "part": "forts", "at": "+2.0", "dur": 0.9, "width": 3, "pen": false},
+      {"draw": "tent_with_lamp", "args": [1180, 520, 0.62], "part": "tent", "at": "c1_11:army-0.2", "dur": 1.6, "width": 4},
+      {"draw": "tent_with_lamp", "args": [1180, 520, 0.62], "part": "lamp", "at": "c1_11:army+1.2", "dur": 0.5, "width": 3.5, "pen": false},
+      {"draw": "handwriting", "args": [330, 420, 420], "kw": {"lines": 5, "gap": 44, "seed": 9}, "at": "c1_12+0.3", "to": "end-0.2", "width": 2.5, "glow": 0.5, "gain": 0.6}],
+     "label": [
+      {"s": "D A N U B E", "at": "c1_11:Danube", "x": 520, "y": 940, "size": "label", "color": "gold"}],
+     "glow": [
+      {"x": 1214.72, "y": 606.8, "r": 120, "at": "c1_11:army+1.5", "strength": 0.55}],
+     "text": [
+      "c1_09 y=170 mid out=c1_10-0.1",
+      "c1_10 y=170 mid gold=exact|words. out=c1_11-0.1",
+      "c1_11 y=200 mid gold=Danube|frontier, max_w=1500 out=c1_12-0.1",
+      "c1_12 y=200 mid gold=line|by|line. max_w=1500"],
+     "cues": [
+      ["c1_11:army", "paper", 0.5]]},
+    {"id": "resto", "theme": "dark", "from": "c1_13", "long_ok": true, "_": "só fecha I3 no mesmo ponto do original"}
+  ]
+}

@@ -33,13 +33,21 @@ DIAG = math.hypot(W, H)
 SAMPLING = skia.SamplingOptions(skia.FilterMode.kLinear)
 
 
-def load_video(video: str | None):
-    """The pilot by default, or longform/videos/<video>/ (script.json + scenes.py)."""
+def load_video(video: str | None, shots: Path | None = None):
+    """The pilot by default, or longform/videos/<video>/: script.json + shots.json (the shot list, converted by
+    lib.build_shotlist) or, for the hand-written early videos, scenes.py. --shots FILE forces a shot list."""
     if not video:
         return json.loads(SCRIPT.read_text()), pilot_scenes.build
     import importlib.util
 
     folder = Path(__file__).resolve().parents[1] / "videos" / video
+    shots_file = Path(shots) if shots else folder / "shots.json"
+    if shots or not (folder / "scenes.py").exists():
+        import lib
+
+        spec_ = json.loads(shots_file.read_text())
+        return json.loads((folder / "script.json").read_text()), (
+            lambda narr, script: lib.build_shotlist(narr, script, spec_, video_dir=folder))
     spec = importlib.util.spec_from_file_location(f"scenes_{video}", folder / "scenes.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -47,8 +55,8 @@ def load_video(video: str | None):
 
 
 class Film:
-    def __init__(self, narr_dir: Path, video: str | None = None):
-        script, build = load_video(video)
+    def __init__(self, narr_dir: Path, video: str | None = None, shots: Path | None = None):
+        script, build = load_video(video, shots)
         built = build(narr_dir, script)
         self.scenes = built["scenes"]
         self.cues = built["cues"]
@@ -238,6 +246,44 @@ class Film:
                 yy = yb + y_off
                 c.drawRect(skia.Rect(0, yy - 14, W, yy + 14), skia.Paint(Color=lf.col((22, 24, 28), 0.96)))
                 c.drawLine(0, yy - 14, W, yy - 14, lf.stroke_paint(gold, 0.5, 2))
+        elif kind == "curtain":
+            # a velvet drop curtain falls from the fly tower, lands with a small bounce, then rises on the
+            # next scene (vertical only; the stage world of long-form #3)
+            if p < 0.5:
+                k = clamp(p / 0.4)
+                y = H * ease_in(k) + (-16 * math.exp(-(p - 0.4) * 40) * math.sin((p - 0.4) * 90) if p > 0.4 else 0)
+                c.drawImage(a, 0, 0)
+            else:
+                y = H * (1 - ease_in_out(clamp((p - 0.6) / 0.4)))
+                c.drawImage(b, 0, 0)
+            if y > 1:
+                y = min(y, H + 30)
+                shade = skia.GradientShader.MakeLinear([skia.Point(0, y), skia.Point(0, y + 90)],
+                                                       [lf.col((0, 0, 0), 0.55), lf.col((0, 0, 0), 0)], [0, 1])
+                c.drawRect(skia.Rect(0, y, W, y + 90), skia.Paint(Shader=shade))
+                hem = skia.Path()
+                hem.moveTo(0, -10)
+                hem.lineTo(W, -10)
+                for i in range(97):
+                    xx = W - W * i / 96
+                    hem.lineTo(xx, y - 6 + 10 * abs(math.sin(math.pi * xx / 96)))
+                hem.close()
+                folds = skia.GradientShader.MakeLinear(
+                    [skia.Point(0, 0), skia.Point(96, 0)],
+                    [lf.col((34, 5, 9)), lf.col((104, 20, 27)), lf.col((128, 30, 34)), lf.col((70, 12, 18)), lf.col((34, 5, 9))],
+                    [0.0, 0.35, 0.5, 0.7, 1.0], skia.TileMode.kRepeat)
+                c.drawPath(hem, skia.Paint(Shader=folds, AntiAlias=True))
+                top_shade = skia.GradientShader.MakeLinear([skia.Point(0, 0), skia.Point(0, H)],
+                                                           [lf.col((0, 0, 0), 0.35), lf.col((0, 0, 0), 0.0)], [0, 1])
+                c.drawPath(hem, skia.Paint(Shader=top_shade, AntiAlias=True))
+                for dy, wdt, al in ((-34, 3, 0.75), (-26, 10, 0.25)):
+                    c.drawLine(0, y + dy, W, y + dy, lf.stroke_paint(gold, al, wdt, blur=0 if wdt < 5 else 6))
+                fringe = skia.Path()
+                for i in range(0, W, 14):
+                    yy = y - 6 + 10 * abs(math.sin(math.pi * i / 96))
+                    fringe.moveTo(i, yy - 20)
+                    fringe.lineTo(i + 2 * math.sin(t * 9 + i), yy + 4)
+                c.drawPath(fringe, lf.stroke_paint(gold, 0.6, 2))
         elif kind == "blur_dissolve":
             self._draw(c, a, alpha=1.0, blur=22 * e)
             self._draw(c, b, alpha=e, blur=22 * (1 - e))
@@ -340,9 +386,13 @@ def main():
     ap.add_argument("--video", default=None, help="folder name under longform/videos (default: the pilot)")
     ap.add_argument("--part", default=None, help="i/n: render only every n-th scene starting at i (parallel runs)")
     ap.add_argument("--concat", action="store_true", help="join the scene files already in --work")
+    ap.add_argument("--shots", type=Path, default=None, help="use this shot list instead of the video's scenes.py")
+    ap.add_argument("--check", action="store_true", help="build only: print the shot list warnings and stop")
     args = ap.parse_args()
-    film = Film(args.narr, args.video)
+    film = Film(args.narr, args.video, args.shots)
     print(f"duração {film.duration:.2f}s, {len(film.scenes)} cenas, {len(film.transitions)} transições, {len(film.cues)} efeitos")
+    if args.check:
+        return
     if args.stills:
         film.stills([float(x) for x in args.stills.split(",")], args.work / "stills")
     if args.transitions:

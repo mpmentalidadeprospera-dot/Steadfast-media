@@ -647,3 +647,228 @@ def hourglass(cx, cy, s=1.0):
     glass.add(_poly(f, bezier((70, -190), (70, -60), (12, -30), (10, 0), 20)))
     glass.add(_poly(f, bezier((10, 0), (12, 30), (70, 60), (70, 190), 20)))
     return {"frame": frame, "glass": glass}
+
+
+# ---------------------------------------------------------------- library growth, 05/12/2026 (stage world)
+
+def man_standing(cx=960, base_y=900, s=1.0):
+    """A standing man in clean outline (about 7.5 heads tall), refined proportions, arms at his sides.
+    Parts: 'head', 'body' (both contours, shoulders to feet). Anchor points for strings or gestures:
+    'head_top', 'hand_l', 'hand_r', 'knee_l', 'knee_r', 'chest' (all in canvas coordinates)."""
+    u = 82 * s                                   # one head height
+    top = base_y - 7.5 * u
+    P = lambda x, y: (cx + x * u, top + y * u)
+
+    head = Drawing()
+    head.add([P(0.36 * math.cos(a), 0.52 + 0.5 * math.sin(a)) for a in [i * 2 * math.pi / 56 - math.pi / 2 for i in range(57)]])
+    head.add([P(0.36, 0.48), P(0.42, 0.56), P(0.36, 0.66)])          # ear
+    body = Drawing()
+    for sx in (-1, 1):
+        x = lambda v: sx * v
+        side = []
+        side += bezier(P(x(0.16), 1.0), P(x(0.17), 1.12), P(x(0.2), 1.22), P(x(0.45), 1.3), 10)        # neck to trapezius
+        side += bezier(P(x(0.45), 1.3), P(x(0.8), 1.38), P(x(1.02), 1.42), P(x(1.04), 1.72), 12)[1:]     # shoulder cap
+        side += bezier(P(x(1.04), 1.72), P(x(1.08), 2.4), P(x(1.1), 3.0), P(x(1.06), 3.55), 16)[1:]      # outer arm
+        side += bezier(P(x(1.06), 3.55), P(x(1.1), 3.8), P(x(1.04), 4.05), P(x(0.95), 4.08), 8)[1:]      # hand
+        side += bezier(P(x(0.95), 4.08), P(x(0.86), 4.0), P(x(0.84), 3.8), P(x(0.86), 3.55), 8)[1:]
+        side += bezier(P(x(0.86), 3.55), P(x(0.86), 3.0), P(x(0.8), 2.4), P(x(0.74), 2.02), 14)[1:]     # inner arm
+        side += bezier(P(x(0.74), 2.02), P(x(0.7), 2.6), P(x(0.6), 3.1), P(x(0.62), 3.4), 12)[1:]       # flank to waist
+        side += bezier(P(x(0.62), 3.4), P(x(0.66), 3.7), P(x(0.7), 3.95), P(x(0.66), 4.3), 10)[1:]      # hip
+        side += bezier(P(x(0.66), 4.3), P(x(0.6), 5.0), P(x(0.5), 5.4), P(x(0.47), 5.7), 14)[1:]        # thigh
+        side += bezier(P(x(0.47), 5.7), P(x(0.48), 6.3), P(x(0.42), 6.9), P(x(0.36), 7.25), 14)[1:]     # calf
+        side += bezier(P(x(0.36), 7.25), P(x(0.4), 7.4), P(x(0.62), 7.42), P(x(0.66), 7.5), 8)[1:]      # foot top
+        side += [P(x(0.66), 7.5), P(x(0.14), 7.5)]                                                      # sole
+        side += bezier(P(x(0.14), 7.5), P(x(0.16), 7.0), P(x(0.2), 6.4), P(x(0.2), 5.8), 12)[1:]        # inner calf
+        side += bezier(P(x(0.2), 5.8), P(x(0.2), 5.2), P(x(0.12), 4.6), P(0, 4.32), 12)[1:]              # inner thigh
+        body.add(side)
+    return {"head": head, "body": body, "head_top": P(0, 0.02), "hand_l": P(-0.97, 4.0), "hand_r": P(0.97, 4.0),
+            "knee_l": P(-0.34, 5.7), "knee_r": P(0.34, 5.7), "chest": P(0, 2.2), "u": u}
+
+
+def theatre_mask(cx=960, cy=520, s=1.0, mood=1.0):
+    """A classical theatre mask (refined, not cartoon): broad brow, almond eye holes, a mouth that smiles
+    (mood=1) or grieves (mood=-1), ribbons tied at the temples. Parts: 'face', 'eyes', 'brows', 'mouth',
+    'ribbons'. 'outline' is the face contour as points (to fill it and hide what is behind)."""
+    f = _sc(cx, cy, s)
+    face_pts = []
+    face_pts += bezier((0, -190), (110, -192), (168, -140), (172, -60), 18)
+    face_pts += bezier((172, -60), (176, 30), (150, 120), (92, 172), 18)[1:]
+    face_pts += bezier((92, 172), (52, 206), (-52, 206), (-92, 172), 14)[1:]
+    face_pts += bezier((-92, 172), (-150, 120), (-176, 30), (-172, -60), 18)[1:]
+    face_pts += bezier((-172, -60), (-168, -140), (-110, -192), (0, -190), 18)[1:]
+    outline = _poly(f, face_pts)
+    face = Drawing().add(outline)
+    face.add(_poly(f, bezier((0, -40), (-8, 10), (-14, 40), (-22, 62), 10)))       # nose ridge
+    face.add(_poly(f, bezier((-22, 62), (-8, 72), (8, 72), (20, 62), 8)))
+    eyes = Drawing()
+    brows = Drawing()
+    tilt = 10 * mood
+    for sx in (-1, 1):
+        ex = sx * 68
+        up = bezier((ex - sx * 44, -26 + tilt * 0.4), (ex - sx * 20, -54), (ex + sx * 22, -54), (ex + sx * 44, -30 - tilt * 0.6), 14)
+        lo = bezier((ex + sx * 44, -30 - tilt * 0.6), (ex + sx * 22, -6), (ex - sx * 20, -6), (ex - sx * 44, -26 + tilt * 0.4), 14)[1:]
+        eyes.add(_poly(f, up + lo))
+        brows.add(_poly(f, bezier((ex - sx * 56, -66 + tilt), (ex - sx * 20, -100 - tilt * 0.3), (ex + sx * 30, -96),
+                                  (ex + sx * 60, -72 - tilt), 14)))
+    m = mood
+    mouth = Drawing()
+    upper = bezier((-74, 106 - 26 * m), (-34, 112 + 6 * m), (34, 112 + 6 * m), (74, 106 - 26 * m), 20)
+    lower = bezier((74, 106 - 26 * m), (40, 150 + 10 * m), (-40, 150 + 10 * m), (-74, 106 - 26 * m), 20)[1:]
+    mouth.add(_poly(f, upper + lower))
+    for sx in (-1, 1):                                                   # cheek lines that sell the expression
+        mouth.add(_poly(f, bezier((sx * 92, 40), (sx * 110, 70 - 10 * m), (sx * 104, 96 - 14 * m), (sx * 86, 108 - 24 * m), 10)))
+    ribbons = Drawing()
+    for sx in (-1, 1):                                                   # a small knot at the temple, two thin tails
+        ribbons.add(_poly(f, arc(sx * 184, -62, 11, 0, 360, 16)))
+        ribbons.add(_poly(f, bezier((sx * 192, -54), (sx * 236, -10), (sx * 206, 60), (sx * 244, 150), 18)))
+        ribbons.add(_poly(f, bezier((sx * 186, -51), (sx * 210, 0), (sx * 186, 80), (sx * 208, 190), 18)))
+    return {"face": face, "eyes": eyes, "brows": brows, "mouth": mouth, "ribbons": ribbons, "outline": outline}
+
+
+def face_profile_front(cx=960, cy=520, s=1.0, mood=0.0):
+    """A man's face, front view, quiet and tired (mood 0) or set and calm (mood 1): the face behind the mask.
+    Parts: 'head' (skull, jaw, ears, hairline), 'eyes', 'brows', 'mouth', 'nose'."""
+    f = _sc(cx, cy, s)
+    head = Drawing()
+    pts = []
+    pts += bezier((0, -230), (120, -232), (176, -160), (178, -60), 18)
+    pts += bezier((178, -60), (180, 40), (160, 120), (110, 176), 16)[1:]
+    pts += bezier((110, 176), (70, 220), (-70, 220), (-110, 176), 14)[1:]
+    pts += bezier((-110, 176), (-160, 120), (-180, 40), (-178, -60), 16)[1:]
+    pts += bezier((-178, -60), (-176, -160), (-120, -232), (0, -230), 18)[1:]
+    head.add(_poly(f, pts))
+    head.add(_poly(f, bezier((-150, -120), (-90, -176), (60, -190), (150, -126), 20)))       # hairline
+    for sx in (-1, 1):
+        head.add(_poly(f, bezier((sx * 178, -30), (sx * 214, -40), (sx * 218, 40), (sx * 176, 52), 10)))
+    eyes = Drawing()
+    brows = Drawing()
+    for sx in (-1, 1):
+        ex = sx * 66
+        eyes.add(_poly(f, bezier((ex - 30, -18), (ex - 12, -30 + 4 * mood), (ex + 12, -30 + 4 * mood), (ex + 30, -18), 10) +
+                       bezier((ex + 30, -18), (ex + 12, -10), (ex - 12, -10), (ex - 30, -18), 10)[1:]))
+        eyes.add(_poly(f, arc(ex, -20, 6, 0, 360, 14)))
+        drop = 10 * (1 - mood)
+        brows.add(_poly(f, bezier((ex - sx * 40, -58 + (drop if sx > 0 else 0)), (ex - sx * 10, -70), (ex + sx * 20, -68),
+                                  (ex + sx * 44, -52 + (drop if sx < 0 else 0) * 0.3), 10)))
+    nose = Drawing().add(_poly(f, bezier((-6, -10), (-12, 40), (-24, 60), (-10, 72), 10) + bezier((-10, 72), (4, 78), (16, 74), (24, 64), 6)[1:]))
+    mouth = Drawing().add(_poly(f, bezier((-56, 120 + 6 * (1 - mood)), (-20, 116), (20, 116), (56, 120 + 6 * (1 - mood)), 14)))
+    return {"head": head, "eyes": eyes, "brows": brows, "nose": nose, "mouth": mouth}
+
+
+def marionette_control(cx=960, y=150, w=520, s=1.0):
+    """The wooden cross of a marionette seen from the front: a main bar, a short cross bar in perspective,
+    a hand hook on top. Returns the Drawing and the string tie points ('ties': head, hands, knees)."""
+    f = _sc(cx, y, s)
+    d = Drawing()
+    hw = w / 2
+    d.add(_poly(f, rrect_pts(-hw, -12, w, 24, 10)))
+    d.add(_poly(f, rrect_pts(-14, -70, 28, 140, 10)))
+    d.add(_poly(f, bezier((0, -70), (-4, -104), (26, -116), (30, -92), 10)))             # hook
+    for sx in (-1, 1):
+        d.add(_poly(f, arc(sx * (hw - 18), 0, 6, 0, 360, 12)))
+    ties = {"head": f(0, 70), "hand_l": f(-hw + 18, 0), "hand_r": f(hw - 18, 0), "knee_l": f(-hw * 0.45, 0),
+            "knee_r": f(hw * 0.45, 0)}
+    return {"bar": d, "ties": ties}
+
+
+def stage_frame(x0=120, x1=1800, top=110, floor=900):
+    """A proscenium: the arch, a scalloped valance with tassels, side drapes with folds, the stage floor
+    with a row of footlights. Parts: 'arch', 'valance', 'drapes', 'floor', 'lights' (+ 'light_xy' points)."""
+    arch = Drawing()
+    arch.add(rect_pts(x0, top, x1 - x0, floor - top + 60))
+    arch.add([(x0 + 36, floor + 60), (x0 + 36, top + 36), (x1 - 36, top + 36), (x1 - 36, floor + 60)])
+    valance = Drawing()
+    n = 9
+    span = (x1 - x0 - 72) / n
+    pts = []
+    for i in range(n):
+        a = x0 + 36 + i * span
+        pts += bezier((a, top + 70), (a + span * 0.25, top + 128), (a + span * 0.75, top + 128), (a + span, top + 70), 12)[(1 if i else 0):]
+    valance.add([(x0 + 36, top + 70), (x1 - 36, top + 70)])
+    valance.add(pts)
+    for i in range(1, n):
+        a = x0 + 36 + i * span
+        valance.add([(a, top + 76), (a, top + 110)])
+        valance.add(arc(a, top + 118, 8, 0, 360, 12))
+    drapes = Drawing()
+    for side in (-1, 1):
+        edge = x0 + 36 if side < 0 else x1 - 36
+        for k in range(4):
+            xx = edge - side * (30 + k * 38)
+            drapes.add(bezier((xx, top + 70), (xx - side * 18, top + 360), (xx + side * 14, floor - 260), (xx - side * (10 + 8 * k), floor), 30))
+        inner = edge - side * 196
+        drapes.add(bezier((inner, top + 70), (inner + side * 40, top + 380), (inner - side * 70, floor - 300), (inner - side * 30, floor), 30))
+        drapes.add(bezier((inner - side * 6, floor - 380), (inner - side * 40, floor - 400), (inner - side * 70, floor - 370), (inner - side * 64, floor - 340), 12))
+    floor_d = Drawing()
+    floor_d.add([(x0 + 36, floor), (x1 - 36, floor)])
+    floor_d.add([(x0 + 36, floor + 38), (x1 - 36, floor + 38)])
+    lights = Drawing()
+    light_xy = []
+    for i in range(11):
+        lx = lerp(x0 + 180, x1 - 180, i / 10)
+        lights.add(arc(lx, floor + 30, 18, 180, 360, 14))
+        light_xy.append((lx, floor + 20))
+    return {"arch": arch, "valance": valance, "drapes": drapes, "floor": floor_d, "lights": lights, "light_xy": light_xy}
+
+
+def tally(x0, y0, n, h=110, gap=26, group_gap=60, seed=4):
+    """Tally marks in groups of five (four uprights and a slash), slightly hand-drawn. One Drawing per mark,
+    in order, so a scene can strike them on the beat."""
+    import random
+    rnd = random.Random(seed)
+    marks, x = [], x0
+    for i in range(n):
+        j = i % 5
+        if j < 4:
+            xx = x + j * gap
+            d = Drawing().add([(xx + rnd.uniform(-3, 3), y0 + rnd.uniform(-4, 4)), (xx + rnd.uniform(-5, 5), y0 + h + rnd.uniform(-4, 4))])
+        else:
+            d = Drawing().add([(x - 14, y0 + h * 0.78), (x + 3 * gap + 14, y0 + h * 0.18)])
+            x += 3 * gap + group_gap
+        marks.append(d)
+    return marks
+
+
+def vine(cx=960, cy=520, s=1.0, seed=6):
+    """A grapevine on a short trellis: a curling stem, five-lobed leaves, tendrils and one full cluster of
+    grapes (Meditations V.6: 'like a vine which has produced grapes'). Parts: 'trellis', 'stem', 'leaves',
+    'tendrils', 'grapes' (a list of Drawings, one per grape, top row first, so they can ripen one by one)."""
+    import random
+    rnd = random.Random(seed)
+    f = _sc(cx, cy, s)
+    trellis = Drawing()
+    trellis.add(_poly(f, [(-420, -230), (420, -230)]))
+    for x in (-380, 0, 380):
+        trellis.add(_poly(f, [(x, -250), (x, 330)]))
+    stem = Drawing()
+    stem.add(_poly(f, bezier((-60, 330), (-90, 200), (30, 120), (-10, 20), 30)))
+    stem.add(_poly(f, bezier((-10, 20), (-40, -80), (-200, -150), (-360, -220), 30)[1:]))
+    stem.add(_poly(f, bezier((-10, 20), (60, -60), (220, -140), (380, -222), 30)))
+    leaves = Drawing()
+
+    def leaf(x, y, r, ang):
+        a = math.radians(ang)
+        pts = []
+        for k in range(61):
+            th = 2 * math.pi * k / 60
+            lobe = abs(math.cos(2.5 * (th - a - math.pi / 2)))
+            rr = r * (0.52 + 0.48 * lobe ** 1.6 + 0.035 * math.sin(16 * th))     # five pointed lobes, serrated edge
+            if abs(math.sin((th - a - math.pi / 2) / 2)) < 0.12:                 # the notch where the stalk meets the leaf
+                rr *= 0.55
+            pts.append((x + rr * math.cos(th + a) * 0.95, y + rr * math.sin(th + a)))
+        leaves.add(_poly(f, pts))
+        leaves.add(_poly(f, [(x, y), (x + r * 0.8 * math.cos(a + math.pi / 2), y + r * 0.8 * math.sin(a + math.pi / 2))]))
+    for x, y, r, ang in ((-250, -150, 58, 20), (-120, -95, 50, -30), (150, -110, 56, 10), (290, -175, 46, -20), (40, 90, 44, 40)):
+        leaf(x, y, r, ang)
+    tendrils = Drawing()
+    for x0, y0, d in ((-300, -190, 1), (230, -160, -1)):
+        tendrils.add(_poly(f, [(x0 + d * (14 * k / 30) * math.cos(k * 0.5), y0 + 40 * k / 30 + 10 * math.sin(k * 0.5)) for k in range(31)]))
+    grapes = []
+    rows = [5, 4, 4, 3, 2, 1]
+    gy = -30
+    for ri, n in enumerate(rows):
+        for gi in range(n):
+            gx = 60 + (gi - (n - 1) / 2) * 34 + rnd.uniform(-3, 3)
+            grapes.append(Drawing().add(_poly(f, arc(gx, gy + ri * 30 + rnd.uniform(-2, 2), 16, 0, 360, 20))))
+    stem.add(_poly(f, bezier((-10, 20), (20, -10), (50, -30), (60, -46), 10)))
+    return {"trellis": trellis, "stem": stem, "leaves": leaves, "tendrils": tendrils, "grapes": grapes}

@@ -1,0 +1,472 @@
+{
+ "title": "You're Not Kind. You're Afraid.",
+ "language": "en",
+ "notes": "Long-form #3 (formato: diagnóstico, 4 sinais; filósofo: Marco Aurélio, com Epicteto). Quotes: Meditations XI.18 (ninth rule), XII.4, V.6 and Encheiridion XXIII, George Long (Meditations 1862, Discourses/Encheiridion 1877), public domain, conferidas no Project Gutenberg (#15877 e #10661) em 05/12/2026. 'say' = text sent to the voice when it differs from the on-screen text.",
+ "lines": [
+  {
+   "id": "h01",
+   "text": "This week, you said yes eleven times.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "h02",
+   "text": "Yes to the extra shift. Yes to the favor. Yes to the plan you didn't want.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "h03",
+   "text": "Four of those, you actually meant.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "h04",
+   "text": "The other seven, you said for one reason.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "h05",
+   "text": "You were afraid of what would happen if you said no.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "h05b",
+   "text": "You told yourself you were being generous. But generosity doesn't feel like dread.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "h06",
+   "text": "Everyone around you calls you a nice guy.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "h07",
+   "text": "Two thousand years ago, a Roman emperor wrote that real kindness is invincible.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "h08",
+   "text": "But he added a condition.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "h09",
+   "text": "And most nice men fail it every single day.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "p01",
+   "text": "In this video, you'll see the four signs that you're nice instead of kind.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "p02",
+   "text": "Each one comes with the Stoic way out.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "p03",
+   "text": "And the fourth sign is the reason people stop respecting you,",
+   "pause_after": 0.2
+  },
+  {
+   "id": "p04",
+   "text": "even after you've given them everything.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "k01",
+   "text": "If you're the nice one everyone counts on, subscribe.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "k02",
+   "text": "Every week, one Stoic practice to be kind instead.",
+   "pause_after": 0.9
+  },
+  {
+   "id": "m01",
+   "text": "First, the line that started this.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "m02",
+   "text": "Book Eleven of the Meditations. Marcus Aurelius is writing himself a list of rules for dealing with people who offend him.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "m03",
+   "text": "Number nine is this.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "m04",
+   "text": "\"A good disposition is invincible if it be genuine, and not an affected smile and acting a part.\"",
+   "pause_after": 1.0,
+   "say": "A good disposition is invincible, if it be genuine. And not an affected smile, and acting a part."
+  },
+  {
+   "id": "m05",
+   "text": "Invincible. If it's genuine.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "m05b",
+   "text": "And notice where he wrote it. Not in a speech. In a private notebook, to himself. The most powerful man in the world needed the reminder.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "m06",
+   "text": "Marcus is not telling you to be less kind. He's warning you that two different things look identical from the outside.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "m07",
+   "text": "One is kindness. It comes from strength. You give because you choose to.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "m08",
+   "text": "The other is niceness. It comes from fear. You give because you're afraid not to.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "m09",
+   "text": "From across the room, they wear the same smile.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "m10",
+   "text": "But one is a face. The other is a mask.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "m11",
+   "text": "Here's how to tell which one you're wearing.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "a01",
+   "text": "Sign one. Your yes comes before your thinking.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "a01b",
+   "text": "Friday, six p.m. A text: can you help me move on Saturday? It's your first free day in weeks. You type sure before you've finished reading.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "a02",
+   "text": "Someone asks, and before the question is even finished, your mouth has already agreed.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "a03",
+   "text": "Not because you weighed it. Because the silence after a request feels dangerous.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "a04",
+   "text": "So you fill it. With yes.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "a05",
+   "text": "Epictetus, the former slave whose lectures shaped Marcus, warned about exactly this.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "a06",
+   "text": "\"If it should ever happen to you to be turned to externals in order to please some person, you must know that you have lost your purpose in life.\"",
+   "pause_after": 1.0,
+   "say": "If it should ever happen to you to be turned to externals in order to please some person, you must know that you have lost your purpose in life."
+  },
+  {
+   "id": "a07",
+   "text": "Lost your purpose. Not because helping is wrong.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "a08",
+   "text": "Because a yes you didn't choose isn't yours. It belongs to whoever asked.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "a09",
+   "text": "The way out is almost embarrassingly simple.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "a10",
+   "text": "Put three seconds between the question and the answer.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "a11",
+   "text": "Say, let me check. Then actually check. Do I want this? Do I have room for it?",
+   "pause_after": 0.4
+  },
+  {
+   "id": "a12",
+   "text": "If the answer is yes, say yes. Now it's a gift. If it isn't, say no. Now it's honest.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "a13",
+   "text": "Either way, your answer finally belongs to you.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "b01",
+   "text": "Sign two. You apologize for things that aren't yours.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "b02",
+   "text": "Sorry, quick question. Sorry to bother you. Sorry, I just think maybe.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "b03",
+   "text": "Count them tomorrow. Most nice men say sorry a dozen times a day, and almost never for something they did wrong.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "b03b",
+   "text": "Here's a test. Tomorrow, keep a tally on your phone every time you say sorry. Most men stop counting around noon, because the number embarrasses them.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "b04",
+   "text": "Each one is a small payment. You're paying people not to be annoyed with you.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "b05",
+   "text": "Marcus noticed the strange logic behind it, and wrote it down in Book Twelve.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "b06",
+   "text": "\"I have often wondered how it is that every man loves himself more than all the rest of men, but yet sets less value on his own opinion of himself than on the opinion of others.\"",
+   "pause_after": 1.0,
+   "say": "I have often wondered how it is that every man loves himself more than all the rest of men, but yet sets less value on his own opinion of himself, than on the opinion of others."
+  },
+  {
+   "id": "b07",
+   "text": "That's the engine of niceness. You trust their opinion of you more than your own.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "b08",
+   "text": "So every frown in the room feels like a verdict.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "b09",
+   "text": "The way out: keep your apologies for your actual mistakes, and replace the rest.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "b10",
+   "text": "Not sorry for the wait. Thank you for waiting. Not sorry to bother you. Got a minute?",
+   "pause_after": 0.3
+  },
+  {
+   "id": "b11",
+   "text": "Same politeness. No payment.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "c01",
+   "text": "Sign three. You keep the peace by keeping the truth to yourself.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "c02",
+   "text": "Your friend's plan is a mistake, and you nod. Your boss is wrong in the meeting, and you agree.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "c03",
+   "text": "You call it keeping the peace. It isn't peace. It's silence with a smile on it.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "c03b",
+   "text": "Picture the friend you respect most. Not the one who agrees with everything. The one who told you the hard thing once, and was right. That's the one you trust.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "c04",
+   "text": "And here's what most people miss. Marcus doesn't stop at the affected smile. In the same passage, he says what genuine kindness does.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "c05",
+   "text": "\"...if, as opportunity offers, thou gently admonishest him and calmly correctest his errors...\"",
+   "pause_after": 1.0,
+   "say": "If, as opportunity offers, thou gently admonishest him, and calmly correctest his errors."
+  },
+  {
+   "id": "c06",
+   "text": "Gently. Calmly. But he corrects.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "c07",
+   "text": "For Marcus, telling a man the truth was part of being kind to him.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "c08",
+   "text": "The nice man protects himself. The kind man protects the other person, even from his own mistake.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "c09",
+   "text": "The way out: say the true thing once, calmly, without an edge.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "c10",
+   "text": "I don't think that's a good idea, and here's why. Then let him decide.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "c11",
+   "text": "You're not responsible for his choice. Only for your honesty.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "d01",
+   "text": "And now, the fourth sign. The one that costs you respect.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "d02",
+   "text": "You keep score.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "d03",
+   "text": "You'd never say it out loud. But somewhere inside, there's a ledger.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "d04",
+   "text": "I drove him to the airport. I covered her shift. I listened for two hours.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "d05",
+   "text": "And when nothing comes back, the resentment arrives.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "d05b",
+   "text": "Here's how to know if you keep score. Notice what you feel when someone forgets to thank you. If it stings for days, the favor was a loan.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "d06",
+   "text": "This is why people stop respecting the nice guy.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "d07",
+   "text": "Not because he gives too much. Because they can feel the invoice.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "d08",
+   "text": "Every favor comes with a small, invisible bill. And nobody respects a debt collector who smiles like a friend.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "d09",
+   "text": "In Book Five, Marcus describes three kinds of men who do someone a good turn.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "d10",
+   "text": "The first writes it down as a favor owed. The second says nothing, but quietly thinks of you as his debtor.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "d11",
+   "text": "And the third.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "d12",
+   "text": "\"...he is like a vine which has produced grapes, and seeks for nothing more after it has once produced its proper fruit.\"",
+   "pause_after": 1.0,
+   "say": "He is like a vine which has produced grapes, and seeks for nothing more, after it has once produced its proper fruit."
+  },
+  {
+   "id": "d13",
+   "text": "A vine doesn't send the grapes a bill. Making grapes is simply what a vine does.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "d14",
+   "text": "That's the kind man. He gives, and then he moves on to the next good act. The giving was the point.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "d15",
+   "text": "The way out: before any favor, ask one question. If they never thank me, will I still be glad I did this?",
+   "pause_after": 0.4
+  },
+  {
+   "id": "d16",
+   "text": "If yes, give freely. If no, say no, and keep your respect. And theirs.",
+   "pause_after": 0.9
+  },
+  {
+   "id": "z01",
+   "text": "So, the four signs one more time.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "z02",
+   "text": "Your yes comes before your thinking. You apologize for what isn't yours. You hide the truth to keep the peace. And you keep score.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "z03",
+   "text": "Nice is a mask you wear so they'll like you.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "z04",
+   "text": "Kind is a face you show because of who you are.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "z05",
+   "text": "And Marcus was right. Only one of them is invincible.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "z05b",
+   "text": "This week, try one thing. One honest no. Just one. Watch the people who matter. They don't leave. They lean in.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "z06",
+   "text": "If a man came to mind while you watched this, the one who says yes to everyone and smiles through all of it, send him this.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "z07",
+   "text": "Tomorrow: a philosopher stops a young man walking alone, and tells him he's in bad company.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "z08",
+   "text": "Take off the mask.",
+   "pause_after": 1.2
+  }
+ ]
+}

@@ -47,6 +47,9 @@ THEMES = {
     # iron: cold slate night with forge-gold light (long-form #2, the chains)
     "iron": Theme("iron", (17, 19, 23), (52, 58, 68), (222, 184, 98), (248, 202, 82), (236, 238, 242),
                   (150, 157, 168), (30, 34, 40), (248, 202, 82), 0.95, False, 0.05, (6, 7, 9), 0.85),
+    # stage: oxblood velvet theatre with warm footlights and a spotlight haze (long-form #3, masks and strings)
+    "stage": Theme("stage", (22, 9, 11), (86, 30, 30), (228, 184, 96), (250, 204, 92), (250, 241, 230),
+                   (190, 156, 146), (46, 18, 21), (250, 204, 92), 1.0, False, 0.05, (7, 2, 3), 0.86),
 }
 
 TH: Theme = THEMES["dark"]
@@ -182,10 +185,27 @@ class Backdrop:
             self._glow[TH.name] = skia.Paint(Shader=shader)
         return self._glow[TH.name]
 
+    def _stage_light(self, c, t):
+        """Stage: footlight glow from the floor and a soft spotlight cone from the fly tower."""
+        if "stage_foot" not in self._glow:
+            self._glow["stage_foot"] = skia.Paint(Shader=skia.GradientShader.MakeRadial(
+                skia.Point(W * 0.5, H * 1.08), W * 0.62, [col((255, 170, 90), 0.20), col((255, 150, 80), 0.0)], [0.0, 1.0]))
+        c.drawRect(skia.Rect(0, 0, W, H), self._glow["stage_foot"])
+        sway = 26 * math.sin(t * 0.23)
+        cone = skia.Path()
+        cone.moveTo(W * 0.5 - 40 + sway, -20)
+        cone.lineTo(W * 0.5 + 40 + sway, -20)
+        cone.lineTo(W * 0.5 + 520 + sway * 3, H)
+        cone.lineTo(W * 0.5 - 520 + sway * 3, H)
+        cone.close()
+        c.drawPath(cone, fill_paint((255, 226, 170), 0.045, blur=60))
+
     def draw(self, c: skia.Canvas, t: float):
         c.clear(col(BG))
         c.drawRect(skia.Rect(0, 0, W, H), self._glow_paint())
-        if TH.name == "dark":
+        if TH.name == "stage":
+            self._stage_light(c, t)
+        if TH.name in ("dark", "stage"):
             for x, y, s, v in self.dust:
                 px = (x * W + t * (6 + 14 * v)) % W
                 py = (y * H - t * (4 + 10 * v)) % H
@@ -262,7 +282,8 @@ def kinetic(c, words, t, cx, cy, fnt, max_w=1500, rgb=None, gold_rgb=None, pop=0
     """Words appear one by one at their spoken time.
 
     style: pop (scale bounce) | rise (slides up out of a mask) | blur (focus pull) |
-           forge (each word lands white-hot and cools to its colour, with a small hammer settle)
+           forge (each word lands white-hot and cools to its colour, with a small hammer settle) |
+           spot (each word is lit by a small spotlight: a pool of light opens on it and fades, leaving the word)
     underline: gold words get a hand-drawn underline traced after they land.
     """
     rgb = TEXT if rgb is None else rgb
@@ -306,6 +327,22 @@ def kinetic(c, words, t, cx, cy, fnt, max_w=1500, rgb=None, gold_rgb=None, pop=0
                 c.scale(sc, sc)
                 c.translate(-px, -py)
                 glow_text(c, wd.text, x0 + off, y, fnt, col_now, min(1.0, k * 2.5) * alpha, glow=max(g, 0.9 * heat))
+                c.restore()
+            elif style == "spot":
+                px, py = x0 + off + ww / 2, y - size * 0.32
+                k2 = prog(t, wd.start - 0.06, 0.5)
+                r = (ww * 0.5 + size * 0.5) * (0.35 + 0.65 * ease_out(k2))
+                pool = bell(clamp(k2 * 0.9)) * 0.55 * alpha
+                if pool > 0.01:
+                    sh = skia.GradientShader.MakeRadial(skia.Point(px, py), r * 1.25,
+                                                        [col((255, 230, 180), pool), col((255, 210, 150), 0)], [0, 1])
+                    c.drawCircle(px, py, r * 1.25, skia.Paint(Shader=sh, BlendMode=skia.BlendMode.kScreen))
+                c.save()
+                clip = skia.Path()
+                clip.addOval(skia.Rect(px - r * 1.4, py - r, px + r * 1.4, py + r))
+                c.clipPath(clip, skia.ClipOp.kIntersect, True)
+                warm = tuple(int(lerp(cc, 255, 0.5 * pool)) for cc in color)
+                glow_text(c, wd.text, x0 + off, y, fnt, warm, min(1.0, k2 * 2.2) * alpha, glow=max(g, pool))
                 c.restore()
             else:  # blur
                 glow_text(c, wd.text, x0 + off, y, fnt, color, a, glow=g, blur=(1 - ease_out(k)) * size * 0.18)

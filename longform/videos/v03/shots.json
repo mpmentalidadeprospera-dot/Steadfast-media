@@ -1,0 +1,345 @@
+{
+  "_": "Vídeo longo #3 — You're Not Kind. You're Afraid. Mundo: palco (stage, vinho e dourado) alternado com pergaminho (light) e escuro. Formato e tipos: longform/LIBRARY.md, 'Lista de cenas'.",
+  "end_pad": 12.0,
+  "shots": [
+    {"id": "H1", "theme": "stage", "cam": "push:0.04", "start": 0, "to": "flash_reveal 0.7", "type": "tally", "args": {"n": 11, "times": ["h01:eleven", "h02>"], "y": 470, "label": "Y E S  ·  T H I S   W E E K"},
+     "text": [
+      "h01 y=175 mid spot out=h02-0.1",
+      "h02 y=175 mid gold=Yes out=h03-0.1",
+      "h03 y=880 big rise gold=meant."]},
+    {"id": "H2", "theme": "light", "cam": "drift:-16", "from": "h04", "to": "iris 0.8 700,560",
+     "art": [
+      {"draw": "man_standing", "args": [700, 930, 0.9], "parts": ["body", "head"], "at": "+0.1", "dur": 1.3, "stagger": 0.9, "move": "breathe", "anchor": [700, 930]}],
+     "bubble": [
+      {"s": "no?", "at": "h05:no.", "x": 900, "y": 330, "strike": "h05:no.+0.5", "out": "h06"}],
+     "chip": [
+      {"s": "nice guy", "at": "h06:nice", "x": 1000, "y": 420, "gold": true}],
+     "text": [
+      "h04 x=1340 y=360 mid max_w=900 out=h05-0.1",
+      "h05 x=1340 y=560 big max_w=900 gold=afraid out=h05b-0.1",
+      "h05b x=1340 y=560 mid max_w=900 gold=dread. out=h06-0.1",
+      "h06 x=1340 y=640 big max_w=900 rise"]},
+    {"id": "H3", "theme": "dark", "cam": "push:0.05", "from": "h07", "to": "curtain 1.1",
+     "art": [
+      {"draw": "laurel_wreath", "args": [960, 470, 230], "at": "+0.1", "dur": 1.4, "width": 4, "move": "pulse", "anchor": [960, 470]}],
+     "label": [
+      {"s": "M A R C U S   A U R E L I U S", "at": "h07:Roman", "x": 960, "y": 470, "size": "label", "color": "gold", "glow": 0.4}],
+     "text": [
+      "h07 y=170 mid gold=invincible. max_w=1600 out=h08-0.1",
+      "h09 y=880 mid gold=fail"],
+     "slam": [
+      {"s": "a condition.", "at": "h08:condition.-0.2", "x": 960, "y": 860, "size": "big", "out": "h09-0.1"}]},
+    {"id": "P1", "theme": "stage", "cam": "pull:0.04", "from": "p01", "to": "zoom_through 0.7",
+     "art": [
+      {"draw": "theatre_mask", "args": [480, 520, 0.42], "parts": ["face", "eyes", "mouth"], "at": "p01:four", "dur": 0.5, "pen": false},
+      {"draw": "theatre_mask", "args": [800, 520, 0.42], "parts": ["face", "eyes", "mouth"], "at": "p01:four+0.25", "dur": 0.5, "pen": false},
+      {"draw": "theatre_mask", "args": [1120, 520, 0.42], "parts": ["face", "eyes", "mouth"], "at": "p01:four+0.5", "dur": 0.5, "pen": false},
+      {"draw": "theatre_mask", "args": [1440, 520, 0.42], "parts": ["face", "eyes", "mouth"], "at": "p03:fourth", "dur": 0.6, "pen": false, "color": "gold_hi", "glow": 1.6}],
+     "label": [
+      {"s": "I", "at": "p01:four", "x": 480, "y": 680, "size": "name", "color": "dim"},
+      {"s": "II", "at": "p01:four+0.25", "x": 800, "y": 680, "size": "name", "color": "dim"},
+      {"s": "III", "at": "p01:four+0.5", "x": 1120, "y": 680, "size": "name", "color": "dim"},
+      {"s": "IV", "at": "p03:fourth", "x": 1440, "y": 680, "size": "name", "color": "gold", "glow": 0.6}],
+     "text": [
+      "p01 y=175 mid gold=nice|kind. max_w=1600 out=p02-0.1",
+      "p02 y=175 mid out=p03-0.1",
+      "p03 y=860 mid gold=fourth|respecting out=p04-0.05",
+      "p04 y=860 big rise gold=everything."],
+     "cues": [
+      ["p01:four", "pop", 0.5],
+      ["p01:four+0.25", "pop", 0.5],
+      ["p01:four+0.5", "pop", 0.5],
+      ["p03:fourth", "boom", 0.6]],
+     "punch": [
+      ["p03:fourth", 0.04]]},
+    {"id": "K1", "theme": "stage", "from": "k01", "to": "light_sweep 0.8", "type": "subscribe", "args": {"line": "k01", "loop": "S I G N   I V  ·  T H E   O N E   T H A T   C O S T S   Y O U   R E S P E C T", "gold": ["nice"]},
+     "text": [
+      "k02 y=960 mid gold=kind blur"]},
+    {"id": "M1", "theme": "light", "cam": "push:0.05", "from": "m01", "to": "blur_dissolve 0.7",
+     "art": [
+      {"draw": "open_book", "args": [960, 400, 800, 400], "at": "+0.1", "dur": 1.0, "width": 4},
+      {"draw": "handwriting", "args": [610, 470, 290], "kw": {"lines": 5, "gap": 44, "seed": 13}, "at": "m02:list", "dur": 2.0, "width": 2.5, "glow": 0.5},
+      {"draw": "handwriting", "args": [1020, 470, 290], "kw": {"lines": 4, "gap": 44, "seed": 14}, "at": "m03", "dur": 1.2, "width": 2.5, "glow": 0.5}],
+     "label": [
+      {"s": "M E D I T A T I O N S  ·  X I . 1 8", "at": "m02", "x": 960, "y": 920, "size": "label", "color": "gold"}],
+     "text": [
+      "m01 y=175 mid blur out=m02-0.1",
+      "m02 y=200 mid gold=Eleven max_w=1600 out=m03-0.1",
+      "m03 y=200 big rise gold=nine"]},
+    {"id": "M2", "theme": "dark", "from": "m04", "to": "split 0.8", "type": "quote", "args": {"lines": "m04", "gold": ["invincible", "genuine,"], "y": 470, "cite": "Marcus Aurelius, Meditations XI.18  ·  translated by George Long (1862)"}},
+    {"id": "M3", "theme": "dark", "cam": "push:0.05", "from": "m05", "to": "ink_spread 0.85 960,560",
+     "slam": [
+      {"s": "Invincible.", "at": "m05:Invincible.-0.15", "x": 960, "y": 470, "size": "huge", "out": "m05b-0.1"}],
+     "text": [
+      "m05 y=820 mid only=1:4 gold=genuine. out=m05b-0.1",
+      "m05b y=860 mid gold=himself. max_w=1500"],
+     "art": [
+      {"draw": "open_book", "args": [960, 330, 560, 280], "at": "m05b+0.2", "dur": 0.9, "width": 3.5},
+      {"draw": "handwriting", "args": [760, 380, 180], "kw": {"lines": 4, "gap": 40, "seed": 21}, "at": "m05b:notebook,", "dur": 1.5, "width": 2.2, "glow": 0.6}],
+     "glow": [
+      {"x": 960, "y": 470, "r": 260, "at": "m05b:notebook,", "strength": 0.35}]},
+    {"id": "M4", "theme": "stage", "from": "m06", "to": "curtain 1.1", "long_ok": true, "type": "mask", "args": {"reveal": "m10:mask.-0.2", "x": 960, "y": 540, "s": 0.95, "mood_after": 0.0},
+     "text": [
+      "m06 y=150 mid max_w=1700 gold=identical out=m07-0.1",
+      "m07 x=360 y=420 mid max_w=560 gold=strength. out=m09-0.1",
+      "m08 x=1560 y=420 mid max_w=560 gold=fear. out=m09-0.1",
+      "m09 y=150 mid gold=smile. out=m10-0.1",
+      "m10 y=930 big rise gold=mask.",
+      "m11 y=150 mid spot gold=wearing."],
+     "chip": [
+      {"s": "kindness", "at": "m06:two", "x": 360, "y": 300, "gold": true},
+      {"s": "niceness", "at": "m06:identical", "x": 1560, "y": 300}]},
+    {"id": "A0", "theme": "stage", "cam": "pull:0.05", "from": "a01", "to": "flash_reveal 0.7",
+     "art": [
+      {"draw": "theatre_mask", "args": [960, 370, 0.5], "parts": ["ribbons", "face", "eyes", "mouth"], "at": "+0.15", "dur": 0.9, "stagger": 0.15, "pen": false, "move": "float"}],
+     "label": [
+      {"s": "S I G N   I", "at": "+0.2", "x": 960, "y": 610, "size": "label", "color": "gold", "glow": 0.4}],
+     "text": [
+      "a01 y=760 big spot gold=before max_w=1600"]},
+    {"id": "A1", "theme": "light", "cam": "drift:18", "from": "a01b", "to": "zoom_through 0.7",
+     "art": [
+      {"draw": "phone", "args": [620, 560, 1.6], "at": "+0.1", "dur": 0.9, "width": 4.5, "move": "float"}],
+     "bubble": [
+      {"s": "Can you help me move Saturday?", "at": "a01b:text:", "x": 820, "y": 380, "tail": "left"}],
+     "chip": [
+      {"s": "Sure!", "at": "a01b:sure", "x": 1060, "y": 560, "gold": true}],
+     "text": [
+      "a01b x=1380 y=780 mid max_w=860 gold=free|day"]},
+    {"id": "A2", "theme": "dark", "cam": "push:0.05", "from": "a02", "to": "iris 0.8 960,560",
+     "text": [
+      "a02 y=175 mid max_w=1600 gold=already out=a03-0.1",
+      "a03 y=175 mid max_w=1600 gold=dangerous. out=a04-0.1",
+      "a04 y=175 mid"],
+     "slam": [
+      {"s": "YES.", "at": "a04:yes.-0.15", "x": 960, "y": 640, "size": "slam"}],
+     "art": [
+      {"draw": "hourglass", "args": [960, 560, 1.1], "at": "a03:silence", "dur": 0.8, "width": 4, "out": "a04:yes.-0.2"}]},
+    {"id": "A3", "theme": "dark", "from": "a05", "to": "blur_dissolve 0.7", "type": "quote", "args": {"lines": "a06", "intro": "a05", "gold": ["please", "lost", "your", "purpose"], "y": 520, "size": "quote_s", "cite": "Epictetus, Encheiridion XXIII  ·  translated by George Long (1877)"}},
+    {"id": "A4", "theme": "stage", "from": "a07", "to": "curtain 1.1", "long_ok": true, "type": "strings", "args": {"cuts": ["a10:three", "a11:check.", "a12:no.", "a13:belongs"], "x": 700, "base_y": 990, "s": 0.85, "labels": ["yes", "sure", "of course", "no problem"]},
+     "text": [
+      "a07 x=1420 y=200 mid max_w=820 gold=purpose. out=a08-0.1",
+      "a08 x=1420 y=260 mid max_w=820 gold=whoever|asked. out=a09-0.1",
+      "a09 x=1420 y=200 mid max_w=820 out=a10-0.1",
+      "a10 x=1420 y=330 big max_w=820 rise gold=three|seconds out=a11-0.1",
+      "a11 x=1420 y=260 mid max_w=820 gold=let|me|check. out=a12-0.1",
+      "a12 x=1420 y=260 mid max_w=820 gold=gift.|honest. out=a13-0.1",
+      "a13 x=1420 y=440 big max_w=820 rise gold=belongs"]},
+    {"id": "B0", "theme": "stage", "cam": "pull:0.05", "from": "b01", "to": "light_sweep 0.8",
+     "art": [
+      {"draw": "theatre_mask", "args": [960, 370, 0.5], "parts": ["ribbons", "face", "brows", "eyes", "mouth"], "kw": {"mood": -1.0}, "at": "+0.15", "dur": 0.9, "stagger": 0.15, "pen": false, "move": "float"}],
+     "label": [
+      {"s": "S I G N   I I", "at": "+0.2", "x": 960, "y": 610, "size": "label", "color": "gold", "glow": 0.4}],
+     "text": [
+      "b01 y=760 big spot gold=aren't|yours. max_w=1600"]},
+    {"id": "B1", "theme": "light", "cam": "drift:-18", "from": "b02", "to": "iris_lock 1.0 960,540",
+     "chip": [
+      {"s": "Sorry, quick question.", "at": "b02:quick", "x": 700, "y": 330, "wob": 0.02, "strike": "b03:never"},
+      {"s": "Sorry to bother you.", "at": "b02:bother", "x": 1180, "y": 470, "wob": 0.02, "strike": "b03:never"},
+      {"s": "Sorry, I just think maybe…", "at": "b02:think", "x": 760, "y": 610, "wob": 0.02, "strike": "b03:never"}],
+     "text": [
+      "b03 y=880 mid max_w=1500 gold=dozen|wrong."],
+     "label": [
+      {"s": "a dozen a day", "at": "b03:dozen", "x": 960, "y": 760, "size": "label", "color": "gold", "glow": 0.4}]},
+    {"id": "B2", "theme": "stage", "cam": "push:0.04", "from": "b03b", "to": "zoom_through 0.7", "type": "tally", "args": {"n": 12, "times": ["b03b:tally", "b03b:noon,"], "y": 430, "label": "S O R R Y  ·  B Y   N O O N"},
+     "text": [
+      "b03b y=175 mid max_w=1600 gold=tally out=b04-0.1",
+      "b04 y=860 mid max_w=1500 gold=payment. rise"]},
+    {"id": "B3", "theme": "dark", "from": "b05", "to": "flash_reveal 0.7", "type": "quote", "args": {"lines": "b06", "intro": "b05", "gold": ["less", "value", "opinion", "others."], "y": 520, "size": "quote_s", "cite": "Marcus Aurelius, Meditations XII.4  ·  translated by George Long (1862)"}},
+    {"id": "B4", "theme": "light", "cam": "push:0.05", "from": "b07", "to": "split 0.8",
+     "art": [
+      {"draw": "balance", "args": [960, 360, 660], "kw": {"tilt_deg": 14}, "at": "+0.1", "dur": 1.3, "width": 4}],
+     "chip": [
+      {"s": "their opinion", "at": "b07:their", "x": 1270, "y": 560, "gold": true},
+      {"s": "your own", "at": "b07:own.", "x": 650, "y": 420}],
+     "text": [
+      "b07 y=175 mid max_w=1600 gold=engine out=b08-0.1",
+      "b08 y=880 big rise gold=verdict."]},
+    {"id": "B5", "theme": "dark", "cam": "drift:16", "from": "b09", "to": "curtain 1.1",
+     "chip": [
+      {"s": "Sorry for the wait.", "at": "b10:Not", "x": 640, "y": 440, "strike": "b10:Thank", "out": "b11"},
+      {"s": "Thank you for waiting.", "at": "b10:Thank", "x": 1280, "y": 440, "gold": true},
+      {"s": "Sorry to bother you.", "at": "b10:Not#2", "x": 640, "y": 600, "strike": "b10:Got", "out": "b11"},
+      {"s": "Got a minute?", "at": "b10:Got", "x": 1280, "y": 600, "gold": true}],
+     "text": [
+      "b09 y=175 mid max_w=1600 gold=actual|mistakes, out=b10-0.1",
+      "b11 y=860 big rise gold=No|payment."]},
+    {"id": "C0", "theme": "stage", "cam": "pull:0.05", "from": "c01", "to": "blur_dissolve 0.7",
+     "art": [
+      {"draw": "theatre_mask", "args": [960, 370, 0.5], "parts": ["ribbons", "face", "eyes", "mouth"], "at": "+0.15", "dur": 0.9, "stagger": 0.15, "pen": false, "move": "float"}],
+     "label": [
+      {"s": "S I G N   I I I", "at": "+0.2", "x": 960, "y": 610, "size": "label", "color": "gold", "glow": 0.4}],
+     "text": [
+      "c01 y=760 big spot gold=truth max_w=1700"]},
+    {"id": "C1", "theme": "light", "cam": "drift:-16", "from": "c02", "to": "iris 0.8 960,520",
+     "chip": [
+      {"s": "you nod", "at": "c02:nod.", "x": 640, "y": 470},
+      {"s": "you agree", "at": "c02:agree.", "x": 1280, "y": 470}],
+     "art": [
+      {"draw": "theatre_mask", "args": [960, 470, 0.55], "parts": ["face", "eyes", "mouth"], "at": "c03:silence", "dur": 0.9, "pen": false}],
+     "text": [
+      "c02 y=175 mid max_w=1700 out=c03-0.1",
+      "c03 y=860 mid max_w=1500 gold=silence|smile"]},
+    {"id": "C2", "theme": "dark", "cam": "push:0.05", "from": "c03b", "to": "light_sweep 0.8",
+     "art": [
+      {"draw": "man_standing", "args": [960, 960, 0.85], "parts": ["body", "head"], "at": "+0.2", "dur": 1.6, "stagger": 1.2, "move": "breathe", "anchor": [960, 960]}],
+     "glow": [
+      {"x": 960, "y": 640, "r": 330, "at": "c03b:hard", "strength": 0.45}],
+     "text": [
+      "c03b y=175 mid max_w=1700 gold=hard|thing|right."],
+     "chip": [
+      {"s": "agrees with everything", "at": "c03b:agrees", "x": 420, "y": 470, "strike": "c03b:One#2"},
+      {"s": "the hard thing", "at": "c03b:hard", "x": 1500, "y": 470, "gold": true}]},
+    {"id": "C3a", "theme": "light", "cam": "push:0.05", "from": "c04", "to": "flash_reveal 0.7",
+     "art": [
+      {"draw": "theatre_mask", "args": [960, 520, 0.62], "parts": ["ribbons", "face", "eyes", "mouth"], "at": "+0.1", "dur": 1.0, "stagger": 0.15, "pen": false}],
+     "chip": [
+      {"s": "an affected smile", "at": "c04:affected", "x": 960, "y": 820, "strike": "c04:genuine"},
+      {"s": "genuine kindness", "at": "c04:genuine", "x": 960, "y": 920, "gold": true}],
+     "text": [
+      "c04 y=170 mid max_w=1700 gold=miss.|genuine"]},
+    {"id": "C3", "theme": "dark", "from": "c05", "to": "blur_dissolve 0.7", "type": "quote", "args": {"lines": "c05", "gold": ["gently", "calmly", "correctest"], "y": 520, "cite": "Marcus Aurelius, Meditations XI.18  ·  translated by George Long (1862)"}},
+    {"id": "C4", "theme": "light", "cam": "push:0.04", "from": "c06", "to": "zoom_through 0.7",
+     "chip": [
+      {"s": "Gently.", "at": "c06:Gently.", "x": 600, "y": 300},
+      {"s": "Calmly.", "at": "c06:Calmly.", "x": 960, "y": 300},
+      {"s": "But he corrects.", "at": "c06:corrects.", "x": 1340, "y": 300, "gold": true},
+      {"s": "protects himself", "at": "c08:nice", "x": 640, "y": 860},
+      {"s": "protects him", "at": "c08:kind", "x": 1280, "y": 860, "gold": true}],
+     "text": [
+      "c07 y=560 mid max_w=1500 gold=kind out=c08-0.1",
+      "c08 y=620 mid max_w=1500 gold=protects|other"]},
+    {"id": "C5", "theme": "stage", "cam": "drift:-18", "from": "c09", "to": "curtain 1.1",
+     "art": [
+      {"draw": "man_standing", "args": [520, 990, 0.8], "parts": ["body", "head"], "at": "+0.1", "dur": 1.0, "stagger": 0.6, "pen": false, "move": "sway", "anchor": [520, 990]}],
+     "bubble": [
+      {"s": "I don't think that's a good idea.", "at": "c10:think", "x": 1050, "y": 330, "tail": "left"}],
+     "text": [
+      "c09 x=1260 y=560 mid max_w=900 gold=once, out=c10-0.1",
+      "c10 x=1260 y=560 mid max_w=900 out=c11-0.1",
+      "c11 x=1260 y=600 big max_w=900 rise gold=honesty."]},
+    {"id": "D0", "theme": "stage", "cam": "pull:0.05", "from": "d01", "to": "iris 0.8 960,500",
+     "art": [
+      {"draw": "theatre_mask", "args": [960, 360, 0.5], "parts": ["ribbons", "face", "eyes", "mouth"], "at": "+0.15", "dur": 0.9, "stagger": 0.15, "pen": false, "color": "gold_hi", "glow": 1.6}],
+     "label": [
+      {"s": "S I G N   I V", "at": "+0.2", "x": 960, "y": 600, "size": "label", "color": "gold", "glow": 0.5}],
+     "text": [
+      "d01 y=740 mid spot gold=respect. max_w=1600 out=d02-0.1"],
+     "slam": [
+      {"s": "You keep score.", "at": "d02:You-0.1", "x": 960, "y": 830, "size": "huge"}]},
+    {"id": "D1", "theme": "light", "cam": "push:0.05", "from": "d03", "to": "zoom_through 0.7",
+     "art": [
+      {"draw": "two_columns", "args": [960, 560, 900, 560], "at": "+0.1", "dur": 1.0, "width": 3.5}],
+     "chip": [
+      {"s": "airport ride", "at": "d04:airport.", "x": 720, "y": 420},
+      {"s": "her shift", "at": "d04:shift.", "x": 720, "y": 540},
+      {"s": "2 hours listening", "at": "d04:hours.", "x": 720, "y": 660},
+      {"s": "owed", "at": "d04:airport.+0.3", "x": 1200, "y": 420, "gold": true},
+      {"s": "owed", "at": "d04:shift.+0.3", "x": 1200, "y": 540, "gold": true},
+      {"s": "owed", "at": "d04:hours.+0.3", "x": 1200, "y": 660, "gold": true}],
+     "text": [
+      "d03 y=175 mid max_w=1600 gold=ledger. out=d04-0.1",
+      "d04 y=175 mid max_w=1600"]},
+    {"id": "D1b", "theme": "stage", "cam": "push:0.05", "from": "d05", "to": "split 0.8",
+     "art": [
+      {"draw": "flame", "args": [960, 640, 1.6], "at": "d05:resentment", "dur": 0.8, "width": 4.5, "move": "pulse", "anchor": [960, 600]}],
+     "glow": [
+      {"x": 960, "y": 560, "r": 200, "at": "d05:resentment+0.3", "strength": 0.5}],
+     "chip": [
+      {"s": "no thank-you", "at": "d05b:forgets", "x": 960, "y": 330},
+      {"s": "favor", "at": "d05b:favor", "x": 760, "y": 820, "strike": "d05b:loan."},
+      {"s": "loan", "at": "d05b:loan.", "x": 1160, "y": 820, "gold": true}],
+     "text": [
+      "d05 y=175 mid max_w=1600 gold=resentment out=d05b-0.1",
+      "d05b y=175 mid max_w=1600 gold=stings"]},
+    {"id": "D2", "theme": "dark", "cam": "push:0.05", "from": "d06", "to": "blur_dissolve 0.7",
+     "art": [
+      {"draw": "scroll", "args": [960, 520, 520, 300], "at": "d07:invoice.-0.3", "dur": 1.0, "width": 4}],
+     "label": [
+      {"s": "I N V O I C E", "at": "d07:invoice.", "x": 960, "y": 470, "size": "label", "color": "gold", "glow": 0.5}],
+     "text": [
+      "d06 y=175 mid max_w=1600 gold=respecting out=d07-0.1",
+      "d07 y=175 mid max_w=1600 gold=invoice. out=d08-0.1",
+      "d08 y=920 mid max_w=1500 gold=invisible|bill."],
+     "chip": [
+      {"s": "friend", "at": "d08:friend.", "x": 760, "y": 720, "strike": "d08:friend.+0.5"},
+      {"s": "debt collector", "at": "d08:debt", "x": 1180, "y": 720, "gold": true}]},
+    {"id": "D3", "theme": "light", "cam": "drift:-16", "from": "d09", "to": "flash_reveal 0.7",
+     "art": [
+      {"draw": "man_standing", "args": [520, 900, 0.62], "parts": ["body", "head"], "at": "d10:first", "dur": 0.8, "pen": false},
+      {"draw": "man_standing", "args": [960, 900, 0.62], "parts": ["body", "head"], "at": "d10:second", "dur": 0.8, "pen": false},
+      {"draw": "man_standing", "args": [1400, 900, 0.62], "parts": ["body", "head"], "at": "d11:third.", "dur": 0.8, "pen": false, "color": "gold_hi", "glow": 1.6}],
+     "label": [
+      {"s": "I", "at": "d10:first", "x": 520, "y": 1000, "size": "name", "color": "dim"},
+      {"s": "II", "at": "d10:second", "x": 960, "y": 1000, "size": "name", "color": "dim"},
+      {"s": "III", "at": "d11:third.", "x": 1400, "y": 1000, "size": "name", "color": "gold", "glow": 0.5},
+      {"s": "T H R E E   K I N D S   O F   M E N", "at": "d09:three", "x": 960, "y": 470, "size": "label", "color": "gold", "out": "d10:first"}],
+     "chip": [
+      {"s": "favor owed", "at": "d10:owed.", "x": 520, "y": 290},
+      {"s": "his debtor", "at": "d10:debtor.", "x": 960, "y": 290}],
+     "text": [
+      "d09 y=160 mid max_w=1700 gold=three out=d10-0.1"]},
+    {"id": "D4", "theme": "dark", "from": "d12", "to": "ink_spread 0.85 1020,600", "type": "quote", "args": {"lines": "d12", "gold": ["vine", "grapes,", "nothing", "more"], "y": 470, "cite": "Marcus Aurelius, Meditations V.6  ·  translated by George Long (1862)"}},
+    {"id": "D5", "theme": "light", "cam": "push:0.05", "from": "d13", "to": "curtain 1.1", "long_ok": true,
+     "art": [
+      {"draw": "vine", "args": [1020, 600, 0.95], "part": "trellis", "at": "+0.1", "dur": 0.8, "width": 3, "pen": false},
+      {"draw": "vine", "args": [1020, 600, 0.95], "part": "stem", "at": "+0.4", "dur": 1.6, "width": 4.5},
+      {"draw": "vine", "args": [1020, 600, 0.95], "parts": ["leaves", "tendrils"], "at": "+1.6", "dur": 1.2, "stagger": 0.6, "width": 3.5, "pen": false},
+      {"draw": "vine", "args": [1020, 600, 0.95], "part": "grapes", "at": "d13:grapes", "each": 0.12, "width": 3.5, "color": "gold"}],
+     "text": [
+      "d13 x=360 y=420 mid max_w=560 gold=bill. out=d14-0.1",
+      "d14 x=360 y=420 mid max_w=560 gold=point. out=d15-0.1",
+      "d15 x=360 y=420 mid max_w=600 gold=glad out=d16-0.1",
+      "d16 x=360 y=460 mid max_w=600 gold=freely.|respect."],
+     "cues": [
+      ["d13:grapes", "shimmer", 0.5]],
+     "chip": [
+      {"s": "If they never thank me…", "at": "d15:never", "x": 420, "y": 760, "gold": true, "out": "d16"},
+      {"s": "give freely", "at": "d16:freely.", "x": 300, "y": 760, "gold": true},
+      {"s": "or say no", "at": "d16:no,", "x": 560, "y": 860}],
+     "glow": [
+      {"x": 1080, "y": 640, "r": 200, "at": "d14:moves", "strength": 0.45}]},
+    {"id": "Z1", "theme": "stage", "cam": "push:0.03", "from": "z01", "to": "zoom_through 0.7",
+     "art": [
+      {"draw": "theatre_mask", "args": [480, 470, 0.42], "parts": ["face", "eyes", "mouth"], "at": "z02:yes", "dur": 0.4, "pen": false},
+      {"draw": "theatre_mask", "args": [800, 470, 0.42], "parts": ["face", "eyes", "mouth"], "at": "z02:apologize", "dur": 0.4, "pen": false},
+      {"draw": "theatre_mask", "args": [1120, 470, 0.42], "parts": ["face", "eyes", "mouth"], "at": "z02:hide", "dur": 0.4, "pen": false},
+      {"draw": "theatre_mask", "args": [1440, 470, 0.42], "parts": ["face", "eyes", "mouth"], "at": "z02:score.", "dur": 0.4, "pen": false, "color": "gold_hi", "glow": 1.6}],
+     "label": [
+      {"s": "before thinking", "at": "z02:yes", "x": 480, "y": 650, "size": "small"},
+      {"s": "not yours", "at": "z02:apologize", "x": 800, "y": 650, "size": "small"},
+      {"s": "hidden truth", "at": "z02:hide", "x": 1120, "y": 650, "size": "small"},
+      {"s": "the score", "at": "z02:score.", "x": 1440, "y": 650, "size": "small", "color": "gold"}],
+     "text": [
+      "z01 y=175 mid"],
+     "cues": [
+      ["z02:yes", "pop", 0.5],
+      ["z02:apologize", "pop", 0.5],
+      ["z02:hide", "pop", 0.5],
+      ["z02:score.", "boom", 0.6]]},
+    {"id": "Z2", "theme": "stage", "from": "z03", "to": "light_sweep 0.8", "type": "mask", "args": {"reveal": "z04:face-0.2", "x": 960, "y": 520, "s": 0.85, "mood_after": 1.0, "draw": "+0.1"},
+     "text": [
+      "z03 y=150 mid gold=mask out=z04-0.1",
+      "z04 y=150 mid gold=face out=z05-0.1"],
+     "slam": [
+      {"s": "invincible.", "at": "z05:invincible.-0.15", "x": 960, "y": 960, "size": "big"}],
+     "chip": [
+      {"s": "so they'll like you", "at": "z03:like", "x": 960, "y": 250, "out": "z04"},
+      {"s": "because of who you are", "at": "z04:because", "x": 960, "y": 250}]},
+    {"id": "Z3", "theme": "light", "cam": "push:0.05", "from": "z05b", "to": "iris 0.8 960,520",
+     "chip": [
+      {"s": "No.", "at": "z05b:no.", "x": 960, "y": 500, "gold": true, "size": "big"}],
+     "text": [
+      "z05b y=850 mid max_w=1500 gold=One|honest|lean"]},
+    {"id": "Z4", "theme": "dark", "cam": "push:0.03", "from": "z06", "to": "blur_dissolve 0.7", "py": "send_plane",
+     "art": [
+      {"draw": "man_standing", "args": [1500, 930, 0.6], "parts": ["body", "head"], "at": "z07:walking", "dur": 0.9, "stagger": 0.5, "pen": false, "move": "drift"}],
+     "label": [
+      {"s": "T O M O R R O W", "at": "z07", "x": 960, "y": 300, "size": "label", "color": "gold", "glow": 0.4}],
+     "text": [
+      "z06 y=500 mid max_w=1500 gold=send out=z07-0.1",
+      "z07 y=560 mid max_w=1100 gold=bad|company."],
+     "chip": [
+      {"s": "yes to everyone", "at": "z06:everyone", "x": 700, "y": 330, "out": "z07"}]},
+    {"id": "Z5", "theme": "dark", "from": "z08", "type": "endcard", "args": {"line": "z08", "gold": ["mask."]}}
+  ]
+}

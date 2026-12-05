@@ -10,9 +10,21 @@ System for 8–15 min horizontal YouTube videos: script → narration → code-d
 - `tools/align.py` — faster-whisper word timings + per-line check (word error rate).
 - `requests/*.json` — pushing one runs the **Narração** workflow; results land on the
   `narracao` branch (force-pushed, so audio never accumulates in history).
+- `videos/vNN/` — one folder per video: `script.json` (the lines), `shots.json` (the shot list: since #3, a
+  short file that `render/lib.py` turns into scenes; format in [LIBRARY.md](LIBRARY.md), "Lista de cenas"),
+  `extra.py` only for the odd custom layer, `thumbs/`. #1 and #2 are hand-written `scenes.py` files.
 - `render/` — the drawing kit (`lf.py`, `art.py`), the pilot's scenes (`pilot_scenes.py`),
   the renderer (`render.py`, 1920×1080 @ 30 fps via skia + ffmpeg) and `sound.py`
   (effects and the drone bed synthesized from scratch: nothing for Content ID to claim).
+
+A video from its shot list (check first, then render in parallel parts):
+
+```bash
+python longform/render/render.py --video v03 --narr NARR_DIR --check      # retention warnings only
+python longform/render/render.py --video v03 --narr NARR_DIR --out --work work --part 0/2 &
+python longform/render/render.py --video v03 --narr NARR_DIR --out --work work --part 1/2; wait
+python longform/render/render.py --video v03 --narr NARR_DIR --concat --work work
+```
 
 Pilot render, from a narration folder (the `narracao` branch has one per voice):
 

@@ -13,8 +13,9 @@ import math
 
 
 import lf
-from lf import (bell, card, clamp, ease_back, ease_in_out, ease_out, fell, font, glow_text, kinetic, lerp, lock_icon,
+from lf import (bell, card, clamp, ease_back, ease_in, ease_in_out, ease_out, fell, font, glow_text, kinetic, lerp, lock_icon,
                 newsreader, pill, prog, typewriter)
+import pilot_scenes
 from pilot_scenes import Scene, slam
 
 _F = {}
@@ -313,3 +314,638 @@ def chapter_card(T, name, start, end, lid, label, theme="iron", cam=None):
                    rgb=(255, 232, 180) if hot and p >= 1 else None)
     s.add(chain)
     return s
+
+
+# ------------------------------------------------------------ new shot types (library growth, 05/12/2026)
+
+def _noop_cue(*a, **k):
+    pass
+
+
+def mask_reveal(T, name, start, end, t_reveal, x=960, y=520, s=1.0, theme="stage", mood_after=0.0, cam=None,
+                t_draw=None, cue=_noop_cue):
+    """A smiling theatre mask worn over a man's face; on the beat it drops and turns away, and the real face
+    behind it is there, quiet. ('An affected smile and acting a part', Meditations XI.18.) The mask is a solid
+    object (filled), so the face under it only shows once it falls."""
+    import art
+    sh = Shot(T, name, start, end, theme, cam or {"kind": "push", "amount": 0.04})
+    t0 = start + 0.15 if t_draw is None else t_draw
+    fc = art.face_profile_front(x, y, s * 0.94, mood=mood_after)
+    mk = art.theatre_mask(x, y - 12 * s, s * 0.98, mood=1.0)
+    sh.art(fc["head"], t0, 1.1, width=4.5)
+
+    def under(c, t):
+        if t < t0 + 1.2:
+            return
+        for k in ("brows", "eyes", "nose", "mouth"):
+            fc[k].draw(c, 1.0, width=4, pen=False)
+    sh.add(under)
+
+    def mask(c, t):
+        k = prog(t, t0 + 0.9, 1.0)
+        if k <= 0:
+            return
+        fall = ease_in(prog(t, t_reveal, 0.85)) if t >= t_reveal else 0.0
+        a = 1 - clamp((fall - 0.55) / 0.45)
+        if a <= 0:
+            return
+        c.save()
+        c.translate(x + 60 * s * fall, y + 520 * s * fall)
+        c.rotate(24 * fall)
+        c.translate(-x, -y)
+        path = lf.skia.Path()
+        pts = mk["outline"]
+        path.moveTo(*pts[0])
+        for q in pts[1:]:
+            path.lineTo(*q)
+        path.close()
+        c.drawPath(path, lf.fill_paint(lf.CARD, a * clamp(k * 3)))
+        for nm, d0 in (("ribbons", 0.0), ("face", 0.0), ("brows", 0.45), ("eyes", 0.5), ("mouth", 0.6)):
+            mk[nm].draw(c, ease_in_out(clamp((k - d0) / max(0.01, 1 - d0))), width=4.5, a=a, pen=nm == "face")
+        c.restore()
+    sh.add(mask)
+    cue(t0 + 0.9, "scribble", 0.4)
+    cue(t_reveal, "whoosh", 0.7)
+    cue(t_reveal + 0.55, "thud", 0.6)
+    return sh
+
+
+def strings_shot(T, name, start, end, cuts, x=960, base_y=960, s=1.0, theme="stage", cam=None, labels=None,
+                 cue=_noop_cue):
+    """A man hanging from marionette strings under a control bar that sways him; each string snaps on its beat
+    (cuts = times, in the order head, hand_l, hand_r, knee_l, knee_r for 5; hands + knees for 4; head + hands
+    for 3; hands for 2). After the last cut the sway dies and he stands on his own, a little taller."""
+    import art
+    sh = Shot(T, name, start, end, theme, cam or {"kind": "push", "amount": 0.035})
+    order = {1: ["head"], 2: ["hand_l", "hand_r"], 3: ["head", "hand_l", "hand_r"],
+             4: ["hand_l", "hand_r", "knee_l", "knee_r"], 5: ["head", "hand_l", "hand_r", "knee_l", "knee_r"]}[len(cuts)]
+    man = art.man_standing(x, base_y, 0.92 * s)
+    bar = art.marionette_control(x, 150, 520 * s)
+    t0 = start + 0.15
+    last = max(cuts)
+    labels = labels or []
+    lf_font = F("chip")
+
+    def sway(t):
+        amp = 2.6 * (1 - ease_in_out(prog(t, last, 1.2)))
+        return amp * math.sin(t * 1.5), 34 * s * (1 - ease_in_out(prog(t, last, 1.2))) * math.sin(t * 1.5 + 0.4)
+
+    def rot(pt, ang, cx, cy):
+        r = math.radians(ang)
+        dx, dy = pt[0] - cx, pt[1] - cy
+        return cx + dx * math.cos(r) - dy * math.sin(r), cy + dx * math.sin(r) + dy * math.cos(r)
+
+    def layer(c, t):
+        k = prog(t, t0, 1.4)
+        if k <= 0:
+            return
+        ang, bx = sway(t)
+        stand = ease_out(prog(t, last + 0.3, 0.9))
+        # control bar
+        c.save()
+        c.translate(bx, 0)
+        bar["bar"].draw(c, ease_in_out(prog(t, t0 + 0.6, 0.8)), width=4, a=1 - 0.6 * stand, pen=False)
+        c.restore()
+        # strings
+        for i, part in enumerate(order):
+            tie = bar["ties"][part]
+            tie = (tie[0] + bx, tie[1])
+            end_pt = rot(man[part] if part != "head" else man["head_top"], ang, x, base_y)
+            sk = prog(t, t0 + 0.9 + i * 0.12, 0.5)
+            if sk <= 0:
+                continue
+            tc = cuts[i]
+            if t < tc:
+                p1 = (lerp(tie[0], end_pt[0], sk), lerp(tie[1], end_pt[1], sk))
+                c.drawLine(tie[0], tie[1], p1[0], p1[1], lf.stroke_paint(lf.GOLD, 0.75, 2.2))
+                if i < len(labels) and labels[i] and sk >= 1:
+                    fr = 0.3 if part in ("head", "hand_l", "hand_r") else 0.5
+                    mx, my = lerp(tie[0], end_pt[0], fr), lerp(tie[1], end_pt[1], fr)
+                    if part.startswith("knee"):          # knee strings run close together: push their tags outward
+                        mx += (-1 if part.endswith("_l") else 1) * 170 * s
+                    elif part == "head":
+                        my -= 40
+                    la = ease_out(prog(t, t0 + 1.4 + i * 0.35, 0.4))
+                    lf.pill(c, mx, my, labels[i], lf_font, a=la, scale=0.8)
+            else:
+                # snapped: the upper piece springs back up and curls, the lower piece falls slack and fades
+                r = ease_out(prog(t, tc, 0.5))
+                cut_y = lerp(tie[1], end_pt[1], 0.5)
+                cut_x = lerp(tie[0], end_pt[0], 0.5)
+                up_end = (lerp(cut_x, tie[0], r * 0.85), lerp(cut_y, tie[1], r * 0.85) + 18 * math.sin(r * 6))
+                c.drawLine(tie[0], tie[1], up_end[0], up_end[1], lf.stroke_paint(lf.GOLD, 0.75 * (1 - 0.7 * r), 2.2))
+                fa = 1 - r
+                if fa > 0.02:
+                    c.drawLine(end_pt[0], end_pt[1], lerp(cut_x, end_pt[0], r) + 30 * r, lerp(cut_y, end_pt[1], r) + 40 * r,
+                               lf.stroke_paint(lf.GOLD, 0.75 * fa, 2.2))
+                lf.sparks(c, t, tc, cut_x, cut_y, n=14, seed=11 + i, spread=200, life=0.6)
+        # the man
+        c.save()
+        c.translate(x, base_y)
+        c.rotate(ang)
+        c.scale(1, 1 + 0.025 * stand)
+        c.translate(-x, -base_y)
+        g = 1.0 + 0.8 * stand
+        man["body"].draw(c, k, width=4.5, glow=g)
+        man["head"].draw(c, ease_in_out(prog(t, t0 + 0.5, 0.6)), width=4.5, glow=g, pen=False)
+        c.restore()
+    sh.add(layer)
+    cue(t0, "scribble", 0.4)
+    for tc in cuts:
+        cue(tc, "snap", 0.9)
+    cue(last + 0.35, "swell", 0.5)
+    return sh
+
+
+def tally_shot(T, name, start, end, n, times, x=960, y=430, h=120, label=None, theme="dark", cam=None, number=True,
+               cue=_noop_cue):
+    """Tally marks struck on the beat (groups of five), with the running count above: a count you can see.
+    times: one time per mark (or fewer: the rest are spread to the last given time)."""
+    import art
+    sh = Shot(T, name, start, end, theme, cam or {"kind": "push", "amount": 0.03})
+    gap, group_gap = 30, 70
+    groups = n // 5 + (1 if n % 5 else 0)
+    width = groups * (3 * gap + group_gap) - group_gap
+    marks = art.tally(x - width / 2, y, n, h=h, gap=gap, group_gap=group_gap)
+    if len(times) < n:
+        a, b = times[0], times[-1]
+        times = [lerp(a, b, i / max(1, n - 1)) for i in range(n)]
+
+    def layer(c, t):
+        shown = 0
+        for i, d in enumerate(marks):
+            p = ease_out(prog(t, times[i], 0.18))
+            if p <= 0:
+                break
+            shown = i + 1
+            d.draw(c, p, width=6, glow=1.0, pen=False)
+        if number and shown:
+            pop_k = prog(t, times[shown - 1], 0.25)
+            sc = 1 + 0.18 * (1 - ease_out(pop_k))
+            c.save()
+            c.translate(x, y - 70)
+            c.scale(sc, sc)
+            glow_text(c, str(shown), 0, 0, F("numeral"), lf.GOLD_HI, 1, glow=0.8, align="center")
+            c.restore()
+    sh.add(layer)
+    if label:
+        sh.label(label, start + 0.3, x, y + h + 80, "label", rgb=lf.GOLD, glow=0.3)
+    for tt in times[:n]:
+        cue(tt, "pop", 0.35)
+    return sh
+
+
+def subscribe_shot(T, name, start, end, line, loop=None, theme="dark", cam=None, gold=(), word="subscribe",
+                   cue=_noop_cue):
+    """The subscribe ask right after the promise (~7 s). The open loop stays on screen, locked (loop = short
+    text, e.g. 'SIGN IV · THE ONE THAT COSTS YOU RESPECT'); a subscribe button drawn in the brand line presses on
+    the word; the line itself runs under it."""
+    import art
+    sh = Shot(T, name, start, end, theme, cam or {"kind": "push", "amount": 0.025})
+    if loop:
+        sh.label(loop, start + 0.2, 960, 250, "label", rgb=lf.GOLD, glow=0.4)
+
+        def lk(c, t):
+            k = ease_out(prog(t, start + 0.4, 0.5))
+            if k > 0:
+                lock_icon(c, 960, 160, s=1.0, a=k, open_=0.0)
+        sh.add(lk)
+    t_sub = None
+    for w in T.w(line):
+        if w.text.lower().strip(".,!?") == word:
+            t_sub = w.start
+            break
+    t_sub = t_sub if t_sub is not None else T.line(line)["start"] + 0.5
+    bell_d = art.bell_icon(600, 540, 1.25)
+    sh.art(bell_d, start + 0.3, 0.7, width=5)
+
+    def button(c, t):
+        k = prog(t, start + 0.5, 0.45)
+        if k <= 0:
+            return
+        press = prog(t, t_sub, 0.35)
+        dip = 1 - 0.1 * math.sin(math.pi * press) if 0 < press < 1 else 1.0
+        on = press >= 0.5
+        pill(c, 1080, 540, "Subscribed" if on else "Subscribe", F("big"), a=clamp(k * 3),
+             scale=(ease_back(k, 2.0) if k < 1 else 1.0) * dip, gold=on)
+    sh.add(button)
+    sh.fx("flash", t_sub + 0.1, 1080, 520, strength=0.5)
+    sh.fx("sparks", t_sub + 0.1, 1080, 520, n=20, seed=5, spread=300)
+    sh.text(line, 960, 850, "mid", gold=gold, style="blur", max_w=1500)
+    cue(t_sub, "pop", 0.9)
+    cue(t_sub + 0.1, "shimmer", 0.4)
+    return sh
+
+
+def endcard_shot(T, name, start, end, line, gold=(), theme="dark", cam=None, cue=_noop_cue):
+    """The last line big, then the wordmark on the left and the right half left empty for YouTube's end screen."""
+    import art
+    sh = Shot(T, name, start, end, theme, cam or {"kind": "push", "amount": 0.02})
+    t_line = T.line(line)["start"]
+    t_end = T.line(line)["end"] + 1.2
+    sh.art(art.sparkle(960, 330, 60), t_line - 0.1, 0.6, width=4, out=t_end)
+    sh.text(line, 960, 560, "title", gold=gold, style="blur", max_w=1700, out=t_end)
+    sh.art(art.sparkle(480, 400, 46), t_end + 0.4, 0.6, width=4)
+    sh.label("THE STEADFAST", t_end + 0.5, 480, 520, "wordmark", rgb=lf.GOLD_HI, glow=0.5)
+    sh.label("Ancient wisdom. Unshaken mind.", t_end + 1.1, 480, 600, "small")
+    cue(t_line, "boom", 0.6)
+    cue(t_end + 0.5, "shimmer", 0.6)
+    return sh
+
+
+# ============================================================ shot list (videos/vNN/shots.json → scenes)
+#
+# A video is described as a short list of shots instead of hundreds of lines of hand-written code.
+# Format and examples: longform/LIBRARY.md, section "Lista de cenas (shots.json)".
+
+import re as _re
+
+SIZES = ("huge", "big", "slam", "body", "mid", "small", "label", "chip", "bubble", "quote", "quote_s", "quote_l",
+         "hand", "voice", "numeral", "title", "name", "wordmark")
+STYLES = ("pop", "rise", "blur", "forge", "spot")
+TRANSITION_SOUND = {"flash_reveal": "flash", "zoom_through": "whoosh", "iris": "riser", "light_sweep": "shimmer",
+                    "split": "whoosh", "blur_dissolve": "swell", "ink_spread": "ink", "iris_lock": "riser",
+                    "bars": "clang", "curtain": "curtain"}
+_OFF = _re.compile(r"^(?P<base>.*?)(?P<off>[+-]\d*\.?\d+)?$")
+
+
+class ShotListError(ValueError):
+    pass
+
+
+class _Ctx:
+    """What a shot spec can reach: the timing, the shot bounds, and the cue/punch lists."""
+
+    def __init__(self, T, cues, punches, video_dir=None):
+        self.T, self.cues, self.punches, self.video_dir = T, cues, punches, video_dir
+        self.s0 = self.s1 = 0.0
+        self.shot = "?"
+        self._art = {}
+        self._extra = None
+        self.onsets = []
+
+    def cue(self, t, kind, gain=1.0):
+        self.cues.append((round(t, 3), kind, gain))
+
+    def punch(self, t, strength=0.04):
+        self.punches.append((t, strength))
+
+    def word(self, lid, tok, end=False):
+        n = 1
+        if "#" in tok:
+            tok, n = tok.rsplit("#", 1)
+            n = int(n)
+        want = pilot_scenes._norm(tok)
+        seen = 0
+        for wd in self.T.words.get(lid, []):
+            if pilot_scenes._norm(wd.text) == want:
+                seen += 1
+                if seen == n:
+                    return wd.end if end else wd.start
+        raise ShotListError(f"[{self.shot}] palavra '{tok}' não está na linha {lid}")
+
+    def tm(self, expr):
+        """Time expressions: 12.5 (seconds after the shot start), '+0.4', 'end-0.5', 'c1_04' (line start),
+        'c1_04>' (line end), 'c1_04:never.' (word start), 'c1_04:never.>' (word end), 'c1_04:the#2' (2nd
+        'the'); any of them with a +/- offset at the end."""
+        if expr is None:
+            return None
+        if isinstance(expr, (int, float)):
+            return self.s0 + float(expr)
+        m = _OFF.match(str(expr).strip())
+        base, off = m.group("base"), float(m.group("off") or 0)
+        if base in ("", "start"):
+            v = self.s0
+        elif base == "end":
+            v = self.s1
+        elif ":" in base:
+            lid, tok = base.split(":", 1)
+            if lid not in self.T.lines:
+                raise ShotListError(f"[{self.shot}] linha '{lid}' não existe no roteiro")
+            v = self.word(lid, tok.rstrip(">"), end=tok.endswith(">"))
+        else:
+            lid = base.rstrip(">")
+            if lid not in self.T.lines:
+                raise ShotListError(f"[{self.shot}] linha '{lid}' não existe no roteiro")
+            v = self.T.line(lid)["end" if base.endswith(">") else "start"]
+        return v + off
+
+    def art(self, name, args=(), kw=None):
+        import art as art_mod
+        key = (name, json_key(args), json_key(kw or {}))
+        if key not in self._art:
+            fn = getattr(art_mod, name, None)
+            if fn is None:
+                raise ShotListError(f"[{self.shot}] desenho '{name}' não existe em art.py")
+            self._art[key] = fn(*args, **(kw or {}))
+        return self._art[key]
+
+    def extra(self, fn_name):
+        if self._extra is None:
+            import importlib.util
+            path = self.video_dir / "extra.py" if self.video_dir else None
+            if not path or not path.exists():
+                raise ShotListError(f"[{self.shot}] 'py': {fn_name} pede videos/<vNN>/extra.py, que não existe")
+            spec = importlib.util.spec_from_file_location("extra_shots", path)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            self._extra = mod
+        return getattr(self._extra, fn_name)
+
+
+def json_key(x):
+    import json
+    return json.dumps(x, sort_keys=True)
+
+
+def _color(v):
+    if v is None:
+        return None
+    if isinstance(v, (list, tuple)):
+        return tuple(v)
+    return {"gold": lf.GOLD, "gold_hi": lf.GOLD_HI, "text": lf.TEXT, "dim": lf.DIM, "line": lf.LINE}[v]
+
+
+def _text_item(item):
+    """'c1_01 y=175 mid blur out=c1_04-0.2 gold=reasonable.|exact' → dict. Bare words: a size, a style or y."""
+    if isinstance(item, dict):
+        return dict(item)
+    toks = str(item).split()
+    d = {"line": toks[0]}
+    for tk in toks[1:]:
+        if "=" in tk:
+            k, v = tk.split("=", 1)
+            if k == "gold":
+                d[k] = v.split("|")
+            elif k == "only":
+                a, b = v.split(":")
+                d[k] = [int(a), int(b)]
+            else:
+                try:
+                    d[k] = float(v) if "." in v or v.lstrip("-").isdigit() else v
+                except ValueError:
+                    d[k] = v
+            if k in ("x", "y", "max_w") and isinstance(d[k], float):
+                d[k] = int(d[k])
+        elif tk in SIZES:
+            d["size"] = tk
+        elif tk in STYLES:
+            d["style"] = tk
+        elif tk == "underline":
+            d["underline"] = True
+        elif tk.lstrip("-").isdigit():
+            d["y"] = int(tk)
+        else:
+            raise ShotListError(f"texto '{item}': não entendi '{tk}'")
+    return d
+
+
+_MOVES = {
+    "breathe": lambda c, t, ax, ay: (c.translate(ax, ay), c.scale(1 + 0.012 * math.sin(t * 2.4), 1 + 0.018 * math.sin(t * 2.4)),
+                                    c.translate(-ax, -ay)),
+    "float": lambda c, t, ax, ay: c.translate(0, 6 * math.sin(t * 1.3)),
+    "sway": lambda c, t, ax, ay: (c.translate(ax, ay), c.rotate(1.8 * math.sin(t * 1.1)), c.translate(-ax, -ay)),
+    "pulse": lambda c, t, ax, ay: (c.translate(ax, ay), c.scale(1 + 0.03 * math.sin(t * 3.0), 1 + 0.03 * math.sin(t * 3.0)),
+                                  c.translate(-ax, -ay)),
+    "drift": lambda c, t, ax, ay: c.translate(10 * math.sin(t * 0.5), 0),
+}
+
+
+def _shot_from_spec(sp, ctx: _Ctx):
+    T, tm = ctx.T, ctx.tm
+    s0, s1 = ctx.s0, ctx.s1
+    cam = sp.get("cam", "push")
+    if isinstance(cam, str):
+        kind, _, amt = cam.partition(":")
+        cam = {"kind": kind, "amount": float(amt) if amt else {"push": 0.03, "pull": 0.04, "drift": 18, "rise": 40}.get(kind, 0.03)}
+    theme = sp.get("theme", "dark")
+    typ = sp.get("type")
+    a = {k: v for k, v in sp.get("args", {}).items()}
+    if typ is None:
+        sh = Shot(T, sp["id"], s0, s1, theme, cam)
+    elif typ == "quote":
+        sh = quote_shot(T, sp["id"], s0, s1, a["lines"], gold=tuple(a.get("gold", ())), size=a.get("size", "quote"),
+                        y=a.get("y", 500), max_w=a.get("max_w", 1340), intro=a.get("intro"), cam=cam, cite=a["cite"],
+                        theme=theme, cite_y=a.get("cite_y"))
+        for lid in ([a["lines"]] if isinstance(a["lines"], str) else a["lines"]):   # typing is the motion of a quote shot
+            ctx.onsets += [w.start for w in T.w(lid)][::3]
+        if a.get("intro"):
+            ctx.onsets.append(T.line(a["intro"])["start"])
+    elif typ == "rule_card":
+        sh = rule_card(T, sp["id"], s0, s1, a["numeral"], tm(a["flip"]), a["title"], gold=tuple(a.get("gold", ())),
+                       lock=tm(a.get("lock")), cam=cam)
+        sh.theme = theme
+        ctx.cue(tm(a["flip"]), "flip", 0.8)
+        ctx.onsets += [s0, tm(a["flip"])]
+    elif typ == "chapter":
+        sh = chapter_card(T, sp["id"], s0, s1, a["line"], a["label"], theme=theme, cam=cam)
+        ctx.onsets.append(s0)
+    elif typ == "mask":
+        sh = mask_reveal(T, sp["id"], s0, s1, tm(a["reveal"]), x=a.get("x", 960), y=a.get("y", 520), s=a.get("s", 1.0),
+                         theme=theme, mood_after=a.get("mood_after", 0.0), cam=cam, t_draw=tm(a.get("draw")), cue=ctx.cue)
+        ctx.onsets += [s0, tm(a["reveal"])]
+    elif typ == "strings":
+        cuts = [tm(x) for x in a["cuts"]]
+        sh = strings_shot(T, sp["id"], s0, s1, cuts, x=a.get("x", 960), base_y=a.get("base_y", 960), s=a.get("s", 1.0),
+                          theme=theme, cam=cam, labels=a.get("labels"), cue=ctx.cue)
+        ctx.onsets += [s0] + cuts
+    elif typ == "tally":
+        times = [tm(x) for x in a["times"]]
+        sh = tally_shot(T, sp["id"], s0, s1, a["n"], times, x=a.get("x", 960), y=a.get("y", 430), h=a.get("h", 120),
+                        label=a.get("label"), theme=theme, cam=cam, number=a.get("number", True), cue=ctx.cue)
+        n = a["n"]
+        ctx.onsets += times if len(times) >= n else [lerp(times[0], times[-1], i / max(1, n - 1)) for i in range(n)]
+    elif typ == "subscribe":
+        sh = subscribe_shot(T, sp["id"], s0, s1, a["line"], loop=a.get("loop"), theme=theme, cam=cam,
+                            gold=tuple(a.get("gold", ())), word=a.get("word", "subscribe"), cue=ctx.cue)
+        ctx.onsets += [s0, T.line(a["line"])["start"]]
+    elif typ == "endcard":
+        sh = endcard_shot(T, sp["id"], s0, s1, a["line"], gold=tuple(a.get("gold", ())), theme=theme, cam=cam, cue=ctx.cue)
+        ctx.onsets += [s0, T.line(a["line"])["start"], T.line(a["line"])["end"] + 1.7]
+        ctx.static_ok = True   # the end screen holds still on purpose (YouTube end-screen elements)
+    else:
+        raise ShotListError(f"[{sp['id']}] tipo de cena '{typ}' não existe")
+
+    for d in sp.get("art", []):
+        obj = ctx.art(d["draw"], d.get("args", []), d.get("kw"))
+        parts = d.get("part", d.get("parts"))
+        parts = [parts] if isinstance(parts, str) else (parts or [None])
+        t0 = tm(d.get("at", "+0.1"))
+        move = d.get("move")
+        ax, ay = d.get("anchor", (960, 540))
+        xf = (lambda c, t, mv=_MOVES[move], ax=ax, ay=ay: mv(c, t, ax, ay)) if move else None
+        for i, pt in enumerate(parts):
+            dr = obj[pt] if pt is not None else obj
+            if isinstance(dr, list):
+                for j, piece in enumerate(dr):
+                    sh.art(piece, t0 + j * d.get("each", 0.15), d.get("dur", 0.3), width=d.get("width", 4.5),
+                           out=tm(d.get("out")), rgb=_color(d.get("color")), glow=d.get("glow", 1.0), pen=False, xform=xf)
+                ctx.onsets.append(t0 + len(dr) * d.get("each", 0.15))
+                continue
+            ti = t0 + i * d.get("stagger", 0.0)
+            dur = (tm(d["to"]) - ti) if "to" in d else d.get("dur", 1.2)
+            sh.art(dr, ti, max(0.01, dur), width=d.get("width", 4.5), out=tm(d.get("out")), rgb=_color(d.get("color")),
+                   glow=d.get("glow", 1.0), pen=d.get("pen", True), xform=xf)
+        ctx.onsets.append(t0)
+        if d.get("sound", "scribble" if d.get("dur", 1.2) >= 0.8 and d.get("pen", True) else None):
+            ctx.cue(t0, d.get("sound", "scribble"), d.get("gain", 0.4))
+
+    for it in sp.get("text", []):
+        d = _text_item(it)
+        only = d.get("only")
+        sh.text(d["line"], d.get("x", 960), d.get("y", 540), d.get("size", "body"), gold=tuple(d.get("gold", ())),
+                style=d.get("style", "pop"), max_w=d.get("max_w", 1500), out=tm(d.get("out")), underline=d.get("underline", False),
+                only=range(*only) if only else None, align=d.get("align", "center"), rgb=_color(d.get("color")))
+        ctx.onsets.append(T.line(d["line"])["start"])
+        _reading_check(ctx, d)
+    for d in sp.get("typed", []):
+        only = d.get("only")
+        sh.typed(d["line"], d.get("x", 960), d.get("y", 520), d.get("size", "quote"), gold=tuple(d.get("gold", ())),
+                 max_w=d.get("max_w", 1400), out=tm(d.get("out")), only=range(*only) if only else None, strip=d.get("strip", False))
+        for lid in ([d["line"]] if isinstance(d["line"], str) else d["line"]):
+            ctx.onsets += [w.start for w in T.w(lid)][::3]
+    for d in sp.get("label", []):
+        t0 = tm(d.get("at", "+0.2"))
+        sh.label(d["s"], t0, d.get("x", 960), d.get("y", 540), d.get("size", "small"), rgb=_color(d.get("color")),
+                 out=tm(d.get("out")), align=d.get("align", "center"), glow=d.get("glow", 0.0))
+        ctx.onsets.append(t0)
+    for d in sp.get("slam", []):
+        t0 = tm(d["at"])
+        sh.slam(d["s"], t0, d.get("x", 960), d.get("y", 760), d.get("size", "slam"), flash=d.get("flash", True),
+                sparks=d.get("sparks", True), out=tm(d.get("out")), seed=d.get("seed", 3))
+        if not d.get("quiet"):
+            ctx.cue(t0, "boom", d.get("gain", 0.9))
+            ctx.punch(t0, d.get("punch", 0.05))
+        ctx.onsets.append(t0)
+    for d in sp.get("bubble", []):
+        t0 = tm(d["at"])
+        sh.bubble(d["s"], t0, d["x"], d["y"], tail=d.get("tail", "left"), gold=d.get("gold", False), out=tm(d.get("out")),
+                  strike_at=tm(d.get("strike")))
+        if not d.get("quiet"):
+            ctx.cue(t0, "pop", d.get("gain", 0.7))
+        ctx.onsets.append(t0)
+    for d in sp.get("chip", []):
+        t0 = tm(d["at"])
+        sh.chip(d["s"], t0, d["x"], d["y"], gold=d.get("gold", False), strike_at=tm(d.get("strike")), out=tm(d.get("out")),
+                size=d.get("size", "chip"), wob=d.get("wob", 0.0))
+        if not d.get("quiet"):
+            ctx.cue(t0, "pop", d.get("gain", 0.8))
+        ctx.onsets.append(t0)
+    for d in sp.get("glow", []):
+        sh.glow_spot(d["x"], d["y"], d.get("r", 120), tm(d.get("at", "+0.3")), rgb=_color(d.get("color")),
+                     strength=d.get("strength", 0.5), out=tm(d.get("out")))
+        ctx.onsets.append(tm(d.get("at", "+0.3")))
+    for d in sp.get("fx", []):
+        sh.fx(d["kind"], tm(d["at"]), d["x"], d["y"], **{k: v for k, v in d.items() if k not in ("kind", "at", "x", "y")})
+    for t_, kind, *g in sp.get("cues", []):
+        ctx.cue(tm(t_), kind, g[0] if g else 1.0)
+    for t_, strength in sp.get("punch", []):
+        ctx.punch(tm(t_), strength)
+    if sp.get("py"):
+        ctx.extra(sp["py"])(sh, ctx, sp)
+    return sh
+
+
+def _reading_check(ctx, d):
+    """Reading-time rule: a text block stays fully on screen at least 0.5 s + 0.27 s per word."""
+    if d.get("out") is None:
+        return
+    words = ctx.T.w(d["line"])
+    if d.get("only"):
+        words = words[d["only"][0]:d["only"][1]]
+    if not words:
+        return
+    shown = ctx.tm(d["out"]) - words[-1].start
+    need = 0.5 + 0.27 * len(words) - (words[-1].start - words[0].start)
+    if shown < need - 0.05:
+        ctx.warnings.append(f"[{ctx.shot}] texto {d['line']} sai cedo: {shown:.1f}s inteiro na tela, precisa {need:.1f}s")
+
+
+def build_shotlist(narr_dir, script, spec, video_dir=None, verbose=True):
+    """Turn a shot list (dict from shots.json) into what render.py needs: scenes, transitions, cues, punches."""
+    from pathlib import Path
+    T = pilot_scenes.Timing(Path(narr_dir), script)
+    cues, punches, scenes, transitions = [], [], [], []
+    ctx = _Ctx(T, cues, punches, Path(video_dir) if video_dir else None)
+    ctx.warnings = []
+    shots = spec["shots"]
+    lead = spec.get("lead", 0.35)
+    starts = []
+    for i, sp in enumerate(shots):
+        ctx.shot = sp.get("id", f"#{i}")
+        if "from" in sp:
+            starts.append(ctx.tm(sp["from"]) - lead)
+        elif i == 0:
+            starts.append(float(sp.get("start", 0.0)))
+        else:
+            starts.append(ctx.tm(sp["start"]))
+    end = T.duration + spec.get("end_pad", 12.0)
+    for i, sp in enumerate(shots):
+        ctx.shot = sp["id"]
+        ctx.s0, ctx.s1 = starts[i], (starts[i + 1] if i + 1 < len(shots) else end)
+        if ctx.s1 - ctx.s0 < 0.6:
+            raise ShotListError(f"[{sp['id']}] cena com {ctx.s1 - ctx.s0:.2f}s: confira 'from'")
+        ctx.onsets = [ctx.s0]
+        scenes.append(_shot_from_spec(sp, ctx).scene())
+        _gap_check(ctx, sp)
+        if i + 1 < len(shots):
+            tr = sp.get("to")
+            if tr is None:
+                raise ShotListError(f"[{sp['id']}] falta a transição ('to') para a cena seguinte")
+            if isinstance(tr, str):
+                bits = tr.split()
+                tr = {"kind": bits[0]}
+                if len(bits) > 1:
+                    tr["dur"] = float(bits[1])
+                if len(bits) > 2:
+                    tr["pos"] = [float(v) for v in bits[2].split(",")]
+            kind = tr["kind"]
+            if kind not in TRANSITION_SOUND:
+                raise ShotListError(f"[{sp['id']}] transição '{kind}' não existe")
+            dur = tr.get("dur", 0.7)
+            entry = {"kind": kind, "at": ctx.s1, "dur": dur}
+            if "pos" in tr:
+                entry["pos"] = tuple(tr["pos"])
+                entry["pos_ref"] = {"xy": tuple(tr["pos"])}
+            transitions.append(entry)
+            if tr.get("sound", True):
+                ctx.cue(ctx.s1 - dur / 2, TRANSITION_SOUND[kind], tr.get("gain", 0.6))
+    _sequence_checks(ctx, shots, scenes, transitions)
+    if verbose:
+        for w in ctx.warnings:
+            print("AVISO", w)
+    return {"scenes": scenes, "cues": sorted(cues), "end": end, "transitions": transitions, "punches": punches,
+            "warnings": ctx.warnings}
+
+
+def _gap_check(ctx, sp, max_gap=6.0, max_len=24.0):
+    if getattr(ctx, "static_ok", False):
+        ctx.static_ok = False
+        return
+    on = sorted(t for t in ctx.onsets if t is not None and ctx.s0 - 0.01 <= t <= ctx.s1)
+    on.append(ctx.s1)
+    for a, b in zip(on, on[1:]):
+        if b - a > max_gap:
+            ctx.warnings.append(f"[{ctx.shot}] {b - a:.1f}s sem nada novo na tela ({a:.1f}s → {b:.1f}s)")
+    if ctx.s1 - ctx.s0 > max_len and not sp.get("long_ok"):
+        ctx.warnings.append(f"[{ctx.shot}] cena de {ctx.s1 - ctx.s0:.0f}s: divida ou mude o visual no meio")
+
+
+def _sequence_checks(ctx, shots, scenes, transitions):
+    for a, b in zip(transitions, transitions[1:]):
+        if a["kind"] == b["kind"]:
+            ctx.warnings.append(f"transição '{a['kind']}' repetida em seguida ({a['at']:.1f}s e {b['at']:.1f}s)")
+    run, prev = 0, None
+    for s in scenes:
+        run = run + 1 if s.theme == prev else 1
+        prev = s.theme
+        if run == 6:
+            ctx.warnings.append(f"6 cenas seguidas no tema '{s.theme}' até {s.name}: alterne o brilho")
+    light = [(s.start, s.end) for s in scenes if s.theme == "light"]
+    t, end = 0.0, scenes[-1].end
+    while t + 90 < end - 15:
+        if not any(a < t + 90 and b > t for a, b in light):
+            ctx.warnings.append(f"90 s sem cena clara ({t:.0f}s → {t + 90:.0f}s)")
+            t += 90
+        else:
+            t += 15
