@@ -1,0 +1,66 @@
+{
+ "title": "v03 c2",
+ "lines": [
+  {
+   "id": "m01",
+   "text": "First, the line that started this.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "m02",
+   "text": "Book Eleven of the Meditations. Marcus Aurelius is writing himself a list of rules for dealing with people who offend him.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "m03",
+   "text": "Number nine is this.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "m04",
+   "text": "\"A good disposition is invincible if it be genuine, and not an affected smile and acting a part.\"",
+   "pause_after": 1.0,
+   "say": "A good disposition is invincible, if it be genuine. And not an affected smile, and acting a part."
+  },
+  {
+   "id": "m05",
+   "text": "Invincible. If it's genuine.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "m05b",
+   "text": "And notice where he wrote it. Not in a speech. In a private notebook, to himself. The most powerful man in the world needed the reminder.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "m06",
+   "text": "Marcus is not telling you to be less kind. He's warning you that two different things look identical from the outside.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "m07",
+   "text": "One is kindness. It comes from strength. You give because you choose to.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "m08",
+   "text": "The other is niceness. It comes from fear. You give because you're afraid not to.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "m09",
+   "text": "From across the room, they wear the same smile.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "m10",
+   "text": "But one is a face. The other is a mask.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "m11",
+   "text": "Here's how to tell which one you're wearing.",
+   "pause_after": 0.8
+  }
+ ]
+}

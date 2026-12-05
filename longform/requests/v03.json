@@ -1,0 +1,54 @@
+{
+ "script": "",
+ "variants": [
+  {
+   "name": "v03-c1",
+   "script": "longform/videos/v03/narr/c1.json",
+   "ref": "longform/voices/ref_am_michael.wav",
+   "exaggeration": 0.5,
+   "cfg": 0.4
+  },
+  {
+   "name": "v03-c2",
+   "script": "longform/videos/v03/narr/c2.json",
+   "ref": "longform/voices/ref_am_michael.wav",
+   "exaggeration": 0.5,
+   "cfg": 0.4
+  },
+  {
+   "name": "v03-c3",
+   "script": "longform/videos/v03/narr/c3.json",
+   "ref": "longform/voices/ref_am_michael.wav",
+   "exaggeration": 0.5,
+   "cfg": 0.4
+  },
+  {
+   "name": "v03-c4",
+   "script": "longform/videos/v03/narr/c4.json",
+   "ref": "longform/voices/ref_am_michael.wav",
+   "exaggeration": 0.5,
+   "cfg": 0.4
+  },
+  {
+   "name": "v03-c5",
+   "script": "longform/videos/v03/narr/c5.json",
+   "ref": "longform/voices/ref_am_michael.wav",
+   "exaggeration": 0.5,
+   "cfg": 0.4
+  },
+  {
+   "name": "v03-c6",
+   "script": "longform/videos/v03/narr/c6.json",
+   "ref": "longform/voices/ref_am_michael.wav",
+   "exaggeration": 0.5,
+   "cfg": 0.4
+  },
+  {
+   "name": "v03-c7",
+   "script": "longform/videos/v03/narr/c7.json",
+   "ref": "longform/voices/ref_am_michael.wav",
+   "exaggeration": 0.5,
+   "cfg": 0.4
+  }
+ ]
+}

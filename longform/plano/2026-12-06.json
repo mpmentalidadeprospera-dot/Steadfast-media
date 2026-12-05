@@ -1,7 +1,7 @@
 {
  "semana": "2026-12-06",
- "aprovado": false,
- "aprovado_em": null,
+ "aprovado": true,
+ "aprovado_em": "2026-12-05T09:30:00-03:00",
  "resumo": "Semana 2 do vídeo longo diário: 7 longos de ~9-10 min no formato do #1, cada um com formato, filósofo, gancho, título e mundo diferentes (VARIEDADE.md), e 6 Shorts novos de 'The Counter' (semana 2) com as correções das métricas, além do Rep 07 já agendado no domingo.",
  "regras_shorts": "no máximo 23 s; gancho = cena + contagem; segunda virada visual perto dos 10 s (a ação continua até o fim, sem tela parada); citação por cima da ação, não em cartão parado; chamada final de no máximo 1,5 s (no Rep 03 o cartão parado de 4 s no fim coincidiu com a queda de 50% → 30%). IG e YT pelo motor; TikTok pelo Metricool.",
  "observacoes": [
@@ -50,7 +50,7 @@
    "thumbnail": "Busto real de Marco Aurélio (mármore, acervo de licença livre) com uma máscara de teatro sorridente, em traço dourado, cobrindo metade do rosto; texto 'THE MASK'. Variações: B '11 YESES', C 'STOP SMILING.'",
    "roteiro": "longform/videos/v03/script.json (completo) + shots.json (lista de cenas pronta)",
    "hora": "10:00",
-   "status": "planejado"
+   "status": "roteiro"
   },
   {
    "data": "2026-12-07",
@@ -360,5 +360,6 @@
     "tiktok"
    ]
   }
- ]
+ ],
+ "aprovado_por": "Everson, na conversa da rotina de sábado: \"Tudo ok nesse roteiro\" (o ok único da semana)"
 }

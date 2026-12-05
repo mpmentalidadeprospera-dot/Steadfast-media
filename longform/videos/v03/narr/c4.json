@@ -1,0 +1,66 @@
+{
+ "title": "v03 c4",
+ "lines": [
+  {
+   "id": "b01",
+   "text": "Sign two. You apologize for things that aren't yours.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "b02",
+   "text": "Sorry, quick question. Sorry to bother you. Sorry, I just think maybe.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "b03",
+   "text": "Most nice men say sorry a dozen times a day, and almost never for something they did wrong.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "b03b",
+   "text": "Here's a test. Tomorrow, keep a tally on your phone every time you say sorry. Most men stop counting around noon, because the number embarrasses them.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "b04",
+   "text": "Each one is a small payment. You're paying people not to be annoyed with you.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "b05",
+   "text": "Marcus noticed the strange logic behind it, and wrote it down in Book Twelve.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "b06",
+   "text": "\"I have often wondered how it is that every man loves himself more than all the rest of men, but yet sets less value on his own opinion of himself than on the opinion of others.\"",
+   "pause_after": 1.0,
+   "say": "I have often wondered how it is that every man loves himself more than all the rest of men, but yet sets less value on his own opinion of himself, than on the opinion of others."
+  },
+  {
+   "id": "b07",
+   "text": "That's the engine of niceness. You trust their opinion of you more than your own.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "b08",
+   "text": "So every frown in the room feels like a verdict.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "b09",
+   "text": "The way out: keep your apologies for your actual mistakes, and replace the rest.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "b10",
+   "text": "Not sorry for the wait. Thank you for waiting. Not sorry to bother you. Got a minute?",
+   "pause_after": 0.3
+  },
+  {
+   "id": "b11",
+   "text": "Same politeness. No payment.",
+   "pause_after": 0.8
+  }
+ ]
+}

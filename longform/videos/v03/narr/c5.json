@@ -1,0 +1,66 @@
+{
+ "title": "v03 c5",
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Sign three. You keep the peace by keeping the truth to yourself.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "c02",
+   "text": "Your friend's plan is a mistake, and you nod. Your boss is wrong in the meeting, and you agree.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "c03",
+   "text": "You call it keeping the peace. It isn't peace. It's silence with a smile on it.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "c03b",
+   "text": "Picture the friend you respect most. Not the one who agrees with everything. The one who told you the hard thing once, and was right. That's the one you trust.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "c04",
+   "text": "And here's what most people miss. Marcus doesn't stop at the affected smile. In the same passage, he says what genuine kindness does.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "c05",
+   "text": "\"...if, as opportunity offers, thou gently admonishest him and calmly correctest his errors...\"",
+   "pause_after": 1.0,
+   "say": "If, as opportunity offers, thou gently admonishest him, and calmly correctest his errors."
+  },
+  {
+   "id": "c06",
+   "text": "Gently. Calmly. But he corrects.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "c07",
+   "text": "For Marcus, telling a man the truth was part of being kind to him.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "c08",
+   "text": "The nice man protects himself. The kind man protects the other person, even from his own mistake.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "c09",
+   "text": "The way out: say the true thing once, calmly, without an edge.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "c10",
+   "text": "I don't think that's a good idea, and here's why. Then let him decide.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "c11",
+   "text": "You're not responsible for his choice. Only for your honesty.",
+   "pause_after": 0.8
+  }
+ ]
+}

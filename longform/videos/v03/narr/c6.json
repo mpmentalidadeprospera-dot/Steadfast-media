@@ -1,0 +1,91 @@
+{
+ "title": "v03 c6",
+ "lines": [
+  {
+   "id": "d01",
+   "text": "And now, the fourth sign. The one that costs you respect.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "d02",
+   "text": "You keep score.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "d03",
+   "text": "You'd never say it out loud. But somewhere inside, there's a ledger.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "d04",
+   "text": "I drove him to the airport. I covered her shift. I listened for two hours.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "d05",
+   "text": "And when nothing comes back, the resentment arrives.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "d05b",
+   "text": "Here's how to know if you keep score. Notice what you feel when someone forgets to thank you. If it stings for days, the favor was a loan.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "d06",
+   "text": "This is why people stop respecting the nice guy.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "d07",
+   "text": "Not because he gives too much. Because they can feel the invoice.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "d08",
+   "text": "Every favor comes with a small, invisible bill. And nobody respects a debt collector who smiles like a friend.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "d09",
+   "text": "In Book Five, Marcus describes three kinds of men who do someone a good turn.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "d10",
+   "text": "The first writes it down as a favor owed. The second says nothing, but quietly thinks of you as his debtor.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "d11",
+   "text": "And the third.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "d12",
+   "text": "\"...he is like a vine which has produced grapes, and seeks for nothing more after it has once produced its proper fruit.\"",
+   "pause_after": 1.0,
+   "say": "He is like a vine which has produced grapes, and seeks for nothing more, after it has once produced its proper fruit."
+  },
+  {
+   "id": "d13",
+   "text": "A vine doesn't send the grapes a bill. Making grapes is simply what a vine does.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "d14",
+   "text": "That's the kind man. He gives, and then he moves on to the next good act. The giving was the point.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "d15",
+   "text": "The way out: before any favor, ask one question. If they never thank me, will I still be glad I did this?",
+   "pause_after": 0.4
+  },
+  {
+   "id": "d16",
+   "text": "If yes, give freely. If no, say no, and keep your respect. And theirs.",
+   "pause_after": 0.9
+  }
+ ]
+}

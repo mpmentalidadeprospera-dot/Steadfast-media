@@ -1,0 +1,76 @@
+{
+ "title": "v03 c3",
+ "lines": [
+  {
+   "id": "a01",
+   "text": "Sign one. Your yes comes before your thinking.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "a01b",
+   "text": "Friday, six p.m. A text: can you help me move on Saturday? It's your first free day in weeks. You type sure before you've finished reading.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "a02",
+   "text": "Someone asks, and before the question is even finished, your mouth has already agreed.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "a03",
+   "text": "Not because you weighed it. Because the silence after a request feels dangerous.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "a04",
+   "text": "So you fill it. With yes.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "a05",
+   "text": "Epictetus, the former slave whose lectures shaped Marcus, warned about exactly this.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "a06",
+   "text": "\"If it should ever happen to you to be turned to externals in order to please some person, you must know that you have lost your purpose in life.\"",
+   "pause_after": 1.0,
+   "say": "If it should ever happen to you to be turned to externals in order to please some person, you must know that you have lost your purpose in life."
+  },
+  {
+   "id": "a07",
+   "text": "Lost your purpose. Not because helping is wrong.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "a08",
+   "text": "Because a yes you didn't choose isn't yours. It belongs to whoever asked.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "a09",
+   "text": "The way out is almost embarrassingly simple.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "a10",
+   "text": "Put three seconds between the question and the answer.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "a11",
+   "text": "Say, let me check. Then actually check. Do I want this? Do I have room for it?",
+   "pause_after": 0.4
+  },
+  {
+   "id": "a12",
+   "text": "If the answer is yes, say yes. Now it's a gift. If it isn't, say no. Now it's honest.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "a13",
+   "text": "Either way, your answer finally belongs to you.",
+   "pause_after": 0.8
+  }
+ ]
+}
