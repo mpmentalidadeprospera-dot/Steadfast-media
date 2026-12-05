@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-04T18:09:41Z",
+  "collected_at": "2026-12-05T01:19:20Z",
   "channel": "The Steadfast",
   "videos": [
     {
@@ -8,8 +8,8 @@
       "published_at": "2026-12-04T13:07:56Z",
       "duration_s": 579.0,
       "privacy": "public",
-      "views_public": 16,
-      "likes_public": 2,
+      "views_public": 84,
+      "likes_public": 4,
       "comments_public": 0,
       "analytics": {},
       "traffic_sources": {}
@@ -20,7 +20,7 @@
       "published_at": "2026-12-04T13:04:27Z",
       "duration_s": 17.0,
       "privacy": "public",
-      "views_public": 18,
+      "views_public": 25,
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {},
@@ -32,7 +32,7 @@
       "published_at": "2026-12-03T13:04:35Z",
       "duration_s": 15.0,
       "privacy": "public",
-      "views_public": 469,
+      "views_public": 475,
       "likes_public": 5,
       "comments_public": 0,
       "analytics": {},
@@ -47,8 +47,25 @@
       "views_public": 1072,
       "likes_public": 14,
       "comments_public": 0,
-      "analytics": {},
-      "traffic_sources": {}
+      "analytics": {
+        "views": 834,
+        "engagedViews": 423,
+        "estimatedMinutesWatched": 89,
+        "averageViewDuration": 11,
+        "averageViewPercentage": 66.57,
+        "likes": 11,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      },
+      "traffic_sources": {
+        "SHORTS": 782,
+        "YT_OTHER_PAGE": 35,
+        "YT_SEARCH": 16,
+        "YT_CHANNEL": 1,
+        "NO_LINK_OTHER": 0
+      }
     },
     {
       "id": "5HV4Vw9rOZs",
@@ -56,15 +73,15 @@
       "published_at": "2026-12-01T13:08:00Z",
       "duration_s": 17.0,
       "privacy": "public",
-      "views_public": 335,
+      "views_public": 336,
       "likes_public": 5,
       "comments_public": 0,
       "analytics": {
-        "views": 312,
-        "engagedViews": 131,
-        "estimatedMinutesWatched": 27,
+        "views": 333,
+        "engagedViews": 137,
+        "estimatedMinutesWatched": 28,
         "averageViewDuration": 10,
-        "averageViewPercentage": 61.419999999999995,
+        "averageViewPercentage": 61.82,
         "likes": 5,
         "comments": 0,
         "shares": 0,
@@ -72,9 +89,10 @@
         "subscribersLost": 0
       },
       "traffic_sources": {
-        "SHORTS": 301,
-        "YT_OTHER_PAGE": 9,
+        "SHORTS": 320,
+        "YT_OTHER_PAGE": 10,
         "YT_SEARCH": 2,
+        "YT_CHANNEL": 1,
         "NO_LINK_OTHER": 0
       }
     },
