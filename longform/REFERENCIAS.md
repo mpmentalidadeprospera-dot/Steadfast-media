@@ -48,6 +48,14 @@ O que flopou no mesmo período (Stoic Saga, 0,3–0,5x): "Nobody Cares About You
 4. **Memento mori em dezembro**: Daily Stoic a 1.042 views/h e Stoic Journal com "before another year disappears" → nosso #9 no sábado 12/12.
 5. **Duração**: a Stoic Wisdom Quotes (8:42 de média) mostra que ~9–10 min cabem no nicho. Não há pressa de alongar antes de ver a nossa retenção.
 
+## Créditos do vidIQ (conectado em 05/12/2026)
+
+Plano com 150 créditos por mês, que renovam no dia 5. Regra do Everson: nunca esgotar o mês. Use no máximo 80% (120 créditos por ciclo), cerca de 30 por semana, e guarde 30 de reserva. Antes de gastar, rode `vidiq_balance` (não custa nada). As ferramentas que mais rendem são `vidiq_score_thumbnail` (5), `vidiq_outliers` (5), `vidiq_similar_thumbnails` (5) e `vidiq_title_thumbnail_wins` (5).
+
+| Data | Uso | Créditos | Saldo |
+|---|---|---|---|
+| 05/12 | 4 notas de thumbnail do #3 (v3 A 80, v3 B 83, v3 D 82, v2 A 54) | 20 | 130 |
+
 ## Thumbnails dos outliers (05/12/2026)
 
 Baixadas pelo workflow "Imagens" com `yt:VIDEOID` para `refs/` na branch `assets` (só estudo). Compare as nossas com `tools/feed_compare.py`.
