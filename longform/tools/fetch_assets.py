@@ -132,6 +132,31 @@ def commons(query: str, limit: int, out: Path) -> int:
     return n
 
 
+def youtube_ref(video_id: str, out: Path) -> int:
+    """Thumbnail of a reference video, for study only (never used in our art). Lands in <out>/../refs/yt-<id>/."""
+    folder = out.parent / "refs" / f"yt-{video_id}"
+    if (folder / "thumb.jpg").exists():
+        return 0
+    for size in ("maxresdefault", "sddefault", "hqdefault"):
+        r = requests.get(f"https://i.ytimg.com/vi/{video_id}/{size}.jpg", headers=UA, timeout=30)
+        if r.status_code == 200 and len(r.content) > 5000:
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder / "thumb.jpg").write_bytes(r.content)
+            meta = {"video": f"https://www.youtube.com/watch?v={video_id}", "size": size,
+                    "license": "referência para estudo; não usar em arte nossa"}
+            try:
+                o = requests.get("https://www.youtube.com/oembed", params={"url": meta["video"], "format": "json"},
+                                 headers=UA, timeout=30).json()
+                meta.update(title=o.get("title", ""), channel=o.get("author_name", ""))
+            except Exception:
+                pass
+            (folder / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
+            print(f"ok ref yt-{video_id}: {meta.get('title', '')[:60]}")
+            return 1
+    print(f"  yt-{video_id}: sem thumbnail")
+    return 0
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--query", action="append", required=True, help="repeatable")
@@ -141,6 +166,9 @@ def main() -> None:
     args = ap.parse_args()
     total = 0
     for q in args.query:
+        if q.startswith("yt:"):          # "yt:VIDEOID": a reference thumbnail to study (see youtube_ref)
+            total += youtube_ref(q[3:].strip(), args.out)
+            continue
         if "met" in args.sources:
             total += met(q, args.limit, args.out)
         if "aic" in args.sources:
