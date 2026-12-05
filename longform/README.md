@@ -21,6 +21,7 @@ A video from its shot list (check first, then render in parallel parts):
 
 ```bash
 python longform/render/render.py --video v03 --narr NARR_DIR --check      # retention warnings only
+python longform/tools/overlap_check.py --video v03 --narr NARR_DIR       # text colliding with text (fix all)
 python longform/render/render.py --video v03 --narr NARR_DIR --out --work work --part 0/2 &
 python longform/render/render.py --video v03 --narr NARR_DIR --out --work work --part 1/2; wait
 python longform/render/render.py --video v03 --narr NARR_DIR --concat --work work

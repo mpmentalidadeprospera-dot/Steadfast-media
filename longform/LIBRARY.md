@@ -27,6 +27,7 @@ Num vídeo longo, narração com texto cansa e imagem retém. Quando ele reativa
 2. `requests/vNN.json` dispara a narração no GitHub (`narracao.yml`), em trechos paralelos. `tools/join_narr.py` junta os trechos.
 3. `videos/vNN/shots.json`: a **lista de cenas** (seção abaixo), convertida em cenas por `render/lib.py` (`build_shotlist`). Desde o #3 é o padrão: nada de `scenes.py` escrito à mão (o #1 e o #2 ficaram assim). Código que nenhum tipo cobre vai num `videos/vNN/extra.py` curto, chamado por `"py"`.
 4. `render/render.py --video vNN --narr DIR --check` mostra os avisos de retenção da lista (tela parada, cena longa, leitura, transição repetida, tema escuro demais). Corrija antes de renderizar.
+4b. `tools/overlap_check.py --video vNN --narr DIR [--art]` (desde 05/12/2026) percorre o vídeo inteiro a cada 0,25 s em ~1 min e lista **texto sobre texto** (linha que cobre outra, chip em cima de frase, troca de texto no mesmo lugar sem esperar a anterior sumir) e, com `--art`, texto sobre desenho. Toda colisão de texto é bug: corrija antes de renderizar. No #3 ela achou 7 que os stills não mostraram. Lembrete: quando a próxima frase entra no mesmo lugar, a anterior precisa de `out=` uns 0,6 s antes (a primeira palavra pode chegar antes do início da linha).
 5. `render/render.py --video vNN --narr DIR --out --work DIR [--part i/n]`, depois `--concat`, `sound.py` e mux com loudnorm -14 LUFS.
 
 ## Lista de cenas (`videos/vNN/shots.json`) — desde 05/12/2026
