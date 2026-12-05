@@ -19,7 +19,12 @@ def build(R, out):
     lo, hi, g = P['tone']; bed = m.cnoise(lo, hi) * g + m.cnoise(2500, 7000) * 0.0015
     m.L += bed; m.R += bed * 0.97
     k0 = P['key']; turn = R.TURN
-    m.add(m.bowed(note(k0[0]), R.DUR, 0.028, 1.5, 1.5), 0.0, 0.0, 1.0, 0.5)
+    # 05/12 (REGRAS_RETENCAO.md): no silence in the first second. The drone is there from frame 0 and an impact lands on it,
+    # closing the end-of-loop swell; the first second used to sit ~13 dB under the rest of the track.
+    m.add(m.bowed(note(k0[0]), R.DUR, 0.028, 0.06, 1.5), 0.0, 0.0, 1.0, 0.5)
+    m.add(m.drum(0.45, 52, 0.45), 0.0, 0.0, 1.0, 0.3)
+    m.add(m.bell(note(k0[1]), 0.07, 1.6), 0.0, 0.0, 1.0, 0.5)
+    m.add(m.sweep(0.35, 900, 3200, 0.02), 0.0, 0.0, 1.0, 0.3)
     m.add(m.bowed(note(k0[3]), turn + 0.4, 0.016, 1.5, 0.8), 0.0, 0.1, 1.0, 0.5)            # the tension, resolved at the turn
     m.add(m.bowed(note(k0[3]), 1.3, 0.012, 1.0, 0.2), R.DUR - 1.3, 0.1, 1.0, 0.5)           # creeping back for the loop
     m.add(m.sweep(0.5, 2200, 800, 0.03), R.SCHED['hook'][1], 0.0, 1.0, 0.3)                 # hook exit
