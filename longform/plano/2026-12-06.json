@@ -56,7 +56,7 @@
     },
     {
       "data": "2026-12-07",
-      "video": "v04",
+      "video": "v04b",
       "titulo": "Seneca's Warning to Every Man Who Likes Being Alone",
       "titulos_top3": [
         "Seneca's Warning to Every Man Who Likes Being Alone (21/25)",
@@ -89,10 +89,11 @@
       "mundo": "Noite azul e prata (tema novo a criar: night), estrada fora de Atenas, janela iluminada; trilha nova (noturno)",
       "thumbnail": "teste: duotom azul frio · dois perfis lado a lado · texto branco 'BAD COMPANY' · serifada pesada (Newsreader) | conceito original: Cabeça de mármore de um jovem romano (acervo CC0: o rapaz da história de Crates) em luz azul fria, com um segundo perfil escuro atrás dele, colado; texto 'BAD COMPANY'. (O retrato de Sêneca fica para o #7, para não repetir rosto.)",
       "hora": "10:00",
-      "status": "agendado (06/12): YouTube pelo motor, 07/12 10:00; 8:35, thumbnail A \"BAD COMPANY.\" (reservas B \"NOT ALONE.\" e C em videos/v04/thumbs)"
+      "status": "roteiro",
+      "formato_v2": "06/12: refeito no formato novo (FORMATO.md) a pedido do Everson; a versão antiga (videos/v04) saiu da fila e não é publicada"
     },
     {
-      "data": "2026-12-08",
+      "data": "2026-12-09",
       "video": "v05",
       "titulo": "The Stoic Myth That Turns Men Cold",
       "titulos_top3": [
@@ -125,7 +126,7 @@
       "status": "planejado"
     },
     {
-      "data": "2026-12-09",
+      "data": "2026-12-11",
       "video": "v06",
       "titulo": "The Best Revenge Marcus Aurelius Ever Wrote Down",
       "titulos_top3": [
@@ -189,7 +190,8 @@
       "mundo": "Costa rochosa de ilha (tema novo a criar: mar cinza-esverdeado, penhasco, torre); trilha nova (vento e cordas graves)",
       "thumbnail": "teste: cena sem rosto grande (mar escuro, ilha pequena) · dourado + marfim · muito espaço vazio · número grande '8 YEARS ALONE' · serifada | conceito original: Retrato de Sêneca da herma dupla de Berlim (o único com o nome dele inscrito; foto de licença livre) com o mar escuro atrás e um risco de ilha no horizonte; texto '8 YEARS ALONE'.",
       "hora": "10:00",
-      "status": "planejado"
+      "status": "pulado",
+      "motivo": "06/12: cadência nova de 3 longos por semana (seg, qua e sex); a ideia volta no plano da semana de 13/12"
     },
     {
       "data": "2026-12-11",
@@ -221,7 +223,8 @@
       "mundo": "Banquete à luz de velas (tema novo a criar): mesa longa, travessas que passam, relógio do dia; trilha nova (alaúde)",
       "thumbnail": "teste: mármore na cor real + travessa · fundo verde-escuro, amarelo · dois elementos lado a lado · círculo vermelho na travessa · 'NOT YOUR PLATE.' · Anton | conceito original: Cabeça de mármore romana (acervo CC0) olhando de lado para uma travessa dourada que passa; texto 'NOT YOUR PLATE.'",
       "hora": "10:00",
-      "status": "planejado"
+      "status": "pulado",
+      "motivo": "06/12: cadência nova de 3 longos por semana (seg, qua e sex); a ideia volta no plano da semana de 13/12"
     },
     {
       "data": "2026-12-12",
@@ -255,7 +258,8 @@
       "mundo": "Céu de crepúsculo (tema novo a criar: dusk, sol que se põe, primeiras estrelas); trilha nova (sino distante)",
       "thumbnail": "teste: mármore metade na sombra · preto + laranja de vela · rosto no centro · vela acesa · 'BONUS ROUND' · escrita à mão | conceito original: Busto de mármore de Marco Aurélio metade na sombra, uma vela acesa em traço dourado ao lado; texto 'BONUS ROUND'.",
       "hora": "10:00",
-      "status": "planejado"
+      "status": "pulado",
+      "motivo": "06/12: cadência nova de 3 longos por semana (seg, qua e sex); a ideia volta no plano da semana de 13/12"
     }
   ],
   "shorts": [
@@ -375,5 +379,6 @@
       "metricool_id": 455415252
     }
   ],
-  "aprovado_por": "Everson, na conversa da rotina de sábado: \"Tudo ok nesse roteiro\" (o ok único da semana)"
+  "aprovado_por": "Everson, na conversa da rotina de sábado: \"Tudo ok nesse roteiro\" (o ok único da semana)",
+  "cadencia": "06/12/2026: 3 longos por semana, seg, qua e sex às 10:00 (pedido do Everson)"
 }
