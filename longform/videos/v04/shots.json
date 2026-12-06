@@ -94,9 +94,9 @@
       {"draw": "man_standing", "args": [960, 790, 0.38], "parts": ["body", "head"], "at": "+0.21", "dur": 0.5, "pen": false, "out": "l05:person."},
       {"draw": "man_standing", "args": [1160, 790, 0.38], "parts": ["body", "head"], "at": "+0.29", "dur": 0.5, "pen": false, "out": "l05:everyone.+0.3"},
       {"draw": "man_standing", "args": [1360, 790, 0.38], "parts": ["body", "head"], "at": "+0.37", "dur": 0.5, "pen": false, "out": "l05:everyone.+0.4"},
-      {"draw": "lit_window", "args": [960, 560, 0.9], "parts": ["frame", "cross"], "at": "l06:explains", "dur": 0.6, "color": "gold_hi", "glow": 1.5}],
+      {"draw": "lit_window", "args": [960, 560, 0.9], "parts": ["frame", "cross"], "at": "l06", "dur": 0.6, "color": "gold_hi", "glow": 1.5}],
      "glow": [
-      {"x": 960, "y": 560, "r": 200, "at": "l06:explains", "strength": 0.5}],
+      {"x": 960, "y": 560, "r": 200, "at": "l06", "strength": 0.5}],
      "text": [
       "l05 y=180 big rise gold=one out=l06-0.4",
       "l06 y=900 mid max_w=1500 frost gold=why."],
@@ -392,14 +392,17 @@
     {"id": "S2", "theme": "night", "from": "s03", "to": "window 1.2 960,600", "type": "quote", "args": {"lines": "s03", "gold": ["sound", "mind"], "y": 470, "cite": "Seneca, Moral Letters to Lucilius 10.4  ·  translated by Richard M. Gummere (1917)"}},
     {"id": "S3", "theme": "light", "cam": "push:0.04", "from": "s04", "to": "meteor 1.0",
      "art": [
-      {"draw": "table_and_chairs", "args": [960, 930, 0.75], "at": "s05:sitting", "dur": 1.0}],
+      {"draw": "table_and_chairs", "args": [960, 930, 0.75], "at": "+0.7", "dur": 1.0}],
      "chip": [
+      {"s": "you", "at": "s05:you.", "x": 675, "y": 640, "gold": true, "out": "s06"},
       {"s": "1 · soul", "at": "s06:Soul", "x": 720, "y": 420, "gold": true},
       {"s": "2 · body", "at": "s06:body.", "x": 1200, "y": 420}],
      "text": [
       "s04 y=420 big rise gold=sound|mind. out=s05-0.4",
       "s05 y=180 mid max_w=1600 gold=worth|sitting out=s06-0.4",
-      "s06 y=180 mid max_w=1600"]},
+      "s06 y=180 mid max_w=1600"],
+     "glow": [
+      {"x": 675, "y": 790, "r": 130, "at": "s05:sitting", "strength": 0.5}]},
     {"id": "X1", "theme": "night", "cam": "push:0.04", "from": "x01", "to": "zoom_through 0.6",
      "art": [
       {"draw": "crescent_moon", "args": [1640, 180, 70], "parts": ["moon", "craters"], "at": "+0.1", "dur": 0.7, "move": "float", "anchor": [1640, 180]},
@@ -450,9 +453,9 @@
       {"s": "2 , 0 0 0   Y E A R S   L A T E R", "at": "z01:Two", "x": 960, "y": 290, "size": "label", "color": "gold", "out": "z02"}]},
     {"id": "Z2", "theme": "night", "cam": "push:0.03", "from": "z03", "to": "blur_dissolve 0.8", "py": "send_plane",
      "art": [
-      {"draw": "lit_window", "args": [1560, 330, 0.8], "parts": ["frame", "cross"], "at": "z03:quiet", "dur": 0.7, "color": "gold_hi", "glow": 1.4}],
+      {"draw": "lit_window", "args": [1560, 330, 0.8], "parts": ["frame", "cross"], "at": "+0.7", "dur": 0.7, "color": "gold_hi", "glow": 1.4}],
      "glow": [
-      {"x": 1560, "y": 330, "r": 170, "at": "z03:quiet", "strength": 0.45}],
+      {"x": 1560, "y": 330, "r": 170, "at": "+0.7", "strength": 0.45}],
      "text": [
       "z03 y=780 mid max_w=1500 gold=send|him|this."]},
     {"id": "Z3", "theme": "night", "cam": "push:0.04", "from": "z04", "to": "meteor 1.0", "py": "tear",
