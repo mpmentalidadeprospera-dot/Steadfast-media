@@ -872,3 +872,166 @@ def vine(cx=960, cy=520, s=1.0, seed=6):
             grapes.append(Drawing().add(_poly(f, arc(gx, gy + ri * 30 + rnd.uniform(-2, 2), 16, 0, 360, 20))))
     stem.add(_poly(f, bezier((-10, 20), (20, -10), (50, -30), (60, -46), 10)))
     return {"trellis": trellis, "stem": stem, "leaves": leaves, "tendrils": tendrils, "grapes": grapes}
+
+
+# ---------------------------------------------------------------- library growth, 06/12/2026 (night world, #4)
+
+def crescent_moon(cx=1500, cy=230, r=110, phase=0.42):
+    """A crescent moon lit on the right: the bright limb and the terminator (an ellipse arc between the same two
+    tips; phase 0 = hairline, 1 = half moon), with two small craters on the lit part. Parts: 'moon', 'craters'."""
+    moon = Drawing()
+    limb = arc(cx, cy, r, -90, 90, 50)
+    term = arc(cx, cy, r, 90, -90, 50, rx=r * (1 - phase))
+    moon.add(limb + term[1:])
+    craters = Drawing()
+    craters.add(arc(cx + r * 0.72, cy - r * 0.32, r * 0.08, 0, 360, 14))
+    craters.add(arc(cx + r * 0.8, cy + r * 0.25, r * 0.055, 0, 360, 12))
+    return {"moon": moon, "craters": craters}
+
+
+def city_gate(cx=960, base_y=760, s=1.0):
+    """A walled ancient city at night seen from the road: a long wall with crenels, a round-arched gate with
+    two towers, roofs and a temple pediment behind, and the road running towards the viewer in perspective.
+    Parts: 'wall', 'gate', 'skyline', 'road'."""
+    f = _sc(cx, base_y, s)
+    wall = Drawing()
+    top = -150
+    for side in (-1, 1):
+        pts = [(side * 170, top)]
+        x = side * 170
+        while abs(x) < 820:
+            nx = x + side * 46
+            pts += [(x, top - 24), (x + side * 22, top - 24), (x + side * 22, top), (nx, top)]
+            x = nx
+        wall.add(_poly(f, pts))
+    wall.add(_poly(f, [(-820, 0), (-200, 0)])).add(_poly(f, [(200, 0), (820, 0)]))
+    gate = Drawing()
+    for sx in (-1, 1):
+        gate.add(_poly(f, [(sx * 120, 0), (sx * 120, -250), (sx * 220, -250), (sx * 220, 0)]))
+        gate.add(_poly(f, [(sx * 120, -250), (sx * 120, -272), (sx * 145, -272), (sx * 145, -250)]))
+        gate.add(_poly(f, [(sx * 195, -250), (sx * 195, -272), (sx * 220, -272), (sx * 220, -250)]))
+    gate.add(_poly(f, [(-70, 0), (-70, -120)] + arc(0, -120, 70, 180, 360, 28) + [(70, -120), (70, 0)]))
+    skyline = Drawing()
+    skyline.add(_poly(f, [(-560, top - 24), (-560, -260), (-470, -300), (-380, -260), (-380, top - 24)]))
+    skyline.add(_poly(f, [(300, top - 24), (300, -300), (520, -300), (520, top - 24)]))
+    skyline.add(_poly(f, [(280, -300), (410, -360), (540, -300), (280, -300)]))          # temple pediment
+    for k in range(5):
+        x = 320 + k * 46
+        skyline.add(_poly(f, [(x, -300), (x, top - 24)]))
+    road = Drawing()
+    road.add(_poly(f, [(-70, 0), (-420, 330)]))
+    road.add(_poly(f, [(70, 0), (420, 330)]))
+    for k in range(4):
+        y = 40 + k * 70
+        road.add(_poly(f, [(-6, y), (6, y + 34)]))
+    return {"wall": wall, "gate": gate, "skyline": skyline, "road": road}
+
+
+def cloaked_philosopher(cx=1200, base_y=900, s=1.0, facing=-1):
+    """An old philosopher in a long cloak (himation) with a beard and a walking staff, standing in clean outline,
+    turned towards `facing` (-1 = looking left). Parts: 'head', 'cloak', 'staff'. Anchors: 'hand', 'head_c'."""
+    u = 82 * s
+    top = base_y - 7.3 * u
+    P = lambda x, y: (cx + facing * -x * u, top + y * u)
+    head = Drawing()
+    head.add([P(0.34 * math.cos(a), 0.5 + 0.48 * math.sin(a)) for a in [i * 2 * math.pi / 50 - math.pi / 2 for i in range(51)]])
+    head.add(bezier(P(-0.3, 0.72), P(-0.36, 1.1), P(-0.12, 1.42), P(0.05, 1.36), 14))        # beard
+    head.add(bezier(P(0.05, 1.36), P(0.22, 1.3), P(0.32, 1.06), P(0.3, 0.78), 10))
+    head.add([P(-0.34, 0.5), P(-0.46, 0.58), P(-0.34, 0.66)])                                   # nose (facing side)
+    cloak = Drawing()
+    cloak.add(bezier(P(-0.2, 1.2), P(-0.7, 1.35), P(-0.95, 1.6), P(-0.95, 2.1), 12)
+              + bezier(P(-0.95, 2.1), P(-0.95, 3.6), P(-0.85, 5.6), P(-0.95, 7.3), 20)[1:])
+    cloak.add(bezier(P(0.25, 1.2), P(0.75, 1.35), P(1.0, 1.65), P(1.0, 2.2), 12)
+              + bezier(P(1.0, 2.2), P(1.05, 3.8), P(0.95, 5.6), P(1.05, 7.3), 20)[1:])
+    cloak.add([P(-0.95, 7.3), P(1.05, 7.3)])
+    cloak.add(bezier(P(0.9, 1.6), P(0.4, 2.4), P(-0.3, 3.0), P(-0.85, 3.9), 18))                 # diagonal drape
+    cloak.add(bezier(P(0.95, 2.6), P(0.5, 3.4), P(-0.1, 4.2), P(-0.6, 5.1), 18))
+    cloak.add(bezier(P(0.3, 4.5), P(0.25, 5.4), P(0.3, 6.3), P(0.2, 7.3), 12))                   # fold
+    cloak.add(bezier(P(-0.95, 2.3), P(-1.2, 2.8), P(-1.3, 3.2), P(-1.32, 3.5), 10))              # arm to staff
+    staff = Drawing()
+    staff.add([P(-1.4, 1.9), P(-1.4, 7.35)])
+    staff.add(arc(*P(-1.4, 1.78), 0.12 * u, 0, 360, 16))
+    return {"head": head, "cloak": cloak, "staff": staff, "hand": P(-1.38, 3.5), "head_c": P(0, 0.5)}
+
+
+def lit_window(cx, cy, s=1.0):
+    """A small square window with a cross frame and a sill, to be lit from inside. Parts: 'frame', 'cross'.
+    'rect' = (x0, y0, x1, y1) of the glass, for a glow."""
+    f = _sc(cx, cy, s)
+    frame = Drawing().add(_poly(f, rect_pts(-70, -90, 140, 180)))
+    frame.add(_poly(f, [(-86, 98), (86, 98)]))
+    cross = Drawing().add(_poly(f, [(0, -90), (0, 90)])).add(_poly(f, [(-70, 0), (70, 0)]))
+    return {"frame": frame, "cross": cross, "rect": (cx - 70 * s, cy - 90 * s, cx + 70 * s, cy + 90 * s)}
+
+
+def apartment_block(cx=960, base_y=900, s=1.0):
+    """A plain modern apartment block at night, two floors of windows; the two centre windows are separate
+    parts so each can light up on its own. Parts: 'block', 'win_l', 'win_r', 'others'."""
+    f = _sc(cx, base_y, s)
+    block = Drawing().add(_poly(f, [(-520, 0), (-520, -600), (520, -600), (520, 0)]))
+    block.add(_poly(f, [(-560, -600), (560, -600)])).add(_poly(f, [(-600, 0), (600, 0)]))
+    others = Drawing()
+    wins = {}
+    for row, y in enumerate((-470, -230)):
+        for col, x in enumerate((-380, -130, 130, 380)):
+            pts = _poly(f, rect_pts(x - 70, y, 140, 150))
+            if row == 1 and col in (1, 2):
+                d = Drawing().add(pts).add(_poly(f, [(x, y), (x, y + 150)]))
+                wins["win_l" if col == 1 else "win_r"] = d
+            else:
+                others.add(pts)
+    return {"block": block, "others": others, **wins,
+            "glass_l": (cx + (-200) * s, base_y - 230 * s, cx + (-60) * s, base_y - 80 * s),
+            "glass_r": (cx + 60 * s, base_y - 230 * s, cx + 200 * s, base_y - 80 * s)}
+
+
+def door_and_keys(cx=760, base_y=900, s=1.0):
+    """A front door seen from inside, with a handle, and a small table beside it with a ring of keys.
+    Parts: 'door', 'table', 'keys'."""
+    f = _sc(cx, base_y, s)
+    door = Drawing().add(_poly(f, [(-170, 0), (-170, -620), (170, -620), (170, 0)]))
+    door.add(_poly(f, rect_pts(-120, -560, 240, 220))).add(_poly(f, rect_pts(-120, -300, 240, 240)))
+    door.add(_poly(f, arc(130, -320, 12, 0, 360, 16)))
+    table = Drawing().add(_poly(f, [(260, -300), (560, -300)])).add(_poly(f, [(280, -300), (300, 0)]))
+    table.add(_poly(f, [(540, -300), (520, 0)]))
+    keys = Drawing().add(_poly(f, arc(390, -316, 16, 0, 360, 18)))
+    for ang in (-30, 20):
+        a = math.radians(ang)
+        x0, y0 = 390 + 16 * math.cos(a), -316 + 16 * math.sin(a)
+        x1, y1 = x0 + 70 * math.cos(a), y0 + 70 * math.sin(a) * 0.2
+        keys.add(_poly(f, [(x0, y0), (x1, y1), (x1, y1 + 10), (x1 - 12, y1 + 10)]))
+    return {"door": door, "table": table, "keys": keys}
+
+
+def sound_waves(cx=960, cy=520, r0=150, n=4, gap=55, span=50):
+    """Concentric arcs on both sides of a point, like sound coming out of a speaker: solitude as an amplifier.
+    Part 'waves': a list of Drawings, inner to outer (draw them one after another with 'each')."""
+    out = []
+    for k in range(n):
+        d = Drawing()
+        r = r0 + k * gap
+        d.add(arc(cx, cy, r, -span, span, 24))
+        d.add(arc(cx, cy, r, 180 - span, 180 + span, 24))
+        out.append(d)
+    return {"waves": out}
+
+
+def paper_sheet(cx=960, cy=540, w=560, h=720, rows=3):
+    """A sheet of paper with a folded corner, a heading rule and `rows` numbered blocks of lines.
+    Parts: 'sheet', 'rows' (a list: one Drawing per numbered block)."""
+    sheet = Drawing()
+    x0, y0 = cx - w / 2, cy - h / 2
+    sheet.add([(x0, y0), (x0 + w - 60, y0), (x0 + w, y0 + 60), (x0 + w, y0 + h), (x0, y0 + h), (x0, y0)])
+    sheet.add([(x0 + w - 60, y0), (x0 + w - 60, y0 + 60), (x0 + w, y0 + 60)])
+    sheet.add([(x0 + 50, y0 + 90), (x0 + w - 110, y0 + 90)])
+    blocks = []
+    bh = (h - 150) / rows
+    for r in range(rows):
+        d = Drawing()
+        by = y0 + 140 + r * bh
+        d.add(arc(x0 + 70, by + 18, 16, 0, 360, 18))
+        for k in range(2):
+            yy = by + 20 + k * 46
+            d.add([(x0 + 110, yy), (x0 + w - 60 - (k + r) % 2 * 90, yy)])
+        blocks.append(d)
+    return {"sheet": sheet, "rows": blocks}

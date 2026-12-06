@@ -50,6 +50,10 @@ THEMES = {
     # stage: oxblood velvet theatre with warm footlights and a spotlight haze (long-form #3, masks and strings)
     "stage": Theme("stage", (22, 9, 11), (86, 30, 30), (228, 184, 96), (250, 204, 92), (250, 241, 230),
                    (190, 156, 146), (46, 18, 21), (250, 204, 92), 1.0, False, 0.05, (7, 2, 3), 0.86),
+    # night: blue-black sky, silver moonlight for the line art, warm lamplight gold for the turn words
+    # (long-form #4, Seneca's letter 10: a young man walking alone outside the city)
+    "night": Theme("night", (8, 12, 23), (28, 42, 72), (226, 190, 112), (250, 210, 118), (234, 238, 247),
+                   (148, 160, 186), (17, 24, 41), (208, 222, 248), 1.0, False, 0.05, (2, 4, 9), 0.88),
 }
 
 TH: Theme = THEMES["dark"]
@@ -200,12 +204,35 @@ class Backdrop:
         cone.close()
         c.drawPath(cone, fill_paint((255, 226, 170), 0.045, blur=60))
 
+    def _night_sky(self, c, t):
+        """Night: a cold moon halo high on the right, twinkling stars in the upper sky and a low mist bank
+        drifting along the bottom (all slow, so text stays the focus)."""
+        if "night_moon" not in self._glow:
+            self._glow["night_moon"] = skia.Paint(Shader=skia.GradientShader.MakeRadial(
+                skia.Point(W * 0.82, H * 0.14), W * 0.42,
+                [col((190, 210, 255), 0.16), col((150, 175, 230), 0.05), col((120, 150, 210), 0.0)], [0.0, 0.35, 1.0]))
+            rng = np.random.default_rng(41)
+            self._stars = np.column_stack([rng.random(140) * W, (rng.random(140) ** 1.6) * H * 0.72,
+                                           rng.uniform(0.6, 2.1, 140), rng.uniform(0.3, 1.6, 140), rng.uniform(0, 6.3, 140)])
+        c.drawRect(skia.Rect(0, 0, W, H), self._glow["night_moon"])
+        for x, y, r, sp, ph in self._stars:
+            a = 0.22 + 0.5 * (0.5 + 0.5 * math.sin(t * sp + ph)) ** 3
+            c.drawCircle(x, y, r, fill_paint((222, 232, 255), a, blur=0.6 + r * 0.4))
+        for k, (yy, amp, spd, al) in enumerate(((H * 0.93, 60, 9.0, 0.07), (H * 1.0, 80, -6.0, 0.09))):
+            x0 = (t * spd + k * 500) % (W * 0.5)
+            for j in range(-1, 4):
+                cx = x0 + j * W * 0.5
+                c.drawOval(skia.Rect(cx - W * 0.34, yy - amp, cx + W * 0.34, yy + amp),
+                           fill_paint((150, 170, 210), al, blur=50))
+
     def draw(self, c: skia.Canvas, t: float):
         c.clear(col(BG))
         c.drawRect(skia.Rect(0, 0, W, H), self._glow_paint())
         if TH.name == "stage":
             self._stage_light(c, t)
-        if TH.name in ("dark", "stage"):
+        if TH.name == "night":
+            self._night_sky(c, t)
+        elif TH.name in ("dark", "stage"):
             for x, y, s, v in self.dust:
                 px = (x * W + t * (6 + 14 * v)) % W
                 py = (y * H - t * (4 + 10 * v)) % H
@@ -283,7 +310,9 @@ def kinetic(c, words, t, cx, cy, fnt, max_w=1500, rgb=None, gold_rgb=None, pop=0
 
     style: pop (scale bounce) | rise (slides up out of a mask) | blur (focus pull) |
            forge (each word lands white-hot and cools to its colour, with a small hammer settle) |
-           spot (each word is lit by a small spotlight: a pool of light opens on it and fades, leaving the word)
+           spot (each word is lit by a small spotlight: a pool of light opens on it and fades, leaving the word) |
+           frost (each word condenses out of cold air: a wide, pale, blurred breath that tightens into the word,
+                  warms to its colour and leaves a small star glint on landing; night world, long-form #4)
     underline: gold words get a hand-drawn underline traced after they land.
     """
     rgb = TEXT if rgb is None else rgb
@@ -295,7 +324,7 @@ def kinetic(c, words, t, cx, cy, fnt, max_w=1500, rgb=None, gold_rgb=None, pop=0
         x0 = cx - row_w / 2 if align == "center" else cx
         y = y0 + r * lh
         for wd, off, ww in row:
-            k = prog(t, wd.start - 0.04, pop if style == "pop" else pop * 1.4)
+            k = prog(t, wd.start - (0.08 if style == "frost" else 0.04), pop if style == "pop" else pop * 1.4)
             if k <= 0:
                 continue
             color = gold_rgb if wd.gold else rgb
@@ -344,6 +373,25 @@ def kinetic(c, words, t, cx, cy, fnt, max_w=1500, rgb=None, gold_rgb=None, pop=0
                 warm = tuple(int(lerp(cc, 255, 0.5 * pool)) for cc in color)
                 glow_text(c, wd.text, x0 + off, y, fnt, warm, min(1.0, k2 * 2.2) * alpha, glow=max(g, pool))
                 c.restore()
+            elif style == "frost":
+                k3 = prog(t, wd.start - 0.08, 0.55)
+                e3 = ease_out(k3)
+                px, py = x0 + off + ww / 2, y - size * 0.32
+                cold = (196, 214, 250)
+                col_now = tuple(int(lerp(cc, kc, (1 - e3) ** 1.4)) for cc, kc in zip(color, cold))
+                c.save()
+                c.translate(px, py - (1 - e3) * size * 0.12)
+                c.scale(lerp(1.22, 1.0, e3), lerp(0.94, 1.0, e3))
+                c.translate(-px, -py)
+                glow_text(c, wd.text, x0 + off, y, fnt, col_now, min(1.0, k3 * 2.0) * alpha,
+                          glow=max(g, 0.5 * (1 - e3)), blur=(1 - e3) ** 1.5 * size * 0.22)
+                c.restore()
+                gl = bell(clamp((t - wd.start - 0.3) / 0.45))
+                if gl > 0.02 and len(wd.text) > 3:
+                    gx, gy, gs = x0 + off + ww - size * 0.08, y - size * 0.78, size * 0.16 * gl
+                    for dx, dy in ((gs, 0), (0, gs)):
+                        c.drawLine(gx - dx, gy - dy, gx + dx, gy + dy, stroke_paint((235, 242, 255), gl * alpha, 2.0))
+                    c.drawCircle(gx, gy, size * 0.06, fill_paint((220, 232, 255), gl * 0.6 * alpha, blur=5))
             else:  # blur
                 glow_text(c, wd.text, x0 + off, y, fnt, color, a, glow=g, blur=(1 - ease_out(k)) * size * 0.18)
             if underline and wd.gold:
@@ -497,7 +545,7 @@ def flash(c, t, t0, x, y, strength=1.0, dur=0.5, radius=900):
     a = (1 - k) ** 2 * 0.55 * strength * TH.glow_k
     shader = skia.GradientShader.MakeRadial(skia.Point(x, y), radius * (0.6 + 0.6 * k),
                                             [col(GOLD_HI, a), col(GOLD_HI, 0)], [0.0, 1.0])
-    mode = skia.BlendMode.kPlus if TH.name == "dark" else skia.BlendMode.kSrcOver
+    mode = skia.BlendMode.kPlus if TH.name in ("dark", "night") else skia.BlendMode.kSrcOver
     c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=shader, BlendMode=mode))
 
 

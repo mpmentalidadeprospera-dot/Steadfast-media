@@ -1,379 +1,379 @@
 {
- "semana": "2026-12-06",
- "aprovado": true,
- "aprovado_em": "2026-12-05T09:30:00-03:00",
- "resumo": "Semana 2 do vídeo longo diário: 7 longos de ~9-10 min no formato do #1, cada um com formato, filósofo, gancho, título e mundo diferentes (VARIEDADE.md), e 6 Shorts novos de 'The Counter' (semana 2) com as correções das métricas, além do Rep 07 já agendado no domingo.",
- "regras_shorts": "BASE DESDE 05/12: shorts/REGRAS_RETENCAO.md (frase impossível de ignorar; visual chocante em 0,2 s; texto rápido sem explicação; final aberto; não concluir tudo; ritmo acelerado, troca a cada 1,5–2 s; padrões visuais; 12–18 s; metas: gancho 70%+, chegam ao fim 65%+, reveem 15–25%). Reps 08–13 re-renderizadas em 05/12 com o contador virando em 0,25 s (antes: 3 s parados). Antes: no máximo 23 s; gancho = cena + contagem; segunda virada visual perto dos 10 s (a ação continua até o fim, sem tela parada); citação por cima da ação, não em cartão parado; chamada final de no máximo 1,5 s (no Rep 03 o cartão parado de 4 s no fim coincidiu com a queda de 50% → 30%). IG e YT pelo motor; TikTok pelo Metricool.",
- "observacoes": [
-  "Domingo terá dois envios longos no YouTube: o #3 às 10:00 e a compilação 'The Counter, Week 1' às 18:00 (agendada em 30/11). Mantida, mas não faço compilação da semana 2: com longo todo dia, ela só disputaria views com eles.",
-  "Retenção do #1 no trecho do pedido de inscrição (0:52–1:00): a curva ainda não saiu (o YouTube atrasa 48–72 h). A tarefa diária de segunda confere e anota em REFERENCIAS.md.",
-  "Metricool (TikTok): dezembro usa 7 de 20 até domingo; os 6 Shorts levam a 13.",
-  "Auditoria de variedade (VARIEDADE.md, regra 9): 7 formatos diferentes, filósofos alternados (Marco 3, Sêneca 2, Epicteto 2), nenhum gancho do mesmo tipo em dias seguidos, nenhuma estrutura de título repetida a menos de 4 vídeos. O que se repete de propósito: a promessa com loop e o pedido de inscrição logo depois (regra fixa do #1). Rostos das thumbnails: Marco 3x (#3, #6, #9 com elementos diferentes), Sêneca 1x, cabeças romanas anônimas 2x, mármore rachado 1x.",
-  "05/12: thumbnails em fase de testes (pedido do Everson): cada longo testa uma combinação diferente de imagem, cor, composição, elemento, texto e fonte; nenhuma vira regra antes da CTR mostrar (longform/TITULOS_E_THUMBS.md)."
- ],
- "longos": [
-  {
-   "data": "2026-12-06",
-   "video": "v03",
-   "titulo": "You're Not Kind. You're Afraid.",
-   "titulos_top3": [
-    "You're Not Kind. You're Afraid. (22/25)",
-    "Nice Guys Aren't Kind. Marcus Aurelius Knew Why. (19/25)",
-    "The Nice Guy Mask: 4 Signs You're Wearing It (18/25)"
-   ],
-   "formato": "Diagnóstico (4 sinais, cada um com a saída estoica)",
-   "tema": "Ser 'legal' por medo x ser gentil de verdade; respeito",
-   "filosofo": "Marcus Aurelius (com Epictetus)",
-   "referencia": "Stoic Saga, 'Why Being \"Too Nice\" Destroys Your Respect | 10 Harsh Truths' (53,9 mil, 10,8x a mediana, ago-set/2026) + Stoic Journal, 'Why Being \"Too Nice\" Costs You Your Self Respect' (19 mil, 18/11/2026). Adaptado: o tema 'nice → perde respeito' e o confronto em 2ª pessoa no título. Nosso: 4 sinais com cena e saída prática, e a distinção de Marco (XI.18) entre bondade genuína e 'sorriso afetado'; nada de lista de 10.",
-   "gancho_tipo": "cena com contagem",
-   "gancho": "This week, you said yes eleven times. Four of those, you actually meant.",
-   "promessa": "Four signs that you're nice instead of kind. Each one comes with the Stoic way out. And the fourth sign is the reason people stop respecting you, even after you've given them everything.",
-   "cta": "If you're the nice one everyone counts on, subscribe. Every week, one Stoic practice to be kind instead.",
-   "esboco": [
-    "Gancho: 11 yeses, 4 meant; o imperador que escreveu que a bondade é invencível, com uma condição",
-    "Promessa (4 máscaras, a IV acesa) + inscrição com 'SIGN IV' trancado",
-    "XI.18: bondade genuína x sorriso afetado; rosto x máscara (a máscara cai)",
-    "Sinal I: o sim vem antes do pensamento (sexta, 18h) — Encheiridion XXIII; marionete: as cordas estalam com a pausa de 3 s",
-    "Sinal II: pedir desculpa pelo que não é seu (contagem de 'sorry') — XII.4; trocas de frase",
-    "Sinal III: esconder a verdade para manter a paz — XI.18 'gently admonishest… calmly correctest'",
-    "Sinal IV (o loop): manter placar, a fatura invisível — V.6 a videira; a pergunta antes de cada favor",
-    "Recapitulação nas 4 máscaras, a máscara cai de novo; prática da semana: um não honesto",
-    "Envio + chamada para o vídeo de amanhã (Sêneca, solidão)"
-   ],
-   "citacoes": [
-    "Marcus Aurelius, Meditations XI.18 (George Long, 1862): \"…a good disposition is invincible if it be genuine, and not an affected smile and acting a part.\"",
-    "Meditations XI.18: \"…if, as opportunity offers, thou gently admonishest him and calmly correctest his errors…\"",
-    "Meditations XII.4: \"I have often wondered how it is that every man loves himself more than all the rest of men, but yet sets less value on his own opinion of himself than on the opinion of others.\"",
-    "Meditations V.6: \"…he is like a vine which has produced grapes, and seeks for nothing more after it has once produced its proper fruit.\"",
-    "Epictetus, Encheiridion XXIII (George Long, 1877): \"If it should ever happen to you to be turned to externals in order to please some person, you must know that you have lost your purpose in life.\""
-   ],
-   "mundo": "Palco (tema stage novo: veludo vinho, ribalta, holofote) alternado com pergaminho; cortina, máscara, marionete, contagem, videira; trilha: valsa lenta em ré menor",
-   "thumbnail": "EM USO: v3 B 'YES MAN.' (mármore branco em P&B · amarelo + branco no escuro · rosto de um lado · cordas de marionete · 2 palavras · Anton); vidIQ 83. Antes: v1 'THE MASK' e v2 bronze dourado, recusadas.",
-   "roteiro": "longform/videos/v03/script.json (completo) + shots.json (lista de cenas pronta)",
-   "hora": "10:00",
-   "status": "agendado (05/12): YouTube pelo motor, 06/12 10:00 (sai às 10:07); 8:39, thumbnail A",
-   "fila": "2026-12-06_long03_not-kind"
-  },
-  {
-   "data": "2026-12-07",
-   "video": "v04",
-   "titulo": "Seneca's Warning to Every Man Who Likes Being Alone",
-   "titulos_top3": [
-    "Seneca's Warning to Every Man Who Likes Being Alone (21/25)",
-    "Alone With a Bad Man: Seneca's Letter 10 (18/25)",
-    "Why Solitude Makes Some Men Worse (18/25)"
-   ],
-   "formato": "Carta comentada (Carta 10 a Lucílio, trecho a trecho)",
-   "tema": "Solidão: ela só fortalece quem é boa companhia para si mesmo",
-   "filosofo": "Seneca",
-   "referencia": "Stoic Journal, 'Being Alone Changes You in Ways Most People Never Discover' (40 mil, 5,3x, nov/2026). Adaptado: o tema solidão e a curiosidade 'muda você'. Nosso: a virada de Sêneca — a solidão também pode piorar um homem — e a história de Crates; título com o nome de Sêneca (busca).",
-   "gancho_tipo": "história no meio da ação",
-   "gancho": "A young man is walking alone outside the city. An old philosopher stops him and asks what he's doing all by himself.",
-   "promessa": "Seneca turned the philosopher's answer into a test you can run tonight: three questions that tell you if your time alone is making you stronger or quietly making you worse. The third is the reason most men come out of a lonely year weaker than they went in.",
-   "cta": "If you spend more nights alone than you admit, subscribe. Every week, one Stoic practice to make that time count.",
-   "esboco": [
-    "Crates e o rapaz: 'you are communing with a bad man!' (10.1)",
-    "Por que Sêneca conta isso a Lucílio: 'avoid the many, avoid the few, avoid even the individual' — e 'I dare to trust you with your own self'",
-    "Pergunta 1: o que você faz nos primeiros 10 minutos sozinho?",
-    "Pergunta 2: você diria em voz alta o que pensa sozinho?",
-    "Pergunta 3 (o loop): sozinho, você descansa ou se esconde?",
-    "O pedido de Sêneca: 'a sound mind and good health, first of soul and then of body' (10.4)",
-    "Prática: uma noite por semana sozinho sem tela, com papel"
-   ],
-   "citacoes": [
-    "Seneca, Letter 10.1 (Richard M. Gummere, 1917): \"…avoid the many, avoid the few, avoid even the individual.\"",
-    "Letter 10.1: \"'Pray be careful, then,' said Crates, 'and take good heed; you are communing with a bad man!'\"",
-    "Letter 10.1: \"…I dare to trust you with your own self.\"",
-    "Letter 10.4: \"…pray for a sound mind and for good health, first of soul and then of body.\""
-   ],
-   "mundo": "Noite azul e prata (tema novo a criar: night), estrada fora de Atenas, janela iluminada; trilha nova (noturno)",
-   "thumbnail": "teste: duotom azul frio · dois perfis lado a lado · texto branco 'BAD COMPANY' · serifada pesada (Newsreader) | conceito original: Cabeça de mármore de um jovem romano (acervo CC0: o rapaz da história de Crates) em luz azul fria, com um segundo perfil escuro atrás dele, colado; texto 'BAD COMPANY'. (O retrato de Sêneca fica para o #7, para não repetir rosto.)",
-   "hora": "10:00",
-   "status": "roteiro"
-  },
-  {
-   "data": "2026-12-08",
-   "video": "v05",
-   "titulo": "The Stoic Myth That Turns Men Cold",
-   "titulos_top3": [
-    "The Stoic Myth That Turns Men Cold (21/25)",
-    "Epictetus Said: Don't Be a Statue (18/25)",
-    "Stoics Felt Everything. Here's the Difference. (17/25)"
-   ],
-   "formato": "Mito × verdade (3 mitos)",
-   "tema": "Estoicismo não é frieza: sentir, chorar, amar, sem ser arrastado",
-   "filosofo": "Epictetus (com Seneca)",
-   "referencia": "Stoic Journal, '7 Stoic Habits to Become Mentally Strong Without Turning Cold' (24 mil, 16/11/2026, ~3x a mediana recente). Adaptado: o ângulo 'forte sem virar frio'. Atenção: a Stoic Saga com 'Without Becoming Cold' ficou em 0,4x, então o gancho não pode ser genérico: entra a frase da estátua de Epicteto.",
-   "gancho_tipo": "afirmação contraintuitiva",
-   "gancho": "The Stoics cried. At funerals, over friends, in letters. And they still called themselves Stoics.",
-   "promessa": "Three things men think Stoicism asks of them, and what Epictetus actually said. The third myth is the one quietly costing you the people you love.",
-   "cta": "If you were taught that strong men don't feel, subscribe. Every week, one Stoic practice that makes you stronger, not colder.",
-   "esboco": [
-    "Mito 1: o estoico não sente — Discursos III.2, 'not… like a statue'",
-    "Mito 2: o estoico não chora — Sêneca, Carta 63: 'We may weep, but we must not wail.'",
-    "Mito 3 (o loop): o estoico se afasta das pessoas — os papéis de filho, pai, cidadão (III.2)",
-    "A diferença real: sentir x ser arrastado; nomear, sentir, escolher o ato",
-    "Prática: dizer a uma pessoa uma coisa que você sente, esta semana"
-   ],
-   "citacoes": [
-    "Epictetus, Discourses III.2 (George Long, 1877): \"…I ought not to be free from affects like a statue, but I ought to maintain the relations natural and acquired, as a pious man, as a son, as a father, as a citizen.\"",
-    "Seneca, Letter 63.1 (Gummere): \"Let not the eyes be dry when we have lost a friend, nor let them overflow. We may weep, but we must not wail.\""
-   ],
-   "mundo": "Mármore frio (tema novo a criar): estátua que racha e o homem que sai dela; trilha nova (cordas frias que aquecem)",
-   "thumbnail": "teste: close extremo nos olhos · pedra clara com texto preto · rachadura e lágrima dourada · 'NOT A STATUE' · Anton preto | conceito original: Rosto de mármore romano (acervo CC0) com uma rachadura e uma única lágrima dourada; texto 'NOT A STATUE'.",
-   "hora": "10:00",
-   "status": "planejado"
-  },
-  {
-   "data": "2026-12-09",
-   "video": "v06",
-   "titulo": "The Best Revenge Marcus Aurelius Ever Wrote Down",
-   "titulos_top3": [
-    "The Best Revenge Marcus Aurelius Ever Wrote Down (22/25)",
-    "Don't Get Even. Do This Instead. (18/25)",
-    "Marcus Aurelius on Getting Even (16/25)"
-   ],
-   "formato": "Duelo de ideias (o mundo × Marco, 3 rounds)",
-   "tema": "Vingança, revidar, 'provar que estavam errados'",
-   "filosofo": "Marcus Aurelius",
-   "referencia": "Stoic Journal, 'The Less You Respond, The More Powerful You Become' (24 mil, 3,2x) + Stoic Saga, 'How to Stay Calm No Matter What Anyone Does to You' (14,9 mil, 3,0x). Adaptado: o tema não-reação; nosso ângulo é a curiosidade 'a melhor vingança' e o formato de duelo em rounds (eco do Short 'Round 30', o nosso melhor).",
-   "gancho_tipo": "pergunta direta",
-   "gancho": "Who are you still trying to get even with? Don't say the name. You already thought it.",
-   "promessa": "Three rounds: what the world tells you to do when someone wrongs you, against what Marcus wrote in his private notebook. In round three, the world's advice wins on points, and loses the fight.",
-   "cta": "If someone's still living rent-free in your head, subscribe. Every week, one Stoic practice to evict him.",
-   "esboco": [
-    "Round 1: revidar — VI.6 'not to become like the wrong-doer'",
-    "Round 2: guardar a raiva — XI.18, oitava regra: a raiva dói mais que o ato",
-    "Round 3 (o loop): 'vencer' na vida para esfregar na cara — por que isso ainda é viver para ele",
-    "Veredito e prática: a resposta de uma frase, depois o silêncio"
-   ],
-   "citacoes": [
-    "Marcus Aurelius, Meditations VI.6 (George Long, 1862): \"The best way of avenging thyself is not to become like [the wrong-doer].\"",
-    "Meditations XI.18: \"Eighth, consider how much more pain is brought on us by the anger and vexation caused by such acts than by the acts themselves, at which we are angry and vexed.\""
-   ],
-   "mundo": "Arena de areia e bronze (tema novo a criar); placar de rounds; trilha nova (percussão seca)",
-   "thumbnail": "teste: bronze na cor real · fundo vermelho forte, texto branco · rosto no centro, texto em cima · punho em traço · 'NOT LIKE HIM.' · escrita à mão (pincel) | conceito original: Cabeça de bronze de Marco Aurélio (estátua equestre do Capitólio, foto de licença livre) com um punho cerrado desenhado em traço que se abre; texto 'NOT LIKE HIM.'",
-   "hora": "10:00",
-   "status": "planejado"
-  },
-  {
-   "data": "2026-12-10",
-   "video": "v07",
-   "titulo": "Seneca Lost Everything. Then He Wrote This.",
-   "titulos_top3": [
-    "Seneca Lost Everything. Then He Wrote This. (22/25)",
-    "8 Years on a Rock: Seneca's Exile (18/25)",
-    "What Seneca Wrote His Mother From Exile (17/25)"
-   ],
-   "formato": "História real (o exílio na Córsega, 41–49 d.C.)",
-   "tema": "Revés, perda, recomeço",
-   "filosofo": "Seneca",
-   "referencia": "Stoic Journal, 'The Stoic Way to Turn a Setback Into Your Greatest Strength' (31 mil, 4,1x, nov/2026). Adaptado: revés → força; nosso: uma história real contada como narrativa, com a carta à mãe.",
-   "gancho_tipo": "história no meio da ação",
-   "gancho": "Rome, the year 41. A senator is ordered out of the city: his house, his career, his friends. Destination: a rock in the sea.",
-   "promessa": "From that rock, he wrote his mother a letter. In it are three things exile couldn't take from him. The third is the reason he came back stronger than he left.",
-   "cta": "If this year took something from you, subscribe. Every week, one Stoic practice to come back stronger.",
-   "esboco": [
-    "A queda: Cláudio, a acusação, a Córsega",
-    "A carta a Hélvia: o filho consolando a mãe",
-    "O que ficou 1: a natureza comum e a própria virtude (VIII)",
-    "O que ficou 2: o necessário cabe no exílio; o supérfluo não cabe em reinos (XI)",
-    "O que ficou 3 (o loop): a mente que enriquece e vai junto (XI)",
-    "A volta em 49 e o que ele fez com ela; prática: a lista do que ninguém tira"
-   ],
-   "citacoes": [
-    "Seneca, Of Consolation: To Helvia VIII (Aubrey Stewart, 1889): \"…whithersoever we betake ourselves two most excellent things will accompany us, namely, a common Nature and our own especial virtue.\"",
-    "To Helvia XI: \"Even a place of exile suffices to provide one with necessaries; whole kingdoms do not suffice to provide one with superfluities.\"",
-    "To Helvia XI: \"It is the mind which makes men rich: this it is that accompanies them into exile…\""
-   ],
-   "mundo": "Costa rochosa de ilha (tema novo a criar: mar cinza-esverdeado, penhasco, torre); trilha nova (vento e cordas graves)",
-   "thumbnail": "teste: cena sem rosto grande (mar escuro, ilha pequena) · dourado + marfim · muito espaço vazio · número grande '8 YEARS ALONE' · serifada | conceito original: Retrato de Sêneca da herma dupla de Berlim (o único com o nome dele inscrito; foto de licença livre) com o mar escuro atrás e um risco de ilha no horizonte; texto '8 YEARS ALONE'.",
-   "hora": "10:00",
-   "status": "planejado"
-  },
-  {
-   "data": "2026-12-11",
-   "video": "v08",
-   "titulo": "Why You Always Feel Behind (Epictetus' Banquet Rule)",
-   "titulos_top3": [
-    "Why You Always Feel Behind (Epictetus' Banquet Rule) (21/25)",
-    "The Banquet Rule: Epictetus' Cure for Envy (18/25)",
-    "In Your 20s, Stop Reaching for Other Men's Plates (18/25)"
-   ],
-   "formato": "Um dia aplicado (a regra do banquete, hora a hora)",
-   "tema": "Inveja e comparação; sentir-se atrasado",
-   "filosofo": "Epictetus",
-   "referencia": "Stoic Wisdom Quotes, 'After 50, Stop Working Like You're Still 20 | Stoicism' (290 mil, 17,7x, 19/10/2026): adaptamos o endereçamento por idade para o nosso público de 20 a 35 (no gancho e na descrição). + Einzelgänger, 'You're Trying Too Hard | Taoist Philosophy' (360 mil, 3,7x, 06/11/2026): o diagnóstico em 2ª pessoa no título.",
-   "gancho_tipo": "cena com contagem",
-   "gancho": "If you're in your twenties, it happens before breakfast: fourteen men doing better than you, in fourteen swipes.",
-   "promessa": "Today, hour by hour, we'll run one rule from Epictetus through a normal day. Four moments will make it feel impossible. The last one comes at night, and it decides whether you sleep.",
-   "cta": "If you've felt behind today, subscribe. Every week, one Stoic practice to stop reaching for other men's plates.",
-   "esboco": [
-    "7h: o feed (o prato passa por você: 'Do not detain it')",
-    "13h: a promoção do colega ('Suppose that it is not yet come to you')",
-    "19h: a ex com outro (não estender a mão)",
-    "23h (o loop): a conta bancária e a cama — 'wait till it is opposite to you'",
-    "A regra inteira do Manual XV e a prática: pegar 'com decência' o que está à sua frente hoje"
-   ],
-   "citacoes": [
-    "Epictetus, Encheiridion XV (George Long, 1877): \"Remember that in life you ought to behave as at a banquet. Suppose that something is carried round and is opposite to you. Stretch out your hand and take a portion with decency. Suppose that it passes by you. Do not detain it. Suppose that it is not yet come to you. Do not send your desire forward to it, but wait till it is opposite to you.\""
-   ],
-   "mundo": "Banquete à luz de velas (tema novo a criar): mesa longa, travessas que passam, relógio do dia; trilha nova (alaúde)",
-   "thumbnail": "teste: mármore na cor real + travessa · fundo verde-escuro, amarelo · dois elementos lado a lado · círculo vermelho na travessa · 'NOT YOUR PLATE.' · Anton | conceito original: Cabeça de mármore romana (acervo CC0) olhando de lado para uma travessa dourada que passa; texto 'NOT YOUR PLATE.'",
-   "hora": "10:00",
-   "status": "planejado"
-  },
-  {
-   "data": "2026-12-12",
-   "video": "v09",
-   "titulo": "Marcus Aurelius' Strangest Advice: Live As If You Already Died",
-   "titulos_top3": [
-    "Marcus Aurelius' Strangest Advice: Live As If You Already Died (21/25)",
-    "Pretend You Already Died (Marcus Aurelius) (19/25)",
-    "19 Days Left This Year. Marcus Would Do This. (18/25)"
-   ],
-   "formato": "Um conceito a fundo (memento mori: o experimento de VII.56 e a prática)",
-   "tema": "Morte, tempo, fim de ano: o resto da vida como bônus",
-   "filosofo": "Marcus Aurelius",
-   "referencia": "Daily Stoic, 'You're Going To Die. Start Living Like It.' (46,6 mil em ~2 dias, 03/12/2026, o tema mais quente da semana) + Stoic Journal, 'The Stoic Wake-Up Call You Need Before Another Year Disappears' (19 mil, 2,5x, dez/2026). Adaptado: memento mori + fim de ano; nosso: um único experimento mental de Marco, aplicado de 3 jeitos.",
-   "gancho_tipo": "citação que choca",
-   "gancho": "\"Consider thyself to be dead.\" That isn't a line from a horror film. It's a note an emperor wrote to himself.",
-   "promessa": "One thought experiment from Book Seven turns the rest of your life into a bonus round. Three ways to run it before the year ends. The third is the only one that changes what you do tomorrow morning.",
-   "cta": "If this year went faster than you planned, subscribe. Every week, one Stoic practice to spend the next one on purpose.",
-   "esboco": [
-    "A frase de VII.56 e o contexto (o diário, a guerra, a peste)",
-    "O experimento: a vida 'completa até agora'; o resto é bônus",
-    "Jeito 1: a conversa que você adia",
-    "Jeito 2: o hábito que você mantém por inércia",
-    "Jeito 3 (o loop): a manhã seguinte — II.11 'regulate every act and thought accordingly'",
-    "Os 19 dias que restam em 2026"
-   ],
-   "citacoes": [
-    "Marcus Aurelius, Meditations VII.56 (George Long, 1862): \"Consider thyself to be dead, and to have completed thy life up to the present time; and live according to nature the remainder which is allowed thee.\"",
-    "Meditations II.11: \"Since it is possible that thou mayest depart from life this very moment, regulate every act and thought accordingly.\""
-   ],
-   "mundo": "Céu de crepúsculo (tema novo a criar: dusk, sol que se põe, primeiras estrelas); trilha nova (sino distante)",
-   "thumbnail": "teste: mármore metade na sombra · preto + laranja de vela · rosto no centro · vela acesa · 'BONUS ROUND' · escrita à mão | conceito original: Busto de mármore de Marco Aurélio metade na sombra, uma vela acesa em traço dourado ao lado; texto 'BONUS ROUND'.",
-   "hora": "10:00",
-   "status": "planejado"
-  }
- ],
- "shorts": [
-  {
-   "data": "2026-12-06",
-   "id": "counter07_minutes",
-   "gancho": "1,440 minutes today. How many were yours?",
-   "status": "agendado (Metricool, 30/11)",
-   "nota": "The Counter, Rep 07, já agendado desde 30/11 (17 s). Fecha a série; a compilação 'The Counter, Week 1' sai no YouTube às 18:00 (também já agendada).",
-   "hora": "10:00",
-   "redes": [
-    "instagram",
-    "youtube",
-    "tiktok"
-   ]
-  },
-  {
-   "data": "2026-12-07",
-   "id": "2026-12-07_counter08_alone",
-   "gancho": "Alone for 4 hours. 41 phone checks.",
-   "citacao": "Seneca, Letter 10.1 (Gummere): \"…you are communing with a bad man!\"",
-   "virada_10s": "o celular vai de face para baixo e ele acende uma lamparina",
-   "liga_com": "v04 (solidão)",
-   "hora": "10:00",
-   "status": "agendado (05/12): YouTube pelo motor; Instagram + TikTok pelo Metricool",
-   "redes": [
-    "instagram",
-    "youtube",
-    "tiktok"
-   ],
-   "fila": "2026-12-07_counter08_alone",
-   "metricool_id": 455414742
-  },
-  {
-   "data": "2026-12-08",
-   "id": "2026-12-08_counter09_dry-eyes",
-   "gancho": "9 years without crying. He calls it strength.",
-   "citacao": "Seneca, Letter 63.1 (Gummere): \"We may weep, but we must not wail.\"",
-   "virada_10s": "a estátua racha e o homem sai dela",
-   "liga_com": "v05 (não ser frio)",
-   "hora": "10:00",
-   "status": "agendado (05/12): YouTube pelo motor; Instagram + TikTok pelo Metricool",
-   "redes": [
-    "instagram",
-    "youtube",
-    "tiktok"
-   ],
-   "fila": "2026-12-08_counter09_statue",
-   "metricool_id": 455415202
-  },
-  {
-   "data": "2026-12-09",
-   "id": "2026-12-09_counter10_drafts",
-   "gancho": "14 drafts of the text you'll send him.",
-   "citacao": "Marcus Aurelius, Meditations VI.6 (Long): \"The best way of avenging thyself is not to become like [the wrong-doer].\"",
-   "virada_10s": "ele apaga os 14 rascunhos de uma vez e larga o celular",
-   "liga_com": "v06 (vingança)",
-   "hora": "10:00",
-   "status": "agendado (05/12): YouTube pelo motor; Instagram + TikTok pelo Metricool",
-   "redes": [
-    "instagram",
-    "youtube",
-    "tiktok"
-   ],
-   "fila": "2026-12-09_counter10_drafts",
-   "metricool_id": 455415209
-  },
-  {
-   "data": "2026-12-10",
-   "id": "2026-12-10_counter11_rejected",
-   "gancho": "7 rejections this month. The 8th is open on your screen.",
-   "citacao": "Seneca, To Helvia XI (Stewart): \"It is the mind which makes men rich…\"",
-   "virada_10s": "ele fecha a recusa e manda a 9ª candidatura",
-   "liga_com": "v07 (revés)",
-   "hora": "10:00",
-   "status": "agendado (05/12): YouTube pelo motor; Instagram + TikTok pelo Metricool",
-   "redes": [
-    "instagram",
-    "youtube",
-    "tiktok"
-   ],
-   "fila": "2026-12-10_counter11_letters",
-   "metricool_id": 455415226
-  },
-  {
-   "data": "2026-12-11",
-   "id": "2026-12-11_counter12_plates",
-   "gancho": "14 men ahead of you before breakfast.",
-   "citacao": "Epictetus, Encheiridion XV (Long): \"…Do not send your desire forward to it, but wait till it is opposite to you.\"",
-   "virada_10s": "as travessas passam pela mesa; ele come o que está no próprio prato",
-   "liga_com": "v08 (inveja)",
-   "hora": "10:00",
-   "status": "agendado (05/12): YouTube pelo motor; Instagram + TikTok pelo Metricool",
-   "redes": [
-    "instagram",
-    "youtube",
-    "tiktok"
-   ],
-   "fila": "2026-12-11_counter12_plates",
-   "metricool_id": 455415234
-  },
-  {
-   "data": "2026-12-12",
-   "id": "2026-12-12_counter13_saturdays",
-   "gancho": "3 Saturdays left in this year. This is one of them.",
-   "citacao": "Marcus Aurelius, Meditations II.11 (Long): \"…regulate every act and thought accordingly.\"",
-   "virada_10s": "a folha do calendário cai e ele sai pela porta",
-   "liga_com": "v09 (memento mori)",
-   "hora": "10:00",
-   "status": "agendado (05/12): YouTube pelo motor; Instagram + TikTok pelo Metricool",
-   "redes": [
-    "instagram",
-    "youtube",
-    "tiktok"
-   ],
-   "fila": "2026-12-12_counter13_saturdays",
-   "metricool_id": 455415252
-  }
- ],
- "aprovado_por": "Everson, na conversa da rotina de sábado: \"Tudo ok nesse roteiro\" (o ok único da semana)"
+  "semana": "2026-12-06",
+  "aprovado": true,
+  "aprovado_em": "2026-12-05T09:30:00-03:00",
+  "resumo": "Semana 2 do vídeo longo diário: 7 longos de ~9-10 min no formato do #1, cada um com formato, filósofo, gancho, título e mundo diferentes (VARIEDADE.md), e 6 Shorts novos de 'The Counter' (semana 2) com as correções das métricas, além do Rep 07 já agendado no domingo.",
+  "regras_shorts": "BASE DESDE 05/12: shorts/REGRAS_RETENCAO.md (frase impossível de ignorar; visual chocante em 0,2 s; texto rápido sem explicação; final aberto; não concluir tudo; ritmo acelerado, troca a cada 1,5–2 s; padrões visuais; 12–18 s; metas: gancho 70%+, chegam ao fim 65%+, reveem 15–25%). Reps 08–13 re-renderizadas em 05/12 com o contador virando em 0,25 s (antes: 3 s parados). Antes: no máximo 23 s; gancho = cena + contagem; segunda virada visual perto dos 10 s (a ação continua até o fim, sem tela parada); citação por cima da ação, não em cartão parado; chamada final de no máximo 1,5 s (no Rep 03 o cartão parado de 4 s no fim coincidiu com a queda de 50% → 30%). IG e YT pelo motor; TikTok pelo Metricool.",
+  "observacoes": [
+    "Domingo terá dois envios longos no YouTube: o #3 às 10:00 e a compilação 'The Counter, Week 1' às 18:00 (agendada em 30/11). Mantida, mas não faço compilação da semana 2: com longo todo dia, ela só disputaria views com eles.",
+    "Retenção do #1 no trecho do pedido de inscrição (0:52–1:00): a curva ainda não saiu (o YouTube atrasa 48–72 h). A tarefa diária de segunda confere e anota em REFERENCIAS.md.",
+    "Metricool (TikTok): dezembro usa 7 de 20 até domingo; os 6 Shorts levam a 13.",
+    "Auditoria de variedade (VARIEDADE.md, regra 9): 7 formatos diferentes, filósofos alternados (Marco 3, Sêneca 2, Epicteto 2), nenhum gancho do mesmo tipo em dias seguidos, nenhuma estrutura de título repetida a menos de 4 vídeos. O que se repete de propósito: a promessa com loop e o pedido de inscrição logo depois (regra fixa do #1). Rostos das thumbnails: Marco 3x (#3, #6, #9 com elementos diferentes), Sêneca 1x, cabeças romanas anônimas 2x, mármore rachado 1x.",
+    "05/12: thumbnails em fase de testes (pedido do Everson): cada longo testa uma combinação diferente de imagem, cor, composição, elemento, texto e fonte; nenhuma vira regra antes da CTR mostrar (longform/TITULOS_E_THUMBS.md)."
+  ],
+  "longos": [
+    {
+      "data": "2026-12-06",
+      "video": "v03",
+      "titulo": "You're Not Kind. You're Afraid.",
+      "titulos_top3": [
+        "You're Not Kind. You're Afraid. (22/25)",
+        "Nice Guys Aren't Kind. Marcus Aurelius Knew Why. (19/25)",
+        "The Nice Guy Mask: 4 Signs You're Wearing It (18/25)"
+      ],
+      "formato": "Diagnóstico (4 sinais, cada um com a saída estoica)",
+      "tema": "Ser 'legal' por medo x ser gentil de verdade; respeito",
+      "filosofo": "Marcus Aurelius (com Epictetus)",
+      "referencia": "Stoic Saga, 'Why Being \"Too Nice\" Destroys Your Respect | 10 Harsh Truths' (53,9 mil, 10,8x a mediana, ago-set/2026) + Stoic Journal, 'Why Being \"Too Nice\" Costs You Your Self Respect' (19 mil, 18/11/2026). Adaptado: o tema 'nice → perde respeito' e o confronto em 2ª pessoa no título. Nosso: 4 sinais com cena e saída prática, e a distinção de Marco (XI.18) entre bondade genuína e 'sorriso afetado'; nada de lista de 10.",
+      "gancho_tipo": "cena com contagem",
+      "gancho": "This week, you said yes eleven times. Four of those, you actually meant.",
+      "promessa": "Four signs that you're nice instead of kind. Each one comes with the Stoic way out. And the fourth sign is the reason people stop respecting you, even after you've given them everything.",
+      "cta": "If you're the nice one everyone counts on, subscribe. Every week, one Stoic practice to be kind instead.",
+      "esboco": [
+        "Gancho: 11 yeses, 4 meant; o imperador que escreveu que a bondade é invencível, com uma condição",
+        "Promessa (4 máscaras, a IV acesa) + inscrição com 'SIGN IV' trancado",
+        "XI.18: bondade genuína x sorriso afetado; rosto x máscara (a máscara cai)",
+        "Sinal I: o sim vem antes do pensamento (sexta, 18h) — Encheiridion XXIII; marionete: as cordas estalam com a pausa de 3 s",
+        "Sinal II: pedir desculpa pelo que não é seu (contagem de 'sorry') — XII.4; trocas de frase",
+        "Sinal III: esconder a verdade para manter a paz — XI.18 'gently admonishest… calmly correctest'",
+        "Sinal IV (o loop): manter placar, a fatura invisível — V.6 a videira; a pergunta antes de cada favor",
+        "Recapitulação nas 4 máscaras, a máscara cai de novo; prática da semana: um não honesto",
+        "Envio + chamada para o vídeo de amanhã (Sêneca, solidão)"
+      ],
+      "citacoes": [
+        "Marcus Aurelius, Meditations XI.18 (George Long, 1862): \"…a good disposition is invincible if it be genuine, and not an affected smile and acting a part.\"",
+        "Meditations XI.18: \"…if, as opportunity offers, thou gently admonishest him and calmly correctest his errors…\"",
+        "Meditations XII.4: \"I have often wondered how it is that every man loves himself more than all the rest of men, but yet sets less value on his own opinion of himself than on the opinion of others.\"",
+        "Meditations V.6: \"…he is like a vine which has produced grapes, and seeks for nothing more after it has once produced its proper fruit.\"",
+        "Epictetus, Encheiridion XXIII (George Long, 1877): \"If it should ever happen to you to be turned to externals in order to please some person, you must know that you have lost your purpose in life.\""
+      ],
+      "mundo": "Palco (tema stage novo: veludo vinho, ribalta, holofote) alternado com pergaminho; cortina, máscara, marionete, contagem, videira; trilha: valsa lenta em ré menor",
+      "thumbnail": "EM USO: v3 B 'YES MAN.' (mármore branco em P&B · amarelo + branco no escuro · rosto de um lado · cordas de marionete · 2 palavras · Anton); vidIQ 83. Antes: v1 'THE MASK' e v2 bronze dourado, recusadas.",
+      "roteiro": "longform/videos/v03/script.json (completo) + shots.json (lista de cenas pronta)",
+      "hora": "10:00",
+      "status": "agendado (05/12): YouTube pelo motor, 06/12 10:00 (sai às 10:07); 8:39, thumbnail A",
+      "fila": "2026-12-06_long03_not-kind"
+    },
+    {
+      "data": "2026-12-07",
+      "video": "v04",
+      "titulo": "Seneca's Warning to Every Man Who Likes Being Alone",
+      "titulos_top3": [
+        "Seneca's Warning to Every Man Who Likes Being Alone (21/25)",
+        "Alone With a Bad Man: Seneca's Letter 10 (18/25)",
+        "Why Solitude Makes Some Men Worse (18/25)"
+      ],
+      "formato": "Carta comentada (Carta 10 a Lucílio, trecho a trecho)",
+      "tema": "Solidão: ela só fortalece quem é boa companhia para si mesmo",
+      "filosofo": "Seneca",
+      "referencia": "Stoic Journal, 'Being Alone Changes You in Ways Most People Never Discover' (40 mil, 5,3x, nov/2026). Adaptado: o tema solidão e a curiosidade 'muda você'. Nosso: a virada de Sêneca — a solidão também pode piorar um homem — e a história de Crates; título com o nome de Sêneca (busca).",
+      "gancho_tipo": "história no meio da ação",
+      "gancho": "A young man is walking alone outside the city. An old philosopher stops him and asks what he's doing all by himself.",
+      "promessa": "Seneca turned the philosopher's answer into a test you can run tonight: three questions that tell you if your time alone is making you stronger or quietly making you worse. The third is the reason most men come out of a lonely year weaker than they went in.",
+      "cta": "If you spend more nights alone than you admit, subscribe. Every week, one Stoic practice to make that time count.",
+      "esboco": [
+        "Crates e o rapaz: 'you are communing with a bad man!' (10.1)",
+        "Por que Sêneca conta isso a Lucílio: 'avoid the many, avoid the few, avoid even the individual' — e 'I dare to trust you with your own self'",
+        "Pergunta 1: o que você faz nos primeiros 10 minutos sozinho?",
+        "Pergunta 2: você diria em voz alta o que pensa sozinho?",
+        "Pergunta 3 (o loop): sozinho, você descansa ou se esconde?",
+        "O pedido de Sêneca: 'a sound mind and good health, first of soul and then of body' (10.4)",
+        "Prática: uma noite por semana sozinho sem tela, com papel"
+      ],
+      "citacoes": [
+        "Seneca, Letter 10.1 (Richard M. Gummere, 1917): \"…avoid the many, avoid the few, avoid even the individual.\"",
+        "Letter 10.1: \"'Pray be careful, then,' said Crates, 'and take good heed; you are communing with a bad man!'\"",
+        "Letter 10.1: \"…I dare to trust you with your own self.\"",
+        "Letter 10.4: \"…pray for a sound mind and for good health, first of soul and then of body.\""
+      ],
+      "mundo": "Noite azul e prata (tema novo a criar: night), estrada fora de Atenas, janela iluminada; trilha nova (noturno)",
+      "thumbnail": "teste: duotom azul frio · dois perfis lado a lado · texto branco 'BAD COMPANY' · serifada pesada (Newsreader) | conceito original: Cabeça de mármore de um jovem romano (acervo CC0: o rapaz da história de Crates) em luz azul fria, com um segundo perfil escuro atrás dele, colado; texto 'BAD COMPANY'. (O retrato de Sêneca fica para o #7, para não repetir rosto.)",
+      "hora": "10:00",
+      "status": "narrado"
+    },
+    {
+      "data": "2026-12-08",
+      "video": "v05",
+      "titulo": "The Stoic Myth That Turns Men Cold",
+      "titulos_top3": [
+        "The Stoic Myth That Turns Men Cold (21/25)",
+        "Epictetus Said: Don't Be a Statue (18/25)",
+        "Stoics Felt Everything. Here's the Difference. (17/25)"
+      ],
+      "formato": "Mito × verdade (3 mitos)",
+      "tema": "Estoicismo não é frieza: sentir, chorar, amar, sem ser arrastado",
+      "filosofo": "Epictetus (com Seneca)",
+      "referencia": "Stoic Journal, '7 Stoic Habits to Become Mentally Strong Without Turning Cold' (24 mil, 16/11/2026, ~3x a mediana recente). Adaptado: o ângulo 'forte sem virar frio'. Atenção: a Stoic Saga com 'Without Becoming Cold' ficou em 0,4x, então o gancho não pode ser genérico: entra a frase da estátua de Epicteto.",
+      "gancho_tipo": "afirmação contraintuitiva",
+      "gancho": "The Stoics cried. At funerals, over friends, in letters. And they still called themselves Stoics.",
+      "promessa": "Three things men think Stoicism asks of them, and what Epictetus actually said. The third myth is the one quietly costing you the people you love.",
+      "cta": "If you were taught that strong men don't feel, subscribe. Every week, one Stoic practice that makes you stronger, not colder.",
+      "esboco": [
+        "Mito 1: o estoico não sente — Discursos III.2, 'not… like a statue'",
+        "Mito 2: o estoico não chora — Sêneca, Carta 63: 'We may weep, but we must not wail.'",
+        "Mito 3 (o loop): o estoico se afasta das pessoas — os papéis de filho, pai, cidadão (III.2)",
+        "A diferença real: sentir x ser arrastado; nomear, sentir, escolher o ato",
+        "Prática: dizer a uma pessoa uma coisa que você sente, esta semana"
+      ],
+      "citacoes": [
+        "Epictetus, Discourses III.2 (George Long, 1877): \"…I ought not to be free from affects like a statue, but I ought to maintain the relations natural and acquired, as a pious man, as a son, as a father, as a citizen.\"",
+        "Seneca, Letter 63.1 (Gummere): \"Let not the eyes be dry when we have lost a friend, nor let them overflow. We may weep, but we must not wail.\""
+      ],
+      "mundo": "Mármore frio (tema novo a criar): estátua que racha e o homem que sai dela; trilha nova (cordas frias que aquecem)",
+      "thumbnail": "teste: close extremo nos olhos · pedra clara com texto preto · rachadura e lágrima dourada · 'NOT A STATUE' · Anton preto | conceito original: Rosto de mármore romano (acervo CC0) com uma rachadura e uma única lágrima dourada; texto 'NOT A STATUE'.",
+      "hora": "10:00",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-09",
+      "video": "v06",
+      "titulo": "The Best Revenge Marcus Aurelius Ever Wrote Down",
+      "titulos_top3": [
+        "The Best Revenge Marcus Aurelius Ever Wrote Down (22/25)",
+        "Don't Get Even. Do This Instead. (18/25)",
+        "Marcus Aurelius on Getting Even (16/25)"
+      ],
+      "formato": "Duelo de ideias (o mundo × Marco, 3 rounds)",
+      "tema": "Vingança, revidar, 'provar que estavam errados'",
+      "filosofo": "Marcus Aurelius",
+      "referencia": "Stoic Journal, 'The Less You Respond, The More Powerful You Become' (24 mil, 3,2x) + Stoic Saga, 'How to Stay Calm No Matter What Anyone Does to You' (14,9 mil, 3,0x). Adaptado: o tema não-reação; nosso ângulo é a curiosidade 'a melhor vingança' e o formato de duelo em rounds (eco do Short 'Round 30', o nosso melhor).",
+      "gancho_tipo": "pergunta direta",
+      "gancho": "Who are you still trying to get even with? Don't say the name. You already thought it.",
+      "promessa": "Three rounds: what the world tells you to do when someone wrongs you, against what Marcus wrote in his private notebook. In round three, the world's advice wins on points, and loses the fight.",
+      "cta": "If someone's still living rent-free in your head, subscribe. Every week, one Stoic practice to evict him.",
+      "esboco": [
+        "Round 1: revidar — VI.6 'not to become like the wrong-doer'",
+        "Round 2: guardar a raiva — XI.18, oitava regra: a raiva dói mais que o ato",
+        "Round 3 (o loop): 'vencer' na vida para esfregar na cara — por que isso ainda é viver para ele",
+        "Veredito e prática: a resposta de uma frase, depois o silêncio"
+      ],
+      "citacoes": [
+        "Marcus Aurelius, Meditations VI.6 (George Long, 1862): \"The best way of avenging thyself is not to become like [the wrong-doer].\"",
+        "Meditations XI.18: \"Eighth, consider how much more pain is brought on us by the anger and vexation caused by such acts than by the acts themselves, at which we are angry and vexed.\""
+      ],
+      "mundo": "Arena de areia e bronze (tema novo a criar); placar de rounds; trilha nova (percussão seca)",
+      "thumbnail": "teste: bronze na cor real · fundo vermelho forte, texto branco · rosto no centro, texto em cima · punho em traço · 'NOT LIKE HIM.' · escrita à mão (pincel) | conceito original: Cabeça de bronze de Marco Aurélio (estátua equestre do Capitólio, foto de licença livre) com um punho cerrado desenhado em traço que se abre; texto 'NOT LIKE HIM.'",
+      "hora": "10:00",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-10",
+      "video": "v07",
+      "titulo": "Seneca Lost Everything. Then He Wrote This.",
+      "titulos_top3": [
+        "Seneca Lost Everything. Then He Wrote This. (22/25)",
+        "8 Years on a Rock: Seneca's Exile (18/25)",
+        "What Seneca Wrote His Mother From Exile (17/25)"
+      ],
+      "formato": "História real (o exílio na Córsega, 41–49 d.C.)",
+      "tema": "Revés, perda, recomeço",
+      "filosofo": "Seneca",
+      "referencia": "Stoic Journal, 'The Stoic Way to Turn a Setback Into Your Greatest Strength' (31 mil, 4,1x, nov/2026). Adaptado: revés → força; nosso: uma história real contada como narrativa, com a carta à mãe.",
+      "gancho_tipo": "história no meio da ação",
+      "gancho": "Rome, the year 41. A senator is ordered out of the city: his house, his career, his friends. Destination: a rock in the sea.",
+      "promessa": "From that rock, he wrote his mother a letter. In it are three things exile couldn't take from him. The third is the reason he came back stronger than he left.",
+      "cta": "If this year took something from you, subscribe. Every week, one Stoic practice to come back stronger.",
+      "esboco": [
+        "A queda: Cláudio, a acusação, a Córsega",
+        "A carta a Hélvia: o filho consolando a mãe",
+        "O que ficou 1: a natureza comum e a própria virtude (VIII)",
+        "O que ficou 2: o necessário cabe no exílio; o supérfluo não cabe em reinos (XI)",
+        "O que ficou 3 (o loop): a mente que enriquece e vai junto (XI)",
+        "A volta em 49 e o que ele fez com ela; prática: a lista do que ninguém tira"
+      ],
+      "citacoes": [
+        "Seneca, Of Consolation: To Helvia VIII (Aubrey Stewart, 1889): \"…whithersoever we betake ourselves two most excellent things will accompany us, namely, a common Nature and our own especial virtue.\"",
+        "To Helvia XI: \"Even a place of exile suffices to provide one with necessaries; whole kingdoms do not suffice to provide one with superfluities.\"",
+        "To Helvia XI: \"It is the mind which makes men rich: this it is that accompanies them into exile…\""
+      ],
+      "mundo": "Costa rochosa de ilha (tema novo a criar: mar cinza-esverdeado, penhasco, torre); trilha nova (vento e cordas graves)",
+      "thumbnail": "teste: cena sem rosto grande (mar escuro, ilha pequena) · dourado + marfim · muito espaço vazio · número grande '8 YEARS ALONE' · serifada | conceito original: Retrato de Sêneca da herma dupla de Berlim (o único com o nome dele inscrito; foto de licença livre) com o mar escuro atrás e um risco de ilha no horizonte; texto '8 YEARS ALONE'.",
+      "hora": "10:00",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-11",
+      "video": "v08",
+      "titulo": "Why You Always Feel Behind (Epictetus' Banquet Rule)",
+      "titulos_top3": [
+        "Why You Always Feel Behind (Epictetus' Banquet Rule) (21/25)",
+        "The Banquet Rule: Epictetus' Cure for Envy (18/25)",
+        "In Your 20s, Stop Reaching for Other Men's Plates (18/25)"
+      ],
+      "formato": "Um dia aplicado (a regra do banquete, hora a hora)",
+      "tema": "Inveja e comparação; sentir-se atrasado",
+      "filosofo": "Epictetus",
+      "referencia": "Stoic Wisdom Quotes, 'After 50, Stop Working Like You're Still 20 | Stoicism' (290 mil, 17,7x, 19/10/2026): adaptamos o endereçamento por idade para o nosso público de 20 a 35 (no gancho e na descrição). + Einzelgänger, 'You're Trying Too Hard | Taoist Philosophy' (360 mil, 3,7x, 06/11/2026): o diagnóstico em 2ª pessoa no título.",
+      "gancho_tipo": "cena com contagem",
+      "gancho": "If you're in your twenties, it happens before breakfast: fourteen men doing better than you, in fourteen swipes.",
+      "promessa": "Today, hour by hour, we'll run one rule from Epictetus through a normal day. Four moments will make it feel impossible. The last one comes at night, and it decides whether you sleep.",
+      "cta": "If you've felt behind today, subscribe. Every week, one Stoic practice to stop reaching for other men's plates.",
+      "esboco": [
+        "7h: o feed (o prato passa por você: 'Do not detain it')",
+        "13h: a promoção do colega ('Suppose that it is not yet come to you')",
+        "19h: a ex com outro (não estender a mão)",
+        "23h (o loop): a conta bancária e a cama — 'wait till it is opposite to you'",
+        "A regra inteira do Manual XV e a prática: pegar 'com decência' o que está à sua frente hoje"
+      ],
+      "citacoes": [
+        "Epictetus, Encheiridion XV (George Long, 1877): \"Remember that in life you ought to behave as at a banquet. Suppose that something is carried round and is opposite to you. Stretch out your hand and take a portion with decency. Suppose that it passes by you. Do not detain it. Suppose that it is not yet come to you. Do not send your desire forward to it, but wait till it is opposite to you.\""
+      ],
+      "mundo": "Banquete à luz de velas (tema novo a criar): mesa longa, travessas que passam, relógio do dia; trilha nova (alaúde)",
+      "thumbnail": "teste: mármore na cor real + travessa · fundo verde-escuro, amarelo · dois elementos lado a lado · círculo vermelho na travessa · 'NOT YOUR PLATE.' · Anton | conceito original: Cabeça de mármore romana (acervo CC0) olhando de lado para uma travessa dourada que passa; texto 'NOT YOUR PLATE.'",
+      "hora": "10:00",
+      "status": "planejado"
+    },
+    {
+      "data": "2026-12-12",
+      "video": "v09",
+      "titulo": "Marcus Aurelius' Strangest Advice: Live As If You Already Died",
+      "titulos_top3": [
+        "Marcus Aurelius' Strangest Advice: Live As If You Already Died (21/25)",
+        "Pretend You Already Died (Marcus Aurelius) (19/25)",
+        "19 Days Left This Year. Marcus Would Do This. (18/25)"
+      ],
+      "formato": "Um conceito a fundo (memento mori: o experimento de VII.56 e a prática)",
+      "tema": "Morte, tempo, fim de ano: o resto da vida como bônus",
+      "filosofo": "Marcus Aurelius",
+      "referencia": "Daily Stoic, 'You're Going To Die. Start Living Like It.' (46,6 mil em ~2 dias, 03/12/2026, o tema mais quente da semana) + Stoic Journal, 'The Stoic Wake-Up Call You Need Before Another Year Disappears' (19 mil, 2,5x, dez/2026). Adaptado: memento mori + fim de ano; nosso: um único experimento mental de Marco, aplicado de 3 jeitos.",
+      "gancho_tipo": "citação que choca",
+      "gancho": "\"Consider thyself to be dead.\" That isn't a line from a horror film. It's a note an emperor wrote to himself.",
+      "promessa": "One thought experiment from Book Seven turns the rest of your life into a bonus round. Three ways to run it before the year ends. The third is the only one that changes what you do tomorrow morning.",
+      "cta": "If this year went faster than you planned, subscribe. Every week, one Stoic practice to spend the next one on purpose.",
+      "esboco": [
+        "A frase de VII.56 e o contexto (o diário, a guerra, a peste)",
+        "O experimento: a vida 'completa até agora'; o resto é bônus",
+        "Jeito 1: a conversa que você adia",
+        "Jeito 2: o hábito que você mantém por inércia",
+        "Jeito 3 (o loop): a manhã seguinte — II.11 'regulate every act and thought accordingly'",
+        "Os 19 dias que restam em 2026"
+      ],
+      "citacoes": [
+        "Marcus Aurelius, Meditations VII.56 (George Long, 1862): \"Consider thyself to be dead, and to have completed thy life up to the present time; and live according to nature the remainder which is allowed thee.\"",
+        "Meditations II.11: \"Since it is possible that thou mayest depart from life this very moment, regulate every act and thought accordingly.\""
+      ],
+      "mundo": "Céu de crepúsculo (tema novo a criar: dusk, sol que se põe, primeiras estrelas); trilha nova (sino distante)",
+      "thumbnail": "teste: mármore metade na sombra · preto + laranja de vela · rosto no centro · vela acesa · 'BONUS ROUND' · escrita à mão | conceito original: Busto de mármore de Marco Aurélio metade na sombra, uma vela acesa em traço dourado ao lado; texto 'BONUS ROUND'.",
+      "hora": "10:00",
+      "status": "planejado"
+    }
+  ],
+  "shorts": [
+    {
+      "data": "2026-12-06",
+      "id": "counter07_minutes",
+      "gancho": "1,440 minutes today. How many were yours?",
+      "status": "agendado (Metricool, 30/11)",
+      "nota": "The Counter, Rep 07, já agendado desde 30/11 (17 s). Fecha a série; a compilação 'The Counter, Week 1' sai no YouTube às 18:00 (também já agendada).",
+      "hora": "10:00",
+      "redes": [
+        "instagram",
+        "youtube",
+        "tiktok"
+      ]
+    },
+    {
+      "data": "2026-12-07",
+      "id": "2026-12-07_counter08_alone",
+      "gancho": "Alone for 4 hours. 41 phone checks.",
+      "citacao": "Seneca, Letter 10.1 (Gummere): \"…you are communing with a bad man!\"",
+      "virada_10s": "o celular vai de face para baixo e ele acende uma lamparina",
+      "liga_com": "v04 (solidão)",
+      "hora": "10:00",
+      "status": "agendado (05/12): YouTube pelo motor; Instagram + TikTok pelo Metricool",
+      "redes": [
+        "instagram",
+        "youtube",
+        "tiktok"
+      ],
+      "fila": "2026-12-07_counter08_alone",
+      "metricool_id": 455414742
+    },
+    {
+      "data": "2026-12-08",
+      "id": "2026-12-08_counter09_dry-eyes",
+      "gancho": "9 years without crying. He calls it strength.",
+      "citacao": "Seneca, Letter 63.1 (Gummere): \"We may weep, but we must not wail.\"",
+      "virada_10s": "a estátua racha e o homem sai dela",
+      "liga_com": "v05 (não ser frio)",
+      "hora": "10:00",
+      "status": "agendado (05/12): YouTube pelo motor; Instagram + TikTok pelo Metricool",
+      "redes": [
+        "instagram",
+        "youtube",
+        "tiktok"
+      ],
+      "fila": "2026-12-08_counter09_statue",
+      "metricool_id": 455415202
+    },
+    {
+      "data": "2026-12-09",
+      "id": "2026-12-09_counter10_drafts",
+      "gancho": "14 drafts of the text you'll send him.",
+      "citacao": "Marcus Aurelius, Meditations VI.6 (Long): \"The best way of avenging thyself is not to become like [the wrong-doer].\"",
+      "virada_10s": "ele apaga os 14 rascunhos de uma vez e larga o celular",
+      "liga_com": "v06 (vingança)",
+      "hora": "10:00",
+      "status": "agendado (05/12): YouTube pelo motor; Instagram + TikTok pelo Metricool",
+      "redes": [
+        "instagram",
+        "youtube",
+        "tiktok"
+      ],
+      "fila": "2026-12-09_counter10_drafts",
+      "metricool_id": 455415209
+    },
+    {
+      "data": "2026-12-10",
+      "id": "2026-12-10_counter11_rejected",
+      "gancho": "7 rejections this month. The 8th is open on your screen.",
+      "citacao": "Seneca, To Helvia XI (Stewart): \"It is the mind which makes men rich…\"",
+      "virada_10s": "ele fecha a recusa e manda a 9ª candidatura",
+      "liga_com": "v07 (revés)",
+      "hora": "10:00",
+      "status": "agendado (05/12): YouTube pelo motor; Instagram + TikTok pelo Metricool",
+      "redes": [
+        "instagram",
+        "youtube",
+        "tiktok"
+      ],
+      "fila": "2026-12-10_counter11_letters",
+      "metricool_id": 455415226
+    },
+    {
+      "data": "2026-12-11",
+      "id": "2026-12-11_counter12_plates",
+      "gancho": "14 men ahead of you before breakfast.",
+      "citacao": "Epictetus, Encheiridion XV (Long): \"…Do not send your desire forward to it, but wait till it is opposite to you.\"",
+      "virada_10s": "as travessas passam pela mesa; ele come o que está no próprio prato",
+      "liga_com": "v08 (inveja)",
+      "hora": "10:00",
+      "status": "agendado (05/12): YouTube pelo motor; Instagram + TikTok pelo Metricool",
+      "redes": [
+        "instagram",
+        "youtube",
+        "tiktok"
+      ],
+      "fila": "2026-12-11_counter12_plates",
+      "metricool_id": 455415234
+    },
+    {
+      "data": "2026-12-12",
+      "id": "2026-12-12_counter13_saturdays",
+      "gancho": "3 Saturdays left in this year. This is one of them.",
+      "citacao": "Marcus Aurelius, Meditations II.11 (Long): \"…regulate every act and thought accordingly.\"",
+      "virada_10s": "a folha do calendário cai e ele sai pela porta",
+      "liga_com": "v09 (memento mori)",
+      "hora": "10:00",
+      "status": "agendado (05/12): YouTube pelo motor; Instagram + TikTok pelo Metricool",
+      "redes": [
+        "instagram",
+        "youtube",
+        "tiktok"
+      ],
+      "fila": "2026-12-12_counter13_saturdays",
+      "metricool_id": 455415252
+    }
+  ],
+  "aprovado_por": "Everson, na conversa da rotina de sábado: \"Tudo ok nesse roteiro\" (o ok único da semana)"
 }

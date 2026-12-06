@@ -130,6 +130,9 @@ Baixadas pelo workflow "Imagens" com `yt:VIDEOID` para `refs/` na branch `assets
 3. **Duração.** Todas as referências passam de 18 min, e a nossa média é de ~10 min. Hipótese: subir para 12–15 min a partir do vídeo #3, se a retenção do #1 se segurar depois dos 5 min.
 4. **Época.** Em dezembro, "antes que outro ano acabe" funciona (Stoic Journal, 2,5× em 7 dias).
 
+5. **Solidão é um quarto das quebras da Stoic Journal** (outlierkit, lido em 06/12: clusters "silêncio e não reagir" 35, "solidão, independência e isolamento" 25, "limites e parar de agradar" 25). Quase todos vendem a solidão como poder escondido. O nosso #4 entra no mesmo tema com a virada contrária (a solidão também piora um homem), o que diferencia sem sair da demanda. Se o #4 for bem, a dupla "o lado escuro de X que todo mundo vende como força" vira um ângulo para repetir com outros temas (silêncio, disciplina), um por mês.
+6. **Einzelgänger, 06/12:** os longos de topo dele são uma ordem paradoxal curta e o nome da filosofia depois da barra ("Be a Loser if Need Be | The Philosophy of Epictetus", 4 mi). Nunca usamos essa estrutura: candidata para um título da semana de 13/12.
+
 ## O que evitar
 
 - Título e estrutura sempre iguais. É a fadiga que derrubou a The Stoic Community, e é risco na política de conteúdo repetitivo do YouTube.

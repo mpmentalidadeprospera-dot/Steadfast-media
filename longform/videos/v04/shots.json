@@ -1,0 +1,467 @@
+{
+  "_": "Vídeo longo #4 — Seneca's Warning to Every Man Who Likes Being Alone (Carta 10). Mundo: noite azul e prata (night, novo: lua, estrelas, névoa; desenhos em prata, palavra da virada em dourado de lamparina) alternado com pergaminho (light). Transições principais novas: window e meteor. Texto: frost. Trilha: night_bed (noturno de sinos esparsos).",
+  "end_pad": 12.0,
+  "shots": [
+    {"id": "H1", "theme": "night", "cam": "push:0.04", "start": 0, "to": "zoom_through 0.6",
+     "art": [
+      {"draw": "crescent_moon", "args": [1580, 190, 88], "part": "moon", "at": "+0.0", "dur": 0.8, "move": "float", "anchor": [1580, 190]},
+      {"draw": "crescent_moon", "args": [1580, 190, 88], "part": "craters", "at": "+0.7", "dur": 0.4, "pen": false, "move": "float", "anchor": [1580, 190]},
+      {"draw": "city_gate", "args": [960, 640, 0.85], "parts": ["wall", "gate", "skyline", "road"], "at": "+0.1", "dur": 0.9, "stagger": 0.35, "width": 3.5},
+      {"draw": "man_standing", "args": [640, 985, 0.55], "parts": ["body", "head"], "at": "h01:young", "dur": 1.0, "stagger": 0.6, "move": "breathe", "anchor": [640, 985]},
+      {"draw": "cloaked_philosopher", "args": [1290, 985, 0.58, -1], "parts": ["cloak", "head", "staff"], "at": "h02:philosopher", "dur": 0.9, "stagger": 0.4}],
+     "bubble": [
+      {"s": "Just me, myself.", "at": "h03:says", "x": 420, "y": 590, "tail": "right"}],
+     "text": [
+      "h01 y=150 mid frost gold=alone out=h02-0.4 max_w=1200",
+      "h02 y=150 mid max_w=1200 gold=philosopher out=h03-0.4",
+      "h03 y=150 mid max_w=1200 gold=himself."]},
+    {"id": "H2", "theme": "night", "cam": "push:0.05", "from": "h04", "to": "window 1.2 960,430",
+     "art": [
+      {"draw": "man_standing", "args": [420, 1010, 0.7], "parts": ["body", "head"], "at": "+0.05", "dur": 0.6, "pen": false},
+      {"draw": "cloaked_philosopher", "args": [1500, 1010, 0.74, -1], "parts": ["cloak", "head", "staff"], "at": "+0.05", "dur": 0.6, "pen": false},
+      {"draw": "lit_window", "args": [960, 430, 0.9], "parts": ["frame", "cross"], "at": "h06:written", "dur": 0.7, "color": "gold_hi", "glow": 1.5}],
+     "label": [
+      {"s": "S E N E C A  ·  L E T T E R   X", "at": "h05:Seneca", "x": 960, "y": 560, "size": "label", "color": "gold", "glow": 0.4, "out": "h06-0.3"}],
+     "glow": [
+      {"x": 1500, "y": 520, "r": 160, "at": "h04:warning.", "strength": 0.35, "out": "h05"},
+      {"x": 960, "y": 430, "r": 200, "at": "h06:written", "strength": 0.5}],
+     "text": [
+      "h04 y=150 mid max_w=1600 gold=warning. out=h05-0.4",
+      "h05 y=150 mid max_w=1600 gold=sentence. out=h06-0.4",
+      "h06 y=760 mid max_w=900 frost gold=for|you."],
+     "cues": [
+      ["h04:warning.", "boom", 0.5]],
+     "punch": [
+      ["h04:warning.", 0.04]]},
+    {"id": "H3", "theme": "light", "cam": "drift:-16", "from": "h07", "to": "meteor 1.0",
+     "chip": [
+      {"s": "quiet", "at": "h07:Quiet.", "x": 520, "y": 470, "strike": "h08:opposite."},
+      {"s": "focus", "at": "h07:Focus.", "x": 960, "y": 470, "strike": "h08:opposite.+0.15"},
+      {"s": "no one to answer to", "at": "h07:answer", "x": 1400, "y": 470, "strike": "h08:opposite.+0.3"}],
+     "text": [
+      "h07 y=180 mid max_w=1600 gold=stronger. out=h08-0.4",
+      "h08 y=760 big max_w=1500 rise gold=opposite."],
+     "cues": [
+      ["h08:opposite.", "boom", 0.5]]},
+    {"id": "P1", "theme": "night", "cam": "pull:0.04", "from": "p01", "to": "iris_lock 1.0 470,723", "long_ok": true,
+     "art": [
+      {"draw": "paper_sheet", "args": [520, 560, 480, 640, 3], "part": "sheet", "at": "+0.1", "dur": 0.9},
+      {"draw": "paper_sheet", "args": [520, 560, 480, 640, 3], "part": "rows", "at": "p03:Three", "dur": 0.45, "each": 0.35},
+      {"draw": "crescent_moon", "args": [1720, 150, 56], "parts": ["moon", "craters"], "at": "p01:letter", "dur": 0.7, "move": "float", "anchor": [1720, 150]}],
+     "label": [
+      {"s": "I", "at": "p03:Three", "x": 230, "y": 412, "size": "name", "color": "dim"},
+      {"s": "II", "at": "p03:Three+0.35", "x": 230, "y": 575, "size": "name", "color": "dim"},
+      {"s": "III", "at": "p04:third", "x": 230, "y": 738, "size": "name", "color": "gold", "glow": 0.7}],
+     "glow": [
+      {"x": 470, "y": 723, "r": 230, "at": "p04:third", "strength": 0.5}],
+     "text": [
+      "p01 x=1320 y=330 mid max_w=900 gold=line|by|line. out=p02-0.4",
+      "p02 x=1320 y=330 mid max_w=900 frost gold=tonight. out=p03-0.4",
+      "p03 x=1320 y=330 mid max_w=900 gold=stronger,|worse. out=p04-0.4",
+      "p04 x=1320 y=330 mid max_w=900 rise gold=third|weaker"],
+     "cues": [
+      ["p03:Three", "pop", 0.5],
+      ["p03:Three+0.35", "pop", 0.5],
+      ["p04:third", "boom", 0.6],
+      ["p03:stronger,", "pop", 0.4],
+      ["p03:worse.", "pop", 0.4]],
+     "punch": [
+      ["p04:third", 0.04]],
+     "chip": [
+      {"s": "stronger", "at": "p03:stronger,", "x": 1150, "y": 640, "gold": true, "out": "p04"},
+      {"s": "or worse", "at": "p03:worse.", "x": 1480, "y": 640, "out": "p04"}]},
+    {"id": "K1", "theme": "night", "from": "k01", "to": "blur_dissolve 0.8", "type": "subscribe", "args": {"line": "k01", "loop": "Q U E S T I O N   I I I  ·  W H Y   A   L O N E L Y   Y E A R   M A K E S   Y O U   W E A K E R", "gold": ["alone"]},
+     "text": [
+      "k02 y=960 mid frost gold=count."]},
+    {"id": "L1", "theme": "light", "cam": "push:0.04", "from": "l01", "to": "meteor 1.0",
+     "art": [
+      {"draw": "scroll", "args": [960, 520, 640, 280], "part": "scroll", "at": "+0.1", "dur": 1.0},
+      {"draw": "scroll", "args": [960, 520, 640, 280], "part": "lines", "at": "l02", "dur": 1.4, "width": 3}],
+     "label": [
+      {"s": "S E N E C A  ·  M O R A L   L E T T E R S  ·  X", "at": "+0.3", "x": 960, "y": 320, "size": "label", "color": "gold"}],
+     "chip": [
+      {"s": "Nero's court", "at": "l02:Nero's", "x": 560, "y": 770, "strike": "l02:writing"},
+      {"s": "Lucilius · Sicily", "at": "l02:Lucilius,", "x": 1360, "y": 770, "gold": true}],
+     "text": [
+      "l01 y=180 big rise out=l03-0.5",
+      "l02 y=890 mid max_w=1600 gold=Nero's|Lucilius, out=l03-0.3",
+      "l03 y=180 mid max_w=1500 rise gold=rude."]},
+    {"id": "L2", "theme": "night", "from": "l04", "to": "blur_dissolve 0.8", "type": "quote", "args": {"lines": "l04", "gold": ["many,", "few,", "individual."], "y": 470, "cite": "Seneca, Moral Letters to Lucilius 10.1  ·  translated by Richard M. Gummere (1917)"}},
+    {"id": "L3", "theme": "night", "cam": "push:0.05", "from": "l05", "to": "window 1.2 960,560",
+     "art": [
+      {"draw": "man_standing", "args": [560, 790, 0.38], "parts": ["body", "head"], "at": "+0.05", "dur": 0.5, "pen": false, "out": "l05:everyone.+0.0"},
+      {"draw": "man_standing", "args": [760, 790, 0.38], "parts": ["body", "head"], "at": "+0.13", "dur": 0.5, "pen": false, "out": "l05:everyone.+0.1"},
+      {"draw": "man_standing", "args": [960, 790, 0.38], "parts": ["body", "head"], "at": "+0.21", "dur": 0.5, "pen": false, "out": "l05:person."},
+      {"draw": "man_standing", "args": [1160, 790, 0.38], "parts": ["body", "head"], "at": "+0.29", "dur": 0.5, "pen": false, "out": "l05:everyone.+0.3"},
+      {"draw": "man_standing", "args": [1360, 790, 0.38], "parts": ["body", "head"], "at": "+0.37", "dur": 0.5, "pen": false, "out": "l05:everyone.+0.4"},
+      {"draw": "lit_window", "args": [960, 560, 0.9], "parts": ["frame", "cross"], "at": "l06:explains", "dur": 0.6, "color": "gold_hi", "glow": 1.5}],
+     "glow": [
+      {"x": 960, "y": 560, "r": 200, "at": "l06:explains", "strength": 0.5}],
+     "text": [
+      "l05 y=180 big rise gold=one out=l06-0.4",
+      "l06 y=900 mid max_w=1500 frost gold=why."],
+     "cues": [
+      ["l05:everyone.", "whoosh", 0.4],
+      ["l05:person.", "thud", 0.5]]},
+    {"id": "L4", "theme": "night", "from": "l07", "to": "split 0.8", "type": "quote", "args": {"lines": "l07", "gold": ["trust", "your", "own", "self."], "y": 470, "cite": "Seneca, Moral Letters to Lucilius 10.1  ·  translated by Richard M. Gummere (1917)"}},
+    {"id": "L5", "theme": "light", "cam": "drift:16", "from": "l08", "to": "meteor 1.0",
+     "chip": [
+      {"s": "a compliment", "at": "l08:compliment,", "x": 620, "y": 440, "gold": true},
+      {"s": "a warning", "at": "l08:warning.", "x": 1300, "y": 440}],
+     "art": [
+      {"draw": "lit_window", "args": [960, 650, 0.8], "parts": ["frame", "cross"], "at": "l09", "dur": 0.9}],
+     "glow": [
+      {"x": 960, "y": 650, "r": 160, "at": "l09:alone.", "strength": 0.45}],
+     "text": [
+      "l08 y=180 mid max_w=1600 out=l09-0.4",
+      "l09 y=180 mid max_w=1600 gold=everyone"]},
+    {"id": "L6", "theme": "night", "cam": "pull:0.04", "from": "l10", "to": "ink_spread 0.9 857,885",
+     "art": [
+      {"draw": "apartment_block", "args": [960, 1010, 0.75], "parts": ["block", "others"], "at": "+0.1", "dur": 1.0, "stagger": 0.4, "width": 3.5},
+      {"draw": "apartment_block", "args": [960, 1010, 0.75], "part": "win_l", "at": "l10:good", "dur": 0.5, "color": "gold_hi", "glow": 1.6},
+      {"draw": "apartment_block", "args": [960, 1010, 0.75], "part": "win_r", "at": "l10:Some#2", "dur": 0.5, "color": "dim", "glow": 0.3}],
+     "glow": [
+      {"x": 862, "y": 895, "r": 150, "at": "l10:good", "strength": 0.55}],
+     "text": [
+      "l10 y=180 mid max_w=1600 gold=good|hands. out=l11-0.4",
+      "l11 y=180 mid max_w=1600 frost gold=story"]},
+    {"id": "C1", "theme": "night", "cam": "push:0.03", "from": "c01", "to": "flash_reveal 0.7 1290,560",
+     "art": [
+      {"draw": "crescent_moon", "args": [1580, 190, 88], "parts": ["moon", "craters"], "at": "+0.05", "dur": 0.4, "pen": false, "move": "float", "anchor": [1580, 190]},
+      {"draw": "city_gate", "args": [960, 640, 0.85], "parts": ["wall", "gate", "skyline", "road"], "at": "+0.05", "dur": 0.5, "pen": false, "width": 3.5},
+      {"draw": "man_standing", "args": [640, 985, 0.55], "parts": ["body", "head"], "at": "c02:young", "dur": 0.8, "stagger": 0.4, "move": "breathe", "anchor": [640, 985]},
+      {"draw": "cloaked_philosopher", "args": [1290, 985, 0.58, -1], "parts": ["cloak", "head", "staff"], "at": "+0.3", "dur": 0.9, "stagger": 0.3}],
+     "label": [
+      {"s": "C R A T E S", "at": "c01>-0.3", "x": 1560, "y": 720, "size": "label", "color": "gold", "glow": 0.5}],
+     "glow": [
+      {"x": 1290, "y": 690, "r": 150, "at": "c01>-0.3", "strength": 0.35}],
+     "text": [
+      "c01 y=150 mid frost out=c02-0.4 max_w=1200",
+      "c02 y=150 mid max_w=1200 gold=alone."]},
+    {"id": "C2", "theme": "night", "from": "c03", "to": "zoom_through 0.6", "type": "quote", "args": {"lines": ["c03", "c04"], "gold": ["bad", "man!"], "y": 450, "size": "quote_s", "cite": "Seneca, Moral Letters to Lucilius 10.1  ·  translated by Richard M. Gummere (1917)"}},
+    {"id": "C3", "theme": "night", "cam": "push:0.06", "from": "c05", "to": "ink_spread 0.85 520,700",
+     "art": [
+      {"draw": "man_standing", "args": [470, 1000, 0.62], "parts": ["body", "head"], "at": "+0.05", "dur": 0.7, "move": "breathe", "anchor": [470, 1000]},
+      {"draw": "man_standing", "args": [560, 1000, 0.62], "parts": ["body", "head"], "at": "c05:bad", "dur": 0.9, "color": "gold", "glow": 0.6}],
+     "chip": [
+      {"s": "an insult", "at": "c06:insult.", "x": 1300, "y": 440, "strike": "c06:joke"},
+      {"s": "a joke with a knife", "at": "c06:knife", "x": 1300, "y": 560, "gold": true}],
+     "text": [
+      "c05 y=170 big frost gold=bad|man. out=c06-0.4",
+      "c06 x=1300 y=800 mid max_w=860"],
+     "cues": [
+      ["c05:bad", "boom", 0.6]],
+     "punch": [
+      ["c05:bad", 0.05]]},
+    {"id": "C4", "theme": "light", "cam": "drift:-16", "from": "c07", "to": "meteor 1.0",
+     "art": [
+      {"draw": "man_standing", "args": [700, 940, 0.55], "parts": ["body", "head"], "at": "+0.1", "dur": 0.9, "stagger": 0.5},
+      {"draw": "stage_frame", "args": [380, 1020, 330, 950], "parts": ["arch", "drapes", "floor"], "at": "c08:stage.-0.1", "dur": 0.8, "pen": false, "width": 3}],
+     "chip": [
+      {"s": "locked in", "at": "c07:locks", "x": 700, "y": 400},
+      {"s": "lazy", "at": "c08:lazy,", "x": 1130, "y": 620},
+      {"s": "bitter", "at": "c08:bitter", "x": 1360, "y": 620},
+      {"s": "afraid", "at": "c08:afraid,", "x": 1600, "y": 620}],
+     "text": [
+      "c07 x=1360 y=330 mid max_w=860 gold=already out=c08:bitter",
+      "c08 x=1360 y=830 mid max_w=860 gold=stage."],
+     "cues": [
+      ["c08:stage.", "curtain", 0.5],
+      ["c07:locks", "lock", 0.6]]},
+    {"id": "M1", "theme": "night", "from": "m01", "to": "blur_dissolve 0.8", "type": "quote", "args": {"lines": "m02", "intro": "m01", "gold": ["alone;", "fear", "shame"], "y": 520, "size": "quote_s", "cite": "Seneca, Moral Letters to Lucilius 10.2  ·  translated by Richard M. Gummere (1917)"},
+     "label": [
+      {"s": "L E T T E R   X  ·  2", "at": "m01:lines", "x": 960, "y": 300, "size": "label", "color": "gold"}]},
+    {"id": "M2", "theme": "light", "cam": "push:0.05", "from": "m03", "to": "split 0.8",
+     "chip": [
+      {"s": "the comment", "at": "m04:comment.", "x": 520, "y": 560},
+      {"s": "the bottle", "at": "m04:bottle.", "x": 960, "y": 660},
+      {"s": "the message", "at": "m04:message.", "x": 1400, "y": 560}],
+     "art": [
+      {"draw": "lit_window", "args": [520, 420, 0.5], "parts": ["frame", "cross"], "at": "m04:eyes", "dur": 0.5, "pen": false},
+      {"draw": "lit_window", "args": [960, 420, 0.5], "parts": ["frame", "cross"], "at": "m04:eyes+0.15", "dur": 0.5, "pen": false},
+      {"draw": "lit_window", "args": [1400, 420, 0.5], "parts": ["frame", "cross"], "at": "m04:eyes+0.3", "dur": 0.5, "pen": false}],
+     "text": [
+      "m03 y=180 big rise",
+      "m04 y=900 mid max_w=1600 gold=eyes|line."]},
+    {"id": "M3", "theme": "night", "cam": "pull:0.05", "from": "m05", "to": "window 1.2 960,600",
+     "art": [
+      {"draw": "city_gate", "args": [960, 520, 1.5], "part": "road", "at": "+0.1", "dur": 0.9, "width": 4},
+      {"draw": "man_standing", "args": [960, 900, 0.42], "parts": ["body", "head"], "at": "m05:who's", "dur": 0.7, "color": "gold_hi", "glow": 1.2}],
+     "chip": [
+      {"s": "guardrails", "at": "m05:guardrails", "x": 520, "y": 420, "strike": "m05:off."},
+      {"s": "watchers", "at": "m05:nobody's", "x": 1400, "y": 420, "strike": "m05:watching.+0.2"}],
+     "text": [
+      "m05 y=180 mid max_w=1600 frost gold=who's|driving."],
+     "cues": [
+      ["m05:driving.", "boom", 0.5]]},
+    {"id": "M4", "theme": "night", "cam": "push:0.05", "from": "m06", "to": "meteor 1.0",
+     "art": [
+      {"draw": "man_standing", "args": [960, 880, 0.5], "parts": ["body", "head"], "at": "+0.1", "dur": 0.8},
+      {"draw": "sound_waves", "args": [960, 650, 150, 4, 62, 42], "part": "waves", "at": "m06:amplifier.", "dur": 0.3, "each": 0.16, "color": "gold_hi", "glow": 1.3}],
+     "chip": [
+      {"s": "a cure", "at": "m06:cure.", "x": 420, "y": 470, "strike": "m06:amplifier."},
+      {"s": "more disciplined", "at": "m07:disciplined,", "x": 470, "y": 780, "gold": true},
+      {"s": "drifts faster", "at": "m07:faster.", "x": 1450, "y": 780}],
+     "text": [
+      "m06 y=160 mid max_w=1600 gold=amplifier. out=m07-0.4",
+      "m07 y=160 mid max_w=1600 frost gold=faster."],
+     "cues": [
+      ["m06:amplifier.", "boom", 0.6]],
+     "punch": [
+      ["m06:amplifier.", 0.05]]},
+    {"id": "M5", "theme": "light", "cam": "pull:0.04", "from": "m08", "to": "flash_reveal 0.7",
+     "art": [
+      {"draw": "paper_sheet", "args": [960, 600, 420, 540, 3], "part": "sheet", "at": "+0.1", "dur": 0.7},
+      {"draw": "paper_sheet", "args": [960, 600, 420, 540, 3], "part": "rows", "at": "m09:Three", "dur": 0.4, "each": 0.3}],
+     "text": [
+      "m08 y=180 mid max_w=1600",
+      "m09 y=960 mid max_w=1600 gold=tonight."],
+     "cues": [
+      ["m09:Three", "paper", 0.5]]},
+    {"id": "A0", "theme": "night", "cam": "pull:0.05", "from": "a01", "to": "window 1.2 960,560",
+     "art": [
+      {"draw": "hourglass", "args": [960, 820, 0.42], "at": "+0.2", "dur": 0.8, "move": "float", "anchor": [960, 820]}],
+     "label": [
+      {"s": "Q U E S T I O N   I", "at": "+0.2", "x": 960, "y": 330, "size": "label", "color": "gold", "glow": 0.4}],
+     "text": [
+      "a01 y=520 big frost max_w=1500 gold=first|ten|minutes?"]},
+    {"id": "A1", "theme": "light", "cam": "drift:16", "from": "a02", "to": "blur_dissolve 0.8",
+     "art": [
+      {"draw": "door_and_keys", "args": [640, 980, 0.85], "part": "door", "at": "+0.1", "dur": 0.8},
+      {"draw": "door_and_keys", "args": [640, 980, 0.85], "parts": ["table", "keys"], "at": "a02:Keys", "dur": 0.5, "stagger": 0.3, "pen": false},
+      {"draw": "phone", "args": [1500, 600, 0.9], "at": "a02:phone", "dur": 0.6, "color": "gold", "glow": 1.2, "move": "float"}],
+     "text": [
+      "a02 y=180 mid max_w=1600 gold=phone"],
+     "cues": [
+      ["a02:closes.", "thud", 0.6],
+      ["a02:Keys", "pop", 0.4]]},
+    {"id": "A2", "theme": "night", "cam": "push:0.05", "from": "a03", "to": "meteor 1.0",
+     "art": [
+      {"draw": "phone", "args": [960, 640, 0.95], "at": "+0.1", "dur": 0.7},
+      {"draw": "sound_waves", "args": [960, 640, 260, 3, 70, 40], "part": "waves", "at": "a04:noise,", "dur": 0.3, "each": 0.15, "color": "gold_hi"}],
+     "text": [
+      "a03 y=180 mid max_w=1600 gold=default. out=a04-0.4",
+      "a04 y=180 mid max_w=1600 gold=noise,|meeting."],
+     "cues": [
+      ["a04:noise,", "boom", 0.5]],
+     "chip": [
+      {"s": "your default", "at": "a03:default.", "x": 1500, "y": 640, "gold": true},
+      {"s": "what you reach for", "at": "a03:reach", "x": 420, "y": 640}]},
+    {"id": "A3", "theme": "light", "cam": "drift:-16", "from": "a05", "to": "zoom_through 0.6",
+     "art": [
+      {"draw": "man_standing", "args": [960, 880, 0.45], "parts": ["body", "head"], "at": "+0.1", "dur": 0.8},
+      {"draw": "phone", "args": [560, 620, 0.8], "at": "a06:phone", "dur": 0.5, "pen": false, "out": "a06:room"},
+      {"draw": "hourglass", "args": [1360, 620, 0.7], "at": "a06:ten", "dur": 0.7}],
+     "chip": [
+      {"s": "Sit.", "at": "a06:Sit.", "x": 780, "y": 960, "gold": true},
+      {"s": "Do nothing.", "at": "a06:nothing.", "x": 1100, "y": 960}],
+     "text": [
+      "a05 y=180 mid max_w=1600 gold=speak. out=a06-0.4",
+      "a06 y=180 mid max_w=1600 gold=ten|minutes."],
+     "bubble": [
+      {"s": "· · ·", "at": "a05:thoughts.", "x": 1090, "y": 470, "tail": "left", "out": "a06"}]},
+    {"id": "A4", "theme": "night", "cam": "push:0.05", "from": "a07", "to": "iris_lock 1.0 960,520",
+     "chip": [
+      {"s": "restlessness", "at": "a07:Restlessness.", "x": 480, "y": 420, "wob": 3, "out": "a08"},
+      {"s": "a worry you've dodged", "at": "a07:worry", "x": 1400, "y": 380, "wob": 3, "out": "a08"},
+      {"s": "a name", "at": "a07:name.", "x": 960, "y": 560, "gold": true, "wob": 3, "out": "a08"}],
+     "art": [
+      {"draw": "face_profile_front", "args": [960, 560, 0.75, 0.0], "parts": ["head", "eyes", "brows", "nose", "mouth"], "at": "a08", "dur": 0.9, "stagger": 0.15}],
+     "text": [
+      "a07 y=160 mid max_w=1600 out=a08-0.4",
+      "a08 y=940 mid max_w=1600 frost gold=met|him."]},
+    {"id": "B0", "theme": "night", "cam": "pull:0.05", "from": "b01", "to": "window 1.2 960,560",
+     "label": [
+      {"s": "Q U E S T I O N   I I", "at": "+0.2", "x": 960, "y": 330, "size": "label", "color": "gold", "glow": 0.4}],
+     "bubble": [
+      {"s": "· · ·", "at": "b01:loud", "x": 960, "y": 780, "tail": "left", "gold": true}],
+     "text": [
+      "b01 y=520 big frost max_w=1500 gold=out|loud"]},
+    {"id": "B1", "theme": "light", "cam": "drift:-16", "from": "b02", "to": "meteor 1.0",
+     "bubble": [
+      {"s": "Next time, I'll say…", "at": "b02:argument", "x": 560, "y": 430, "tail": "left"},
+      {"s": "He never even…", "at": "b02:grudge", "x": 1380, "y": 400, "tail": "right"},
+      {"s": "Nobody ever…", "at": "b02:story", "x": 960, "y": 610, "tail": "left"}],
+     "text": [
+      "b02 y=180 mid max_w=1600 gold=rehearses. out=b03-0.4",
+      "b03 y=880 mid max_w=1500 gold=worried"]},
+    {"id": "B2", "theme": "night", "from": "b04", "to": "flash_reveal 0.7", "type": "quote", "args": {"lines": "b05", "intro": "b04", "gold": ["God", "beheld", "listening."], "y": 520, "cite": "Seneca, Moral Letters to Lucilius 10.5  ·  translated by Richard M. Gummere (1917)"},
+     "label": [
+      {"s": "L E T T E R   X  ·  5", "at": "b04:advice", "x": 960, "y": 300, "size": "label", "color": "gold"}]},
+    {"id": "B3", "theme": "night", "cam": "push:0.04", "from": "b06", "to": "split 0.8",
+     "art": [
+      {"draw": "man_standing", "args": [620, 960, 0.6], "parts": ["body", "head"], "at": "+0.1", "dur": 0.8},
+      {"draw": "man_standing", "args": [1300, 960, 0.6], "parts": ["body", "head"], "at": "b07:becoming.", "dur": 0.8, "color": "gold_hi", "glow": 1.3}],
+     "label": [
+      {"s": "alone", "at": "b07:private", "x": 620, "y": 1015, "size": "small"},
+      {"s": "becoming", "at": "b07:becoming.", "x": 1300, "y": 1015, "size": "small", "color": "gold"}],
+     "text": [
+      "b06 y=180 mid max_w=1600 gold=survive out=b07-0.4",
+      "b07 y=180 mid max_w=1600 frost gold=becoming."],
+     "cues": [
+      ["b07:becoming.", "shimmer", 0.5]]},
+    {"id": "B4", "theme": "light", "cam": "drift:16", "from": "b08", "to": "meteor 1.0",
+     "bubble": [
+      {"s": "I can't believe he…", "at": "b08:loud,", "x": 960, "y": 460, "out": "b09"}],
+     "chip": [
+      {"s": "grudges", "at": "b09:grudges", "x": 640, "y": 560, "strike": "b09:ridiculous", "out": "b10"},
+      {"s": "self-pity", "at": "b09:self-pity", "x": 1280, "y": 560, "strike": "b09:else's", "out": "b10"},
+      {"s": "true", "at": "b10:true", "x": 960, "y": 560, "gold": true}],
+     "text": [
+      "b08 y=180 mid max_w=1600 gold=out|loud, out=b10-0.5",
+      "b09 y=880 mid max_w=1600 out=b10:true",
+      "b10 y=180 mid max_w=1500 gold=worth|keeping."]},
+    {"id": "O1", "theme": "night", "cam": "push:0.05", "from": "o01", "to": "window 1.2 960,600",
+     "label": [
+      {"s": "Q U E S T I O N   I I I", "at": "+0.2", "x": 960, "y": 330, "size": "label", "color": "gold", "glow": 0.6}],
+     "slam": [
+      {"s": "makes you", "at": "o01:makes", "x": 620, "y": 640, "size": "big", "out": "d01-0.3"},
+      {"s": "or breaks you.", "at": "o01:breaks", "x": 1300, "y": 760, "size": "big", "out": "d01-0.3", "seed": 5}],
+     "text": [
+      "o01 y=170 mid max_w=1600 out=d01-0.4",
+      "d01 y=600 big frost max_w=1500 gold=resting,|hiding?"]},
+    {"id": "D1", "theme": "night", "cam": "push:0.03", "from": "d02", "to": "meteor 1.0", "long_ok": true,
+     "art": [
+      {"draw": "apartment_block", "args": [960, 1010, 0.8], "parts": ["block", "others"], "at": "+0.1", "dur": 1.0, "stagger": 0.4, "width": 3.5},
+      {"draw": "apartment_block", "args": [960, 1010, 0.8], "parts": ["win_l", "win_r"], "at": "d02:Friday", "dur": 0.5, "stagger": 0.3, "color": "gold_hi", "glow": 1.5}],
+     "glow": [
+      {"x": 856, "y": 886, "r": 150, "at": "d02:Friday", "strength": 0.5},
+      {"x": 1064, "y": 886, "r": 150, "at": "d02:Friday+0.3", "strength": 0.5}],
+     "label": [
+      {"s": "F R I D A Y   ·   9 : 1 4   P M", "at": "d02:Friday", "x": 960, "y": 470, "size": "label", "color": "gold"}],
+     "chip": [
+      {"s": "reads", "at": "d03:reads,", "x": 290, "y": 620, "gold": true, "out": "d05"},
+      {"s": "trains", "at": "d03:trains,", "x": 290, "y": 720, "gold": true, "out": "d05"},
+      {"s": "thinks", "at": "d03:thinks", "x": 290, "y": 820, "gold": true, "out": "d05"},
+      {"s": "a talk he owes", "at": "d04:conversation", "x": 1640, "y": 620, "out": "d05"},
+      {"s": "a risk", "at": "d04:risk", "x": 1640, "y": 720, "out": "d05"},
+      {"s": "a no", "at": "d04:turned", "x": 1640, "y": 820, "out": "d05"}],
+     "text": [
+      "d02 y=170 mid max_w=1600 out=d03-0.4",
+      "d03 y=170 mid max_w=1600 gold=resting. out=d04-0.4",
+      "d04 y=170 mid max_w=1600 gold=hiding. out=d05-0.4",
+      "d05 y=170 mid max_w=1600 frost gold=apart."]},
+    {"id": "D3", "theme": "light", "cam": "push:0.04", "from": "d06", "to": "window 1.2 960,700",
+     "art": [
+      {"draw": "two_columns", "args": [960, 600, 900, 520], "part": "divider", "at": "+0.1", "dur": 0.7}],
+     "label": [
+      {"s": "R E S T", "at": "d06:Rest", "x": 560, "y": 380, "size": "label", "color": "gold"},
+      {"s": "H I D I N G", "at": "d06:Hiding", "x": 1360, "y": 380, "size": "label"}],
+     "chip": [
+      {"s": "has an end", "at": "d06:end.", "x": 560, "y": 500, "gold": true},
+      {"s": "has an excuse", "at": "d06:excuse.", "x": 1360, "y": 500},
+      {"s": "makes you go back out", "at": "d07:back", "x": 560, "y": 640, "gold": true},
+      {"s": "makes it harder", "at": "d07:harder", "x": 1360, "y": 640}],
+     "text": [
+      "d06 y=180 mid max_w=1600 gold=difference.",
+      "d07 y=900 mid max_w=1500 gold=harder"]},
+    {"id": "D4", "theme": "night", "cam": "push:0.06", "from": "d08", "to": "zoom_through 0.6",
+     "art": [
+      {"draw": "door_and_keys", "args": [960, 990, 0.85], "part": "door", "at": "+0.1", "dur": 1.0}],
+     "glow": [
+      {"x": 960, "y": 730, "r": 260, "at": "d08:rest.", "strength": 0.25, "out": "d08:heavier."}],
+     "text": [
+      "d08 y=170 mid max_w=1600 gold=weaker.|heavier."],
+     "cues": [
+      ["d08:heavier.", "thud", 0.8]],
+     "punch": [
+      ["d08:heavier.", 0.05]],
+     "chip": [
+      {"s": "a lonely year", "at": "d08:lonely", "x": 420, "y": 600},
+      {"s": "feels like rest", "at": "d08:feels", "x": 1500, "y": 600, "gold": true}]},
+    {"id": "D5", "theme": "light", "cam": "drift:16", "from": "d09", "to": "blur_dissolve 0.8",
+     "chip": [
+      {"s": "more ready", "at": "d09:more", "x": 700, "y": 560, "gold": true},
+      {"s": "less", "at": "d09:less?", "x": 1220, "y": 560}],
+     "text": [
+      "d09 y=180 mid max_w=1600 gold=ready"]},
+    {"id": "D6", "theme": "night", "cam": "push:0.05", "from": "d10", "to": "meteor 1.0", "type": "tally", "args": {"n": 3, "times": ["d10:three", "d10:row,"], "y": 470, "label": "F R I D A Y S   I N   A   R O W"},
+     "text": [
+      "d10 y=860 mid max_w=1500 frost gold=retreating."]},
+    {"id": "S1", "theme": "night", "cam": "push:0.04", "from": "s01", "to": "blur_dissolve 0.8",
+     "art": [
+      {"draw": "scroll", "args": [960, 580, 600, 260], "part": "scroll", "at": "+0.1", "dur": 0.9},
+      {"draw": "scroll", "args": [960, 580, 600, 260], "part": "lines", "at": "s02", "dur": 1.2, "width": 3}],
+     "label": [
+      {"s": "L E T T E R   X  ·  4", "at": "s02:end", "x": 960, "y": 400, "size": "label", "color": "gold"}],
+     "chip": [
+      {"s": "old prayers", "at": "s02:old", "x": 960, "y": 860, "strike": "s02:ask"}],
+     "text": [
+      "s01 y=180 mid max_w=1600 gold=company? out=s02-0.4",
+      "s02 y=180 mid max_w=1600 gold=something|else."]},
+    {"id": "S2", "theme": "night", "from": "s03", "to": "window 1.2 960,600", "type": "quote", "args": {"lines": "s03", "gold": ["sound", "mind"], "y": 470, "cite": "Seneca, Moral Letters to Lucilius 10.4  ·  translated by Richard M. Gummere (1917)"}},
+    {"id": "S3", "theme": "light", "cam": "push:0.04", "from": "s04", "to": "meteor 1.0",
+     "art": [
+      {"draw": "table_and_chairs", "args": [960, 930, 0.75], "at": "s05:sitting", "dur": 1.0}],
+     "chip": [
+      {"s": "1 · soul", "at": "s06:Soul", "x": 720, "y": 420, "gold": true},
+      {"s": "2 · body", "at": "s06:body.", "x": 1200, "y": 420}],
+     "text": [
+      "s04 y=420 big rise gold=sound|mind. out=s05-0.4",
+      "s05 y=180 mid max_w=1600 gold=worth|sitting out=s06-0.4",
+      "s06 y=180 mid max_w=1600"]},
+    {"id": "X1", "theme": "night", "cam": "push:0.04", "from": "x01", "to": "zoom_through 0.6",
+     "art": [
+      {"draw": "crescent_moon", "args": [1640, 180, 70], "parts": ["moon", "craters"], "at": "+0.1", "dur": 0.7, "move": "float", "anchor": [1640, 180]},
+      {"draw": "paper_sheet", "args": [960, 640, 400, 520, 3], "part": "sheet", "at": "x02:sheet", "dur": 0.7}],
+     "chip": [
+      {"s": "alone", "at": "x02:alone.", "x": 460, "y": 520},
+      {"s": "no screen", "at": "x02:screen.", "x": 1460, "y": 520, "gold": true}],
+     "text": [
+      "x01 y=180 big rise out=x03-0.5",
+      "x02 y=990 mid max_w=1700 gold=one|night",
+      "x03 y=180 mid max_w=1600 frost gold=three|questions."]},
+    {"id": "X2", "theme": "night", "cam": "push:0.03", "from": "x04", "to": "meteor 1.0",
+     "art": [
+      {"draw": "paper_sheet", "args": [960, 560, 1100, 820, 3], "part": "sheet", "at": "+0.05", "dur": 0.4, "pen": false}],
+     "label": [
+      {"s": "I.", "at": "x04:What", "x": 520, "y": 390, "size": "name", "color": "gold"},
+      {"s": "II.", "at": "x04:What#2", "x": 520, "y": 590, "size": "name", "color": "gold"},
+      {"s": "III.", "at": "x04:Was", "x": 520, "y": 790, "size": "name", "color": "gold"}],
+     "text": [
+      "x04 x=1000 y=375 hand max_w=800 rise only=0:6",
+      "x04 x=1000 y=575 hand max_w=800 rise only=6:16",
+      "x04 x=1000 y=775 hand max_w=800 rise only=16:21 gold=resting,|hiding?"],
+     "cues": [
+      ["x04:What", "scribble", 0.3],
+      ["x04:What#2", "scribble", 0.3],
+      ["x04:Was", "scribble", 0.3]]},
+    {"id": "X3", "theme": "light", "cam": "drift:-16", "from": "x05", "to": "blur_dissolve 0.8", "type": "tally", "args": {"n": 4, "times": ["x06:month,", "x06:month,+0.9"], "y": 470, "label": "W E E K S"},
+     "chip": [
+      {"s": "Be honest.", "at": "x05:honest.", "x": 960, "y": 830, "gold": true, "out": "x06"}],
+     "text": [
+      "x05 y=180 mid max_w=1600 out=x06-0.6",
+      "x06 y=180 mid max_w=1600 gold=company out=x07-0.4",
+      "x07 y=880 mid max_w=1500 frost gold=trust"]},
+    {"id": "Z1", "theme": "night", "cam": "pull:0.03", "from": "z01", "to": "window 1.2 960,380",
+     "art": [
+      {"draw": "crescent_moon", "args": [1580, 190, 88], "parts": ["moon", "craters"], "at": "+0.05", "dur": 0.4, "pen": false, "move": "float", "anchor": [1580, 190]},
+      {"draw": "city_gate", "args": [960, 640, 0.85], "parts": ["wall", "gate", "skyline", "road"], "at": "+0.05", "dur": 0.5, "pen": false, "width": 3.5},
+      {"draw": "man_standing", "args": [640, 985, 0.55], "parts": ["body", "head"], "at": "+0.1", "dur": 0.5, "pen": false, "move": "breathe", "anchor": [640, 985]},
+      {"draw": "cloaked_philosopher", "args": [1290, 985, 0.58, -1], "parts": ["cloak", "head", "staff"], "at": "+0.1", "dur": 0.5, "pen": false, "out": "z02:Who"}],
+     "glow": [
+      {"x": 640, "y": 800, "r": 170, "at": "z02:nobody", "strength": 0.45}],
+     "text": [
+      "z01 y=150 mid max_w=1200 gold=yours. out=z02-0.4",
+      "z02 y=150 mid max_w=1200 frost gold=with,"],
+     "cues": [
+      ["z02:Who", "whoosh", 0.4]],
+     "label": [
+      {"s": "2 , 0 0 0   Y E A R S   L A T E R", "at": "z01:Two", "x": 960, "y": 290, "size": "label", "color": "gold", "out": "z02"}]},
+    {"id": "Z2", "theme": "night", "cam": "push:0.03", "from": "z03", "to": "blur_dissolve 0.8", "py": "send_plane",
+     "art": [
+      {"draw": "lit_window", "args": [1560, 330, 0.8], "parts": ["frame", "cross"], "at": "z03:quiet", "dur": 0.7, "color": "gold_hi", "glow": 1.4}],
+     "glow": [
+      {"x": 1560, "y": 330, "r": 170, "at": "z03:quiet", "strength": 0.45}],
+     "text": [
+      "z03 y=780 mid max_w=1500 gold=send|him|this."]},
+    {"id": "Z3", "theme": "night", "cam": "push:0.04", "from": "z04", "to": "meteor 1.0", "py": "tear",
+     "art": [
+      {"draw": "face_profile_front", "args": [960, 520, 0.72, 0.0], "parts": ["head", "eyes", "brows", "nose", "mouth"], "at": "+0.1", "dur": 0.9, "stagger": 0.12}],
+     "label": [
+      {"s": "T O M O R R O W", "at": "+0.1", "x": 960, "y": 170, "size": "label", "color": "gold", "glow": 0.4}],
+     "text": [
+      "z04 y=900 mid max_w=1500 frost gold=felt|nothing?"]},
+    {"id": "Z4", "theme": "night", "from": "z05", "type": "endcard", "args": {"line": "z05", "gold": ["good"]}}
+  ]
+}

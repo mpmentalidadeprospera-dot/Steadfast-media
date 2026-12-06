@@ -562,10 +562,10 @@ import re as _re
 
 SIZES = ("huge", "big", "slam", "body", "mid", "small", "label", "chip", "bubble", "quote", "quote_s", "quote_l",
          "hand", "voice", "numeral", "title", "name", "wordmark")
-STYLES = ("pop", "rise", "blur", "forge", "spot")
+STYLES = ("pop", "rise", "blur", "forge", "spot", "frost")
 TRANSITION_SOUND = {"flash_reveal": "flash", "zoom_through": "whoosh", "iris": "riser", "light_sweep": "shimmer",
                     "split": "whoosh", "blur_dissolve": "swell", "ink_spread": "ink", "iris_lock": "riser",
-                    "bars": "clang", "curtain": "curtain"}
+                    "bars": "clang", "curtain": "curtain", "window": "wind", "meteor": "starfall"}
 _OFF = _re.compile(r"^(?P<base>.*?)(?P<off>[+-]\d*\.?\d+)?$")
 
 

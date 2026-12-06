@@ -43,6 +43,17 @@ def fft_band(x, lo, hi):
     return np.fft.irfft(spec, len(x))
 
 
+def box(x, k):
+    """Moving average of width k, same as np.convolve(x, np.ones(k) / k, mode="same") but O(n) (cumulative sums):
+    the direct convolution took over 10 minutes on a 9-minute mix."""
+    n = len(x)
+    c = np.concatenate([[0.0], np.cumsum(x, dtype=np.float64)])
+    m = np.arange(n) + (k - 1) // 2
+    hi = np.minimum(m, n - 1) + 1
+    lo = np.maximum(0, m - k + 1)
+    return (c[hi] - c[lo]) / k
+
+
 def reverb(x, seconds=1.6, mix=0.25):
     n = int(seconds * SR)
     ir = RNG.standard_normal(n) * np.exp(-np.arange(n) / (SR * seconds / 5))
@@ -285,7 +296,37 @@ def pluck(f, seconds=2.2, bright=0.5):
     return x * np.minimum(1, t / 0.004)
 
 
-EFFECTS.update({"curtain": curtain_fx, "snap": snap_fx})
+def wind_fx(seconds=1.6):
+    """Night air through an opening window: a soft gust that swells and settles, with a faint wooden creak."""
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    gust = fft_band(RNG.standard_normal(n), 150, 1400) * np.sin(np.pi * np.clip(t / seconds, 0, 1)) ** 2 * 0.55
+    creak = np.zeros(n)
+    i, m = int(0.15 * SR), int(0.35 * SR)
+    tt = np.arange(m) / SR
+    f = 210 + 60 * np.sin(2 * np.pi * 3 * tt)
+    creak[i:i + m] = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * np.exp(-tt / 0.12) * 0.05
+    return stereo(reverb(gust + lowpass(creak, 1800), 1.4, 0.25))
+
+
+def starfall_fx(seconds=1.5):
+    """A shower of falling light: high glassy tones sliding down, scattered like sparks."""
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    rng = np.random.default_rng(11)
+    for _ in range(9):
+        t0 = rng.uniform(0, seconds * 0.55)
+        i = int(t0 * SR)
+        m = n - i
+        tt = np.arange(m) / SR
+        f = rng.uniform(1800, 3200) * np.exp(-tt * 1.1)
+        x[i:] += np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt / 0.35) * 0.09
+    air = fft_band(RNG.standard_normal(n), 3000, 9000) * np.sin(np.pi * t / seconds) ** 2 * 0.08
+    return stereo(reverb(x + air, 1.6, 0.3))
+
+
+EFFECTS.update({"curtain": curtain_fx, "snap": snap_fx, "wind": wind_fx, "starfall": starfall_fx})
 
 
 # ---------------------------------------------------------------- music bed
@@ -384,7 +425,39 @@ def stage_bed(seconds):
     return stereo(reverb(x, 1.8, 0.22)[:n] * np.clip(fade, 0, 1))
 
 
-def theme_masks(themes, n, fade=0.6, names=("dark", "light", "iron", "stage")):
+def night_bed(seconds):
+    """Nocturne for the night world (long-form #4): a low bowed E and B that breathe slowly, sparse soft bell
+    notes from E minor pentatonic falling at free, unmetered times (no waltz, no pulse), and a thin night wind."""
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    for f, a in ((82.41, 0.36), (123.47, 0.2), (164.81, 0.08)):
+        for det in (-0.35, 0.35):
+            x += a * np.sin(2 * np.pi * (f + det) * t + RNG.uniform(0, 6))
+    x *= 0.55 + 0.45 * np.sin(2 * np.pi * t / 15.0) ** 2
+    bells = np.zeros(n)
+    rng = np.random.default_rng(23)
+    notes = (329.63, 392.0, 440.0, 493.88, 587.33, 659.25)
+    cache = {}
+    k = 1.5
+    while k < seconds:
+        f = notes[rng.integers(len(notes))]
+        if f not in cache:
+            m = int(3.2 * SR)
+            tt = np.arange(m) / SR
+            cache[f] = (np.sin(2 * np.pi * f * tt) + 0.18 * np.sin(2 * np.pi * f * 2.76 * tt) * np.exp(-tt * 3)) \
+                * np.exp(-tt / 1.1) * np.minimum(1, tt / 0.01)
+        b = cache[f]
+        j = int(k * SR)
+        m = min(len(b), n - j)
+        bells[j:j + m] += b[:m] * rng.uniform(0.12, 0.2)
+        k += rng.uniform(2.2, 4.2)
+    wind = fft_band(RNG.standard_normal(n), 120, 700) * (0.25 + 0.75 * np.sin(2 * np.pi * t / 23.0 + 1) ** 4) * 0.05
+    fade = np.minimum(1, np.minimum(t / 2.5, (seconds - t) / 2.0))
+    return stereo(reverb(x * 0.6 + bells, 2.4, 0.3)[:n] * np.clip(fade, 0, 1) + wind * np.clip(fade, 0, 1))
+
+
+def theme_masks(themes, n, fade=0.6, names=("dark", "light", "iron", "stage", "night")):
     """Per-sample weights of each theme's bed, crossfading at theme changes (unknown themes use light)."""
     k = int(fade * SR)
     out = {}
@@ -393,7 +466,7 @@ def theme_masks(themes, n, fade=0.6, names=("dark", "light", "iron", "stage")):
         for start, end, name in themes:
             if name == nm or (nm == "light" and name not in names):
                 w[int(start * SR) : int(end * SR)] = 1.0
-        out[nm] = np.convolve(w, np.ones(k) / k, mode="same")
+        out[nm] = box(w, k)
     return out
 
 
@@ -417,9 +490,9 @@ def mix(narr_dir: Path, cues_file: Path, out: Path):
 
     # music ducks under the voice
     frame = int(0.05 * SR)
-    rms = np.sqrt(np.convolve(v**2, np.ones(frame) / frame, mode="same"))
+    rms = np.sqrt(np.maximum(box(v**2, frame), 0))
     speech = np.clip(rms / 0.08, 0, 1)
-    speech = np.convolve(speech, np.ones(int(0.4 * SR)) / int(0.4 * SR), mode="same")
+    speech = box(speech, int(0.4 * SR))
     duck = (1 - 0.55 * speech)[:, None]
     themes = data.get("themes")
     if themes:
@@ -432,6 +505,8 @@ def mix(narr_dir: Path, cues_file: Path, out: Path):
             bus += iron_bed(n / SR) * (0.17 * w["iron"])[:, None] * duck
         if w["stage"].any():
             bus += stage_bed(n / SR) * (0.15 * w["stage"])[:, None] * duck
+        if w["night"].any():
+            bus += night_bed(n / SR) * (0.22 * w["night"])[:, None] * duck
     else:
         bus += drone(n / SR) * 0.16 * duck
 

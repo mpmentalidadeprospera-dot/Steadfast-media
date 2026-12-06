@@ -26,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import lf  # noqa: E402
 import pilot_scenes  # noqa: E402
-from lf import FPS, H, W, bell, clamp, ease_in, ease_in_out, ease_out, prog  # noqa: E402
+from lf import FPS, H, W, bell, clamp, ease_back, ease_in, ease_in_out, ease_out, lerp, prog  # noqa: E402
 
 SCRIPT = Path(__file__).resolve().parents[1] / "pilot" / "script.json"
 DIAG = math.hypot(W, H)
@@ -284,6 +284,80 @@ class Film:
                     fringe.moveTo(i, yy - 20)
                     fringe.lineTo(i + 2 * math.sin(t * 9 + i), yy + 4)
                 c.drawPath(fringe, lf.stroke_paint(gold, 0.6, 2))
+        elif kind == "window":
+            # night world (long-form #4): the outgoing scene dims to night, a lit window opens at `pos` with the
+            # next scene inside its panes, and the camera flies in through the upper-right pane until it fills
+            # the frame (a zoom, never a sideways slide); the cross bars pass out of frame on the way in
+            x, y = tr.get("pos", (W / 2, H / 2))
+            ww, wh, mull = 230.0, 290.0, 14.0
+            grow = clamp(p / 0.32)
+            fly = ease_in(clamp((p - 0.3) / 0.7))
+            c.drawImage(a, 0, 0)
+            c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Color=lf.col((4, 7, 15), 0.55 * ease_out(grow) + 0.4 * fly)))
+            fx_, fy_ = x + ww / 4 + mull / 4, y - wh / 4 - mull / 4          # centre of the upper-right pane
+            zmax = max(W / (ww / 2 - mull / 2), H / (wh / 2 - mull / 2)) * 1.08
+            z = math.exp(math.log(zmax) * fly) * lerp(0.2, 1.0, ease_back(grow, 1.6) if grow < 1 else 1.0)
+            cx_, cy_ = lerp(fx_, W / 2, fly), lerp(fy_, H / 2, fly)
+            c.save()
+            c.translate(cx_, cy_)
+            c.scale(z, z)
+            c.translate(-fx_, -fy_)
+            glow = skia.GradientShader.MakeRadial(skia.Point(x, y), ww * 1.4, [lf.col((255, 196, 110), 0.45), lf.col((255, 180, 90), 0)], [0, 1])
+            c.drawCircle(x, y, ww * 1.4, skia.Paint(Shader=glow, BlendMode=skia.BlendMode.kScreen))
+            panes = skia.Path()
+            for sx in (-1, 1):
+                for sy in (-1, 1):
+                    x0 = x if sx > 0 else x - ww / 2
+                    y0 = y if sy > 0 else y - wh / 2
+                    panes.addRect(skia.Rect(x0 + (mull / 2 if sx > 0 else 0), y0 + (mull / 2 if sy > 0 else 0),
+                                            x0 + ww / 2 - (0 if sx > 0 else mull / 2), y0 + wh / 2 - (0 if sy > 0 else mull / 2)))
+            c.restore()
+            m = skia.Matrix()
+            m.setTranslate(cx_, cy_)
+            m.preScale(z, z)
+            m.preTranslate(-fx_, -fy_)
+            panes.transform(m)
+            c.save()
+            c.clipPath(panes, skia.ClipOp.kIntersect, True)
+            c.drawImage(b, 0, 0)
+            warm = 0.35 * (1 - fly)
+            if warm > 0.01:
+                c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Color=lf.col((255, 190, 100), warm), BlendMode=skia.BlendMode.kMultiply))
+            c.restore()
+            frame = skia.Path()
+            frame.addRect(skia.Rect(x - ww / 2 - 10, y - wh / 2 - 10, x + ww / 2 + 10, y + wh / 2 + 10))
+            frame.transform(m)
+            c.drawPath(frame, lf.stroke_paint((208, 222, 248), 0.85 * (1 - fly), 4))
+            c.drawPath(panes, lf.stroke_paint((255, 214, 140), 0.7 * (1 - fly * 0.6), 2.5))
+        elif kind == "meteor":
+            # night world (long-form #4): a shower of silver streaks falls down the frame; behind its front edge
+            # the next scene is already there (a vertical wipe carried by light)
+            e2 = ease_in_out(p)
+            front = -120 + (H + 240) * e2
+            c.drawImage(b, 0, 0)
+            c.save()
+            c.clipRect(skia.Rect(0, max(front, 0), W, H))
+            c.drawImage(a, 0, 0)
+            c.restore()
+            band = skia.GradientShader.MakeLinear([skia.Point(0, front - 140), skia.Point(0, front + 30)],
+                                                  [lf.col((180, 205, 255), 0), lf.col((225, 236, 255), 0.55), lf.col((200, 220, 255), 0)],
+                                                  [0.0, 0.8, 1.0])
+            c.drawRect(skia.Rect(0, front - 140, W, front + 30), skia.Paint(Shader=band, BlendMode=skia.BlendMode.kPlus))
+            rng = np.random.default_rng(7)
+            for i in range(46):
+                xx = rng.uniform(0, W)
+                lag = rng.uniform(-90, 160)
+                ln = rng.uniform(90, 300)
+                yy = front - lag
+                if yy < -ln or yy > H + ln:
+                    continue
+                ang = 0.16
+                x2, y2 = xx - math.sin(ang) * ln, yy - math.cos(ang) * ln
+                sh = skia.GradientShader.MakeLinear([skia.Point(x2, y2), skia.Point(xx, yy)],
+                                                    [lf.col((200, 220, 255), 0), lf.col((240, 246, 255), 0.9)], [0, 1])
+                c.drawLine(x2, y2, xx, yy, skia.Paint(Shader=sh, StrokeWidth=rng.uniform(1.5, 3.5), AntiAlias=True,
+                                                      Style=skia.Paint.kStroke_Style, BlendMode=skia.BlendMode.kPlus))
+                c.drawCircle(xx, yy, 3.5, lf.fill_paint((240, 246, 255), 0.8, blur=3))
         elif kind == "blur_dissolve":
             self._draw(c, a, alpha=1.0, blur=22 * e)
             self._draw(c, b, alpha=e, blur=22 * (1 - e))

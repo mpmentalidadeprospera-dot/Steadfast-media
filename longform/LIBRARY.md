@@ -2,7 +2,7 @@
 
 Catálogo de tudo que a máquina sabe fazer, e de onde cada peça já foi usada. Serve para que nenhum vídeo repita a combinação do anterior. A rotina de sábado amplia esta biblioteca toda semana (mínimo: 2 tipos de cena, 1 transição, 1 estilo de texto, 3 desenhos, 1 variação de cenário ou paleta) e registra aqui.
 
-Códigos dos vídeos: **P** = piloto (abertura de 1 min), **01** = "The 3 Rules Marcus Aurelius Used to Get Out of Bed", **02** = "Epictetus Was a Slave. He Was Freer Than You.", **03** = "You're Not Kind. You're Afraid." (planejado para 06/12; itens marcados *03* entraram na biblioteca em 05/12 e já estão na lista de cenas dele).
+Códigos dos vídeos: **P** = piloto (abertura de 1 min), **01** = "The 3 Rules Marcus Aurelius Used to Get Out of Bed", **02** = "Epictetus Was a Slave. He Was Freer Than You.", **03** = "You're Not Kind. You're Afraid." (06/12), **04** = "Seneca's Warning to Every Man Who Likes Being Alone" (07/12; itens marcados *04* entraram em 06/12).
 
 ## Regras fixas de roteiro e tela (Everson, 03/12/2026)
 
@@ -65,6 +65,7 @@ Formate sempre com `python3 longform/tools/shots_fmt.py videos/vNN/shots.json` (
 | Brilho pulsante de lâmpada ou chama | `Shot.glow_spot` | 01 |
 | Ferro: noite cor de ardósia com dourado de forja | `lf.THEMES["iron"]` | 02 |
 | Palco: veludo cor de vinho, luz de ribalta subindo do chão e um cone de holofote que balança devagar | `lf.THEMES["stage"]` + `Backdrop._stage_light` | 03 |
+| Noite azul e prata: céu azul-marinho, halo frio de lua no alto à direita, estrelas que piscam e névoa baixa que corre devagar; desenhos em prata, palavra da virada em dourado de lamparina | `lf.THEMES["night"]` + `Backdrop._night_sky` | 04 |
 
 ## Tipos de cena (render/lib.py)
 
@@ -115,6 +116,7 @@ Formate sempre com `python3 longform/tools/shots_fmt.py videos/vNN/shots.json` (
 | sublinhado à mão nas palavras douradas | P |
 | forge (a palavra cai incandescente e esfria, com assentamento de martelo) | 02 |
 | spot (cada palavra é acesa por um pequeno holofote: abre uma poça de luz sobre ela, que se apaga e deixa a palavra) | 03 |
+| frost (cada palavra se condensa do ar frio: chega larga, pálida e desfocada, aperta, esquenta até a cor e deixa um brilho de estrela) | 04 |
 
 ## Transições (render/render.py → composite)
 
@@ -130,6 +132,8 @@ Formate sempre com `python3 longform/tools/shots_fmt.py videos/vNN/shots.json` (
 | iris_lock | fecha num ponto e abre no mesmo ponto | P |
 | bars (grades de ferro descem, travam e sobem revelando a cena seguinte; só movimento vertical) | abertura de capítulo | 02 |
 | curtain (cortina de veludo cai do alto com franja dourada, quica no chão e sobe na cena seguinte; só vertical) | abertura de capítulo no mundo palco | 03 |
+| window (a cena escurece, uma janela acesa abre em `pos` com a cena seguinte nos vidros e a câmera entra pelo vidro de cima à direita até ele encher a tela; zoom, nunca deslize) | entrar num lugar ou num capítulo (quarto, pergunta nova) | 04 |
+| meteor (uma chuva de riscos de luz prateada cai pela tela e, atrás da frente dela, a cena seguinte já está lá; só vertical) | troca de tema no mundo noite | 04 |
 
 Regra fixa: nenhuma transição desliza para o lado.
 
@@ -156,15 +160,19 @@ Regra fixa: nenhuma transição desliza para o lado.
 | rosto de frente (`face_profile_front`, cansado ou firme) · cruzeta de marionete (`marionette_control`) | 03 |
 | proscênio (`stage_frame`: arco, sanefa com borlas, cortinas com dobras, chão e ribalta) · risquinhos de contagem (`tally`) | 03 |
 | videira com treliça, folhas recortadas, gavinhas e cacho (`vine`, um desenho por uva) | 03 |
+| lua crescente com crateras (`crescent_moon`) · cidade murada com portão em arco, torres, templo e estrada em perspectiva (`city_gate`) | 04 |
+| filósofo velho de manto, barba e cajado (`cloaked_philosopher`) · janela com cruz e peitoril (`lit_window`) | 04 |
+| prédio com janelas, as duas do meio acendem sozinhas (`apartment_block`) · porta com mesa e chaves (`door_and_keys`) | 04 |
+| ondas de som dos dois lados de um ponto (`sound_waves`, a solidão como amplificador) · folha com canto dobrado e 3 blocos numerados (`paper_sheet`) | 04 |
 
 ## Efeitos sonoros (render/sound.py)
 
-boom, whoosh, pop, thud, shimmer, ticks, alarm, paper, scribble, swell, lock, spark, flash, riser, page, ink, flip, chain (corrente chacoalhando, 02), clang (barra de ferro caindo, 02), curtain (veludo caindo e baque, 03), snap (corda cortada, 03). Trilha: drone grave no escuro, pad aberto no pergaminho, um leito frio em lá menor com batida dupla de coração no tema ferro (02) e, desde o 03, uma valsa lenta de cordas pinçadas em ré menor (i–VI–iv–V) sobre ré e lá graves no tema palco; cruzam na troca de tema.
+boom, whoosh, pop, thud, shimmer, ticks, alarm, paper, scribble, swell, lock, spark, flash, riser, page, ink, flip, chain (corrente chacoalhando, 02), clang (barra de ferro caindo, 02), curtain (veludo caindo e baque, 03), snap (corda cortada, 03), wind (rajada de ar noturno com rangido de madeira, 04, som da transição window), starfall (tons de vidro caindo, 04, som da transição meteor). Trilha: drone grave no escuro, pad aberto no pergaminho, um leito frio em lá menor com batida dupla de coração no tema ferro (02) e, desde o 03, uma valsa lenta de cordas pinçadas em ré menor (i–VI–iv–V) sobre ré e lá graves no tema palco; desde o 04, um noturno no tema noite (`night_bed`: mi e si graves que respiram, sinos esparsos da pentatônica de mi menor em tempo livre, sem compasso, e vento fino); cruzam na troca de tema.
 
 ## Ideias para as próximas semanas
 
 - Pipeline de imagens: em pausa desde 03/12 (o Everson pediu para manter o formato do #1). Retomar só quando ele pedir.
-- Mundos que a semana de 06/12 pede e ainda não existem (a tarefa diária cria, com stills): noite azul e prata (Sêneca, carta 10), mármore frio (Epicteto, a estátua), arena de areia e bronze (duelo), costa rochosa de ilha (exílio de Sêneca), banquete à luz de velas (Epicteto, Manual 15), céu de crepúsculo (memento mori).
+- Mundos que a semana de 06/12 pede e ainda não existem (a tarefa diária cria, com stills): ~~noite azul e prata (Sêneca, carta 10)~~ (feito no 04), mármore frio (Epicteto, a estátua), arena de areia e bronze (duelo), costa rochosa de ilha (exílio de Sêneca), banquete à luz de velas (Epicteto, Manual 15), céu de crepúsculo (memento mori).
 - Cenários com profundidade (camadas em paralaxe), mapas que se desenham com a câmera viajando, personagens com gesto depois de desenhados (pedido do Everson para o estilo de caneta de luz).
 - Nova paleta para um capítulo especial (ex.: azul-noite e prata para cenas de madrugada).
 - Transições novas: virar página, recorte em forma de objeto, rasgo de papel.
