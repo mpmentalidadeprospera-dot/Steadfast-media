@@ -1,10 +1,11 @@
 {
- "title": "v04 fix k02",
+ "title": "v04 fix k02 a",
  "lines": [
   {
    "id": "k02",
    "text": "Every week, one Stoic practice to make that time count.",
-   "pause_after": 0.9
+   "pause_after": 0.9,
+   "say": "Every week, one Stowick practice to make that time count."
   }
  ]
 }

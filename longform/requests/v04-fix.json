@@ -2,15 +2,15 @@
  "script": "",
  "variants": [
   {
-   "name": "v04-fix-k02-1",
+   "name": "v04-fix-k02-a",
    "script": "longform/videos/v04/narr/fix_k02.json",
    "ref": "longform/voices/ref_am_michael.wav",
    "exaggeration": 0.5,
    "cfg": 0.4
   },
   {
-   "name": "v04-fix-k02-2",
-   "script": "longform/videos/v04/narr/fix_k02.json",
+   "name": "v04-fix-k02-b",
+   "script": "longform/videos/v04/narr/fix_k02b.json",
    "ref": "longform/voices/ref_am_michael.wav",
    "exaggeration": 0.5,
    "cfg": 0.4
