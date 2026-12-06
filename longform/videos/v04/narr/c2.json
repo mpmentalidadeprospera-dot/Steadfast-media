@@ -1,0 +1,72 @@
+{
+ "title": "v04 c2",
+ "lines": [
+  {
+   "id": "p04",
+   "text": "And the third is the reason most men come out of a lonely year weaker than they went in.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "k01",
+   "text": "If you spend more nights alone than you admit, subscribe.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "k02",
+   "text": "Every week, one Stoic practice to make that time count.",
+   "pause_after": 0.9
+  },
+  {
+   "id": "l01",
+   "text": "First, the letter.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "l02",
+   "text": "Seneca is in his sixties. He has left Nero's court, and he's writing to his friend Lucilius, a Roman official in Sicily.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "l03",
+   "text": "Letter Ten opens with advice that sounds almost rude.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "l04",
+   "text": "“Yes, I do not change my opinion: avoid the many, avoid the few, avoid even the individual.”",
+   "pause_after": 1.0,
+   "say": "Yes, I do not change my opinion. Avoid the many, avoid the few, avoid even the individual."
+  },
+  {
+   "id": "l05",
+   "text": "Avoid everyone. Even one person.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "l06",
+   "text": "And then, in the next breath, he explains why.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "l07",
+   "text": "“And see what an opinion of you I have; for I dare to trust you with your own self.”",
+   "pause_after": 1.0,
+   "say": "And see what an opinion of you I have. For I dare to trust you with your own self."
+  },
+  {
+   "id": "l08",
+   "text": "Read that again. It's a compliment, and it's a warning.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "l09",
+   "text": "Seneca trusts Lucilius to be alone. Which means he doesn't trust everyone with it.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "l10",
+   "text": "Some men, left alone with themselves, are in good hands. Some are not.",
+   "pause_after": 0.6
+  }
+ ]
+}

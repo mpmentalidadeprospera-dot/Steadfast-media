@@ -1,0 +1,56 @@
+{
+ "title": "v04 c7",
+ "lines": [
+  {
+   "id": "d06",
+   "text": "But here's the difference. Rest has an end. Hiding has an excuse.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "d07",
+   "text": "Rest makes you want to go back out. Hiding makes going back harder every week.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "d08",
+   "text": "And this is why a lonely year makes men weaker. Hiding feels exactly like rest. So you never notice the door getting heavier.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "d09",
+   "text": "The check is simple. After a night alone, ask: am I more ready for people, or less?",
+   "pause_after": 0.4
+  },
+  {
+   "id": "d10",
+   "text": "If it's less, three Fridays in a row, you're not recharging. You're retreating.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "s01",
+   "text": "So what did Seneca want for his friend, if not company?",
+   "pause_after": 0.4
+  },
+  {
+   "id": "s02",
+   "text": "Near the end of the letter, he tells Lucilius to let go of his old prayers, and to ask for something else.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "s03",
+   "text": "“…offer new prayers; pray for a sound mind and for good health, first of soul and then of body.”",
+   "pause_after": 1.0,
+   "say": "Offer new prayers. Pray for a sound mind and for good health, first of soul and then of body."
+  },
+  {
+   "id": "s04",
+   "text": "A sound mind. That's what time alone is for.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "s05",
+   "text": "Not to escape people. To become a man worth sitting with, even when the only one in the room is you.",
+   "pause_after": 0.5
+  }
+ ]
+}

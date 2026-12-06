@@ -1,0 +1,64 @@
+{
+ "title": "v04 c3",
+ "lines": [
+  {
+   "id": "l11",
+   "text": "And to show the difference, he tells the story you heard at the start.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "c01",
+   "text": "The philosopher's name was Crates.",
+   "pause_after": 0.3,
+   "say": "The philosopher's name was Craytees."
+  },
+  {
+   "id": "c02",
+   "text": "He saw a young man walking by himself, and asked him what he was doing all alone.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "c03",
+   "text": "“I am communing with myself,” replied the youth.",
+   "pause_after": 0.5,
+   "say": "I am communing with myself, replied the youth."
+  },
+  {
+   "id": "c04",
+   "text": "“Pray be careful, then,” said Crates, “and take good heed; you are communing with a bad man!”",
+   "pause_after": 1.0,
+   "say": "Pray be careful, then, said Craytees, and take good heed. You are communing with a bad man!"
+  },
+  {
+   "id": "c05",
+   "text": "You are communing with a bad man.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "c06",
+   "text": "It sounds like an insult. It's really a joke with a knife in it.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "c07",
+   "text": "Being alone doesn't give you new company. It locks you in a room with the man you already are.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "c08",
+   "text": "If that man is lazy, bitter or afraid, solitude doesn't fix him. It gives him a stage.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "m01",
+   "text": "Seneca goes further. A few lines later, he explains why some men shouldn't be left alone at all.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "m02",
+   "text": "“No thoughtless person ought to be left alone; … the mind displays what fear or shame used to repress.”",
+   "pause_after": 1.0,
+   "say": "No thoughtless person ought to be left alone. The mind displays what fear or shame used to repress."
+  }
+ ]
+}
