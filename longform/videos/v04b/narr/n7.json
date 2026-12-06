@@ -1,0 +1,30 @@
+{
+ "title": "v04b n7",
+ "lines": [
+  {
+   "id": "z02",
+   "text": "Who are you with, when nobody else is there?",
+   "pause_after": 1.2
+  },
+  {
+   "id": "z03",
+   "text": "If someone came to mind, the friend who's gone quiet for months and keeps saying he's fine, send him this. Not as a lecture. As company.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "z04",
+   "text": "On Wednesday: the Stoics cried at funerals. So why do we think they felt nothing?",
+   "pause_after": 0.9
+  },
+  {
+   "id": "z05",
+   "text": "Be good company.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "z06",
+   "text": "Until the next letter. Stay steadfast.",
+   "pause_after": 1.5
+  }
+ ]
+}

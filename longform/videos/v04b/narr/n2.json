@@ -1,0 +1,41 @@
+{
+ "title": "v04b n2",
+ "lines": [
+  {
+   "id": "s00",
+   "text": "This is Steadfast Letters. One Stoic letter, read for the life you're living now.",
+   "pause_after": 0.7,
+   "say": "This is Steadfast Letters. One Stowick letter, read for the life you're living now."
+  },
+  {
+   "id": "k01",
+   "text": "If you spend more nights alone than you admit, subscribe. Every week, a new letter like this one.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "a01",
+   "text": "Question one. What do you do in the first ten minutes alone?",
+   "pause_after": 0.9
+  },
+  {
+   "id": "a02",
+   "text": "The door closes. Keys on the table. And the phone is already in your hand before your jacket is off.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "a03",
+   "text": "Those first ten minutes show you your default: what you reach for when nobody is asking anything of you. If it's noise, you're not spending time with yourself. You're skipping the meeting.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "a04",
+   "text": "Now look at what Seneca told Lucilius at the top of this letter.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "a06",
+   "text": "Avoid everyone. Even one person. And then he explains why.",
+   "pause_after": 0.4
+  }
+ ]
+}

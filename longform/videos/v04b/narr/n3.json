@@ -1,0 +1,41 @@
+{
+ "title": "v04b n3",
+ "lines": [
+  {
+   "id": "a08",
+   "text": "That's the compliment. Seneca trusted his friend with silence. Most of us can't trust ourselves with ten minutes of it.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "a09",
+   "text": "So here's the test. Next time you walk in alone, leave the phone in another room for ten minutes. Sit. Notice what shows up. Restlessness. A worry you've been dodging. A name.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "a10",
+   "text": "That's the man Crates was talking about. Now you've met him.",
+   "pause_after": 1.0,
+   "say": "That's the man Craytees was talking about. Now you've met him."
+  },
+  {
+   "id": "b01",
+   "text": "Question two. Would you say out loud what you think when you're alone?",
+   "pause_after": 0.8
+  },
+  {
+   "id": "b02",
+   "text": "Alone, the mind rehearses. The argument you'll win next time. The grudge you replay. The story where you're the only one who was wronged.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "b03",
+   "text": "Seneca saw exactly where that leads.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "b05",
+   "text": "In public, other people's eyes keep you in line. Alone, the guardrails come off, and you finally see who's driving. Solitude isn't a cure. It's an amplifier.",
+   "pause_after": 0.7
+  }
+ ]
+}

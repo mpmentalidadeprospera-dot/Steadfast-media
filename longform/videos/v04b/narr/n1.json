@@ -1,0 +1,30 @@
+{
+ "title": "v04b n1",
+ "lines": [
+  {
+   "id": "h01",
+   "text": "A young man is walking alone outside the city, late, the road empty. An old philosopher stops him and asks what he's doing out here all by himself.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "h03",
+   "text": "The philosopher looks at him for a long moment. Then he says one sentence.",
+   "pause_after": 1.3
+  },
+  {
+   "id": "h05",
+   "text": "He wasn't insulting him. He was warning him. Being alone doesn't give you new company. It locks you in a room with the man you already are.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "p01",
+   "text": "Seneca wrote this story into a letter to his friend Lucilius, and built a test out of it. Three questions that tell you whether your time alone is making you stronger, or quietly making you worse.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "p02",
+   "text": "And the third is the reason most men come out of a lonely year weaker than they went in.",
+   "pause_after": 1.0
+  }
+ ]
+}

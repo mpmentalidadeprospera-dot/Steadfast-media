@@ -1,0 +1,54 @@
+{
+ "title": "v04b quotes",
+ "lines": [
+  {
+   "id": "h02",
+   "text": "“I am communing with myself,” replied the youth.",
+   "pause_after": 0.9,
+   "say": "I am communing with myself, replied the youth.",
+   "voice": "quote"
+  },
+  {
+   "id": "h04",
+   "text": "“Pray be careful, then,” said Crates, “and take good heed; you are communing with a bad man!”",
+   "pause_after": 1.2,
+   "say": "Pray be careful, then, said Craytees, and take good heed. You are communing with a bad man!",
+   "voice": "quote"
+  },
+  {
+   "id": "a05",
+   "text": "“…avoid the many, avoid the few, avoid even the individual.”",
+   "pause_after": 0.8,
+   "say": "Avoid the many, avoid the few, avoid even the individual.",
+   "voice": "quote"
+  },
+  {
+   "id": "a07",
+   "text": "“…for I dare to trust you with your own self.”",
+   "pause_after": 1.0,
+   "say": "For I dare to trust you with your own self.",
+   "voice": "quote"
+  },
+  {
+   "id": "b04",
+   "text": "“No thoughtless person ought to be left alone; … the mind displays what fear or shame used to repress.”",
+   "pause_after": 0.9,
+   "say": "No thoughtless person ought to be left alone. The mind displays what fear or shame used to repress.",
+   "voice": "quote"
+  },
+  {
+   "id": "b07",
+   "text": "“Live among men as if God beheld you; speak with God as if men were listening.”",
+   "pause_after": 1.0,
+   "say": "Live among men as if God beheld you. Speak with God as if men were listening.",
+   "voice": "quote"
+  },
+  {
+   "id": "d02",
+   "text": "“…offer new prayers; pray for a sound mind and for good health, first of soul and then of body.”",
+   "pause_after": 1.0,
+   "say": "Offer new prayers. Pray for a sound mind and for good health, first of soul and then of body.",
+   "voice": "quote"
+  }
+ ]
+}

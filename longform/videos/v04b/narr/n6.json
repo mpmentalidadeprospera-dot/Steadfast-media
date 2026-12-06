@@ -1,0 +1,31 @@
+{
+ "title": "v04b n6",
+ "lines": [
+  {
+   "id": "d03",
+   "text": "A sound mind. That's what time alone is for. Not to escape people. To become a man worth sitting with, even when the only one in the room is you.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "e01",
+   "text": "Here's the practice. One night a week, alone. No screen. One sheet of paper.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "e02",
+   "text": "At the top, write the three questions. What did I reach for first? What did I think that I wouldn't say out loud? Was I resting, or hiding?",
+   "pause_after": 0.7
+  },
+  {
+   "id": "e03",
+   "text": "One honest line for each. Nobody will read it. Do it for a month, and you'll know exactly who you've been keeping company with.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "z01",
+   "text": "Crates asked a young man what he was doing all alone. Two thousand years later, the question is yours.",
+   "pause_after": 0.8,
+   "say": "Craytees asked a young man what he was doing all alone. Two thousand years later, the question is yours."
+  }
+ ]
+}

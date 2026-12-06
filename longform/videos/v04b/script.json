@@ -1,0 +1,265 @@
+{
+ "title": "Seneca's Warning to Every Man Who Likes Being Alone",
+ "language": "en",
+ "format": "v2 (FORMATO.md, 06/12/2026): one line = one short paragraph, generated with its context; 'voice': 'quote' lines use the quote voice settings and are slowed and given a little room.",
+ "notes": "Long-form #4, remade in the v2 format (series Steadfast Letters, Mondays). Quotes: Seneca, Moral Letters to Lucilius, Letter 10 (10.1, 10.2, 10.4, 10.5), Richard M. Gummere (1917), public domain; checked on Wikisource (oldid 14843836) on 06/12/2026.",
+ "lines": [
+  {
+   "id": "h01",
+   "text": "A young man is walking alone outside the city, late, the road empty. An old philosopher stops him and asks what he's doing out here all by himself.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "h02",
+   "text": "“I am communing with myself,” replied the youth.",
+   "pause_after": 0.9,
+   "say": "I am communing with myself, replied the youth.",
+   "voice": "quote"
+  },
+  {
+   "id": "h03",
+   "text": "The philosopher looks at him for a long moment. Then he says one sentence.",
+   "pause_after": 1.3
+  },
+  {
+   "id": "h04",
+   "text": "“Pray be careful, then,” said Crates, “and take good heed; you are communing with a bad man!”",
+   "pause_after": 1.2,
+   "say": "Pray be careful, then, said Craytees, and take good heed. You are communing with a bad man!",
+   "voice": "quote"
+  },
+  {
+   "id": "h05",
+   "text": "He wasn't insulting him. He was warning him. Being alone doesn't give you new company. It locks you in a room with the man you already are.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "p01",
+   "text": "Seneca wrote this story into a letter to his friend Lucilius, and built a test out of it. Three questions that tell you whether your time alone is making you stronger, or quietly making you worse.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "p02",
+   "text": "And the third is the reason most men come out of a lonely year weaker than they went in.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "s00",
+   "text": "This is Steadfast Letters. One Stoic letter, read for the life you're living now.",
+   "pause_after": 0.7,
+   "say": "This is Steadfast Letters. One Stowick letter, read for the life you're living now."
+  },
+  {
+   "id": "k01",
+   "text": "If you spend more nights alone than you admit, subscribe. Every week, a new letter like this one.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "a01",
+   "text": "Question one. What do you do in the first ten minutes alone?",
+   "pause_after": 0.9
+  },
+  {
+   "id": "a02",
+   "text": "The door closes. Keys on the table. And the phone is already in your hand before your jacket is off.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "a03",
+   "text": "Those first ten minutes show you your default: what you reach for when nobody is asking anything of you. If it's noise, you're not spending time with yourself. You're skipping the meeting.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "a04",
+   "text": "Now look at what Seneca told Lucilius at the top of this letter.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "a05",
+   "text": "“…avoid the many, avoid the few, avoid even the individual.”",
+   "pause_after": 0.8,
+   "say": "Avoid the many, avoid the few, avoid even the individual.",
+   "voice": "quote"
+  },
+  {
+   "id": "a06",
+   "text": "Avoid everyone. Even one person. And then he explains why.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "a07",
+   "text": "“…for I dare to trust you with your own self.”",
+   "pause_after": 1.0,
+   "say": "For I dare to trust you with your own self.",
+   "voice": "quote"
+  },
+  {
+   "id": "a08",
+   "text": "That's the compliment. Seneca trusted his friend with silence. Most of us can't trust ourselves with ten minutes of it.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "a09",
+   "text": "So here's the test. Next time you walk in alone, leave the phone in another room for ten minutes. Sit. Notice what shows up. Restlessness. A worry you've been dodging. A name.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "a10",
+   "text": "That's the man Crates was talking about. Now you've met him.",
+   "pause_after": 1.0,
+   "say": "That's the man Craytees was talking about. Now you've met him."
+  },
+  {
+   "id": "b01",
+   "text": "Question two. Would you say out loud what you think when you're alone?",
+   "pause_after": 0.8
+  },
+  {
+   "id": "b02",
+   "text": "Alone, the mind rehearses. The argument you'll win next time. The grudge you replay. The story where you're the only one who was wronged.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "b03",
+   "text": "Seneca saw exactly where that leads.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "b04",
+   "text": "“No thoughtless person ought to be left alone; … the mind displays what fear or shame used to repress.”",
+   "pause_after": 0.9,
+   "say": "No thoughtless person ought to be left alone. The mind displays what fear or shame used to repress.",
+   "voice": "quote"
+  },
+  {
+   "id": "b05",
+   "text": "In public, other people's eyes keep you in line. Alone, the guardrails come off, and you finally see who's driving. Solitude isn't a cure. It's an amplifier.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "b06",
+   "text": "So at the end of the letter, he leaves Lucilius one piece of advice for it.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "b07",
+   "text": "“Live among men as if God beheld you; speak with God as if men were listening.”",
+   "pause_after": 1.0,
+   "say": "Live among men as if God beheld you. Speak with God as if men were listening.",
+   "voice": "quote"
+  },
+  {
+   "id": "b08",
+   "text": "Your private thoughts should survive being heard. Not because someone is watching. Because the man you are in private is the man you're becoming.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "b09",
+   "text": "The way out: when a thought keeps looping, say it out loud to the empty room. Most grudges sound ridiculous spoken. The thoughts that still sound true are worth keeping.",
+   "pause_after": 1.1
+  },
+  {
+   "id": "c01",
+   "text": "And now the third question. The one that decides whether a lonely year makes you, or breaks you.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "c02",
+   "text": "When you're alone, are you resting, or hiding?",
+   "pause_after": 0.9
+  },
+  {
+   "id": "c03",
+   "text": "Picture two men. Same apartment. Same Friday night. Same closed door.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "c04",
+   "text": "The first is resting. He reads, he trains, he thinks something through. On Monday he comes back to people with more to give.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "c05",
+   "text": "The second is hiding. From a conversation he owes. From a risk he won't take. From being turned down. From the outside, you can't tell them apart.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "c06",
+   "text": "But rest has an end. Hiding has an excuse. Rest makes you want to go back out. Hiding makes going back a little harder every week.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "c07",
+   "text": "That's why a lonely year makes men weaker. Hiding feels exactly like rest. So you never notice the door getting heavier.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "c08",
+   "text": "The check is simple. After a night alone, ask: am I more ready for people, or less? If it's less, three Fridays in a row, you're not recharging. You're retreating.",
+   "pause_after": 0.9
+  },
+  {
+   "id": "d01",
+   "text": "So what did Seneca want for his friend, if not company? Near the end of the letter, he tells him to let his old prayers go, and to ask for something new.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "d02",
+   "text": "“…offer new prayers; pray for a sound mind and for good health, first of soul and then of body.”",
+   "pause_after": 1.0,
+   "say": "Offer new prayers. Pray for a sound mind and for good health, first of soul and then of body.",
+   "voice": "quote"
+  },
+  {
+   "id": "d03",
+   "text": "A sound mind. That's what time alone is for. Not to escape people. To become a man worth sitting with, even when the only one in the room is you.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "e01",
+   "text": "Here's the practice. One night a week, alone. No screen. One sheet of paper.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "e02",
+   "text": "At the top, write the three questions. What did I reach for first? What did I think that I wouldn't say out loud? Was I resting, or hiding?",
+   "pause_after": 0.7
+  },
+  {
+   "id": "e03",
+   "text": "One honest line for each. Nobody will read it. Do it for a month, and you'll know exactly who you've been keeping company with.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "z01",
+   "text": "Crates asked a young man what he was doing all alone. Two thousand years later, the question is yours.",
+   "pause_after": 0.8,
+   "say": "Craytees asked a young man what he was doing all alone. Two thousand years later, the question is yours."
+  },
+  {
+   "id": "z02",
+   "text": "Who are you with, when nobody else is there?",
+   "pause_after": 1.2
+  },
+  {
+   "id": "z03",
+   "text": "If someone came to mind, the friend who's gone quiet for months and keeps saying he's fine, send him this. Not as a lecture. As company.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "z04",
+   "text": "On Wednesday: the Stoics cried at funerals. So why do we think they felt nothing?",
+   "pause_after": 0.9
+  },
+  {
+   "id": "z05",
+   "text": "Be good company.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "z06",
+   "text": "Until the next letter. Stay steadfast.",
+   "pause_after": 1.5
+  }
+ ]
+}

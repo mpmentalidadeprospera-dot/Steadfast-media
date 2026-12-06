@@ -1,0 +1,40 @@
+{
+ "title": "v04b n4",
+ "lines": [
+  {
+   "id": "b06",
+   "text": "So at the end of the letter, he leaves Lucilius one piece of advice for it.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "b08",
+   "text": "Your private thoughts should survive being heard. Not because someone is watching. Because the man you are in private is the man you're becoming.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "b09",
+   "text": "The way out: when a thought keeps looping, say it out loud to the empty room. Most grudges sound ridiculous spoken. The thoughts that still sound true are worth keeping.",
+   "pause_after": 1.1
+  },
+  {
+   "id": "c01",
+   "text": "And now the third question. The one that decides whether a lonely year makes you, or breaks you.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "c02",
+   "text": "When you're alone, are you resting, or hiding?",
+   "pause_after": 0.9
+  },
+  {
+   "id": "c03",
+   "text": "Picture two men. Same apartment. Same Friday night. Same closed door.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "c04",
+   "text": "The first is resting. He reads, he trains, he thinks something through. On Monday he comes back to people with more to give.",
+   "pause_after": 0.5
+  }
+ ]
+}
