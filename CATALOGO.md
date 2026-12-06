@@ -4,6 +4,7 @@
 |---|---|---|---|---|---|
 | aic-100 | Simon Vouet | 1630/36 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/100 |
 | aic-10024 | Denarius (Coin) Portraying Emperor Antoninus Pius | 176-180, struck by Marcus Aurelius | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/10024 |
+| aic-100664 | Bowl with Pseudo Inscription | 10th century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/100664 |
 | aic-102591 | Bust of Paris | 1809 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/102591 |
 | aic-103304 | Hand Mirror | 470-450 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/103304 |
 | aic-106187 | Garniture for Field and Foot Tourney at the Barriers | c. 1575 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/106187 |
@@ -20,14 +21,17 @@
 | aic-11625 | Figure of a Youth from a Funerary Stele (Monument) | about 380 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/11625 |
 | aic-118551 | Armor for Field and Tournament | About 1560 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/118551 |
 | aic-121767 | Head of an Official | Middle Kingdom, Dynasty 13 (about 1773–1650 BCE) | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/121767 |
+| aic-122101 | Marcus Curtius Leaping into the Abyss | c. 1530 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/122101 |
 | aic-125652 | Zenobia, Queen of Palmyra | modeled c. 1859; carved after 1859 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/125652 |
 | aic-12702 | Pacing Horse (one of a pair) | Modeled c. 1587, cast 1600–50 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/12702 |
+| aic-12786 | Pair of Tomb Chamber Doors | Western Han dynasty (206 B.C.–A.D. 9), 1st century B.C. | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/12786 |
 | aic-127867 | Relief Depicting a God | Ptolemaic Period (332–30 BCE) | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/127867 |
 | aic-12791 | Equestrian Portrait of the Emperor Maximilian I | 1508 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/12791 |
 | aic-129 | Articulated Dragon | c. 1880 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/129 |
 | aic-13070 | Fountain Spout | 1st century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/13070 |
 | aic-131080 | Temple of Concordia and the Roman Forum | 1654 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/131080 |
 | aic-132002 | Frontispiece, from Elles | 1896 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/132002 |
+| aic-13508 | The Letter | 1890–91 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/13508 |
 | aic-137059 | Three Persons Viewing the Gladiator by Candlelight | 1769 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/137059 |
 | aic-13852 | Portrait Head of Antinous | about 130-138 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/13852 |
 | aic-138652 | The Bride, cover for The Prima Donna Waltz sheet music | 1850 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/138652 |
@@ -57,6 +61,8 @@
 | aic-17235 | The Hands | 1895 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/17235 |
 | aic-177 | Stamnos (Mixing Jar) | about 450 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/177 |
 | aic-180206 | Statue of Horus | Ptolemaic Period (332–30 BCE) | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/180206 |
+| aic-181616 | Self-Portrait Etching at a Window | 1648 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/181616 |
+| aic-186398 | At the Window, rue des Trois Frères | 1878–79 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/186398 |
 | aic-18751 | Bust of Saïd Abdullah of the Darfour People | 1848 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/18751 |
 | aic-18754 | Bust of a Woman | 1851 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/18754 |
 | aic-188974 | Virgin and Child with the Young Saint John the Baptist, Sain | c. 1505 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/188974 |
@@ -68,9 +74,11 @@
 | aic-198468 | Fragment of a Funerary Lekythos (Monument in the Shape of an | 4th century BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/198468 |
 | aic-19937 | Reading by Lamplight | 1859 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/19937 |
 | aic-20 | It Rocks but is Not Sunk | 1854 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/20 |
+| aic-20915 | Lovers Dressing Beside a Window | 1765 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/20915 |
 | aic-2111 | Frontispiece, to Mr. Constable's English Landscape, East Ber | 1830 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/2111 |
 | aic-22 | Villa Pamphili outside Porta S. Pancrazio, from Views of Rom | 1776, published 1800–07 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/22 |
 | aic-22278 | Bust of a Nobleman in Armor | c. 1610 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/22278 |
+| aic-223289 | Seneca | 1638 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/223289 |
 | aic-22820 | A Cuckoo Against the Moon | c. 1843/46 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/22820 |
 | aic-23119 | Village Among the Trees | c. 1560 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/23119 |
 | aic-234877 | Ad Astra | 1894–96 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/234877 |
@@ -80,23 +88,33 @@
 | aic-249852 | Untitled (Portrait of a Seated Man Wearing an Ascot Tie) | 1847 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/249852 |
 | aic-250141 | Untitled (Portrait of a Seated Man) | 1855 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/250141 |
 | aic-25740 | Scenes from the Life of Saint John the Baptist | 1490/95 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/25740 |
+| aic-262 | Portrait Head of a Youth | 14-68, reworked by the late 4th-early 5th century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/262 |
 | aic-27 | Remembrance of Italy | c. 1866 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/27 |
+| aic-27150 | Upper Part of a Tabernacle for the Holy Sacrament | 1461/63 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/27150 |
 | aic-27992 | A Sunday on La Grande Jatte — 1884 | 1884–86, border added 1888–89 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/27992 |
 | aic-28 | Souvenir of Tuscany | c. 1845 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/28 |
+| aic-28560 | The Bedroom | 1889 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/28560 |
 | aic-286 | Portrait Head of a Woman | about 140 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/286 |
 | aic-30 | The Battle around the Shield and Lance | c. 1527 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/30 |
 | aic-34 | Joseph Sold by his Brothers | 1533 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/34 |
 | aic-35184 | The Fall of Man with Scenes of the Creation | 1544 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/35184 |
 | aic-36536 | Elevator Grille Ornament from the Schlesinger and Mayer Stor | 1903/04 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/36536 |
 | aic-3687 | St. George Killing the Dragon | 15th century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/3687 |
+| aic-3776 | Saint Christopher | n.d. | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/3776 |
 | aic-40593 | Statue of Meleager | 1st-2nd century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/40593 |
 | aic-41506 | Fragment of a Portrait Statue of a Man | 2nd century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/41506 |
 | aic-43079 | The Roman Forum | 1636 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/43079 |
 | aic-4328 | Triumph of the Moon | 1500/10 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/4328 |
+| aic-43683 | E1: English Great Room of the Late Tudor Period, 1550–1603 | c. 1937 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/43683 |
+| aic-43711 | E9: English Drawing Room of the Georgian Period, 1770–1800 | c. 1937 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/43711 |
+| aic-43714 | E10: English Dining Room of the Georgian Period, 1770–90 | c. 1937 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/43714 |
+| aic-43739 | E17: French Bedroom of the Henri IV Period, Late 16th Centur | c. 1937 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/43739 |
+| aic-43768 | E25: French Bathroom and Boudoir of the Revolutionary Period | c. 1937 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/43768 |
 | aic-4528 | Aureus (Coin) Portraying Emperor Marcus Aurelius | 167 (December)-168 (December), issued by Marcus Aurelius and Lucius Verus | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/4528 |
 | aic-4568 | Frontispiece for Yvette Guilbert | 1898 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/4568 |
 | aic-49080 | Student at a Table by Candlelight | 1642/65 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/49080 |
 | aic-50397 | The Departure of Marcus Attilius Regulus for Carthage | 1785/86 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/50397 |
+| aic-512 | The Music Lesson | c. 1670 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/512 |
 | aic-51503 | Statue of a Young Boy | 1st century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/51503 |
 | aic-52201 | Statuette of a Female Figure | Early Bronze Age, 2600–2400 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/52201 |
 | aic-52283 | Collar | 1200–1470 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/52283 |
@@ -126,6 +144,7 @@
 | aic-66303 | The Hand of Man | 1902, printed 1920/39 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/66303 |
 | aic-66434 | Georgia O'Keeffe—Hands and Thimble | 1919 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/66434 |
 | aic-67584 | Plaque with Marcus Aurelius Antoninus | 1778/80 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/67584 |
+| aic-68249 | Seneca | c. 1775 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/68249 |
 | aic-68792 | A Marine | c. 1874–75 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/68792 |
 | aic-70466 | The Solitude of the Soul | Modeled in plaster 1901; sculpted in marble 1914 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/70466 |
 | aic-71637 | The Frontispiece to Liber Studiorum | published May 23, 1812 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/71637 |
@@ -134,6 +153,8 @@
 | aic-7390 | Old Man with a Boy Reading | 1770 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/7390 |
 | aic-74048 | Equestrienne in Renaissance Dress | c. 1840 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/74048 |
 | aic-7724 | Two Men Digging | 1855–56 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/7724 |
+| aic-79763 | Door | c. 1750 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/79763 |
+| aic-79895 | Rue Transnonain, on April 15, 1834, October 2, 1834, plate 2 | October 2, 1834 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/79895 |
 | aic-8050 | Frontispiece for the Revue Fantaisiste | 1861 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/8050 |
 | aic-81 | Lame Beggar Asking for Alms, from T is al verwart-gaern (It' | n.d. | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/81 |
 | aic-81162 | Fall of the Giants | 1550/59 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/81162 |
@@ -146,6 +167,7 @@
 | aic-86102 | Ruins of Roman Forum, with Figures | c. 1550 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/86102 |
 | aic-863 | Pastoral Landscape with Ruins | 1664 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/863 |
 | aic-8641 | Landing of British Army under Abercrombie | n.d. | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/8641 |
+| aic-867 | The Guardhouse | c. 1645 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/867 |
 | aic-87106 | Equestrian Figure | 16th/19th century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/87106 |
 | aic-874 | Landscape | c. 1895 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/874 |
 | aic-87479 | The Assumption of the Virgin | 1577–79 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/87479 |
@@ -156,10 +178,13 @@
 | aic-9 | Interior of St. Mark's, Venice | 1869 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/9 |
 | aic-90024 | Head of a Philosopher | 1758–64 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/90024 |
 | aic-90048 | Distant View of Niagara Falls | 1830 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/90048 |
+| aic-93425 | The Girl at the Window | 1894 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/93425 |
 | aic-93510 | Violet Sargent | Modeled 1890, cast c. 1908 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/93510 |
+| aic-94840 | Young Woman at an Open Half-Door | 1645 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/94840 |
 | aic-95183 | Beggar with a Duffle Coat (Philosopher) | 1865–67 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/95183 |
 | aic-95998 | Old Man with a Gold Chain | 1631 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/95998 |
 | aic-96046 | Denarius (Coin) Portraying Marcus Claudius Marcellus | 50-49 BCE, issued by Roman Republic, P. Cornelius Lentulus Marcellinus (moneyer) | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/96046 |
+| aic-9612 | Fantasy on the Death of Seneca | 1735/40 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/9612 |
 | aic-9613 | Head of Guanyin | late Northern Qi/Sui dynasty, late 6th century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/9613 |
 | aic-97908 | Slave Market | 1893 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/97908 |
 | aic-99426 | Bust of Amphitrite | c. 1725 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/99426 |
@@ -173,10 +198,14 @@
 | wc-115209521 | Château Frontenac and the crescent Moon from the Lower Town  | 2021-11-11 20:22:48 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_Frontenac_and_the_crescent_Moon_from_the_Lower_Town_at_night,_Quebec_City.jpg |
 | wc-115536099 | IAN F1211.jpg | February 1913<div style="display: none;" | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:IAN_F1211.jpg |
 | wc-127245432 | Caspar David Friedrich - Wanderer above the Sea of Fog.jpeg | 1817 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_Sea_of_Fog.jpeg |
+| wc-133409087 | Frances (Appleton) Longfellow to Harriot Coffin (Sumner) App | 1844-04-28 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Frances_(Appleton)_Longfellow_to_Harriot_Coffin_(Sumner)_Appleton,_28_April_1844_(001de65e-4746-4f83-beaa-4ea590ac6902).jpg |
+| wc-13352840 | Pieter Brueghel the Elder - The Dutch Proverbs - Google Art  | 1559 <span class="mw-valign-text-top nop | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Pieter_Brueghel_the_Elder_-_The_Dutch_Proverbs_-_Google_Art_Project.jpg |
+| wc-133542812 | Frances (Appleton) Longfellow to Harriot Coffin (Sumner) App | 1844-04-28 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Frances_(Appleton)_Longfellow_to_Harriot_Coffin_(Sumner)_Appleton,_28_April_1844_(f68af7aa-649b-4a9f-ba06-40520460a6be).jpg |
 | wc-134786409 | Roman ruins - DPLA - b18f48729264fafa7a868d5fe3e7ce59.jpg | 1913<div style="display: none;">date QS: | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Roman_ruins_-_DPLA_-_b18f48729264fafa7a868d5fe3e7ce59.jpg |
 | wc-139481689 | Roman Aqueduct at Ag Georgios 3.jpg | 2023-09-14 12:36:05 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Roman_Aqueduct_at_Ag_Georgios_3.jpg |
 | wc-139482900 | Roman Aqueduct at Ag Georgios ii4.jpg | 2023-09-14 13:06:52 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Roman_Aqueduct_at_Ag_Georgios_ii4.jpg |
 | wc-140789426 | Full Moon in the night sky, Quebec City.jpg | 2023-09-30 19:10:29 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Full_Moon_in_the_night_sky,_Quebec_City.jpg |
+| wc-1442362 | Pseudo-Seneca BM GR1962.8-24.1.jpg | 2<sup>nd</sup> century <a href="https:// | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Pseudo-Seneca_BM_GR1962.8-24.1.jpg |
 | wc-145443937 | Marble statue of a helmeted female figure in a coffered arch | 2024-01-29 10:48:44 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Marble_statue_of_a_helmeted_female_figure_in_a_coffered_architectural_niche,_Louvre,_Paris,_France.jpg |
 | wc-145689130 | Ancient statue of emperor Marcus Aurelius.jpg | 2024-02-11 09:06:38 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Ancient_statue_of_emperor_Marcus_Aurelius.jpg |
 | wc-145689187 | Statue of Urban VIII.jpg | 2024-02-11 10:04:02 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Statue_of_Urban_VIII.jpg |
@@ -191,6 +220,8 @@
 | wc-17723851 | Map with Trajans Bridge and Roman Ruins in Danubius Pannonic | 1726<div style="display: none;">date QS: | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Map_with_Trajans_Bridge_and_Roman_Ruins_in_Danubius_Pannonico-Mysicus_1726_by_Marsigli.jpg |
 | wc-179445651 | World War no. 2, cropped.webp | 1919-02-18 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:World_War_no._2,_cropped.webp |
 | wc-183802547 | Maskers in cartouches met Latijnse citaat, objectno PK.OP.08 |  | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Maskers_in_cartouches_met_Latijnse_citaat,_objectno_PK.OP.08337.tif |
+| wc-189414927 | Vilhelm Hammershøi Interior from Bredgade.jpg | 1911-03-01 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Vilhelm_Hammersh%C3%B8i_Interior_from_Bredgade.jpg |
+| wc-189415173 | Vilhelm Hammershøi Interior Music Room.jpg | 1907-03-01 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Vilhelm_Hammersh%C3%B8i_Interior_Music_Room.jpg |
 | wc-192234052 | IAN F2030 Nicopolis Main Roman Baths.tiff | January 1913<div style="display: none;"> | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:IAN_F2030_Nicopolis_Main_Roman_Baths.tiff |
 | wc-192788512 | Marco Aurelio, testa del XVII sec. su busto antico del IV se | 2024-11-26 11:55:51 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Marco_Aurelio,_testa_del_XVII_sec._su_busto_antico_del_IV_sec._d.C._Palazzo_Altemps_-FG.jpg |
 | wc-193209829 | Statue-Augustus-Prima-Porta-thumb.jpg | 01.06.2026 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Statue-Augustus-Prima-Porta-thumb.jpg |
@@ -202,6 +233,8 @@
 | wc-22214829 | David Cox - Moonlight Landscape - Google Art Project.jpg | 1850s<div style="display: none;">date QS | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:David_Cox_-_Moonlight_Landscape_-_Google_Art_Project.jpg |
 | wc-23073208 | Friedrich - Two Men Contemplating the Moon.jpg | circa from 1825 until 1830<div style="di | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Friedrich_-_Two_Men_Contemplating_the_Moon.jpg |
 | wc-23604357 | Claude Lorrain - Capriccio with ruins of the Roman Forum - G | circa 1634<div style="display: none;">da | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Claude_Lorrain_-_Capriccio_with_ruins_of_the_Roman_Forum_-_Google_Art_Project.jpg |
+| wc-25575782 | Puteoli Pseudo-Seneca statue.jpg | fourth quarter of 1<sup>st</sup> century | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Puteoli_Pseudo-Seneca_statue.jpg |
+| wc-2679809 | Vilhelm Hammershoi - Interieur mit Rueckenansicht einer Frau | 1904<div style="display: none;">date QS: | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Vilhelm_Hammershoi_-_Interieur_mit_Rueckenansicht_einer_Frau_-_1903-1904_-_Randers_Kunstmuseum.jpg |
 | wc-2697616 | Marc Aurel Capitol Roma BW 1.JPG | 2007-05-20 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Marc_Aurel_Capitol_Roma_BW_1.JPG |
 | wc-31353780 | Equestrian statue Marcus Aurelius replica, Capitole, Rome, I | 2013-08-26 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Equestrian_statue_Marcus_Aurelius_replica,_Capitole,_Rome,_Italy.jpg |
 | wc-32221141 | 2014 equestrian-statue-of-marcus-aurelius-3-left-corner-clos | 2014-04-12 17:35:20 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:2014_equestrian-statue-of-marcus-aurelius-3-left-corner-closeup_cool1_gh3-raw_xxx_e-1-a_trans-horse_pho.jpg |
@@ -214,9 +247,13 @@
 | wc-43809303 | Marcus Aurelius Capitoline Hill September 2015-1.jpg | 2015-09-12 12:30:05 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Marcus_Aurelius_Capitoline_Hill_September_2015-1.jpg |
 | wc-45594060 | Elliot Daingerfield - Moonlight Landscape - 72.133.1 - Minne | turn of the 19/20<sup>th</sup> century | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Elliot_Daingerfield_-_Moonlight_Landscape_-_72.133.1_-_Minneapolis_Institute_of_Arts.jpg |
 | wc-45938173 | Rembrandt - Bredius 425 - Man Writing by Candlelight - c.162 | from 1628 until 1629<div style="display: | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Rembrandt_-_Bredius_425_-_Man_Writing_by_Candlelight_-_c.1629_Bader_Collection.jpg |
+| wc-48540368 | Seneca the Younger, Dialogues, Milano, C 90 inf.jpg | 11<sup>th</sup> century or 12<sup>th</su | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Seneca_the_Younger,_Dialogues,_Milano,_C_90_inf.jpg |
+| wc-52129208 | Interior (Vilhelm Hammershøi) - Nationalmuseum - 21409.tif | 1898<div style="display: none;">date QS: | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Interior_(Vilhelm_Hammersh%C3%B8i)_-_Nationalmuseum_-_21409.tif |
 | wc-52130437 | Moonlight Landscape (Giovanni Francesco Barbieri Guercino) - | Unknown date | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Moonlight_Landscape_(Giovanni_Francesco_Barbieri_Guercino)_-_Nationalmuseum_-_20163.tif |
 | wc-52130445 | Moonlight Landscape - Nationalmuseum - 17380.tif | Unknown date | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Moonlight_Landscape_-_Nationalmuseum_-_17380.tif |
 | wc-58869571 | All the works of Epictetus, which are now extant; consisting | 1758 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:All_the_works_of_Epictetus,_which_are_now_extant;_consisting_of_his_discourses,_preserved_by_Arrian,_in_four_books,_the_Enchiridion,_and_fragments_Fleuron_T138721-5.png |
+| wc-60412856 | Marble head of a man wearing a laurel wreath MET DP147258.jp | 1<sup>st</sup> century <a href="https:// | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Marble_head_of_a_man_wearing_a_laurel_wreath_MET_DP147258.jpg |
+| wc-62613673 | Sailors Carousing RMG BHC1090.tiff | 1802<div style="display: none;">date QS: | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Sailors_Carousing_RMG_BHC1090.tiff |
 | wc-64081313 | Orator in Prison (Hubert Robert) - Nationalmuseum - 19613.ti | Unknown date | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Orator_in_Prison_(Hubert_Robert)_-_Nationalmuseum_-_19613.tif |
 | wc-66315343 | Fanny Churberg - Landscape in Moonlight - A III 2360 - Finni | 1878 <span class="mw-valign-text-top nop | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Fanny_Churberg_-_Landscape_in_Moonlight_-_A_III_2360_-_Finnish_National_Gallery.jpg |
 | wc-67812769 | Marble group of Aphrodite with Pan and Eros from Delos. Abou | 2018-03-27 11:54:24 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Marble_group_of_Aphrodite_with_Pan_and_Eros_from_Delos._About_100_BC.jpg |
@@ -233,12 +270,14 @@
 | wc-84492622 | Man met schop Capricci di varie Figure di Jacopo Callot (ser | 1621 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Man_met_schop_Capricci_di_varie_Figure_di_Jacopo_Callot_(serietitel)_Diverse_figuren_en_voorstellingen_(serietitel),_RP-P-OB-21.064.jpg |
 | wc-84492646 | Man met doedelzak en hond, aangevallen door bijen Capricci d | 1621 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Man_met_doedelzak_en_hond,_aangevallen_door_bijen_Capricci_di_varie_Figure_di_Jacopo_Callot_(serietitel)_Diverse_figuren_en_voorstellingen_(serietitel),_RP-P-OB-21.065.jpg |
 | wc-84492694 | Zittende man met ezel Capricci di varie Figure di Jacopo Cal | 1621 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Zittende_man_met_ezel_Capricci_di_varie_Figure_di_Jacopo_Callot_(serietitel)_Diverse_figuren_en_voorstellingen_(serietitel),_RP-P-OB-21.067.jpg |
+| wc-84668700 | Vilhelm Hammershøi - Hvide døre. Interiør fra Strandgade 25  | 1913<div style="display: none;">date QS: | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Vilhelm_Hammersh%C3%B8i_-_Hvide_d%C3%B8re._Interi%C3%B8r_fra_Strandgade_25_-_1913.png |
 | wc-8495820 | Friedrich-CF 2maenner-in-betrachtung-des-mondes.jpg | circa from 1825 until 1830<div style="di | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Friedrich-CF_2maenner-in-betrachtung-des-mondes.jpg |
 | wc-85187205 | Beeldhouwwerk Augustus van Prima Porta Caesar Augustus, Vati | ca. 1860 - ca. 1900 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Beeldhouwwerk_Augustus_van_Prima_Porta_Caesar_Augustus,_Vatican_(titel_op_object),_RP-F-F01143-CK.jpg |
 | wc-85320490 | Cartouche met een citaat van Epictetus Variarum protractionu | 1555<div style="display: none;">date QS: | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Cartouche_met_een_citaat_van_Epictetus_Variarum_protractionum_(..)_(serietitel),_RP-P-1888-A-12644.jpg |
 | wc-85797245 | Augustus van Prima Porta in de Vaticaanse Musea te Vaticaans | ca. 1875 - ca. 1900 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Augustus_van_Prima_Porta_in_de_Vaticaanse_Musea_te_Vaticaanstad_CESARE_AUGUSTO_MUSEO_VATICANO_(titel_op_object),_RP-F-00-4475.jpg |
 | wc-85804158 | Sculptuur van Imperator Caesar Augustus Augustus. (titel op  | 1896 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Sculptuur_van_Imperator_Caesar_Augustus_Augustus._(titel_op_object),_RP-F-00-8146.jpg |
 | wc-87438142 | Classic Maya Clay Figurine Called "The Orator," Jaina Island | 2012-07-03 23:36:43 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Classic_Maya_Clay_Figurine_Called_%22The_Orator,%22_Jaina_Island,_Campeche.jpg |
+| wc-95992400 | Interior with a Woman Standing by Vilhelm Hammershøi, 1913.j | 1913<div style="display: none;">date QS: | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Interior_with_a_Woman_Standing_by_Vilhelm_Hammersh%C3%B8i,_1913.jpg |
 | wc-97221138 | Roman ruins (SM 14193z).png | Unknown date | Wikimedia Commons | PDM-owner | https://commons.wikimedia.org/wiki/File:Roman_ruins_(SM_14193z).png |
 | wc-97377578 | Roman ruins (SM 3876z).png | Unknown date | Wikimedia Commons | PDM-owner | https://commons.wikimedia.org/wiki/File:Roman_ruins_(SM_3876z).png |
 | wc-97815879 | Marcus Aurelius IAM inv5129T n1.jpg | 2013-09-07 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Marcus_Aurelius_IAM_inv5129T_n1.jpg |
