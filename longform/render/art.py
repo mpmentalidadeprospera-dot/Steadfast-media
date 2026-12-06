@@ -1035,3 +1035,98 @@ def paper_sheet(cx=960, cy=540, w=560, h=720, rows=3):
             d.add([(x0 + 110, yy), (x0 + w - 60 - (k + r) % 2 * 90, yy)])
         blocks.append(d)
     return {"sheet": sheet, "rows": blocks}
+
+
+# ---------------------------------------------------------------- format v2, 06/12/2026: figures that move
+
+def _capsule(a, b, wa, wb, n=6):
+    """Outline of a limb from joint a to joint b, wa/wb wide at each end, with round caps (closed polyline)."""
+    ax, ay = a
+    bx, by = b
+    ang = math.atan2(by - ay, bx - ax)
+    nx, ny = -math.sin(ang), math.cos(ang)
+    pts = [(ax + nx * wa / 2, ay + ny * wa / 2), (bx + nx * wb / 2, by + ny * wb / 2)]
+    for k in range(1, n):
+        th = ang + math.pi / 2 - math.pi * k / n
+        pts.append((bx + math.cos(th) * wb / 2, by + math.sin(th) * wb / 2))
+    pts += [(bx - nx * wb / 2, by - ny * wb / 2), (ax - nx * wa / 2, ay - ny * wa / 2)]
+    for k in range(1, n):
+        th = ang - math.pi / 2 - math.pi * k / n
+        pts.append((ax + math.cos(th) * wa / 2, ay + math.sin(th) * wa / 2))
+    pts.append(pts[0])
+    return pts
+
+
+def walker(cx=960, base_y=900, s=1.0, phase=0.0, facing=1, stride=1.0):
+    """A man seen from the side, walking (format v2). phase in cycles (0..1 = one full stride); stride 0 = standing.
+    Returns an ordered list of closed shapes (back limbs first) for an occluding draw: each shape is filled with
+    the background colour, then outlined, so near limbs hide far ones. Keys: 'shapes', 'head_c', 'hand'."""
+    u = 80 * s
+    ph = 2 * math.pi * phase
+    bob = 0.06 * u * abs(math.cos(ph)) * stride
+    top = base_y - 7.5 * u + bob
+    X = lambda x: cx + facing * x * u
+    Y = lambda y: top + y * u
+    hip = (X(0.0), Y(3.9))
+    sh = (X(0.05), Y(1.45))
+
+    def leg(sign):
+        a = 0.42 * math.sin(ph + (0 if sign > 0 else math.pi)) * stride
+        bend = (0.55 * max(0.0, math.sin(ph + (math.pi / 2 if sign > 0 else 3 * math.pi / 2)))) * stride + 0.05
+        knee = (hip[0] + facing * math.sin(a) * 1.8 * u, hip[1] + math.cos(a) * 1.8 * u)
+        a2 = a - bend
+        ankle = (knee[0] + facing * math.sin(a2) * 1.6 * u, knee[1] + math.cos(a2) * 1.6 * u)
+        toe = (ankle[0] + facing * 0.8 * u, ankle[1] + 0.12 * u)
+        return [_capsule(hip, knee, 0.8 * u, 0.56 * u), _capsule(knee, ankle, 0.52 * u, 0.34 * u),
+                _capsule(ankle, toe, 0.36 * u, 0.24 * u, 4)]
+
+    def arm(sign):
+        a = -0.38 * math.sin(ph + (0 if sign > 0 else math.pi)) * stride
+        elbow = (sh[0] + facing * math.sin(a) * 1.35 * u, sh[1] + math.cos(a) * 1.35 * u)
+        a2 = a + 0.25 + 0.2 * stride * max(0.0, -math.sin(ph + (0 if sign > 0 else math.pi)))
+        wrist = (elbow[0] + facing * math.sin(a2) * 1.2 * u, elbow[1] + math.cos(a2) * 1.2 * u)
+        return [_capsule(sh, elbow, 0.44 * u, 0.34 * u), _capsule(elbow, wrist, 0.34 * u, 0.26 * u)], wrist
+
+    torso = [(X(-0.4), Y(1.2)), (X(0.36), Y(1.25)), (X(0.52), Y(2.2)), (X(0.38), Y(3.3)), (X(0.42), Y(4.15)),
+             (X(-0.44), Y(4.2)), (X(-0.42), Y(3.0)), (X(-0.5), Y(2.0)), (X(-0.4), Y(1.2))]
+    neck = _capsule((X(0.02), Y(0.95)), (X(0.0), Y(1.35)), 0.36 * u, 0.42 * u, 4)
+    hc = (X(0.06), Y(0.5))
+    head = [(hc[0] + 0.44 * u * math.cos(t), hc[1] + 0.5 * u * math.sin(t)) for t in [i * 2 * math.pi / 40 for i in range(41)]]
+    nose = [(X(0.45), Y(0.42)), (X(0.56), Y(0.6)), (X(0.44), Y(0.66))]
+    back_arm, _ = arm(-1)
+    front_arm, hand = arm(1)
+    shapes = back_arm + leg(-1) + [torso] + leg(1) + [neck, head] + front_arm
+    return {"shapes": shapes, "lines": [nose], "head_c": hc, "hand": hand}
+
+
+def philosopher_v2(cx=1200, base_y=900, s=1.0, facing=-1, gesture=0.0, nod=0.0):
+    """The old philosopher of format v2: cloak, beard and staff as in cloaked_philosopher, plus a free arm that rises
+    towards whoever he faces (gesture 0..1) and a head that dips (nod 0..1). Same occluding shapes as walker."""
+    u = 82 * s
+    top = base_y - 7.3 * u
+    P = lambda x, y: (cx + facing * -x * u, top + y * u)
+    hc = P(0, 0.5 + 0.08 * nod)
+    head = [(hc[0] + 0.34 * u * math.cos(a), hc[1] + 0.48 * u * math.sin(a)) for a in [i * 2 * math.pi / 50 for i in range(51)]]
+    beard = bezier(P(-0.3, 0.72 + 0.08 * nod), P(-0.36, 1.1), P(-0.12, 1.42), P(0.05, 1.36), 14) + \
+        bezier(P(0.05, 1.36), P(0.22, 1.3), P(0.32, 1.06), P(0.3, 0.78 + 0.08 * nod), 10)
+    cloak = (bezier(P(-0.2, 1.2), P(-0.7, 1.35), P(-0.95, 1.6), P(-0.95, 2.1), 12)
+             + bezier(P(-0.95, 2.1), P(-0.95, 3.6), P(-0.85, 5.6), P(-0.95, 7.3), 20)[1:]
+             + [P(1.05, 7.3)]
+             + bezier(P(1.05, 7.3), P(0.95, 5.6), P(1.05, 3.8), P(1.0, 2.2), 20)[1:]
+             + bezier(P(1.0, 2.2), P(1.0, 1.65), P(0.75, 1.35), P(0.25, 1.2), 12)[1:] + [P(-0.2, 1.2)])
+    folds = [bezier(P(0.9, 1.6), P(0.4, 2.4), P(-0.3, 3.0), P(-0.85, 3.9), 18),
+             bezier(P(0.95, 2.6), P(0.5, 3.4), P(-0.1, 4.2), P(-0.6, 5.1), 18),
+             bezier(P(0.3, 4.5), P(0.25, 5.4), P(0.3, 6.3), P(0.2, 7.3), 12)]
+    staff_arm = _capsule(P(-0.8, 1.7), P(-1.35, 3.4), 0.34 * u, 0.26 * u)
+    g = gesture
+    sh = P(0.6, 1.7)
+    ang = math.radians(lerp(10, 115, g))
+    # forward is -x in this figure's local space (towards `facing`)
+    fwd = facing
+    elbow = (sh[0] + fwd * math.sin(ang) * 1.3 * u, sh[1] + math.cos(ang) * 1.3 * u)
+    ang2 = math.radians(lerp(20, 95, g))
+    hand = (elbow[0] + fwd * math.sin(ang2) * 1.15 * u, elbow[1] + math.cos(ang2) * 1.15 * u)
+    free_arm = [_capsule(sh, elbow, 0.36 * u, 0.28 * u), _capsule(elbow, hand, 0.28 * u, 0.22 * u)]
+    staff = [_capsule(P(-1.4, 1.75), P(-1.4, 7.35), 0.09 * u, 0.09 * u, 3)]
+    shapes = staff + [cloak] + [staff_arm] + [head] + free_arm
+    return {"shapes": shapes, "lines": folds + [beard], "head_c": hc, "hand": hand}

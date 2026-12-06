@@ -1,0 +1,330 @@
+{
+  "_": "Vídeo longo #4 refeito no formato v2 (longform/FORMATO.md), série Steadfast Letters. Imagens: pinturas e esculturas CC0/domínio público em duotom (longform/assets, da branch assets) + mundo desenhado com figuras que andam. Texto na tela só palavra-chave e citações. Som: sfx cinema + trilha score automatizada.",
+  "sfx": "cinema",
+  "bed": "score",
+  "end_pad": 12.0,
+  "shots": [
+    {"id": "H1", "theme": "night", "cam": "push:0.03", "start": 0, "to": "blur_dissolve 1.0",
+     "art": [
+      {"draw": "crescent_moon", "args": [1580, 190, 88], "parts": ["moon", "craters"], "at": "+0.0", "dur": 0.9, "pen": true, "move": "float", "anchor": [1580, 190]},
+      {"draw": "city_gate", "args": [960, 640, 0.85], "parts": ["skyline", "wall", "gate", "road"], "at": "+0.0", "dur": 1.0, "stagger": 0.3, "pen": true, "width": 3.5}],
+     "fig": [
+      {"kind": "walker", "at": "+0.0", "to": "h01:stops", "from": [-60, 985], "dest": [600, 985], "s": 0.55, "facing": 1, "steps": 1.3},
+      {"kind": "philosopher", "at": "h01:philosopher", "from": [1290, 985], "s": 0.58, "facing": -1, "draw": 1.0}],
+     "cues": [
+      ["+0.0", "wind", 0.25]]},
+    {"id": "H2", "theme": "night", "from": "h02", "to": "iris 0.9 960,420", "type": "quote", "args": {"lines": "h02", "y": 905, "size": "quote_s", "max_w": 1500, "cite": "Seneca, Moral Letters to Lucilius 10.1  ·  translated by Richard M. Gummere (1917)", "cite_y": 1005},
+     "img": [
+      {"src": "aic-13852", "from": [960, 490, 0.52], "kb": [960, 514, 0.6], "alpha": 0.95, "mask": [960, 420, 640]}]},
+    {"id": "H3", "theme": "night", "from": "h03", "to": "flash_reveal 0.8",
+     "img": [
+      {"src": "aic-90024", "from": [960, 755, 0.62], "kb": [960, 869, 0.78], "alpha": 0.95, "mask": [960, 520, 900]}],
+     "music": [
+      ["h03>-0.1", "drop", 1.3]]},
+    {"id": "H4", "theme": "night", "from": "h04", "to": "blur_dissolve 1.0", "type": "quote", "args": {"lines": "h04", "gold": ["bad", "man!”"], "y": 520, "cite": "Seneca, Moral Letters to Lucilius 10.1  ·  translated by Richard M. Gummere (1917)"},
+     "img": [
+      {"src": "wc-21847087", "from": [1114, 617, 1.0], "kb": [1232, 594, 1.18], "alpha": 0.42}],
+     "music": [
+      ["h04", "lift", 7]]},
+    {"id": "H5", "theme": "lamp", "cam": "push:0.04", "from": "h05", "to": "iris 0.9 1000,800",
+     "img": [
+      {"src": "wc-189415173", "from": [960, 430, 1.0], "kb": [1003, 344, 1.12], "alpha": 0.55}],
+     "fig": [
+      {"kind": "walker", "at": "h05", "from": [930, 1010], "s": 0.62, "facing": 1, "stride": 0},
+      {"kind": "walker", "at": "h05:already", "from": [1010, 1010], "s": 0.62, "facing": 1, "stride": 0, "color": "gold_hi", "glow": 1.4, "draw": 1.0}],
+     "cues": [
+      ["h05:already", "swell", 0.5]],
+     "chip": [
+      {"s": "a warning", "at": "h05:warning", "x": 960, "y": 150, "gold": true}]},
+    {"id": "P1", "theme": "night", "cam": "push:0.02", "from": "p01", "to": "blur_dissolve 1.0", "long_ok": true,
+     "img": [
+      {"src": "aic-223289", "from": [960, 710, 0.62], "kb": [960, 780, 0.7], "alpha": 0.9, "out": "p01:Three-0.2", "mask": [960, 470, 760]},
+      {"src": "wc-127245432", "from": [960, 959, 1.0], "kb": [960, 926, 1.12], "at": "p01:Three-0.6", "fade": 1.2}],
+     "label": [
+      {"s": "S E N E C A", "at": "p01:Seneca", "x": 960, "y": 1000, "size": "label", "color": "gold", "out": "p01:Three-0.3"},
+      {"s": "I", "at": "p01:Three", "x": 760, "y": 960, "size": "name", "color": "dim"},
+      {"s": "II", "at": "p01:Three+0.25", "x": 960, "y": 960, "size": "name", "color": "dim"},
+      {"s": "III", "at": "p02:third", "x": 1160, "y": 960, "size": "name", "color": "gold", "glow": 0.8}],
+     "chip": [
+      {"s": "stronger", "at": "p01:stronger,", "x": 560, "y": 170, "gold": true},
+      {"s": "or worse", "at": "p01:worse.", "x": 1360, "y": 170}],
+     "glow": [
+      {"x": 1160, "y": 935, "r": 140, "at": "p02:third", "strength": 0.5}],
+     "cues": [
+      ["p02:third", "boom", 0.5]],
+     "music": [
+      ["p02:third", "lift", 4]]},
+    {"id": "SG", "theme": "night", "from": "s00", "to": "zoom_through 0.7", "type": "signature", "args": {"series": "L E T T E R S"},
+     "music": [
+      ["s00-0.4", "drop", 3.2]],
+     "label": [
+      {"s": "L E T T E R   X  ·  O N   L I V I N G   T O   O N E S E L F", "at": "s00:living", "x": 960, "y": 760, "size": "label", "color": "gold"}]},
+    {"id": "K1", "theme": "night", "from": "k01", "to": "window 1.2 960,560", "type": "subscribe", "args": {"line": "k01", "loop": "Q U E S T I O N   I I I  ·  W H Y   A   L O N E L Y   Y E A R   M A K E S   Y O U   W E A K E R", "gold": ["alone"]},
+     "chip": [
+      {"s": "a new letter every week", "at": "k01:letter", "x": 960, "y": 380, "gold": true}]},
+    {"id": "A0", "theme": "lamp", "cam": "push:0.03", "from": "a01", "to": "blur_dissolve 1.0", "long_ok": true,
+     "art": [
+      {"draw": "door_and_keys", "args": [600, 1000, 0.95], "part": "door", "at": "+0.1", "dur": 0.6, "pen": false, "width": 4},
+      {"draw": "door_and_keys", "args": [600, 1000, 0.95], "part": "table", "at": "a02:Keys", "dur": 0.5, "pen": false, "width": 4},
+      {"draw": "door_and_keys", "args": [600, 1000, 0.95], "part": "keys", "at": "a02:table.-0.2", "dur": 0.3, "pen": false, "width": 3.5},
+      {"draw": "phone", "args": [1268, 770, 0.24], "at": "a02:phone", "dur": 0.3, "pen": false, "color": "gold_hi", "glow": 1.6, "width": 3}],
+     "fig": [
+      {"kind": "walker", "at": "a02:door", "to": "a02:phone", "from": [600, 1000], "dest": [1240, 1000], "s": 0.66, "facing": 1, "steps": 1.4}],
+     "label": [
+      {"s": "Q U E S T I O N   I", "at": "+0.2", "x": 960, "y": 150, "size": "label", "color": "gold", "glow": 0.4}],
+     "slam": [
+      {"s": "10 minutes", "at": "a01:ten", "x": 1240, "y": 360, "size": "big", "out": "a02:phone"}],
+     "glow": [
+      {"x": 1268, "y": 770, "r": 120, "at": "a02:phone", "strength": 0.6}],
+     "cues": [
+      ["a02:closes.", "thud", 0.5]]},
+    {"id": "A1", "theme": "night", "cam": "push:0.02", "from": "a03", "to": "window 1.2 900,520",
+     "img": [
+      {"src": "wc-21846830", "from": [1262, 600, 1.05], "kb": [702, 604, 1.12]}],
+     "chip": [
+      {"s": "your default", "at": "a03:default:", "x": 960, "y": 200, "gold": true}],
+     "slam": [
+      {"s": "noise", "at": "a03:noise,", "x": 960, "y": 880, "size": "big", "quiet": true}]},
+    {"id": "A2", "theme": "lamp", "from": "a04", "to": "meteor 1.0", "type": "quote", "args": {"lines": "a05", "gold": ["many,", "few,", "individual.”"], "y": 880, "size": "quote_s", "max_w": 1500, "cite": "Seneca, Moral Letters to Lucilius 10.1  ·  translated by Richard M. Gummere (1917)", "cite_y": 1010},
+     "img": [
+      {"src": "wc-45938173", "from": [653, 584, 1.0], "kb": [659, 646, 1.12], "alpha": 0.85, "mask": [960, 400, 600]}],
+     "label": [
+      {"s": "S E N E C A  ·  L E T T E R   X", "at": "a04:Seneca", "x": 960, "y": 140, "size": "label", "color": "gold"}]},
+    {"id": "A3", "theme": "night", "cam": "push:0.04", "from": "a06", "to": "blur_dissolve 1.0",
+     "img": [
+      {"src": "wc-66315343", "from": [1306, 657, 1.0], "kb": [1286, 639, 1.06], "alpha": 0.5}],
+     "fig": [
+      {"kind": "walker", "at": "+0.05", "from": [560, 900], "s": 0.4, "facing": 1, "stride": 0, "out": "a06:everyone.+0.00"},
+      {"kind": "walker", "at": "+0.11", "from": [760, 900], "s": 0.4, "facing": 1, "stride": 0, "out": "a06:everyone.+0.08"},
+      {"kind": "walker", "at": "+0.17", "from": [960, 900], "s": 0.4, "facing": -1, "stride": 0, "out": "a06:person.+0.3"},
+      {"kind": "walker", "at": "+0.23", "from": [1160, 900], "s": 0.4, "facing": -1, "stride": 0, "out": "a06:everyone.+0.24"},
+      {"kind": "walker", "at": "+0.29", "from": [1360, 900], "s": 0.4, "facing": -1, "stride": 0, "out": "a06:everyone.+0.32"}],
+     "slam": [
+      {"s": "even one.", "at": "a06:one", "x": 960, "y": 330, "size": "big", "quiet": true}],
+     "music": [
+      ["a06>", "drop", 0.5]]},
+    {"id": "A4", "theme": "lamp", "from": "a07", "to": "split 0.9", "type": "quote", "args": {"lines": "a07", "gold": ["trust", "your", "own", "self.”"], "y": 880, "cite": "Seneca, Moral Letters to Lucilius 10.1  ·  translated by Richard M. Gummere (1917)", "cite_y": 1000},
+     "img": [
+      {"src": "aic-49080", "from": [740, 517, 0.82], "kb": [677, 508, 0.92], "alpha": 0.9, "mask": [960, 430, 760]}]},
+    {"id": "A5", "theme": "night", "cam": "push:0.02", "from": "a08", "to": "blur_dissolve 1.0", "long_ok": true,
+     "img": [
+      {"src": "aic-64754", "from": [1056, 356, 1.0], "kb": [1069, 277, 1.14], "alpha": 0.72}],
+     "chip": [
+      {"s": "restlessness", "at": "a09:Restlessness.", "x": 480, "y": 250, "wob": 2.5},
+      {"s": "a worry", "at": "a09:worry", "x": 1440, "y": 300, "wob": 2.5},
+      {"s": "a name", "at": "a09:name.", "x": 960, "y": 860, "gold": true, "wob": 2.5}],
+     "slam": [
+      {"s": "10 minutes", "at": "a09:ten", "x": 960, "y": 200, "size": "big", "quiet": true, "out": "a09:Restlessness.-0.3"}]},
+    {"id": "A6", "theme": "night", "cam": "push:0.04", "from": "a10", "to": "window 1.2 960,560",
+     "img": [
+      {"src": "aic-13852", "from": [1150, 583, 0.58], "kb": [1130, 589, 0.64], "mask": [1150, 520, 620]},
+      {"src": "aic-13852", "from": [780, 603, 0.58], "kb": [800, 609, 0.64], "at": "a10:talking", "flip": true, "tone": [70, 92, 140], "alpha": 0.85, "mask": [780, 540, 600], "fade": 1.2}],
+     "label": [
+      {"s": "T H E   B A D   C O M P A N Y", "at": "a10:met", "x": 960, "y": 1000, "size": "label", "color": "gold", "glow": 0.5}],
+     "cues": [
+      ["a10:talking", "swell", 0.5]]},
+    {"id": "B0", "theme": "night", "cam": "pull:0.04", "from": "b01", "to": "blur_dissolve 1.0",
+     "art": [
+      {"draw": "crescent_moon", "args": [1580, 190, 88], "parts": ["moon", "craters"], "at": "+0.0", "dur": 0.5, "pen": false, "move": "float", "anchor": [1580, 190]}],
+     "fig": [
+      {"kind": "walker", "at": "+0.1", "from": [960, 1000], "s": 0.62, "facing": 1, "stride": 0, "draw": 0.8}],
+     "label": [
+      {"s": "Q U E S T I O N   I I", "at": "+0.2", "x": 960, "y": 150, "size": "label", "color": "gold", "glow": 0.4}],
+     "bubble": [
+      {"s": "· · ·", "at": "b01:think", "x": 1090, "y": 520, "tail": "left", "gold": true, "quiet": true}],
+     "slam": [
+      {"s": "out loud?", "at": "b01:loud", "x": 960, "y": 330, "size": "big", "quiet": true}],
+     "img": [
+      {"src": "wc-52130437", "from": [960, 540, 1.05], "kb": [940, 520, 1.12], "alpha": 0.4}]},
+    {"id": "B1", "theme": "lamp", "cam": "push:0.02", "from": "b02", "to": "meteor 1.0",
+     "img": [
+      {"src": "wc-15462388", "from": [960, 321, 0.86], "kb": [960, 247, 0.96]}],
+     "chip": [
+      {"s": "the argument", "at": "b02:argument", "x": 420, "y": 260},
+      {"s": "the grudge", "at": "b02:grudge", "x": 1500, "y": 330},
+      {"s": "the story", "at": "b02:story", "x": 520, "y": 760}]},
+    {"id": "B2", "theme": "night", "from": "b03", "to": "flash_reveal 0.8", "type": "quote", "args": {"lines": "b04", "gold": ["alone;", "fear", "shame"], "y": 520, "size": "quote_s", "cite": "Seneca, Moral Letters to Lucilius 10.2  ·  translated by Richard M. Gummere (1917)"},
+     "img": [
+      {"src": "wc-45594060", "from": [1056, 856, 1.0], "kb": [1108, 853, 1.1], "alpha": 0.5}],
+     "label": [
+      {"s": "L E T T E R   X  ·  2", "at": "b03:Seneca", "x": 960, "y": 150, "size": "label", "color": "gold"}]},
+    {"id": "B3", "theme": "night", "cam": "push:0.03", "from": "b05", "to": "blur_dissolve 1.0", "long_ok": true,
+     "art": [
+      {"draw": "city_gate", "args": [960, 520, 1.5], "part": "road", "at": "+0.1", "dur": 0.8, "width": 4},
+      {"draw": "crescent_moon", "args": [1640, 170, 70], "parts": ["moon", "craters"], "at": "+0.1", "dur": 0.5, "pen": false, "move": "float", "anchor": [1640, 170]},
+      {"draw": "sound_waves", "args": [960, 830, 200, 4, 62, 42], "part": "waves", "at": "b05:amplifier.", "dur": 0.3, "each": 0.16, "color": "gold_hi", "glow": 1.4}],
+     "fig": [
+      {"kind": "walker", "at": "b05", "to": "b05:driving.", "from": [-80, 1000], "dest": [960, 1000], "s": 0.5, "facing": 1, "steps": 1.4}],
+     "chip": [
+      {"s": "guardrails", "at": "b05:guardrails", "x": 480, "y": 330, "strike": "b05:off,"},
+      {"s": "who's driving?", "at": "b05:driving.", "x": 1440, "y": 330, "gold": true}],
+     "slam": [
+      {"s": "amplifier.", "at": "b05:amplifier.", "x": 960, "y": 300, "size": "big"}],
+     "music": [
+      ["b05:amplifier.", "lift", 5]]},
+    {"id": "B4", "theme": "night", "from": "b06", "to": "window 1.2 960,560", "type": "quote", "args": {"lines": "b07", "gold": ["God", "beheld", "listening.”"], "y": 520, "cite": "Seneca, Moral Letters to Lucilius 10.5  ·  translated by Richard M. Gummere (1917)"},
+     "img": [
+      {"src": "wc-66315343", "from": [1375, 641, 1.08], "kb": [1277, 609, 1.18], "alpha": 0.45}],
+     "label": [
+      {"s": "L E T T E R   X  ·  5", "at": "b06:end", "x": 960, "y": 150, "size": "label", "color": "gold"}]},
+    {"id": "B5", "theme": "lamp", "cam": "push:0.03", "from": "b08", "to": "blur_dissolve 1.0", "long_ok": true,
+     "img": [
+      {"src": "wc-189415173", "from": [960, 321, 1.0], "kb": [960, 251, 1.1], "alpha": 0.5}],
+     "fig": [
+      {"kind": "walker", "at": "+0.1", "from": [600, 1045], "s": 0.82, "facing": 1, "stride": 0},
+      {"kind": "walker", "at": "b08:becoming.", "from": [1280, 1045], "s": 0.82, "facing": -1, "stride": 0, "color": "gold_hi", "glow": 1.4, "draw": 1.0}],
+     "label": [
+      {"s": "in private", "at": "b08:private", "x": 600, "y": 520, "size": "small"},
+      {"s": "becoming", "at": "b08:becoming.", "x": 1280, "y": 520, "size": "small", "color": "gold"}],
+     "chip": [
+      {"s": "grudges", "at": "b09:grudges", "x": 560, "y": 220, "strike": "b09:ridiculous"},
+      {"s": "true", "at": "b09:true", "x": 1360, "y": 220, "gold": true}],
+     "cues": [
+      ["b08:becoming.", "shimmer", 0.4]]},
+    {"id": "C0", "theme": "night", "cam": "push:0.04", "from": "c01", "to": "ink_spread 0.9",
+     "art": [
+      {"draw": "crescent_moon", "args": [1580, 190, 88], "parts": ["moon", "craters"], "at": "+0.1", "dur": 0.6, "move": "float", "anchor": [1580, 190]},
+      {"draw": "apartment_block", "args": [960, 1060, 0.95], "parts": ["block", "others", "win_l", "win_r"], "at": "+0.1", "dur": 0.9, "pen": false, "width": 3.5}],
+     "label": [
+      {"s": "Q U E S T I O N   I I I", "at": "+0.2", "x": 960, "y": 150, "size": "label", "color": "gold", "glow": 0.6}],
+     "slam": [
+      {"s": "makes you", "at": "c01:makes", "x": 620, "y": 360, "size": "big", "out": "c02-0.2", "quiet": true},
+      {"s": "or breaks you.", "at": "c01:breaks", "x": 1300, "y": 440, "size": "big", "out": "c02-0.2", "seed": 5},
+      {"s": "resting", "at": "c02:resting,", "x": 600, "y": 400, "size": "big", "quiet": true},
+      {"s": "or hiding?", "at": "c02:hiding?", "x": 1320, "y": 400, "size": "big", "seed": 7}],
+     "music": [
+      ["c01>", "drop", 0.9]]},
+    {"id": "C1", "theme": "night", "cam": "push:0.02", "from": "c03", "to": "window 1.2 520,540", "long_ok": true,
+     "img": [
+      {"src": "wc-21846830", "from": [960, 471, 1.0], "kb": [858, 481, 1.06], "alpha": 0.35}],
+     "art": [
+      {"draw": "apartment_block", "args": [960, 1060, 0.95], "parts": ["block", "others"], "at": "+0.05", "dur": 0.4, "pen": false, "width": 3.5},
+      {"draw": "apartment_block", "args": [960, 1060, 0.95], "parts": ["win_l", "win_r"], "at": "c03:Friday", "dur": 0.4, "stagger": 0.3, "pen": false, "color": "gold_hi", "glow": 1.6}],
+     "glow": [
+      {"x": 837, "y": 912, "r": 160, "at": "c03:Friday", "strength": 0.55},
+      {"x": 1083, "y": 912, "r": 160, "at": "c03:Friday+0.3", "strength": 0.55}],
+     "label": [
+      {"s": "F R I D A Y   ·   9 : 1 4   P M", "at": "c03:Friday", "x": 960, "y": 150, "size": "label", "color": "gold"}],
+     "chip": [
+      {"s": "reads", "at": "c04:reads,", "x": 230, "y": 560, "gold": true, "out": "c05:outside,"},
+      {"s": "trains", "at": "c04:trains,", "x": 230, "y": 660, "gold": true, "out": "c05:outside,"},
+      {"s": "thinks", "at": "c04:thinks", "x": 230, "y": 760, "gold": true, "out": "c05:outside,"},
+      {"s": "a talk he owes", "at": "c05:conversation", "x": 1680, "y": 560, "out": "c05:outside,"},
+      {"s": "a risk", "at": "c05:risk", "x": 1680, "y": 660, "out": "c05:outside,"},
+      {"s": "a no", "at": "c05:turned", "x": 1680, "y": 760, "out": "c05:outside,"}],
+     "slam": [
+      {"s": "resting", "at": "c04:resting.", "x": 400, "y": 400, "size": "big", "quiet": true, "out": "c05"},
+      {"s": "hiding", "at": "c05:hiding.", "x": 1520, "y": 400, "size": "big", "quiet": true, "out": "c05:outside,"}]},
+    {"id": "C2", "theme": "lamp", "cam": "push:0.02", "from": "c06", "to": "blur_dissolve 1.0",
+     "img": [
+      {"src": "wc-15462388", "from": [580, 382, 0.62], "kb": [585, 367, 0.68], "mask": [520, 540, 560]},
+      {"src": "wc-189414927", "from": [1162, 605, 0.62], "kb": [1139, 612, 0.68], "mask": [1400, 540, 560], "at": "c06:Hiding"}],
+     "label": [
+      {"s": "R E S T", "at": "c06:rest", "x": 520, "y": 150, "size": "label", "color": "gold"},
+      {"s": "H I D I N G", "at": "c06:Hiding", "x": 1400, "y": 150, "size": "label"}],
+     "chip": [
+      {"s": "has an end", "at": "c06:end.", "x": 520, "y": 920, "gold": true},
+      {"s": "has an excuse", "at": "c06:excuse.", "x": 1400, "y": 920},
+      {"s": "go back out", "at": "c06:out.", "x": 520, "y": 1010, "gold": true},
+      {"s": "harder every week", "at": "c06:harder", "x": 1400, "y": 1010}]},
+    {"id": "C3", "theme": "night", "cam": "push:0.06", "from": "c07", "to": "iris 0.9 960,540",
+     "img": [
+      {"src": "wc-189414927", "from": [1709, 677, 1.3], "kb": [1778, 630, 1.42], "alpha": 0.55}],
+     "fig": [
+      {"kind": "walker", "at": "+0.1", "from": [1240, 1040], "s": 0.78, "facing": -1, "stride": 0}],
+     "slam": [
+      {"s": "heavier.", "at": "c07:heavier.", "x": 960, "y": 300, "size": "huge"}],
+     "music": [
+      ["c07:heavier.", "drop", 1.0]],
+     "punch": [
+      ["c07:heavier.", 0.05]]},
+    {"id": "C4", "theme": "night", "cam": "push:0.03", "from": "c08", "to": "window 1.2 960,500", "type": "tally", "args": {"n": 3, "times": ["c08:three", "c08:row,"], "y": 470, "label": "F R I D A Y S   I N   A   R O W"},
+     "img": [
+      {"src": "wc-52130437", "from": [960, 614, 1.0], "kb": [918, 589, 1.1], "alpha": 0.5}],
+     "chip": [
+      {"s": "more ready", "at": "c08:more", "x": 640, "y": 200, "gold": true, "out": "c08:three-0.3"},
+      {"s": "or less?", "at": "c08:less?", "x": 1280, "y": 200, "out": "c08:three-0.3"}],
+     "slam": [
+      {"s": "retreating.", "at": "c08:retreating.", "x": 960, "y": 880, "size": "big"}]},
+    {"id": "D0", "theme": "lamp", "cam": "push:0.02", "from": "d01", "to": "blur_dissolve 1.0", "long_ok": true,
+     "img": [
+      {"src": "wc-1442362", "from": [960, 664, 0.5], "kb": [960, 714, 0.56], "alpha": 0.95, "mask": [960, 520, 700]}],
+     "label": [
+      {"s": "S E N E C A", "at": "d01:Seneca", "x": 960, "y": 1010, "size": "label", "color": "gold"}],
+     "chip": [
+      {"s": "old prayers", "at": "d01:old", "x": 400, "y": 300, "strike": "d01:new."},
+      {"s": "something new", "at": "d01:new.", "x": 1520, "y": 300, "gold": true}]},
+    {"id": "D1", "theme": "lamp", "from": "d02", "to": "meteor 1.0", "type": "quote", "args": {"lines": "d02", "gold": ["sound", "mind"], "y": 880, "size": "quote_s", "max_w": 1500, "cite": "Seneca, Moral Letters to Lucilius 10.4  ·  translated by Richard M. Gummere (1917)", "cite_y": 1010},
+     "img": [
+      {"src": "aic-19937", "from": [1020, 599, 0.62], "kb": [1027, 662, 0.7], "alpha": 0.8, "mask": [960, 380, 560]}],
+     "music": [
+      ["d02", "lift", 7]]},
+    {"id": "D2", "theme": "night", "cam": "push:0.02", "from": "d03", "to": "window 1.2 960,560",
+     "img": [
+      {"src": "wc-21847087", "from": [768, 771, 1.0], "kb": [1190, 632, 1.2]}],
+     "label": [
+      {"s": "A   S O U N D   M I N D", "at": "d03:sound", "x": 960, "y": 150, "size": "label", "color": "gold", "glow": 0.6}],
+     "chip": [
+      {"s": "worth sitting with", "at": "d03:sitting", "x": 960, "y": 950, "gold": true}]},
+    {"id": "E0", "theme": "lamp", "cam": "push:0.03", "from": "e01", "to": "blur_dissolve 1.0",
+     "img": [
+      {"src": "aic-19937", "from": [1037, 425, 0.8], "kb": [1046, 410, 0.9], "alpha": 0.35}],
+     "label": [
+      {"s": "T H E   P R A C T I C E", "at": "+0.2", "x": 960, "y": 150, "size": "label", "color": "gold", "glow": 0.4}],
+     "chip": [
+      {"s": "one night a week", "at": "e01:night", "x": 960, "y": 420, "gold": true},
+      {"s": "no screen", "at": "e01:screen.", "x": 960, "y": 540},
+      {"s": "one sheet of paper", "at": "e01:sheet", "x": 960, "y": 660, "gold": true}]},
+    {"id": "E1", "theme": "lamp", "cam": "push:0.02", "from": "e02", "to": "zoom_through 0.7",
+     "art": [
+      {"draw": "paper_sheet", "args": [960, 560, 1100, 820, 3], "part": "sheet", "at": "+0.05", "dur": 0.6, "pen": false}],
+     "label": [
+      {"s": "I.", "at": "e02:What", "x": 520, "y": 390, "size": "name", "color": "gold"},
+      {"s": "II.", "at": "e02:What#2", "x": 520, "y": 590, "size": "name", "color": "gold"},
+      {"s": "III.", "at": "e02:Was", "x": 520, "y": 790, "size": "name", "color": "gold"}],
+     "text": [
+      "e02 x=1000 y=375 hand max_w=800 rise only=7:13",
+      "e02 x=1000 y=575 hand max_w=800 rise only=13:23",
+      "e02 x=1000 y=775 hand max_w=800 rise only=23:28 gold=resting,|hiding?"],
+     "cues": [
+      ["e02:What", "paper", 0.3]]},
+    {"id": "E2", "theme": "lamp", "cam": "push:0.02", "from": "e03", "to": "blur_dissolve 1.0", "type": "tally", "args": {"n": 4, "times": ["e03:month,", "e03:month,+0.9"], "y": 470, "label": "W E E K S"},
+     "img": [
+      {"src": "wc-45938173", "from": [960, 347, 1.0], "kb": [960, 290, 1.08], "alpha": 0.35}],
+     "chip": [
+      {"s": "one honest line", "at": "e03:honest", "x": 960, "y": 200, "gold": true, "out": "e03:month,-0.2"}]},
+    {"id": "Z0", "theme": "night", "cam": "pull:0.03", "from": "z01", "to": "window 1.2 1560,360", "long_ok": true,
+     "art": [
+      {"draw": "crescent_moon", "args": [1580, 190, 88], "parts": ["moon", "craters"], "at": "+0.0", "dur": 0.5, "pen": false, "move": "float", "anchor": [1580, 190]},
+      {"draw": "city_gate", "args": [960, 640, 0.85], "parts": ["skyline", "wall", "gate", "road"], "at": "+0.0", "dur": 0.5, "stagger": 0.1, "pen": false, "width": 3.5}],
+     "fig": [
+      {"kind": "philosopher", "at": "+0.05", "from": [1290, 985], "s": 0.58, "facing": -1, "out": "z02:Who"},
+      {"kind": "walker", "at": "+0.05", "from": [600, 985], "s": 0.55, "facing": 1, "stride": 0, "to": "z02"},
+      {"kind": "walker", "at": "z02", "to": "z02>+1.0", "from": [600, 985], "dest": [880, 985], "s": 0.55, "facing": 1, "steps": 1.2}],
+     "label": [
+      {"s": "2 , 0 0 0   Y E A R S   L A T E R", "at": "z01:Two", "x": 960, "y": 150, "size": "label", "color": "gold", "out": "z02-0.3"},
+      {"s": "W H O   A R E   Y O U   W I T H ?", "at": "z02:Who", "x": 960, "y": 150, "size": "label", "color": "gold", "glow": 0.6}],
+     "music": [
+      ["z01>", "drop", 1.2],
+      ["z02>", "lift", 6]]},
+    {"id": "Z1", "theme": "night", "cam": "push:0.03", "from": "z03", "to": "blur_dissolve 1.0", "py": "send_plane",
+     "img": [
+      {"src": "wc-21846830", "from": [960, 540, 1.0], "kb": [858, 540, 1.06], "alpha": 0.45}],
+     "art": [
+      {"draw": "lit_window", "args": [1560, 360, 0.8], "parts": ["frame", "cross"], "at": "+0.6", "dur": 0.5, "pen": false, "color": "gold_hi", "glow": 1.5}],
+     "glow": [
+      {"x": 1560, "y": 360, "r": 180, "at": "+0.6", "strength": 0.5}],
+     "chip": [
+      {"s": "send him this", "at": "z03:send", "x": 760, "y": 860, "gold": true}]},
+    {"id": "Z2", "theme": "lamp", "cam": "push:0.03", "from": "z04", "to": "zoom_through 0.7",
+     "img": [
+      {"src": "aic-111428", "from": [1306, 868, 1.0], "kb": [1347, 907, 1.12]}],
+     "label": [
+      {"s": "W E D N E S D A Y", "at": "+0.2", "x": 960, "y": 150, "size": "label", "color": "gold", "glow": 0.4}],
+     "slam": [
+      {"s": "felt nothing?", "at": "z04:nothing?", "x": 1300, "y": 880, "size": "big", "quiet": true}]},
+    {"id": "Z3", "theme": "night", "from": "z05", "type": "endcard", "args": {"line": "z05", "gold": ["good"]},
+     "cues": [
+      ["z06", "signature", 0.45]]}
+  ]
+}

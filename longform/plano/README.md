@@ -1,13 +1,13 @@
 # Plano semanal
 
-Desde 04/12/2026, o Everson quer **um vídeo longo horizontal por dia**, além dos Shorts e Reels.
+Desde 06/12/2026: **3 vídeos longos por semana (segunda, quarta e sexta, 10:00)**, no formato v2 ([../FORMATO.md](../FORMATO.md)), além dos Shorts e Reels. Segunda é a série Steadfast Letters. (De 04 a 06/12 foi um longo por dia.)
 
 ## Quem faz o quê
 
 | Quem | O que faz |
 |---|---|
-| **Rotina de sábado** | Escreve o plano da semana seguinte (domingo a sábado) neste formato e pede **um** ok. Com o ok, marca `"aprovado": true`, produz os 7 Shorts e o vídeo longo de domingo. |
-| **Tarefa diária de vídeo longo** (03:17) | Produz o vídeo do dia seguinte que estiver aprovado aqui. Cada sessão faz um vídeo só, para dividir o uso. |
+| **Rotina de sábado** | Escreve o plano da semana seguinte (domingo a sábado) neste formato, com 3 longos (seg, qua, sex), e pede **um** ok. Com o ok, marca `"aprovado": true` e produz os Shorts. |
+| **Tarefa diária de vídeo longo** (03:17) | Produz o longo do dia seguinte que estiver aprovado aqui (na prática, domingo, terça e quinta). Cada sessão faz um vídeo só. |
 
 Ao montar a semana, distribua formatos, filósofos, títulos e ganchos seguindo [../VARIEDADE.md](../VARIEDADE.md).
 

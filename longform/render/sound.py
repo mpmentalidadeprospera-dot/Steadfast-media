@@ -329,6 +329,100 @@ def starfall_fx(seconds=1.5):
 EFFECTS.update({"curtain": curtain_fx, "snap": snap_fx, "wind": wind_fx, "starfall": starfall_fx})
 
 
+def signature_fx(seconds=4.2):
+    """The Steadfast sting (format v2, the same in every long video): a breath of air rising into a deep impact,
+    two bells a fifth apart (E and B) and their octave shimmering out, over a low E and B that fade."""
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    rise = fft_band(np.random.default_rng(5).standard_normal(n), 300, 5000) * np.clip(t / 0.5, 0, 1) ** 3 * (t < 0.5) * 0.35
+    hit_i = int(0.5 * SR)
+    tt = np.clip(t - 0.5, 0, None)
+    on = t >= 0.5
+    impact = on * np.sin(2 * np.pi * (48 * np.exp(-tt * 2.5) + 36) * tt) * np.exp(-tt / 0.9) * 0.9
+    bells = np.zeros(n)
+    for f, a, d in ((659.25, 0.22, 1.6), (987.77, 0.18, 1.4), (1318.5, 0.08, 1.1)):
+        bells += on * (np.sin(2 * np.pi * f * tt) + 0.15 * np.sin(2 * np.pi * f * 2.76 * tt) * np.exp(-tt * 4)) * np.exp(-tt / d) * a
+    low = on * (np.sin(2 * np.pi * 82.41 * tt) * 0.25 + np.sin(2 * np.pi * 123.47 * tt) * 0.15) * np.minimum(1, tt / 0.3) * np.exp(-tt / 1.6)
+    x = rise + impact + bells + low
+    x *= np.minimum(1, (seconds - t) / 0.6)
+    return stereo(reverb(x, 2.6, 0.32))
+
+
+EFFECTS.update({"signature": signature_fx})
+
+
+def _strings_chord(freqs, seconds, seed):
+    """A soft string-section chord: each note is a few detuned band-limited saws, slow bow attack and release."""
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    rng = np.random.default_rng(seed)
+    x = np.zeros(n)
+    for f in freqs:
+        for det in (-0.25, 0.0, 0.25):
+            ff = f * 2 ** (det / 12 / 4)
+            ph = rng.uniform(0, 6.28)
+            vib = 0.0025 * np.sin(2 * np.pi * rng.uniform(4.5, 5.5) * t)
+            for h in range(1, 9):
+                if ff * h > 3200:
+                    break
+                x += np.sin(2 * np.pi * ff * h * t * (1 + vib) + ph * h) / h ** 1.25
+    env = np.minimum(1, t / 1.8) * np.minimum(1, (seconds - t) / 1.6)
+    return x * env / (len(freqs) * 6)
+
+
+def score_bed(seconds):
+    """Format v2 score: one continuous piece for the whole video (not a bed per theme), strings in E minor
+    i - VI - III - VII (Em, C, G, D), 8 s per chord, with a sparse low piano answering every two bars.
+    The mix automates it (lifts at the turns, silence before the key lines)."""
+    n = int(seconds * SR)
+    out = np.zeros(n)
+    bar = 8.0
+    chords = [(82.41, 123.47, 164.81, 196.0, 246.94), (65.41, 130.81, 164.81, 196.0, 246.94),
+              (98.0, 146.83, 196.0, 246.94, 293.66), (73.42, 110.0, 146.83, 185.0, 220.0)]
+    rendered = [_strings_chord(c, bar + 1.6, 31 + i) for i, c in enumerate(chords)]
+    k, i = 0.0, 0
+    while k < seconds:
+        x = rendered[i % 4]
+        j = int(k * SR)
+        m = min(len(x), n - j)
+        out[j:j + m] += x[:m]
+        k += bar
+        i += 1
+    melody = [493.88, 392.0, 440.0, 369.99, 329.63, 392.0, 293.66, 369.99]
+    k, i = bar * 0.5, 0
+    while k < seconds:
+        f = melody[i % len(melody)] / 2
+        pl = pluck(f, 3.5, 0.35) * 0.22
+        j = int(k * SR)
+        m = min(len(pl), n - j)
+        out[j:j + m] += pl[:m]
+        k += bar * 2
+        i += 1
+    t = np.arange(n) / SR
+    out *= 0.8 + 0.2 * np.sin(2 * np.pi * t / (bar * 4)) ** 2
+    fade = np.minimum(1, np.minimum(t / 3.0, (seconds - t) / 3.0))
+    return stereo(reverb(out, 2.8, 0.3)[:n] * np.clip(fade, 0, 1))
+
+
+def music_envelope(events, n):
+    """Automation for the score: ('drop', dur) cuts to silence in 0.25 s, holds, comes back in 0.9 s;
+    ('lift', dur) rises about 5 dB over 1.5 s, holds, settles back over 1.5 s."""
+    env = np.ones(n)
+    for t0, kind, dur in events:
+        i0 = int(t0 * SR)
+        if kind == "drop":
+            a, b, c = int(0.25 * SR), int(dur * SR), int(0.9 * SR)
+            seg = np.concatenate([np.linspace(1, 0, a), np.zeros(b), np.linspace(0, 1, c)])
+        else:
+            a, b, c = int(1.5 * SR), int(dur * SR), int(1.5 * SR)
+            seg = np.concatenate([np.linspace(1, 1.8, a), np.full(b, 1.8), np.linspace(1.8, 1, c)])
+        j = max(0, i0)
+        m = min(len(seg), n - j)
+        if m > 0:
+            env[j:j + m] = np.minimum(env[j:j + m], seg[:m]) if kind == "drop" else np.maximum(env[j:j + m], seg[:m])
+    return env
+
+
 # ---------------------------------------------------------------- music bed
 
 def drone(seconds):
@@ -495,7 +589,10 @@ def mix(narr_dir: Path, cues_file: Path, out: Path):
     speech = box(speech, int(0.4 * SR))
     duck = (1 - 0.55 * speech)[:, None]
     themes = data.get("themes")
-    if themes:
+    if data.get("bed") == "score":
+        env = music_envelope(data.get("music", []), n)
+        bus += score_bed(n / SR) * (0.27 * env)[:, None] * duck
+    elif themes:
         w = theme_masks(themes, n)
         if w["dark"].any():
             bus += drone(n / SR) * (0.16 * w["dark"])[:, None] * duck

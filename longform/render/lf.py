@@ -54,6 +54,10 @@ THEMES = {
     # (long-form #4, Seneca's letter 10: a young man walking alone outside the city)
     "night": Theme("night", (8, 12, 23), (28, 42, 72), (226, 190, 112), (250, 210, 118), (234, 238, 247),
                    (148, 160, 186), (17, 24, 41), (208, 222, 248), 1.0, False, 0.05, (2, 4, 9), 0.88),
+    # lamp: a room lit by one oil lamp, warm amber mid-tones (format v2, 06/12/2026): the "bright" scenes of a
+    # dark video without the white flash of parchment
+    "lamp": Theme("lamp", (40, 26, 15), (132, 86, 42), (240, 196, 112), (255, 214, 132), (252, 242, 224),
+                  (206, 176, 136), (58, 38, 22), (250, 224, 176), 0.9, False, 0.05, (12, 7, 3), 0.78),
 }
 
 TH: Theme = THEMES["dark"]
@@ -225,14 +229,23 @@ class Backdrop:
                 c.drawOval(skia.Rect(cx - W * 0.34, yy - amp, cx + W * 0.34, yy + amp),
                            fill_paint((150, 170, 210), al, blur=50))
 
+    def _lamp_light(self, c, t):
+        """Lamp: a warm pool of light from low on the left that breathes like a flame."""
+        f = 0.85 + 0.1 * math.sin(t * 7.3) * math.sin(t * 3.1 + 1) + 0.05 * math.sin(t * 13.7)
+        g = skia.GradientShader.MakeRadial(skia.Point(W * 0.3, H * 0.78), W * 0.6,
+                                           [col((255, 170, 80), 0.26 * f), col((255, 150, 70), 0.0)], [0.0, 1.0])
+        c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=g))
+
     def draw(self, c: skia.Canvas, t: float):
         c.clear(col(BG))
         c.drawRect(skia.Rect(0, 0, W, H), self._glow_paint())
+        if TH.name == "lamp":
+            self._lamp_light(c, t)
         if TH.name == "stage":
             self._stage_light(c, t)
         if TH.name == "night":
             self._night_sky(c, t)
-        elif TH.name in ("dark", "stage"):
+        elif TH.name in ("dark", "stage", "lamp"):
             for x, y, s, v in self.dust:
                 px = (x * W + t * (6 + 14 * v)) % W
                 py = (y * H - t * (4 + 10 * v)) % H
@@ -545,7 +558,7 @@ def flash(c, t, t0, x, y, strength=1.0, dur=0.5, radius=900):
     a = (1 - k) ** 2 * 0.55 * strength * TH.glow_k
     shader = skia.GradientShader.MakeRadial(skia.Point(x, y), radius * (0.6 + 0.6 * k),
                                             [col(GOLD_HI, a), col(GOLD_HI, 0)], [0.0, 1.0])
-    mode = skia.BlendMode.kPlus if TH.name in ("dark", "night") else skia.BlendMode.kSrcOver
+    mode = skia.BlendMode.kPlus if TH.name in ("dark", "night", "lamp") else skia.BlendMode.kSrcOver
     c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=shader, BlendMode=mode))
 
 

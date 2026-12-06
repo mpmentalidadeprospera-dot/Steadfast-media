@@ -3,3 +3,6 @@ __pycache__/
 .pytest_cache/
 *.tmp
 longform/render/work/
+
+# imagens dos acervos para os longos (ficam na branch assets)
+longform/assets/

@@ -1,5 +1,10 @@
 # Long-form (horizontal) — The Steadfast
 
+**Format v2 since 06/12/2026: read [FORMATO.md](FORMATO.md) first** (pictures from open collections + moving figures, keyword-only text,
+slower and deeper voice assembled with `tools/voice_v2.py`, cinema sound with the score and the signature sting,
+3 videos a week). Pictures: the "Imagens" workflow puts them on the `assets` branch; copy the ones a video uses to
+`longform/assets/<id>/` (git-ignored) before rendering, e.g. `git show origin/assets:img/<id>/image.jpg > longform/assets/<id>/image.jpg`.
+
 System for 8–15 min horizontal YouTube videos: script → narration → code-drawn scenes
 (1920×1080) → sound effects on the words → render → upload through `engine/`.
 

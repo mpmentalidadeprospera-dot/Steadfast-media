@@ -4,17 +4,19 @@ Catálogo de tudo que a máquina sabe fazer, e de onde cada peça já foi usada.
 
 Códigos dos vídeos: **P** = piloto (abertura de 1 min), **01** = "The 3 Rules Marcus Aurelius Used to Get Out of Bed", **02** = "Epictetus Was a Slave. He Was Freer Than You.", **03** = "You're Not Kind. You're Afraid." (06/12), **04** = "Seneca's Warning to Every Man Who Likes Being Alone" (07/12; itens marcados *04* entraram em 06/12).
 
-## Regras fixas de roteiro e tela (Everson, 03/12/2026)
+## Regras fixas de roteiro e tela (Everson, 03/12/2026; formato v2 desde 06/12/2026)
+
+> **Desde 06/12/2026 vale o formato v2: [FORMATO.md](FORMATO.md).** Ele substitui a regra "Formato: manter o formato do #1" abaixo e reativa a regra de imersão. As outras regras desta seção continuam valendo.
 
 - **Título e thumbnail (obrigatório, desde 04/12):** siga [TITULOS_E_THUMBS.md](TITULOS_E_THUMBS.md). Título impactante desde as primeiras palavras, com 10 candidatos e notas; thumbnail impossível de não clicar, com um rosto real, um elemento de tensão e 1 a 3 palavras que complementam o título. Faça 3 variações e teste no tamanho do celular com `tools/thumb_check.py`.
 - **Variedade (obrigatório, desde 04/12):** antes de escrever cada roteiro, confira e cumpra [VARIEDADE.md](VARIEDADE.md), que tem as regras anti-repetição para os últimos 7 vídeos, o catálogo de formatos e o registro. Depois de agendar, acrescente a linha do vídeo no registro. Com vídeo todo dia, é isso que protege a monetização.
-- **Formato:** manter o formato do vídeo #1 (roteiro, tema, desenhos de traço, ~10 min). Ele revisou o vídeo inteiro e aprovou. A biblioteca continua crescendo dentro desse formato para não repetir.
+- ~~**Formato:** manter o formato do vídeo #1 (roteiro, tema, desenhos de traço, ~10 min).~~ Substituída em 06/12/2026 pelo formato v2 ([FORMATO.md](FORMATO.md)): imagem protagonista, texto só palavra-chave e citação, voz mais lenta e grave, promessa paga até 1:30, som de cinema, abertura e despedida fixas, 3 longos por semana.
 - **CTA de inscrição logo depois da promessa:** o pedido entra logo depois da introdução, quando ela promete as regras e diz que a última é a mais importante. A curiosidade está no auge e ninguém sai num pedido curto. No #1: "If you lose that war most mornings, subscribe. Every week, one Stoic practice to win it." (~7 s), com o loop aberto na tela (a carta III trancada) e um botão de inscrição desenhado no traço da marca, que "aperta" na palavra *subscribe*. No fim fica só o pedido de envio e a chamada para o próximo vídeo.
 - **Citações:** a referência (autor, obra, tradução) aparece junto com a primeira palavra da citação e fica até a cena sair, para dar tempo de ler (`lib.quote_shot` já faz isso).
 
-## Regra de imersão (EM PAUSA desde 03/12/2026: o Everson pediu para manter o formato do #1 por enquanto)
+## Regra de imersão (REATIVADA em 06/12/2026, parte do formato v2: [FORMATO.md](FORMATO.md))
 
-Num vídeo longo, narração com texto cansa e imagem retém. Quando ele reativar:
+Num vídeo longo, narração com texto cansa e imagem retém:
 
 - Quase sempre uma imagem ou ilustração em cena, com um elemento visual novo a cada 4 a 6 segundos. O texto na tela fica só com a frase-chave.
 - Pessoa citada → a estátua, o busto ou a moeda dela (Marco Aurélio, Sêneca, Epicteto). Roma → ruínas, relevos, legiões, mapas, colunas, pergaminhos. Virada de página para revelar esses elementos.
@@ -65,6 +67,7 @@ Formate sempre com `python3 longform/tools/shots_fmt.py videos/vNN/shots.json` (
 | Brilho pulsante de lâmpada ou chama | `Shot.glow_spot` | 01 |
 | Ferro: noite cor de ardósia com dourado de forja | `lf.THEMES["iron"]` | 02 |
 | Palco: veludo cor de vinho, luz de ribalta subindo do chão e um cone de holofote que balança devagar | `lf.THEMES["stage"]` + `Backdrop._stage_light` | 03 |
+| Lamparina: âmbar de meio-tom com uma poça de luz quente que respira como chama (as cenas "claras" de um vídeo escuro, sem o clarão do pergaminho) | `lf.THEMES["lamp"]` + `Backdrop._lamp_light` | 04b |
 | Noite azul e prata: céu azul-marinho, halo frio de lua no alto à direita, estrelas que piscam e névoa baixa que corre devagar; desenhos em prata, palavra da virada em dourado de lamparina | `lf.THEMES["night"]` + `Backdrop._night_sky` | 04 |
 
 ## Tipos de cena (render/lib.py)
@@ -102,6 +105,9 @@ Formate sempre com `python3 longform/tools/shots_fmt.py videos/vNN/shots.json` (
 | `strings_shot` (`"type": "strings"`) | homem pendurado em cordas de marionete, balançando com a cruzeta; cada corda estala na sua palavra (faíscas) e, sem a última, ele fica de pé sozinho e acende | 03 (A4) |
 | `tally_shot` (`"type": "tally"`) | contagem que se vê: risquinhos em grupos de 5 batidos no ritmo, com o número subindo em cima | 03 (H1, B2) |
 | `subscribe_shot` (`"type": "subscribe"`) | o pedido de inscrição logo depois da promessa: loop trancado no alto, sino desenhado e botão que aperta na palavra *subscribe* | 03 (K1) |
+| `signature_shot` (`"type": "signature"`) | **abertura fixa de todo longo (v2):** estrela de 4 pontas desenhada pela luz, THE STEADFAST, nome da série, som `signature` | 04b |
+| Camada `img` | pintura, gravura ou escultura real (CC0/domínio público) em duotom do tema, Ken Burns (`from` → `kb`: x, y, escala), `mask` radial, `flip`, `tone`; fica por baixo de tudo da cena | 04b |
+| Camada `fig` | figura que se mexe: `walker` (homem andando de perfil, `from` → `dest` entre `at` e `to`, `steps` por segundo; `stride: 0` = parado) e `philosopher` (manto e cajado; `gesture` = [início, duração, fim] levanta a mão, `nod` acena); silhueta preenchida com o fundo e contorno único | 04b |
 | `endcard_shot` (`"type": "endcard"`) | última frase grande, depois a assinatura à esquerda e a direita livre para a tela final do YouTube | 03 (Z5) |
 
 ## Estilos de texto (lf.kinetic / lf.typewriter)
@@ -167,7 +173,7 @@ Regra fixa: nenhuma transição desliza para o lado.
 
 ## Efeitos sonoros (render/sound.py)
 
-boom, whoosh, pop, thud, shimmer, ticks, alarm, paper, scribble, swell, lock, spark, flash, riser, page, ink, flip, chain (corrente chacoalhando, 02), clang (barra de ferro caindo, 02), curtain (veludo caindo e baque, 03), snap (corda cortada, 03), wind (rajada de ar noturno com rangido de madeira, 04, som da transição window), starfall (tons de vidro caindo, 04, som da transição meteor). Trilha: drone grave no escuro, pad aberto no pergaminho, um leito frio em lá menor com batida dupla de coração no tema ferro (02) e, desde o 03, uma valsa lenta de cordas pinçadas em ré menor (i–VI–iv–V) sobre ré e lá graves no tema palco; desde o 04, um noturno no tema noite (`night_bed`: mi e si graves que respiram, sinos esparsos da pentatônica de mi menor em tempo livre, sem compasso, e vento fino); cruzam na troca de tema.
+boom, whoosh, pop, thud, shimmer, ticks, alarm, paper, scribble, swell, lock, spark, flash, riser, page, ink, flip, chain (corrente chacoalhando, 02), clang (barra de ferro caindo, 02), curtain (veludo caindo e baque, 03), snap (corda cortada, 03), wind (rajada de ar noturno com rangido de madeira, 04, som da transição window), starfall (tons de vidro caindo, 04, som da transição meteor). **Formato v2 (04b):** `"sfx": "cinema"` (sem pop automático nem rabisco; transições a 0,35), `"bed": "score"` (uma trilha só, cordas em mi menor i–VI–III–VII com piano esparso, automatizada por `"music"`: `drop` = silêncio antes da frase principal, `lift` = +5 dB nas viradas) e o som `signature` (sopro que sobe, impacto grave, dois sinos em quinta, mi e si, a abertura de todo longo). Voz: `tools/voice_v2.py` (140 palavras/min, citações a 122, -1,5 semitom, graves +2,5 dB, sala nas citações). Trilha (formato antigo): drone grave no escuro, pad aberto no pergaminho, um leito frio em lá menor com batida dupla de coração no tema ferro (02) e, desde o 03, uma valsa lenta de cordas pinçadas em ré menor (i–VI–iv–V) sobre ré e lá graves no tema palco; desde o 04, um noturno no tema noite (`night_bed`: mi e si graves que respiram, sinos esparsos da pentatônica de mi menor em tempo livre, sem compasso, e vento fino); cruzam na troca de tema.
 
 ## Ideias para as próximas semanas
 

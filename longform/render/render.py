@@ -63,6 +63,8 @@ class Film:
         self.duration = built["end"]
         self.transitions = built["transitions"]
         self.punches = built["punches"]
+        self.music = built.get("music", [])
+        self.bed = built.get("bed")
         self.back = lf.Backdrop()
         self.surf = [skia.Surface(W, H) for _ in range(3)]  # scene A, scene B, output
 
@@ -446,7 +448,8 @@ class Film:
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy",
                         str(silent)], check=True)
         themes = [(s.start, s.end, s.theme) for s in self.scenes]
-        (workdir / "cues.json").write_text(json.dumps({"duration": self.duration, "cues": self.cues, "themes": themes}))
+        (workdir / "cues.json").write_text(json.dumps({"duration": self.duration, "cues": self.cues, "themes": themes,
+                                                       "music": self.music, "bed": self.bed}))
         return silent
 
 

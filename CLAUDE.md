@@ -14,6 +14,10 @@ Este projeto usa o Graphify para economizar tokens: em vez de ler os arquivos um
 - O código dos Shorts da série The Counter a partir da semana 2 está em `shorts/the_counter_w2/` (README explica as dependências, que ficam no planner `studio/`).
 - **Base de toda produção de vídeo curto (Shorts, Reels, TikTok), desde 05/12/2026:** [shorts/REGRAS_RETENCAO.md](shorts/REGRAS_RETENCAO.md). São 7 regras de retenção (frase impossível de ignorar, visual chocante em 0,2 s, texto rápido sem explicação, final aberto, não concluir tudo, ritmo acelerado, padrões visuais), com metas medidas toda semana e checklist antes de renderizar. Nos longos, vale a adaptação no fim do arquivo.
 
+## Vídeos longos
+
+- **Formato v2 desde 06/12/2026:** [longform/FORMATO.md](longform/FORMATO.md) (decisão do Everson depois da revisão crítica do #4). Substitui "manter o formato do #1". 3 longos por semana: segunda (série Steadfast Letters), quarta e sexta, às 10:00.
+
 ## Autonomia e melhoria contínua (pedido do Everson, 05/12/2026)
 
 O Everson quer que Claude tenha autonomia e iniciativa em tudo que melhora o canal, sem esperar que ele sugira. Em toda sessão neste repositório:

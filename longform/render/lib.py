@@ -191,6 +191,84 @@ class Shot:
                                                 (lf.skia.BlendMode.kScreen if light else lf.skia.BlendMode.kSrcOver)))
         return self.add(layer)
 
+    # ------------------------------------------------------------ format v2 (06/12/2026)
+    def image(self, src, t0, t1, kb_from=(960, 540, 1.0), kb_to=(960, 540, 1.08), tone=None, alpha=1.0, fade=0.8,
+              out=None, mask=None, w=None, flip=False):
+        """A real (CC0 / public-domain) picture as a layer: brand duotone (theme shadow -> tone light), slow Ken Burns
+        from kb_from (x, y, scale) to kb_to across [t0, t1], soft fade in/out, optional radial mask (x, y, r)."""
+        def layer(c, t):
+            a = ease_out(prog(t, t0, fade)) * fade_out(t, out, 0.8) * alpha
+            if a <= 0.004:
+                return
+            img = _duotone(src, tone)        # built on first draw, in the scene's theme colours
+            iw, ih = img.width(), img.height()
+            base = w / iw if w else max(lf.W / iw, lf.H / ih)
+            k = ease_in_out(prog(t, t0, max(0.1, t1 - t0)))
+            x, y, sc = (lerp(kb_from[i], kb_to[i], k) for i in range(3))
+            p = lf.skia.Paint()
+            p.setAlphaf(clamp(a))
+            if mask:
+                c.saveLayer(lf.skia.Rect(0, 0, lf.W, lf.H), None)
+            c.save()
+            c.translate(x, y)
+            c.scale(base * sc * (-1 if flip else 1), base * sc)
+            c.drawImage(img, -iw / 2, -ih / 2, lf.skia.SamplingOptions(lf.skia.FilterMode.kLinear), p)
+            c.restore()
+            if mask:
+                mx, my, mr = mask
+                sh = lf.skia.GradientShader.MakeRadial(lf.skia.Point(mx, my), mr,
+                                                       [lf.col((0, 0, 0), 1), lf.col((0, 0, 0), 1), lf.col((0, 0, 0), 0)],
+                                                       [0.0, 0.55, 1.0])
+                c.drawRect(lf.skia.Rect(0, 0, lf.W, lf.H), lf.skia.Paint(Shader=sh, BlendMode=lf.skia.BlendMode.kDstIn))
+                c.restore()
+        return self.add(layer)
+
+    def figure(self, kind, t0, t1, frm, to, s=0.6, facing=1, steps=1.6, draw=0.0, out=None, gesture=None, nod=None,
+               stride=1.0, rgb=None, width=3.5, glow=1.0):
+        """A moving line figure (art.walker or art.philosopher_v2) that walks from frm to to between t0 and t1
+        (format v2). Shapes are filled with the background, then outlined, so near limbs hide far ones."""
+        import art as art_mod
+
+        def layer(c, t):
+            if t < t0 - 0.05:
+                return
+            a = fade_out(t, out, 0.5) * clamp((t - t0) / 0.25 + (1 if draw else 0))
+            if a <= 0:
+                return
+            k = clamp((t - t0) / max(0.1, t1 - t0))
+            x, y = lerp(frm[0], to[0], k), lerp(frm[1], to[1], k)
+            moving = 0 < k < 1 and (frm != to)
+            if kind == "walker":
+                fig = art_mod.walker(x, y, s, phase=(t - t0) * steps / 2 if moving else 0.0, facing=facing,
+                                     stride=stride if moving else 0.0)
+            else:
+                g = ease_in_out(prog(t, gesture[0], gesture[1])) * (1 - ease_in_out(prog(t, gesture[2], 0.8))) if gesture else 0.0
+                n = bell(prog(t, nod[0], nod[1])) if nod else 0.0
+                fig = art_mod.philosopher_v2(x, y, s, facing=facing, gesture=g, nod=n)
+            col = lf.LINE if rgb is None else rgb
+            pd = ease_out(clamp((t - t0) / draw)) if draw else 1.0
+            sk = lf.skia
+            union = None
+            for pts in fig["shapes"]:
+                path = sk.Path()
+                path.moveTo(*pts[0])
+                for q in pts[1:]:
+                    path.lineTo(*q)
+                path.close()
+                union = path if union is None else (sk.Op(union, path, sk.PathOp.kUnion_PathOp) or union)
+            aa = a * pd
+            c.drawPath(union, sk.Paint(Color=lf.col(lf.BG, aa), AntiAlias=True))
+            g = glow * lf.TH.glow_k
+            if g:
+                c.drawPath(union, lf.stroke_paint(col, aa * 0.55 * g, width * 3.2, blur=width * 2.2))
+            c.drawPath(union, lf.stroke_paint(col, aa, width))
+            if fig.get("lines"):
+                d = lf.Drawing()
+                for pts in fig["lines"]:
+                    d.add(pts)
+                d.draw(c, 1.0, rgb=col, width=width * 0.8, a=aa, glow=glow * 0.5, pen=False)
+        return self.add(layer)
+
     def scene(self):
         layers = list(self.layers)
 
@@ -553,6 +631,50 @@ def endcard_shot(T, name, start, end, line, gold=(), theme="dark", cam=None, cue
     return sh
 
 
+_DUO = {}
+ASSETS = None
+
+
+def _duotone(src, tone=None):
+    """Load longform/assets/<src>/image.jpg (or $STEADFAST_ASSETS) and map its brightness onto the brand duotone:
+    the theme's shadow colour -> `tone` (default: the theme's line colour), with an S-curve for contrast."""
+    import os
+    from pathlib import Path
+    import numpy as np
+    key = (src, tuple(tone) if tone else None, lf.TH.name)
+    if key in _DUO:
+        return _DUO[key]
+    root = Path(os.environ.get("STEADFAST_ASSETS", Path(__file__).resolve().parents[1] / "assets"))
+    from PIL import Image
+    im = Image.open(root / src / "image.jpg").convert("L")
+    im.thumbnail((2600, 2600))
+    v = np.asarray(im).astype(np.float32) / 255
+    lo, hi = np.percentile(v, 1.5), np.percentile(v, 99.2)
+    v = np.clip((v - lo) / max(1e-3, hi - lo), 0, 1)
+    v = 1 / (1 + np.exp(-(v - 0.5) * 5.5))
+    v = (v - v.min()) / max(1e-6, v.max() - v.min())
+    dark = np.array(lf.BG, dtype=np.float32) * 0.55
+    light = np.array(tone or lf.LINE, dtype=np.float32)
+    rgb = dark[None, None] * (1 - v[..., None]) + light[None, None] * v[..., None]
+    rgba = np.dstack([rgb, np.full(v.shape, 255, np.float32)]).astype(np.uint8)
+    img = lf.skia.Image.fromarray(np.ascontiguousarray(rgba), colorType=lf.skia.kRGBA_8888_ColorType)
+    _DUO[key] = img
+    return img
+
+
+def signature_shot(T, name, start, end, line, series="L E T T E R S", theme="night", cam=None, cue=_noop_cue):
+    """The fixed opening of every long video (format v2): the four-pointed sparkle drawn by the point of light,
+    THE STEADFAST, the series name under it, and the fixed sting (sound 'signature') on the first frame."""
+    import art
+    sh = Shot(T, name, start, end, theme, cam or {"kind": "push", "amount": 0.02})
+    sh.art(art.sparkle(960, 400, 70), start + 0.15, 0.9, width=4.5, glow=1.6)
+    sh.label("THE STEADFAST", start + 0.9, 960, 560, "wordmark", rgb=lf.GOLD_HI, glow=0.7)
+    sh.label(series, start + 1.5, 960, 640, "label", rgb=lf.DIM, glow=0.2)
+    sh.fx("flash", start + 0.9, 960, 500, strength=0.45)
+    cue(start + 0.05, "signature", 0.9)
+    return sh
+
+
 # ============================================================ shot list (videos/vNN/shots.json → scenes)
 #
 # A video is described as a short list of shots instead of hundreds of lines of hand-written code.
@@ -791,6 +913,10 @@ def _shot_from_spec(sp, ctx: _Ctx):
         sh = subscribe_shot(T, sp["id"], s0, s1, a["line"], loop=a.get("loop"), theme=theme, cam=cam,
                             gold=tuple(a.get("gold", ())), word=a.get("word", "subscribe"), cue=ctx.cue)
         ctx.onsets += [s0, T.line(a["line"])["start"]]
+    elif typ == "signature":
+        sh = signature_shot(T, sp["id"], s0, s1, a.get("line"), series=a.get("series", "L E T T E R S"), theme=theme,
+                            cam=cam, cue=ctx.cue)
+        ctx.onsets += [s0, s0 + 0.9, s0 + 1.5]
     elif typ == "endcard":
         sh = endcard_shot(T, sp["id"], s0, s1, a["line"], gold=tuple(a.get("gold", ())), theme=theme, cam=cam, cue=ctx.cue)
         ctx.onsets += [s0, T.line(a["line"])["start"], T.line(a["line"])["end"] + 1.7]
@@ -819,9 +945,34 @@ def _shot_from_spec(sp, ctx: _Ctx):
             sh.art(dr, ti, max(0.01, dur), width=d.get("width", 4.5), out=tm(d.get("out")), rgb=_color(d.get("color")),
                    glow=d.get("glow", 1.0), pen=d.get("pen", True), xform=xf)
         ctx.onsets.append(t0)
-        if d.get("sound", "scribble" if d.get("dur", 1.2) >= 0.8 and d.get("pen", True) else None):
+        if d.get("sound", "scribble" if d.get("dur", 1.2) >= 0.8 and d.get("pen", True) and not ctx.cinema else None):
             ctx.cue(t0, d.get("sound", "scribble"), d.get("gain", 0.4))
 
+    for i_img, d in enumerate(sp.get("img", [])):
+        t0 = tm(d.get("at", "+0.0"))
+        t1 = tm(d["to"]) if "to" in d else s1
+        sh.image(d["src"], t0, t1, kb_from=tuple(d.get("from", (960, 540, 1.0))), kb_to=tuple(d.get("kb", (960, 540, 1.08))),
+                 tone=d.get("tone"), alpha=d.get("alpha", 1.0), fade=d.get("fade", 0.8), out=tm(d.get("out")),
+                 mask=tuple(d["mask"]) if d.get("mask") else None, flip=d.get("flip", False))
+        sh.layers.insert(i_img, sh.layers.pop())     # pictures sit under everything the scene type drew
+        ctx.onsets.append(t0)
+        if d.get("moving", True):   # a Ken Burns image keeps the frame alive: count its motion as change
+            ctx.onsets += [t0 + k * 4.0 for k in range(1, int((t1 - t0) / 4.0) + 1)]
+    for d in sp.get("fig", []):
+        t0 = tm(d.get("at", "+0.0"))
+        t1 = tm(d["to"]) if "to" in d else t0 + 0.1
+        g = [tm(d["gesture"][0]), d["gesture"][1], tm(d["gesture"][2])] if d.get("gesture") else None
+        n = [tm(d["nod"][0]), d["nod"][1]] if d.get("nod") else None
+        sh.figure(d["kind"], t0, t1, tuple(d["from"]), tuple(d.get("dest", d["from"])), s=d.get("s", 0.6),
+                  facing=d.get("facing", 1), steps=d.get("steps", 1.6), draw=d.get("draw", 0.0), out=tm(d.get("out")),
+                  gesture=g, nod=n, rgb=_color(d.get("color")), width=d.get("width", 3.5), glow=d.get("glow", 1.0))
+        ctx.onsets.append(t0)
+        if d.get("dest"):
+            ctx.onsets += [t0 + k * 3.0 for k in range(1, int((t1 - t0) / 3.0) + 1)]
+        if g:
+            ctx.onsets.append(g[0])
+    for t_, kind, dur in sp.get("music", []):
+        ctx.music.append((round(tm(t_), 3), kind, dur))
     for it in sp.get("text", []):
         d = _text_item(it)
         only = d.get("only")
@@ -853,14 +1004,14 @@ def _shot_from_spec(sp, ctx: _Ctx):
         t0 = tm(d["at"])
         sh.bubble(d["s"], t0, d["x"], d["y"], tail=d.get("tail", "left"), gold=d.get("gold", False), out=tm(d.get("out")),
                   strike_at=tm(d.get("strike")))
-        if not d.get("quiet"):
+        if not d.get("quiet") and not ctx.cinema:
             ctx.cue(t0, "pop", d.get("gain", 0.7))
         ctx.onsets.append(t0)
     for d in sp.get("chip", []):
         t0 = tm(d["at"])
         sh.chip(d["s"], t0, d["x"], d["y"], gold=d.get("gold", False), strike_at=tm(d.get("strike")), out=tm(d.get("out")),
                 size=d.get("size", "chip"), wob=d.get("wob", 0.0))
-        if not d.get("quiet"):
+        if not d.get("quiet") and not ctx.cinema:
             ctx.cue(t0, "pop", d.get("gain", 0.8))
         ctx.onsets.append(t0)
     for d in sp.get("glow", []):
@@ -900,6 +1051,8 @@ def build_shotlist(narr_dir, script, spec, video_dir=None, verbose=True):
     cues, punches, scenes, transitions = [], [], [], []
     ctx = _Ctx(T, cues, punches, Path(video_dir) if video_dir else None)
     ctx.warnings = []
+    ctx.cinema = spec.get("sfx") == "cinema"
+    ctx.music = []
     shots = spec["shots"]
     lead = spec.get("lead", 0.35)
     starts = []
@@ -941,13 +1094,13 @@ def build_shotlist(narr_dir, script, spec, video_dir=None, verbose=True):
                 entry["pos_ref"] = {"xy": tuple(tr["pos"])}
             transitions.append(entry)
             if tr.get("sound", True):
-                ctx.cue(ctx.s1 - dur / 2, TRANSITION_SOUND[kind], tr.get("gain", 0.6))
+                ctx.cue(ctx.s1 - dur / 2, TRANSITION_SOUND[kind], tr.get("gain", 0.35 if ctx.cinema else 0.6))
     _sequence_checks(ctx, shots, scenes, transitions)
     if verbose:
         for w in ctx.warnings:
             print("AVISO", w)
     return {"scenes": scenes, "cues": sorted(cues), "end": end, "transitions": transitions, "punches": punches,
-            "warnings": ctx.warnings}
+            "warnings": ctx.warnings, "music": sorted(ctx.music), "bed": spec.get("bed")}
 
 
 def _gap_check(ctx, sp, max_gap=6.0, max_len=24.0):
@@ -973,7 +1126,7 @@ def _sequence_checks(ctx, shots, scenes, transitions):
         prev = s.theme
         if run == 6:
             ctx.warnings.append(f"6 cenas seguidas no tema '{s.theme}' até {s.name}: alterne o brilho")
-    light = [(s.start, s.end) for s in scenes if s.theme == "light"]
+    light = [(s.start, s.end) for s in scenes if s.theme in ("light", "lamp")]
     t, end = 0.0, scenes[-1].end
     while t + 90 < end - 15:
         if not any(a < t + 90 and b > t for a, b in light):
