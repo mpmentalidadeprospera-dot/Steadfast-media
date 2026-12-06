@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-05T18:12:27Z",
+  "collected_at": "2026-12-06T09:23:24Z",
   "channel": "The Steadfast",
   "videos": [
     {
@@ -8,7 +8,7 @@
       "published_at": "2026-12-05T13:08:01Z",
       "duration_s": 509.0,
       "privacy": "public",
-      "views_public": 4,
+      "views_public": 13,
       "likes_public": 1,
       "comments_public": 0,
       "analytics": {},
@@ -20,7 +20,7 @@
       "published_at": "2026-12-05T13:04:19Z",
       "duration_s": 17.0,
       "privacy": "public",
-      "views_public": 890,
+      "views_public": 1169,
       "likes_public": 19,
       "comments_public": 0,
       "analytics": {},
@@ -32,7 +32,7 @@
       "published_at": "2026-12-04T13:07:56Z",
       "duration_s": 579.0,
       "privacy": "public",
-      "views_public": 142,
+      "views_public": 166,
       "likes_public": 6,
       "comments_public": 0,
       "analytics": {},
@@ -44,7 +44,7 @@
       "published_at": "2026-12-04T13:04:27Z",
       "duration_s": 17.0,
       "privacy": "public",
-      "views_public": 28,
+      "views_public": 65,
       "likes_public": 2,
       "comments_public": 0,
       "analytics": {},
@@ -56,11 +56,28 @@
       "published_at": "2026-12-03T13:04:35Z",
       "duration_s": 15.0,
       "privacy": "public",
-      "views_public": 475,
+      "views_public": 477,
       "likes_public": 5,
       "comments_public": 0,
-      "analytics": {},
-      "traffic_sources": {}
+      "analytics": {
+        "views": 466,
+        "engagedViews": 158,
+        "estimatedMinutesWatched": 33,
+        "averageViewDuration": 10,
+        "averageViewPercentage": 68.09,
+        "likes": 5,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      },
+      "traffic_sources": {
+        "SHORTS": 454,
+        "YT_OTHER_PAGE": 6,
+        "YT_SEARCH": 4,
+        "YT_CHANNEL": 2,
+        "NO_LINK_OTHER": 0
+      }
     },
     {
       "id": "huSEa9YQVXE",
@@ -72,22 +89,22 @@
       "likes_public": 14,
       "comments_public": 0,
       "analytics": {
-        "views": 834,
-        "engagedViews": 423,
-        "estimatedMinutesWatched": 89,
+        "views": 1066,
+        "engagedViews": 544,
+        "estimatedMinutesWatched": 114,
         "averageViewDuration": 11,
-        "averageViewPercentage": 66.57,
-        "likes": 11,
+        "averageViewPercentage": 66.15,
+        "likes": 14,
         "comments": 0,
         "shares": 0,
         "subscribersGained": 0,
         "subscribersLost": 0
       },
       "traffic_sources": {
-        "SHORTS": 782,
-        "YT_OTHER_PAGE": 35,
-        "YT_SEARCH": 16,
-        "YT_CHANNEL": 1,
+        "SHORTS": 1004,
+        "YT_OTHER_PAGE": 34,
+        "YT_SEARCH": 19,
+        "YT_CHANNEL": 3,
         "NO_LINK_OTHER": 0
       }
     },
@@ -97,15 +114,15 @@
       "published_at": "2026-12-01T13:08:00Z",
       "duration_s": 17.0,
       "privacy": "public",
-      "views_public": 336,
+      "views_public": 337,
       "likes_public": 5,
       "comments_public": 0,
       "analytics": {
-        "views": 333,
-        "engagedViews": 137,
+        "views": 334,
+        "engagedViews": 138,
         "estimatedMinutesWatched": 28,
         "averageViewDuration": 10,
-        "averageViewPercentage": 61.82,
+        "averageViewPercentage": 61.75000000000001,
         "likes": 5,
         "comments": 0,
         "shares": 0,
@@ -113,11 +130,11 @@
         "subscribersLost": 0
       },
       "traffic_sources": {
-        "SHORTS": 317,
+        "SHORTS": 318,
         "YT_OTHER_PAGE": 10,
+        "YT_CHANNEL": 2,
         "YT_SEARCH": 2,
         "NOTIFICATION": 2,
-        "YT_CHANNEL": 1,
         "NO_LINK_OTHER": 0
       }
     },
@@ -127,15 +144,15 @@
       "published_at": "2026-11-27T13:05:51Z",
       "duration_s": 21.0,
       "privacy": "public",
-      "views_public": 1240,
+      "views_public": 1241,
       "likes_public": 9,
       "comments_public": 0,
       "analytics": {
-        "views": 1239,
-        "engagedViews": 629,
+        "views": 1240,
+        "engagedViews": 630,
         "estimatedMinutesWatched": 143,
         "averageViewDuration": 12,
-        "averageViewPercentage": 58.32000000000001,
+        "averageViewPercentage": 58.269999999999996,
         "likes": 9,
         "comments": 0,
         "shares": 0,
@@ -146,7 +163,7 @@
         "SHORTS": 1155,
         "YT_OTHER_PAGE": 56,
         "YT_SEARCH": 19,
-        "YT_CHANNEL": 8,
+        "YT_CHANNEL": 9,
         "NOTIFICATION": 1,
         "NO_LINK_OTHER": 0
       }
@@ -157,7 +174,7 @@
       "published_at": "2026-11-26T13:03:32Z",
       "duration_s": 21.0,
       "privacy": "public",
-      "views_public": 1028,
+      "views_public": 1029,
       "likes_public": 8,
       "comments_public": 0,
       "analytics": {
@@ -187,7 +204,7 @@
       "published_at": "2026-11-25T13:05:19Z",
       "duration_s": 22.0,
       "privacy": "public",
-      "views_public": 1069,
+      "views_public": 1070,
       "likes_public": 12,
       "comments_public": 0,
       "analytics": {
@@ -216,7 +233,7 @@
       "published_at": "2026-11-24T13:06:10Z",
       "duration_s": 21.0,
       "privacy": "public",
-      "views_public": 1215,
+      "views_public": 1217,
       "likes_public": 12,
       "comments_public": 0,
       "analytics": {
@@ -245,7 +262,7 @@
       "published_at": "2026-11-21T13:02:31Z",
       "duration_s": 20.0,
       "privacy": "public",
-      "views_public": 64,
+      "views_public": 66,
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {
@@ -273,7 +290,7 @@
       "published_at": "2026-11-20T13:03:20Z",
       "duration_s": 17.0,
       "privacy": "public",
-      "views_public": 219,
+      "views_public": 220,
       "likes_public": 7,
       "comments_public": 0,
       "analytics": {
@@ -303,7 +320,7 @@
       "published_at": "2026-11-18T13:04:46Z",
       "duration_s": 20.0,
       "privacy": "public",
-      "views_public": 25,
+      "views_public": 26,
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {
@@ -331,7 +348,7 @@
       "published_at": "2026-11-16T13:04:30Z",
       "duration_s": 21.0,
       "privacy": "public",
-      "views_public": 72,
+      "views_public": 73,
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {
@@ -359,7 +376,7 @@
       "published_at": "2026-11-13T13:04:20Z",
       "duration_s": 23.0,
       "privacy": "public",
-      "views_public": 1152,
+      "views_public": 1154,
       "likes_public": 18,
       "comments_public": 1,
       "analytics": {
@@ -381,7 +398,7 @@
       "published_at": "2026-11-11T13:04:41Z",
       "duration_s": 28.0,
       "privacy": "public",
-      "views_public": 109,
+      "views_public": 112,
       "likes_public": 3,
       "comments_public": 0,
       "analytics": {
@@ -403,7 +420,7 @@
       "published_at": "2026-11-09T13:04:11Z",
       "duration_s": 28.0,
       "privacy": "public",
-      "views_public": 84,
+      "views_public": 86,
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {
@@ -425,7 +442,7 @@
       "published_at": "2026-11-07T13:03:57Z",
       "duration_s": 27.0,
       "privacy": "public",
-      "views_public": 289,
+      "views_public": 290,
       "likes_public": 2,
       "comments_public": 0,
       "analytics": {
@@ -447,7 +464,7 @@
       "published_at": "2026-11-06T13:05:04Z",
       "duration_s": 29.0,
       "privacy": "public",
-      "views_public": 163,
+      "views_public": 164,
       "likes_public": 5,
       "comments_public": 0,
       "analytics": {
@@ -469,7 +486,7 @@
       "published_at": "2026-11-05T13:03:38Z",
       "duration_s": 26.0,
       "privacy": "public",
-      "views_public": 133,
+      "views_public": 134,
       "likes_public": 5,
       "comments_public": 0,
       "analytics": {
@@ -491,7 +508,7 @@
       "published_at": "2026-11-04T13:03:19Z",
       "duration_s": 23.0,
       "privacy": "public",
-      "views_public": 157,
+      "views_public": 158,
       "likes_public": 12,
       "comments_public": 0,
       "analytics": {
@@ -513,7 +530,7 @@
       "published_at": "2026-11-03T13:03:51Z",
       "duration_s": 31.0,
       "privacy": "public",
-      "views_public": 136,
+      "views_public": 139,
       "likes_public": 3,
       "comments_public": 0,
       "analytics": {
@@ -535,7 +552,7 @@
       "published_at": "2026-11-02T13:02:46Z",
       "duration_s": 27.0,
       "privacy": "public",
-      "views_public": 12,
+      "views_public": 15,
       "likes_public": 1,
       "comments_public": 0,
       "analytics": {
@@ -557,7 +574,7 @@
       "published_at": "2026-11-01T13:03:25Z",
       "duration_s": 24.0,
       "privacy": "public",
-      "views_public": 110,
+      "views_public": 112,
       "likes_public": 1,
       "comments_public": 0,
       "analytics": {
@@ -579,7 +596,7 @@
       "published_at": "2026-10-31T13:05:21Z",
       "duration_s": 25.0,
       "privacy": "public",
-      "views_public": 484,
+      "views_public": 485,
       "likes_public": 10,
       "comments_public": 0,
       "analytics": {
@@ -601,7 +618,7 @@
       "published_at": "2026-10-30T13:05:23Z",
       "duration_s": 32.0,
       "privacy": "public",
-      "views_public": 56,
+      "views_public": 57,
       "likes_public": 2,
       "comments_public": 0,
       "analytics": {
@@ -623,7 +640,7 @@
       "published_at": "2026-10-29T22:03:53Z",
       "duration_s": 27.0,
       "privacy": "public",
-      "views_public": 443,
+      "views_public": 444,
       "likes_public": 8,
       "comments_public": 0,
       "analytics": {
@@ -645,7 +662,7 @@
       "published_at": "2026-10-28T13:03:11Z",
       "duration_s": 29.0,
       "privacy": "public",
-      "views_public": 112,
+      "views_public": 113,
       "likes_public": 3,
       "comments_public": 0,
       "analytics": {
@@ -667,7 +684,7 @@
       "published_at": "2026-10-26T13:03:54Z",
       "duration_s": 28.0,
       "privacy": "public",
-      "views_public": 184,
+      "views_public": 186,
       "likes_public": 3,
       "comments_public": 0,
       "analytics": {
@@ -689,7 +706,7 @@
       "published_at": "2026-10-24T13:04:03Z",
       "duration_s": 27.0,
       "privacy": "public",
-      "views_public": 13,
+      "views_public": 15,
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {
@@ -711,7 +728,7 @@
       "published_at": "2026-10-22T21:03:38Z",
       "duration_s": 29.0,
       "privacy": "public",
-      "views_public": 13,
+      "views_public": 14,
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {
