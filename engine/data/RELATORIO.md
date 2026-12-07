@@ -1,9 +1,9 @@
 # Relatório do Steadfast
-_Atualizado em 07/12/2026 06:23 (horário de Brasília). Gerado pelo motor; não edite à mão._
+_Atualizado em 07/12/2026 07:39 (horário de Brasília). Gerado pelo motor; não edite à mão._
 
 ## Seguidores
 - **Instagram:** sem dados ainda
-- **YouTube:** 17
+- **YouTube:** 18
 - **TikTok:** sem dados ainda
 
 ## Últimos 30 dias por rede
@@ -26,5 +26,16 @@ _Atualizado em 07/12/2026 06:23 (horário de Brasília). Gerado pelo motor; não
 | 2026-12-06 | youtube | [1,440 minutes today. How many were yours? – Marcus Aurelius ](https://youtube.com/shorts/EKjmyspEgTg) | 499 | — | — | — | — | — | — |
 | 2026-12-03 | youtube | [2 hours of scrolling. 0 pages read. – Seneca / The Counter, ](https://youtube.com/shorts/nsXiOKFCALk) | 475 | 34% | 68% | 17% | 15% | 0 | — |
 | 2026-12-01 | youtube | [You've reread her text 12 times. – Marcus Aurelius / The Cou](https://youtube.com/shorts/5HV4Vw9rOZs) | 336 | 41% | 62% | 16% | 13% | 0 | — |
+
+## Vídeos longos (YouTube)
+| Data | Vídeo | Views | Impressões | CTR | Duração média | Retenção | Inscritos | De onde vêm |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-06 | [You're Not Kind. You're Afraid.](https://www.youtube.com/watch?v=oimcXmqgDlU) | 24 | — | — | — | — | — | — |
+| 2026-12-05 | [Epictetus Was a Slave. He Was Freer Than You.](https://www.youtube.com/watch?v=V0k8tBnwAmk) | 32 | — | — | — | — | — | — |
+| 2026-12-04 | [The 3 Rules Marcus Aurelius Used to Get Out of Bed](https://www.youtube.com/watch?v=Oz9vCZtSUkQ) | 139 | — | — | 2:17 | 24% | 1 | sugeridos 93%, direto/outros 4% |
+
+_Impressões e CTR: não consegui ler o relatório de alcance: YouTube (403): YouTube Reporting API has not been used in project 542410879097 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubereporting.googleapis.com/overview?project=542410879097 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.._
+
+_Views, retenção e inscritos do YouTube chegam com 2 a 3 dias de atraso; CTR é o das thumbnails (relatório de alcance). Referência de CTR para canal pequeno: 2–10%._
 
 **Como ler:** *Gancho* = % de quem não pulou nos primeiros segundos (Instagram: 100 − taxa de pulo; YouTube: views engajadas ÷ views), o "HCR" dos criadores, referência 70%+. *Retenção* = quanto do vídeo, em média, foi assistido. *Chegam ao fim* = % que ainda assiste no último segundo (YouTube: curva de retenção; TikTok: vídeo assistido inteiro), o "VTR", referência 65%+ em Shorts. *Reveem* = % que volta ao começo num Short (a curva abre acima de 100%), o "RPR", referência 15–25%. As referências são de mercado, não oficiais: servem para comparar, não como meta fechada.
