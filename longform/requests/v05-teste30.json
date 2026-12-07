@@ -1,0 +1,19 @@
+{
+ "script": "",
+ "variants": [
+  {
+   "name": "t30-am_michael",
+   "script": "longform/videos/v05/narr/teste30.json",
+   "engine": "kokoro",
+   "voice": "am_michael",
+   "speed": 0.85
+  },
+  {
+   "name": "t30-bm_george",
+   "script": "longform/videos/v05/narr/teste30.json",
+   "engine": "kokoro",
+   "voice": "bm_george",
+   "speed": 0.85
+  }
+ ]
+}
