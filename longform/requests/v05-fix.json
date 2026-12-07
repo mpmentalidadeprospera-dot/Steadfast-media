@@ -1,0 +1,19 @@
+{
+ "script": "",
+ "variants": [
+  {
+   "name": "v05-n7b",
+   "script": "longform/videos/v05/narr/n7b.json",
+   "ref": "longform/voices/ref_am_michael.wav",
+   "exaggeration": 0.6,
+   "cfg": 0.3
+  },
+  {
+   "name": "v05-n7c",
+   "script": "longform/videos/v05/narr/n7b.json",
+   "ref": "longform/voices/ref_am_michael.wav",
+   "exaggeration": 0.5,
+   "cfg": 0.4
+  }
+ ]
+}

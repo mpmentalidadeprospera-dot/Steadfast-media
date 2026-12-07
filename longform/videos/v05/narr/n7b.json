@@ -1,0 +1,15 @@
+{
+ "title": "v05 n7b (z04, z05 again)",
+ "lines": [
+  {
+   "id": "z04",
+   "text": "Feel it. Don't be dragged.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "z05",
+   "text": "Stay steadfast.",
+   "pause_after": 1.5
+  }
+ ]
+}
