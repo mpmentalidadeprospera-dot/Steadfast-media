@@ -298,5 +298,15 @@
     "likes": 5,
     "comments": 0,
     "shares": 1
+  },
+  "2026-12-05": {
+    "views": 1293,
+    "engagedViews": 636,
+    "estimatedMinutesWatched": 207,
+    "subscribersGained": 2,
+    "subscribersLost": 0,
+    "likes": 23,
+    "comments": 0,
+    "shares": 2
   }
 }

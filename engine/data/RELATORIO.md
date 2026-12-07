@@ -1,5 +1,5 @@
 # Relatório do Steadfast
-_Atualizado em 07/12/2026 07:39 (horário de Brasília). Gerado pelo motor; não edite à mão._
+_Atualizado em 07/12/2026 20:02 (horário de Brasília). Gerado pelo motor; não edite à mão._
 
 ## Seguidores
 - **Instagram:** sem dados ainda
@@ -10,29 +10,29 @@ _Atualizado em 07/12/2026 07:39 (horário de Brasília). Gerado pelo motor; não
 | Rede | Posts | Views | Média de views | Gancho médio | Retenção média | Chegam ao fim | Reveem | Compart. por 100 views |
 |---|---|---|---|---|---|---|---|---|
 | instagram | 0 | — | — | — | — | — | — | — |
-| youtube | 21 | 10.4k | 495 | 43% | 55% | 15% | 14% | 0% |
+| youtube | 22 | 10.5k | 479 | 47% | 53% | 15% | 14% | 0% |
 | tiktok | 0 | — | — | — | — | — | — | — |
 
 ## Top 10 dos últimos 30 dias
 | Data | Rede | Post | Views | Gancho | Retenção | Fim | Reveem | Compart. | Salv. |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-11-27 | youtube | [Round 30 of an argument he doesn't know about. — Marcus Aure](https://youtube.com/shorts/2Kn-3g97q-I) | 1.2k | 51% | 58% | 12% | 17% | 0 | — |
-| 2026-12-05 | youtube | [You broke your word to yourself 5 times. – Seneca / The Coun](https://youtube.com/shorts/Oj88AdA1pFU) | 1.2k | — | — | — | — | — | — |
+| 2026-11-27 | youtube | [Round 30 of an argument he doesn't know about. — Marcus Aure](https://youtube.com/shorts/2Kn-3g97q-I) | 1.2k | 51% | 58% | 12% | 16% | 0 | — |
 | 2026-11-24 | youtube | [You have 6 seconds before you say it. — Seneca on anger](https://youtube.com/shorts/I2pPJ1b8IbI) | 1.2k | 54% | 65% | 15% | 14% | 0 | — |
+| 2026-12-05 | youtube | [You broke your word to yourself 5 times. – Seneca / The Coun](https://youtube.com/shorts/Oj88AdA1pFU) | 1.2k | 48% | 67% | 22% | 18% | 0 | — |
 | 2026-11-13 | youtube | [You have 10 seconds before you quit tonight. / Marcus Aureli](https://youtube.com/shorts/hJhBVRVLq0Y) | 1.2k | 51% | 61% | 12% | 15% | 0 | — |
 | 2026-12-02 | youtube | [4 times before lunch, you lost it. – Epictetus / The Counter](https://youtube.com/shorts/huSEa9YQVXE) | 1.1k | 51% | 66% | 16% | 14% | 0 | — |
 | 2026-11-25 | youtube | [You picked it up 96 times today. — Marcus Aurelius](https://youtube.com/shorts/nxXEpbiZuEU) | 1.1k | 52% | 63% | 13% | 13% | 0 | — |
 | 2026-11-26 | youtube | [Day 1 was 400 days ago. — Marcus Aurelius](https://youtube.com/shorts/FpULbgYgpII) | 1k | 53% | 61% | 17% | 16% | 2 | — |
-| 2026-12-06 | youtube | [1,440 minutes today. How many were yours? – Marcus Aurelius ](https://youtube.com/shorts/EKjmyspEgTg) | 499 | — | — | — | — | — | — |
-| 2026-12-03 | youtube | [2 hours of scrolling. 0 pages read. – Seneca / The Counter, ](https://youtube.com/shorts/nsXiOKFCALk) | 475 | 34% | 68% | 17% | 15% | 0 | — |
-| 2026-12-01 | youtube | [You've reread her text 12 times. – Marcus Aurelius / The Cou](https://youtube.com/shorts/5HV4Vw9rOZs) | 336 | 41% | 62% | 16% | 13% | 0 | — |
+| 2026-12-06 | youtube | [1,440 minutes today. How many were yours? – Marcus Aurelius ](https://youtube.com/shorts/EKjmyspEgTg) | 506 | — | — | — | — | — | — |
+| 2026-12-03 | youtube | [2 hours of scrolling. 0 pages read. – Seneca / The Counter, ](https://youtube.com/shorts/nsXiOKFCALk) | 477 | 34% | 68% | 17% | 15% | 0 | — |
+| 2026-12-01 | youtube | [You've reread her text 12 times. – Marcus Aurelius / The Cou](https://youtube.com/shorts/5HV4Vw9rOZs) | 337 | 41% | 62% | 16% | 13% | 0 | — |
 
 ## Vídeos longos (YouTube)
 | Data | Vídeo | Views | Impressões | CTR | Duração média | Retenção | Inscritos | De onde vêm |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-06 | [You're Not Kind. You're Afraid.](https://www.youtube.com/watch?v=oimcXmqgDlU) | 24 | — | — | — | — | — | — |
-| 2026-12-05 | [Epictetus Was a Slave. He Was Freer Than You.](https://www.youtube.com/watch?v=V0k8tBnwAmk) | 32 | — | — | — | — | — | — |
-| 2026-12-04 | [The 3 Rules Marcus Aurelius Used to Get Out of Bed](https://www.youtube.com/watch?v=Oz9vCZtSUkQ) | 139 | — | — | 2:17 | 24% | 1 | sugeridos 93%, direto/outros 4% |
+| 2026-12-06 | [You're Not Kind. You're Afraid.](https://www.youtube.com/watch?v=oimcXmqgDlU) | 25 | — | — | — | — | — | — |
+| 2026-12-05 | [Epictetus Was a Slave. He Was Freer Than You.](https://www.youtube.com/watch?v=V0k8tBnwAmk) | 13 | — | — | 2:30 | 30% | 0 | sugeridos 69%, inscritos 15% |
+| 2026-12-04 | [The 3 Rules Marcus Aurelius Used to Get Out of Bed](https://www.youtube.com/watch?v=Oz9vCZtSUkQ) | 167 | — | — | 2:11 | 23% | 1 | sugeridos 92%, direto/outros 4% |
 
 _Impressões e CTR: não consegui ler o relatório de alcance: YouTube (403): YouTube Reporting API has not been used in project 542410879097 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubereporting.googleapis.com/overview?project=542410879097 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.._
 
