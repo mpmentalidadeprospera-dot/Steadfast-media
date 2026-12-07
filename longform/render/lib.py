@@ -215,11 +215,8 @@ class Shot:
             c.drawImage(img, -iw / 2, -ih / 2, lf.skia.SamplingOptions(lf.skia.FilterMode.kLinear), p)
             c.restore()
             if mask:
-                mx, my, mr = mask
-                sh = lf.skia.GradientShader.MakeRadial(lf.skia.Point(mx, my), mr,
-                                                       [lf.col((0, 0, 0), 1), lf.col((0, 0, 0), 1), lf.col((0, 0, 0), 0)],
-                                                       [0.0, 0.55, 1.0])
-                c.drawRect(lf.skia.Rect(0, 0, lf.W, lf.H), lf.skia.Paint(Shader=sh, BlendMode=lf.skia.BlendMode.kDstIn))
+                c.drawImage(_mask_image(tuple(mask)), 0, 0, lf.skia.SamplingOptions(),
+                            lf.skia.Paint(BlendMode=lf.skia.BlendMode.kDstIn))
                 c.restore()
         return self.add(layer)
 
@@ -633,6 +630,24 @@ def endcard_shot(T, name, start, end, line, gold=(), theme="dark", cam=None, cue
 
 _DUO = {}
 ASSETS = None
+
+
+_MASKS: dict = {}
+
+
+def _mask_image(mask):
+    """The radial fade of an image layer, drawn once per (x, y, r) and reused every frame (a full-frame gradient
+    costs ~30 ms on the CPU rasterizer, the cached image ~1 ms)."""
+    if mask not in _MASKS:
+        mx, my, mr = mask
+        s = lf.skia.Surface(lf.W, lf.H)
+        s.getCanvas().clear(lf.skia.Color(0, 0, 0, 0))
+        sh = lf.skia.GradientShader.MakeRadial(lf.skia.Point(mx, my), mr,
+                                               [lf.col((0, 0, 0), 1), lf.col((0, 0, 0), 1), lf.col((0, 0, 0), 0)],
+                                               [0.0, 0.55, 1.0])
+        s.getCanvas().drawRect(lf.skia.Rect(0, 0, lf.W, lf.H), lf.skia.Paint(Shader=sh))
+        _MASKS[mask] = s.makeImageSnapshot()
+    return _MASKS[mask]
 
 
 def _carve_layer(s, t0, x, y, fnt, per, out, gold=False, seed=9):

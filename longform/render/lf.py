@@ -206,7 +206,7 @@ class Backdrop:
         if "stage_foot" not in self._glow:
             self._glow["stage_foot"] = skia.Paint(Shader=skia.GradientShader.MakeRadial(
                 skia.Point(W * 0.5, H * 1.08), W * 0.62, [col((255, 170, 90), 0.20), col((255, 150, 80), 0.0)], [0.0, 1.0]))
-        c.drawRect(skia.Rect(0, 0, W, H), self._glow["stage_foot"])
+        self._blit(c, "stage_foot_img", self._glow["stage_foot"])
         sway = 26 * math.sin(t * 0.23)
         cone = skia.Path()
         cone.moveTo(W * 0.5 - 40 + sway, -20)
@@ -226,7 +226,7 @@ class Backdrop:
             rng = np.random.default_rng(41)
             self._stars = np.column_stack([rng.random(140) * W, (rng.random(140) ** 1.6) * H * 0.72,
                                            rng.uniform(0.6, 2.1, 140), rng.uniform(0.3, 1.6, 140), rng.uniform(0, 6.3, 140)])
-        c.drawRect(skia.Rect(0, 0, W, H), self._glow["night_moon"])
+        self._blit(c, "night_moon_img", self._glow["night_moon"])
         for x, y, r, sp, ph in self._stars:
             a = 0.22 + 0.5 * (0.5 + 0.5 * math.sin(t * sp + ph)) ** 3
             c.drawCircle(x, y, r, fill_paint((222, 232, 255), a, blur=0.6 + r * 0.4))
@@ -241,58 +241,93 @@ class Backdrop:
         """Lamp: a warm pool of light from low on the left that breathes like a flame."""
         f = 0.85 + 0.1 * math.sin(t * 7.3) * math.sin(t * 3.1 + 1) + 0.05 * math.sin(t * 13.7)
         g = skia.GradientShader.MakeRadial(skia.Point(W * 0.3, H * 0.78), W * 0.6,
-                                           [col((255, 170, 80), 0.26 * f), col((255, 150, 70), 0.0)], [0.0, 1.0])
-        c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=g))
+                                           [col((255, 170, 80), 0.26), col((255, 150, 70), 0.0)], [0.0, 1.0])
+        self._blit(c, "lamp_img", skia.Paint(Shader=g), f)
+
+    def _baked(self, key, paint, alpha=1.0):
+        """Full-frame gradients cost ~30 ms each on the CPU rasterizer: draw each one once into an image, then blit it
+        (~1 ms), with the paint alpha for the ones that breathe (lamp, hearth)."""
+        if key not in self._glow or not isinstance(self._glow[key], skia.Image):
+            s = skia.Surface(W, H)
+            s.getCanvas().clear(skia.Color(0, 0, 0, 0))
+            s.getCanvas().drawRect(skia.Rect(0, 0, W, H), paint)
+            self._glow[key] = s.makeImageSnapshot()
+        p = skia.Paint()
+        p.setAlphaf(max(0.0, min(1.0, alpha)))
+        return self._glow[key], p
+
+    def _blit(self, c, key, paint, alpha=1.0):
+        img, p = self._baked(key, paint, alpha)
+        c.drawImage(img, 0, 0, skia.SamplingOptions(), p)
+
+    def _dot(self, rgb):
+        """A soft round sprite (drawn once) for dust and embers: far cheaper than a blurred circle per particle."""
+        key = ("dot", rgb)
+        if key not in self._glow:
+            s = skia.Surface(64, 64)
+            cc = s.getCanvas()
+            cc.clear(skia.Color(0, 0, 0, 0))
+            g = skia.GradientShader.MakeRadial(skia.Point(32, 32), 30, [col(rgb, 1.0), col(rgb, 0.55), col(rgb, 0.0)], [0.0, 0.35, 1.0])
+            cc.drawCircle(32, 32, 30, skia.Paint(Shader=g))
+            self._glow[key] = s.makeImageSnapshot()
+        return self._glow[key]
+
+    def _sprite(self, c, img, x, y, r, a):
+        p = skia.Paint()
+        p.setAlphaf(max(0.0, min(1.0, a)))
+        c.drawImageRect(img, skia.Rect(x - r, y - r, x + r, y + r), skia.SamplingOptions(skia.FilterMode.kLinear), p)
 
     def _marble(self, c, t):
-        """Marble: a cold skylight from above, a few soft veins drifting slowly across the stone, fine dust falling."""
+        """Marble: a cold skylight from above, a few soft veins drifting slowly across the stone, fine dust falling.
+        The veins are drawn once into an image (blurred strokes are expensive) and only moved each frame."""
         if "marble_top" not in self._glow:
             self._glow["marble_top"] = skia.Paint(Shader=skia.GradientShader.MakeRadial(
                 skia.Point(W * 0.5, -H * 0.18), W * 0.75, [col((225, 234, 250), 0.16), col((200, 212, 235), 0.0)], [0.0, 1.0]))
             rng = np.random.default_rng(23)
-            veins = []
+            surf = skia.Surface(W + 80, H + 60)
+            vc = surf.getCanvas()
+            vc.clear(skia.Color(0, 0, 0, 0))
             for _ in range(7):
                 x0, y0 = rng.uniform(-200, W), rng.uniform(-100, H)
                 ang = rng.uniform(-0.6, 0.6) + (math.pi / 2 if rng.random() < 0.3 else 0)
-                pts, x, y = [], x0, y0
+                path, x, y = skia.Path(), x0 + 40, y0 + 30
+                path.moveTo(x, y)
                 for k in range(60):
                     ang += rng.normal(0, 0.12)
                     x, y = x + math.cos(ang) * 28, y + math.sin(ang) * 28
-                    pts.append((x, y))
-                veins.append((pts, rng.uniform(0.6, 2.4), rng.uniform(0.03, 0.08)))
-            self._veins = veins
+                    path.lineTo(x, y)
+                wdt, al = rng.uniform(0.6, 2.4), rng.uniform(0.03, 0.08)
+                vc.drawPath(path, stroke_paint((236, 240, 248), al, wdt, blur=1.5 + wdt))
+                vc.drawPath(path, stroke_paint((18, 20, 24), al * 0.6, wdt * 2.5, blur=6))
+            self._glow["marble_veins"] = surf.makeImageSnapshot()
             self._mdust = rng.random((60, 4))
-        c.drawRect(skia.Rect(0, 0, W, H), self._glow["marble_top"])
+        self._blit(c, "marble_top_img", self._glow["marble_top"])
         dx, dy = 14 * math.sin(t * 0.05), 8 * math.cos(t * 0.04)
-        for pts, wdt, al in self._veins:
-            path = skia.Path()
-            path.moveTo(pts[0][0] + dx, pts[0][1] + dy)
-            for x, y in pts[1:]:
-                path.lineTo(x + dx, y + dy)
-            c.drawPath(path, stroke_paint((236, 240, 248), al, wdt, blur=1.5 + wdt))
-            c.drawPath(path, stroke_paint((18, 20, 24), al * 0.6, wdt * 2.5, blur=6))
+        c.drawImage(self._glow["marble_veins"], -40 + dx, -30 + dy)
+        dot = self._dot((232, 236, 244))
         for x, y, s, v in self._mdust:
             px = (x * W + 10 * math.sin(t * 0.3 + y * 7)) % W
             py = (y * H + t * (10 + 18 * v)) % H
-            c.drawCircle(px, py, 0.8 + 1.6 * s, fill_paint((232, 236, 244), 0.10 + 0.14 * v, blur=0.8 + s))
+            self._sprite(c, dot, px, py, 2.0 + 3.0 * s, 0.10 + 0.14 * v)
 
     def _hearth(self, c, t):
         """Hearth: a low rose-ember glow that breathes, and sparks rising and flickering out."""
         f = 0.85 + 0.12 * math.sin(t * 2.1) * math.sin(t * 0.7 + 1) + 0.04 * math.sin(t * 9.3)
         g = skia.GradientShader.MakeRadial(skia.Point(W * 0.5, H * 1.12), W * 0.7,
-                                           [col((255, 120, 70), 0.30 * f), col((220, 80, 60), 0.10 * f), col((200, 70, 50), 0.0)],
+                                           [col((255, 120, 70), 0.30), col((220, 80, 60), 0.10), col((200, 70, 50), 0.0)],
                                            [0.0, 0.5, 1.0])
-        c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=g))
+        self._blit(c, "hearth_img", skia.Paint(Shader=g), f)
+        dot = self._dot((255, 170, 90))
         for x, y, s, v in self.dust[:46]:
             life = (t * (0.08 + 0.1 * v) + y) % 1.0
             px = x * W + 40 * math.sin(t * (0.5 + v) + x * 11) * life
             py = H * (1.05 - life * 0.9)
             a = (0.5 + 0.5 * math.sin(t * (7 + 5 * v) + x * 30)) * (1 - life) * 0.55
-            c.drawCircle(px, py, 1.0 + 1.8 * s, fill_paint((255, 170, 90), a, blur=1.5 + 2 * s))
+            self._sprite(c, dot, px, py, 3.0 + 4.0 * s, a)
 
     def draw(self, c: skia.Canvas, t: float):
         c.clear(col(BG))
-        c.drawRect(skia.Rect(0, 0, W, H), self._glow_paint())
+        self._blit(c, ("glow_img", TH.name), self._glow_paint())
         if TH.name == "marble":
             self._marble(c, t)
             return
@@ -329,7 +364,7 @@ class Backdrop:
                 [col(TH.vignette, 0.0), col(TH.vignette, 0.0), col(TH.vignette, TH.vignette_alpha)], [0.0, 0.55, 1.0],
             )
             self._vig[TH.name] = skia.Paint(Shader=shader)
-        c.drawRect(skia.Rect(0, 0, W, H), self._vig[TH.name])
+        self._blit(c, ("vig_img", TH.name), self._vig[TH.name])
 
 
 def _gray_image(arr: np.ndarray) -> skia.Image:

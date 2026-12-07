@@ -4,7 +4,7 @@ Test combination (TITULOS_E_THUMBS.md, at least 3 variables changed from #3 and 
 pale stone with black text, a crack with warm light inside and one gold tear, Anton. The words complement the title
 (the title says "cold", the thumbnail says what a Stoic is not).
 
-Face: Portrait Head of a Youth, Roman, 14-68 (Art Institute of Chicago 262, CC0; branch `assets`, img/aic-262).
+Face: Portrait Head of a Youth, Roman, 14-68 (Art Institute of Chicago 262, CC0; branch `assets`, img/aichd-262, 1686 px).
   A  eyes close-up, pale stone, black text        "NOT A / STATUE"
   B  the whole face on black, white + yellow      "NOT A / STATUE"
   C  eyes close-up, pale stone, black text        "STONE / COLD?"
@@ -41,17 +41,17 @@ def marble(face_jpg, dark_bg):
     v = (v - v.min()) / (v.max() - v.min())
     pil = Image.fromarray((v * 255).astype(np.uint8)).filter(ImageFilter.UnsharpMask(radius=8, percent=80, threshold=2))
     v = np.asarray(pil).astype(np.float32) / 255
+    alpha = np.ones_like(v)
     if dark_bg:
-        # the museum backdrop is a smooth light grey: everything outside a soft ellipse round the head goes dark
+        # the museum backdrop and the stand fade out: only a soft ellipse round the head stays (premultiplied alpha)
         hh, ww = v.shape
         ys, xs = np.mgrid[0:hh, 0:ww]
-        d = ((xs - ww * 0.5) / (ww * 0.36)) ** 2 + ((ys - hh * 0.42) / (hh * 0.48)) ** 2
-        keep = np.clip((1.15 - d) / 0.3, 0, 1)
-        v = v * keep
-    rgb = np.dstack([v * 0.96, v * 0.975, v * 1.0])
-    rgba = np.dstack([rgb, np.ones_like(v)])
+        d = ((xs - ww * 0.5) / (ww * 0.38)) ** 2 + ((ys - hh * 0.40) / (hh * 0.40)) ** 2
+        alpha = np.clip((1.0 - d) / 0.25, 0, 1)
+    rgb = np.dstack([v * 0.96, v * 0.975, v * 1.0]) * alpha[..., None]
+    rgba = np.dstack([rgb, alpha])
     return skia.Image.fromarray(np.ascontiguousarray((np.clip(rgba, 0, 1) * 255).astype(np.uint8)),
-                                colorType=skia.kRGBA_8888_ColorType)
+                                colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType)
 
 
 def place(c, img, cx, cy, scale):
@@ -112,33 +112,51 @@ def words(c, lines, x, y, size, colors, anton, align="left", halo=(255, 255, 255
 
 
 def render(face, anton, out, variant):
+    """Source geometry (aichd-262, 1686 x 2091): eyes centre ~(840, 820), right eye ~(1080, 850), crown ~(840, 330)."""
     surf = skia.Surface(W, H)
     c = surf.getCanvas()
     if variant in ("A", "C"):
         img = marble(face, dark_bg=False)
         c.clear(col((200, 202, 206)))
-        # eyes close-up: the face scaled so the eyes span most of the frame width
-        sc = 2.15
-        place(c, img, 960, 980, sc)
-        # the stone darkens a little at the top and bottom so the words sit on light grey
+        sc = 1.9                                   # eyes close-up: the eyes span about half the frame
+        ex, ey = 960, 400                          # where the eyes land
+        place(c, img, ex + (843 - 840) * sc, ey + (1045 - 820) * sc, sc)
         g = skia.GradientShader.MakeLinear([skia.Point(0, 0), skia.Point(0, H)],
-                                           [col((0, 0, 0), 0.25), col((0, 0, 0), 0.0), col((0, 0, 0), 0.0)], [0, 0.35, 1])
+                                           [col((0, 0, 0), 0.22), col((0, 0, 0), 0.0), col((0, 0, 0), 0.0)], [0, 0.3, 1])
         c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=g))
-        crack(c, 960, -20, 620, 4, 6.0)
-        tear(c, 1395, 520, 300, 22)
-        if variant == "A":
-            words(c, ["NOT A STATUE"], 960, 1010, 250, [(8, 8, 10)], anton, align="center", halo_a=0.55)
-        else:
-            words(c, ["STONE COLD?"], 960, 1010, 260, [(8, 8, 10)], anton, align="center", halo_a=0.55)
+        crack(c, 930, 120, 560, 4, 6.5)
+        tear(c, ex + (1080 - 840) * sc, ey + (870 - 820) * sc, 230, 24)
+        # a pale stone plaque across the bottom, the words cut in black (light stone, black text)
+        top = 780
+        c.drawRect(skia.Rect(0, top - 18, W, top + 10), skia.Paint(Color4f=col((0, 0, 0), 0.45), AntiAlias=True,
+                                                                     MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 14)))
+        plaque = skia.GradientShader.MakeLinear([skia.Point(0, top), skia.Point(0, H)],
+                                                [col((226, 227, 230)), col((206, 207, 211))], [0, 1])
+        c.drawRect(skia.Rect(0, top, W, H), skia.Paint(Shader=plaque))
+        rng = np.random.default_rng(3)
+        for _ in range(9):                         # faint veins in the plaque
+            x0, y0 = rng.uniform(0, W), rng.uniform(top, H)
+            path = skia.Path()
+            path.moveTo(x0, y0)
+            for k in range(12):
+                x0, y0 = x0 + rng.uniform(40, 90), y0 + rng.normal(0, 14)
+                path.lineTo(x0, min(H, max(top, y0)))
+            c.drawPath(path, skia.Paint(Color4f=col((150, 152, 160), 0.35), Style=skia.Paint.kStroke_Style, StrokeWidth=2,
+                                        AntiAlias=True, MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 2)))
+        text = ["NOT A STATUE"] if variant == "A" else ["STONE COLD?"]
+        words(c, text, 960, 1032, 250, [(10, 10, 12)], anton, align="center")
     else:
         img = marble(face, dark_bg=True)
         c.clear(col((6, 6, 7)))
-        place(c, img, 560, 600, 1.05)
-        crack(c, 560, 90, 420, 4, 5.0)
-        tear(c, 690, 470, 230, 18)
-        words(c, ["NOT A", "STATUE"], 1180, 470, 300, [(250, 250, 248), YELLOW], anton, align="left")
-    im = Image.frombytes("RGBA", (W, H), surf.makeImageSnapshot().tobytes()).convert("RGB")
-    im = im.resize((1280, 720), Image.LANCZOS)
+        sc = 0.5
+        cx, cy = 560, 610
+        place(c, img, cx, cy, sc)
+        crack(c, cx + (840 - 843) * sc, cy + (600 - 1045) * sc, 300, 4, 5.0)
+        tear(c, cx + (1080 - 843) * sc, cy + (870 - 1045) * sc, 230, 18)
+        words(c, ["NOT A", "STATUE"], 1120, 480, 300, [(250, 250, 248), YELLOW], anton, align="left")
+    snap = surf.makeImageSnapshot()
+    im = Image.frombytes("RGBA", (W, H), snap.tobytes(), "raw", "BGRA" if snap.colorType() == skia.kBGRA_8888_ColorType else "RGBA")
+    im = im.convert("RGB").resize((1280, 720), Image.LANCZOS)
     im.save(out, quality=92)
     return out
 
