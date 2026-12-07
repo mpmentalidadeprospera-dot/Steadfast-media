@@ -253,6 +253,12 @@
 | aic-99426 | Bust of Amphitrite | c. 1725 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/99426 |
 | aic-9954 | Denarius (Coin) Portraying Emperor Augustus | 2 BCE-4 CE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/9954 |
 | aic-9978 | Denarius (Coin) Depicting the God Apollo | 90 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/9978 |
+| aichd-11625 | Figure of a Youth from a Funerary Stele (Monument) | about 380 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/11625 |
+| aichd-262 | Portrait Head of a Youth | 14-68, reworked by the late 4th-early 5th century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/262 |
+| aichd-40593 | Statue of Meleager | 1st-2nd century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/40593 |
+| aichd-41506 | Fragment of a Portrait Statue of a Man | 2nd century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/41506 |
+| aichd-68249 | Seneca | c. 1775 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/68249 |
+| aichd-70466 | The Solitude of the Soul | Modeled in plaster 1901; sculpted in marble 1914 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/70466 |
 | wc-101243770 | Roman Marble Bust of Emperor Marcus Aurelius (AD 161-180), c | 2016-07-13 20:46 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Roman_Marble_Bust_of_Emperor_Marcus_Aurelius_(AD_161-180),_c._161_AD_(28204008722).jpg |
 | wc-107015957 | Roman Forum 3.jpg | 22 June 2019 (according to <span lang="e | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Roman_Forum_3.jpg |
 | wc-107015971 | Roman Forum 4.jpg | 22 June 2019 (according to <span lang="e | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Roman_Forum_4.jpg |
