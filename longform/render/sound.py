@@ -672,10 +672,11 @@ def mix(narr_dir: Path, cues_file: Path, out: Path):
     if data.get("bed") == "score" and data.get("score") == "thaw":
         env = music_envelope(data.get("music", []), n)
         cold, warm = thaw_score(n / SR)
-        w = theme_masks(themes or [], n, fade=1.5, names=("hearth", "lamp"))
+        w = theme_masks(themes or [], n, fade=1.5, names=("hearth", "lamp", "charcoal"))
         arc = np.linspace(0.1, 0.55, n)                       # the whole piece warms slowly toward the end
-        ww = np.clip(np.maximum(np.maximum(w["hearth"], w["lamp"]), arc), 0, 1)
-        bus += (cold * (1 - ww)[:, None] + warm * ww[:, None]) * (0.27 * env)[:, None] * duck
+        ww = np.clip(np.maximum(np.maximum(np.maximum(w["hearth"], w["lamp"]), w["charcoal"] * 0.8), arc), 0, 1)
+        gain = data.get("music_gain") or 0.27
+        bus += (cold * (1 - ww)[:, None] + warm * ww[:, None]) * (gain * env)[:, None] * duck
     elif data.get("bed") == "score":
         env = music_envelope(data.get("music", []), n)
         bus += score_bed(n / SR) * (0.27 * env)[:, None] * duck

@@ -66,6 +66,7 @@ class Film:
         self.music = built.get("music", [])
         self.bed = built.get("bed")
         self.score = built.get("score")
+        self.music_gain = built.get("music_gain")
         self.back = lf.Backdrop()
         self.surf = [skia.Surface(W, H) for _ in range(3)]  # scene A, scene B, output
 
@@ -461,6 +462,10 @@ class Film:
                 puff = bell(clamp(p / 0.3))
                 if puff > 0:
                     c.drawCircle(x, y, 60 + 120 * clamp(p / 0.3), lf.fill_paint((230, 232, 238), 0.25 * puff, blur=30))
+        elif kind == "cut":
+            # a hard cut softened by a few frames of crossfade (the outliers' edit: cuts every 3-6 s)
+            c.drawImage(a, 0, 0)
+            self._draw(c, b, alpha=clamp(p * 1.4))
         elif kind == "blur_dissolve":
             self._draw(c, a, alpha=1.0, blur=22 * e)
             self._draw(c, b, alpha=e, blur=22 * (1 - e))
@@ -551,7 +556,7 @@ class Film:
         themes = [(s.start, s.end, s.theme) for s in self.scenes]
         (workdir / "cues.json").write_text(json.dumps({"duration": self.duration, "cues": self.cues, "themes": themes,
                                                        "music": self.music, "bed": self.bed,
-                                                       "score": self.score}))
+                                                       "score": self.score, "music_gain": self.music_gain}))
         return silent
 
 

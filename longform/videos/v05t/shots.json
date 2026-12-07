@@ -1,0 +1,69 @@
+{
+  "_": "Teste de 30 s do #5 refeito (07/12): estátuas recortadas no mundo carvão e âmbar, caneta dourada contornando, feixe de luz, poeira, cortes a cada 2–5 s, voz Kokoro sem tratamento.",
+  "sfx": "cinema",
+  "bed": "score",
+  "score": "thaw",
+  "end_pad": 1.5,
+  "music_gain": 0.2,
+  "shots": [
+    {"id": "T1", "theme": "charcoal", "cam": "push:0.03", "start": 0, "to": "cut 0.15", "atmo": {"beam": 0.45, "beam_x": 760, "motes": 70, "bokeh": 8, "fog": 0.08, "warm": false},
+     "statue": [
+      {"src": "aichd-262", "grade": "cold", "pen": "gold_hi", "trace": 1.0, "from": [960, 600, 1.25], "kb": [960, 575, 1.36], "rim": 0.6, "sweep": "h01:strong"}],
+     "carve": [
+      {"s": "not a statue", "at": "h01:cold.", "x": 960, "y": 1010, "size": "big"}]},
+    {"id": "T2", "theme": "charcoal", "cam": "push:0.05", "from": "h02", "to": "cut 0.15", "atmo": {"beam": 0.55, "beam_x": 700, "motes": 80, "bokeh": 10, "fog": 0.08, "warm": true},
+     "statue": [
+      {"src": "aichd-262", "grade": "warm", "from": [960, 640, 1.7], "kb": [960, 620, 1.8], "rim": 0.9, "fade": 0.3}],
+     "crack": [
+      {"at": "h02:Stoics", "x": 957, "y": 214, "r": 560, "n": 7, "dur": 0.9, "width": 3.8}],
+     "tear": [
+      {"at": "h02:cried.", "x": 1172, "y": 470, "len": 230, "dur": 1.1, "size": 1.8}],
+     "punch": [
+      ["h02:Stoics", 0.05]]},
+    {"id": "T3", "theme": "charcoal", "cam": "push:0.04", "from": "h02:funerals.", "to": "cut 0.15", "atmo": {"beam": 0.5, "beam_x": 820, "motes": 70, "bokeh": 8, "fog": 0.07, "warm": true},
+     "statue": [
+      {"src": "wc-148017086", "grade": "warm", "from": [960, 560, 1.0], "kb": [995, 545, 1.08], "rim": 0.9, "fade": 0.3}],
+     "label": [
+      {"s": "F U N E R A L S", "at": "h02:funerals.", "x": 960, "y": 1030, "size": "label", "color": "gold"}]},
+    {"id": "T4", "theme": "charcoal", "cam": "push:0.04", "from": "h02:Over", "to": "cut 0.15", "atmo": {"beam": 0.5, "beam_x": 640, "motes": 70, "bokeh": 8, "fog": 0.07, "warm": true},
+     "statue": [
+      {"src": "aic-198468", "grade": "warm", "from": [960, 560, 1.0], "kb": [925, 545, 1.08], "rim": 0.9, "fade": 0.3}],
+     "label": [
+      {"s": "F R I E N D S", "at": "h02:friends.", "x": 960, "y": 1030, "size": "label", "color": "gold"}]},
+    {"id": "T5", "theme": "charcoal", "cam": "push:0.04", "from": "h02:letters.", "to": "cut 0.15", "atmo": {"beam": 0.5, "beam_x": 560, "motes": 70, "bokeh": 8, "fog": 0.07, "warm": true},
+     "statue": [
+      {"src": "aichd-68249", "grade": "warm", "from": [760, 600, 1.05], "kb": [780, 580, 1.13], "rim": 1.0, "fade": 0.3}],
+     "label": [
+      {"s": "S E N E C A", "at": "h02:letters.", "x": 1420, "y": 470, "size": "label", "color": "gold"},
+      {"s": "L E T T E R S", "at": "h02:letters.", "x": 1420, "y": 560, "size": "label", "color": "dim"}]},
+    {"id": "T6", "theme": "charcoal", "cam": "push:0.05", "from": "h02:And", "to": "cut 0.2", "atmo": {"beam": 0.55, "beam_x": 900, "motes": 80, "bokeh": 10, "fog": 0.08, "warm": true},
+     "statue": [
+      {"src": "aic-11625", "grade": "warm", "from": [960, 600, 1.1], "kb": [960, 560, 1.2], "rim": 1.0, "fade": 0.3, "sweep": "h02:Stoics.#2"}]},
+    {"id": "T7", "theme": "charcoal", "cam": "push:0.04", "from": "h03", "to": "cut 0.2", "atmo": {"beam": 0.3, "beam_x": 960, "motes": 60, "bokeh": 6, "fog": 0.14, "warm": false},
+     "crack": [
+      {"at": "h03:burying", "x": 960, "y": 330, "r": 300, "n": 6, "seed": 9, "dur": 1.4, "gold": false, "width": 3.0}],
+     "chip": [
+      {"s": "mastering", "at": "h03:mastering", "x": 420, "y": 300, "strike": "h03:excuse"},
+      {"s": "burying", "at": "h03:burying", "x": 1500, "y": 300, "gold": true}],
+     "statue": [
+      {"src": "aic-58135", "grade": "cold", "from": [960, 520, 0.95], "kb": [960, 700, 0.95], "rim": 0.7, "fade": 0.4}]},
+    {"id": "T8", "theme": "charcoal", "cam": "push:0.03", "from": "p01", "to": "cut 0.25", "long_ok": true, "atmo": {"beam": 0.4, "beam_x": 960, "motes": 70, "bokeh": 8, "fog": 0.07, "warm": false},
+     "statue": [
+      {"src": "wc-78353416", "grade": "cold", "pen": "gold_hi", "trace": 1.2, "from": [960, 630, 1.12], "kb": [960, 610, 1.2], "rim": 0.7}],
+     "label": [
+      {"s": "I", "at": "p01:Feel", "x": 300, "y": 170, "size": "name", "color": "dim"},
+      {"s": "II", "at": "p01:Never", "x": 910, "y": 170, "size": "name", "color": "dim"},
+      {"s": "III", "at": "p01:Keep", "x": 1610, "y": 170, "size": "name", "color": "gold"}],
+     "chip": [
+      {"s": "feel nothing", "at": "p01:Feel", "x": 320, "y": 290},
+      {"s": "never cry", "at": "p01:Never", "x": 910, "y": 290},
+      {"s": "keep your distance", "at": "p01:Keep", "x": 1560, "y": 290, "gold": true}]},
+    {"id": "T9", "theme": "charcoal", "cam": "push:0.05", "from": "p02", "atmo": {"beam": 0.5, "beam_x": 1100, "motes": 70, "bokeh": 8, "fog": 0.08, "warm": true},
+     "statue": [
+      {"src": "wc-78353416", "grade": "warm", "from": [-351, 461, 2.4], "kb": [-380, 470, 2.55], "rim": 1.0, "fade": 0.3}],
+     "label": [
+      {"s": "M Y T H   I I I", "at": "p02:dangerous", "x": 960, "y": 150, "size": "label", "color": "gold"}],
+     "music": [
+      ["p02", "lift", 6]]}
+  ]
+}

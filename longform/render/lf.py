@@ -62,6 +62,10 @@ THEMES = {
     # (long-form #5, "not a statue": the cold half of the video)
     "marble": Theme("marble", (40, 43, 49), (92, 98, 110), (230, 192, 110), (252, 212, 124), (246, 247, 250),
                     (172, 178, 190), (56, 60, 68), (226, 231, 240), 0.85, False, 0.05, (9, 10, 13), 0.82),
+    # charcoal: deep charcoal and amber lamplight (long-form #5 remake, 07/12: the grade of the niche's outliers);
+    # the light, dust and fog come from the shot's "atmo" layer, the statues from "statue"
+    "charcoal": Theme("charcoal", (13, 12, 11), (46, 34, 22), (232, 184, 98), (255, 208, 120), (248, 240, 226),
+                      (178, 160, 136), (30, 25, 20), (255, 214, 158), 1.0, False, 0.07, (0, 0, 0), 0.92),
     # hearth: human warmth, a low rose-ember glow with sparks rising; pictures turn warm rose (long-form #5, the
     # warm half: tears, friends, fathers)
     "hearth": Theme("hearth", (36, 15, 14), (126, 46, 36), (242, 184, 98), (255, 208, 122), (252, 240, 230),
@@ -328,6 +332,8 @@ class Backdrop:
     def draw(self, c: skia.Canvas, t: float):
         c.clear(col(BG))
         self._blit(c, ("glow_img", TH.name), self._glow_paint())
+        if TH.name == "charcoal":
+            return
         if TH.name == "marble":
             self._marble(c, t)
             return

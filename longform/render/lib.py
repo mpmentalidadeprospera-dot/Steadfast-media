@@ -753,6 +753,9 @@ def _crack_layer(t0, dur, x, y, r, n, seed, out, gold=True, width=2.4):
             w = width * (1.0 if depth == 0 else 0.6)
             c.drawPath(path, lf.stroke_paint((8, 8, 10), 0.8 * a, w * 2.2, blur=1.0))
             if gold:
+                bloom = lf.stroke_paint((255, 180, 80), 0.5 * a * pulse, w * 6.0, blur=14.0)
+                bloom.setBlendMode(sk.BlendMode.kPlus)
+                c.drawPath(path, bloom)
                 c.drawPath(path, lf.stroke_paint((255, 196, 100), 0.55 * a * pulse, w * 3.0, blur=7.0))
                 c.drawPath(path, lf.stroke_paint((255, 236, 190), 0.9 * a, w * 0.6))
             else:
@@ -760,7 +763,7 @@ def _crack_layer(t0, dur, x, y, r, n, seed, out, gold=True, width=2.4):
     return layer
 
 
-def _tear_layer(t0, dur, x, y, length, out, bend=10):
+def _tear_layer(t0, dur, x, y, length, out, bend=10, size=1.0):
     """A single gold tear: a bead of light forms at (x, y), then runs down a slightly curved path, leaving a thin
     glowing trail (thumbnail motif of long-form #5)."""
     sk = lf.skia
@@ -781,7 +784,7 @@ def _tear_layer(t0, dur, x, y, length, out, bend=10):
                 trail.lineTo(x + math.sin(q * 2.2) * bend, y + q * length)
             c.drawPath(trail, lf.stroke_paint((255, 200, 110), 0.45 * a, 6, blur=6))
             c.drawPath(trail, lf.stroke_paint((255, 232, 180), 0.8 * a, 1.8))
-        r = 11 * form * (1 + 0.25 * run)
+        r = 11 * size * form * (1 + 0.25 * run)
         c.drawCircle(xx, yy + r * 0.4, r * 2.6, lf.fill_paint((255, 190, 90), 0.4 * a * form, blur=10))
         drop = sk.Path()
         drop.moveTo(xx, yy - r * 1.9)
@@ -847,7 +850,7 @@ STYLES = ("pop", "rise", "blur", "forge", "spot", "frost")
 TRANSITION_SOUND = {"flash_reveal": "flash", "zoom_through": "whoosh", "iris": "riser", "light_sweep": "shimmer",
                     "split": "whoosh", "blur_dissolve": "swell", "ink_spread": "ink", "iris_lock": "riser",
                     "bars": "clang", "curtain": "curtain", "window": "wind", "meteor": "starfall",
-                    "crack": "crack"}
+                    "crack": "crack", "cut": None}
 _OFF = _re.compile(r"^(?P<base>.*?)(?P<off>[+-]\d*\.?\d+)?$")
 
 
@@ -1160,6 +1163,26 @@ def _shot_from_spec(sp, ctx: _Ctx):
             ctx.cue(t0, "boom", d.get("gain", 0.9))
             ctx.punch(t0, d.get("punch", 0.05))
         ctx.onsets.append(t0)
+    if sp.get("atmo"):
+        import statue as _st
+        a = dict(sp["atmo"])
+        sh.layers.insert(0, _st.atmo_layer(t0=s0, **{k: v for k, v in a.items() if k != "front"}))
+    for i_st, d in enumerate(sp.get("statue", [])):
+        import statue as _st
+        t0_ = tm(d.get("at", "+0.0"))
+        t1_ = tm(d["to"]) if "to" in d else s1
+        sh.add(_st.statue_layer(d["src"], t0_, t1_, tuple(d.get("from", (960, 560, 0.9))), tuple(d.get("kb", d.get("from", (960, 560, 0.95)))),
+                                grade=d.get("grade", "warm"), trace=d.get("trace", 0.0), rim=d.get("rim", 0.8),
+                                fade=d.get("fade", 0.6), out=tm(d.get("out")), sweep=tm(d.get("sweep")),
+                                pen_rgb=_color(d.get("pen"))))
+        ctx.onsets += [t0_, t0_ + d.get("trace", 0.0)]
+        if d.get("trace") and not d.get("quiet"):
+            ctx.cue(t0_, "scribble", d.get("gain", 0.25))
+        ctx.onsets += [t0_ + k * 3.0 for k in range(1, int((t1_ - t0_) / 3.0) + 1)]
+    if sp.get("atmo") and sp["atmo"].get("front", True):
+        import statue as _st
+        a = sp["atmo"]
+        sh.add(_st.atmo_layer(t0=s0, front=True, warm=a.get("warm", True), bokeh=a.get("bokeh", 10), seed=a.get("seed", 5)))
     for d in sp.get("carve", []):
         t0 = tm(d["at"])
         n_letters = sum(1 for ch in d["s"] if not ch.isspace())
@@ -1180,7 +1203,8 @@ def _shot_from_spec(sp, ctx: _Ctx):
         ctx.onsets += [t0, t0 + dur]
     for d in sp.get("tear", []):
         t0 = tm(d["at"])
-        sh.add(_tear_layer(t0, d.get("dur", 2.2), d["x"], d["y"], d.get("len", 150), tm(d.get("out")), d.get("bend", 10)))
+        sh.add(_tear_layer(t0, d.get("dur", 2.2), d["x"], d["y"], d.get("len", 150), tm(d.get("out")), d.get("bend", 10),
+                           d.get("size", 1.0)))
         if not d.get("quiet"):
             ctx.cue(t0 + 0.2, "shimmer", d.get("gain", 0.25))
         ctx.onsets.append(t0)
@@ -1277,7 +1301,7 @@ def build_shotlist(narr_dir, script, spec, video_dir=None, verbose=True):
                 entry["pos"] = tuple(tr["pos"])
                 entry["pos_ref"] = {"xy": tuple(tr["pos"])}
             transitions.append(entry)
-            if tr.get("sound", True):
+            if tr.get("sound", True) and TRANSITION_SOUND[kind]:
                 ctx.cue(ctx.s1 - dur / 2, TRANSITION_SOUND[kind], tr.get("gain", 0.35 if ctx.cinema else 0.6))
     _sequence_checks(ctx, shots, scenes, transitions)
     if verbose:
@@ -1285,7 +1309,7 @@ def build_shotlist(narr_dir, script, spec, video_dir=None, verbose=True):
             print("AVISO", w)
     return {"scenes": scenes, "cues": sorted(cues), "end": end, "transitions": transitions, "punches": punches,
             "warnings": ctx.warnings, "music": sorted(ctx.music), "bed": spec.get("bed"),
-            "score": spec.get("score")}
+            "score": spec.get("score"), "music_gain": spec.get("music_gain")}
 
 
 def _gap_check(ctx, sp, max_gap=6.0, max_len=24.0):
@@ -1303,7 +1327,7 @@ def _gap_check(ctx, sp, max_gap=6.0, max_len=24.0):
 
 def _sequence_checks(ctx, shots, scenes, transitions):
     for a, b in zip(transitions, transitions[1:]):
-        if a["kind"] == b["kind"]:
+        if a["kind"] == b["kind"] and a["kind"] != "cut":   # hard cuts may follow each other
             ctx.warnings.append(f"transição '{a['kind']}' repetida em seguida ({a['at']:.1f}s e {b['at']:.1f}s)")
     run, prev = 0, None
     for s in scenes:
