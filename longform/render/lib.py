@@ -193,14 +193,14 @@ class Shot:
 
     # ------------------------------------------------------------ format v2 (06/12/2026)
     def image(self, src, t0, t1, kb_from=(960, 540, 1.0), kb_to=(960, 540, 1.08), tone=None, alpha=1.0, fade=0.8,
-              out=None, mask=None, w=None, flip=False):
+              out=None, mask=None, w=None, flip=False, invert=False):
         """A real (CC0 / public-domain) picture as a layer: brand duotone (theme shadow -> tone light), slow Ken Burns
         from kb_from (x, y, scale) to kb_to across [t0, t1], soft fade in/out, optional radial mask (x, y, r)."""
         def layer(c, t):
             a = ease_out(prog(t, t0, fade)) * fade_out(t, out, 0.8) * alpha
             if a <= 0.004:
                 return
-            img = _duotone(src, tone)        # built on first draw, in the scene's theme colours
+            img = _duotone(src, tone, invert)        # built on first draw, in the scene's theme colours
             iw, ih = img.width(), img.height()
             base = w / iw if w else max(lf.W / iw, lf.H / ih)
             k = ease_in_out(prog(t, t0, max(0.1, t1 - t0)))
@@ -635,13 +635,155 @@ _DUO = {}
 ASSETS = None
 
 
-def _duotone(src, tone=None):
+def _carve_layer(s, t0, x, y, fnt, per, out, gold=False, seed=9):
+    """A word cut into stone (marble world, long-form #5): letters appear one by one under a chisel point, each with
+    a dark incised shadow and a light edge, a small spark and a puff of stone chips falling with gravity."""
+    import numpy as np
+    sk = lf.skia
+    rng = np.random.default_rng(seed)
+    letters = list(s)
+    widths = [fnt.measureText(ch) for ch in letters]
+    total = sum(widths)
+    xs, acc = [], x - total / 2
+    for wdt in widths:
+        xs.append(acc)
+        acc += wdt
+    chips = rng.normal(0, 1, (len(letters), 7, 3))
+    size = fnt.getSize()
+    idx = []
+    k = 0
+    for ch in letters:
+        idx.append(k)
+        if not ch.isspace():
+            k += 1
+
+    def layer(c, t):
+        a = fade_out(t, out, 0.5)
+        if a <= 0 or t < t0 - 0.02:
+            return
+        for i, ch in enumerate(letters):
+            if ch.isspace():
+                continue
+            ti = t0 + idx[i] * per
+            k1 = prog(t, ti, 0.12)
+            if k1 <= 0:
+                continue
+            col_l = lf.GOLD_HI if gold else lf.TEXT
+            sc = lerp(1.18, 1.0, ease_out(k1))
+            px = xs[i] + widths[i] / 2
+            c.save()
+            c.translate(px, y - size * 0.32)
+            c.scale(sc, sc)
+            c.translate(-px, -(y - size * 0.32))
+            glow_text(c, ch, xs[i] + 3, y + 3, fnt, (6, 6, 8), 0.65 * a * k1, glow=0, align="left")
+            glow_text(c, ch, xs[i] - 1.5, y - 1.5, fnt, (255, 255, 255), 0.25 * a * k1, glow=0, align="left")
+            glow_text(c, ch, xs[i], y, fnt, col_l, a * min(1, k1 * 1.6), glow=0.5 if gold else 0.0, align="left")
+            c.restore()
+            sp = bell(clamp((t - ti) / 0.22))
+            if sp > 0.02:
+                c.drawCircle(px, y - size * 0.15, size * 0.12 * sp, lf.fill_paint((255, 236, 190), 0.8 * sp * a, blur=6))
+            dt = t - ti
+            if 0 < dt < 0.9:
+                for vx, vy, rr in chips[i]:
+                    cx_ = px + vx * 26 * dt * 3
+                    cy_ = y - size * 0.2 + (-80 + vy * 40) * dt + 900 * dt * dt
+                    c.drawCircle(cx_, cy_, 1.4 + abs(rr) * 1.2, lf.fill_paint((214, 218, 226), 0.7 * (1 - dt / 0.9) * a))
+    return layer
+
+
+def _crack_paths(x, y, r, n, seed):
+    """Branching jagged fissures out of (x, y): each main crack wanders outward and sheds one or two branches."""
+    import math as _m
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    paths = []
+
+    def walk(px, py, ang, length, depth):
+        pts = [(px, py)]
+        steps = max(4, int(length / 18))
+        for k in range(steps):
+            ang += rng.normal(0, 0.28)
+            px, py = px + _m.cos(ang) * length / steps, py + _m.sin(ang) * length / steps
+            pts.append((px, py))
+            if depth < 2 and k > 1 and rng.random() < 0.12:
+                walk(px, py, ang + rng.choice([-1, 1]) * rng.uniform(0.5, 1.1), length * rng.uniform(0.3, 0.5), depth + 1)
+        paths.append((pts, depth))
+
+    for i in range(n):
+        walk(x, y, 2 * _m.pi * i / n + rng.uniform(-0.4, 0.4), r * rng.uniform(0.55, 1.0), 0)
+    return paths
+
+
+def _crack_layer(t0, dur, x, y, r, n, seed, out, gold=True, width=2.4):
+    """Fissures spreading over a picture from one point (marble world, long-form #5). With gold, warm light leaks
+    through them, like a statue with something alive inside."""
+    sk = lf.skia
+    paths = _crack_paths(x, y, r, n, seed)
+
+    def layer(c, t):
+        k = ease_out(prog(t, t0, dur))
+        a = fade_out(t, out, 0.6)
+        if k <= 0 or a <= 0:
+            return
+        pulse = 0.85 + 0.15 * math.sin(t * 2.2)
+        for pts, depth in paths:
+            m = len(pts) - 1
+            upto = k * m * (1.0 if depth == 0 else 0.9)
+            if upto <= 0:
+                continue
+            path = sk.Path()
+            path.moveTo(*pts[0])
+            for i in range(1, int(upto) + 1):
+                path.lineTo(*pts[min(i, m)])
+            w = width * (1.0 if depth == 0 else 0.6)
+            c.drawPath(path, lf.stroke_paint((8, 8, 10), 0.8 * a, w * 2.2, blur=1.0))
+            if gold:
+                c.drawPath(path, lf.stroke_paint((255, 196, 100), 0.55 * a * pulse, w * 3.0, blur=7.0))
+                c.drawPath(path, lf.stroke_paint((255, 236, 190), 0.9 * a, w * 0.6))
+            else:
+                c.drawPath(path, lf.stroke_paint((240, 242, 248), 0.35 * a, w * 0.5))
+    return layer
+
+
+def _tear_layer(t0, dur, x, y, length, out, bend=10):
+    """A single gold tear: a bead of light forms at (x, y), then runs down a slightly curved path, leaving a thin
+    glowing trail (thumbnail motif of long-form #5)."""
+    sk = lf.skia
+
+    def layer(c, t):
+        a = fade_out(t, out, 0.6)
+        if t < t0 or a <= 0:
+            return
+        form = ease_out(prog(t, t0, 0.5))
+        run = ease_in_out(prog(t, t0 + 0.5, dur))
+        yy = y + run * length
+        xx = x + math.sin(run * 2.2) * bend
+        if run > 0:
+            trail = sk.Path()
+            trail.moveTo(x, y)
+            for i in range(1, 21):
+                q = run * i / 20
+                trail.lineTo(x + math.sin(q * 2.2) * bend, y + q * length)
+            c.drawPath(trail, lf.stroke_paint((255, 200, 110), 0.45 * a, 6, blur=6))
+            c.drawPath(trail, lf.stroke_paint((255, 232, 180), 0.8 * a, 1.8))
+        r = 11 * form * (1 + 0.25 * run)
+        c.drawCircle(xx, yy + r * 0.4, r * 2.6, lf.fill_paint((255, 190, 90), 0.4 * a * form, blur=10))
+        drop = sk.Path()
+        drop.moveTo(xx, yy - r * 1.9)
+        drop.quadTo(xx + r * 1.15, yy + r * 0.1, xx, yy + r)
+        drop.quadTo(xx - r * 1.15, yy + r * 0.1, xx, yy - r * 1.9)
+        c.drawPath(drop, lf.fill_paint((255, 222, 150), 0.95 * a * form))
+        c.drawCircle(xx - r * 0.3, yy - r * 0.2, r * 0.28, lf.fill_paint((255, 255, 240), 0.9 * a * form))
+    return layer
+
+
+def _duotone(src, tone=None, invert=False):
     """Load longform/assets/<src>/image.jpg (or $STEADFAST_ASSETS) and map its brightness onto the brand duotone:
     the theme's shadow colour -> `tone` (default: the theme's line colour), with an S-curve for contrast."""
     import os
     from pathlib import Path
     import numpy as np
-    key = (src, tuple(tone) if tone else None, lf.TH.name)
+    key = (src, tuple(tone) if tone else None, lf.TH.name, invert)
     if key in _DUO:
         return _DUO[key]
     root = Path(os.environ.get("STEADFAST_ASSETS", Path(__file__).resolve().parents[1] / "assets"))
@@ -653,6 +795,8 @@ def _duotone(src, tone=None):
     v = np.clip((v - lo) / max(1e-3, hi - lo), 0, 1)
     v = 1 / (1 + np.exp(-(v - 0.5) * 5.5))
     v = (v - v.min()) / max(1e-6, v.max() - v.min())
+    if invert:      # a drawing or engraving on white paper: its ink lines become light lines on the dark theme
+        v = (1 - v) ** 1.15
     dark = np.array(lf.BG, dtype=np.float32) * 0.55
     light = np.array(tone or lf.LINE, dtype=np.float32)
     rgb = dark[None, None] * (1 - v[..., None]) + light[None, None] * v[..., None]
@@ -687,7 +831,8 @@ SIZES = ("huge", "big", "slam", "body", "mid", "small", "label", "chip", "bubble
 STYLES = ("pop", "rise", "blur", "forge", "spot", "frost")
 TRANSITION_SOUND = {"flash_reveal": "flash", "zoom_through": "whoosh", "iris": "riser", "light_sweep": "shimmer",
                     "split": "whoosh", "blur_dissolve": "swell", "ink_spread": "ink", "iris_lock": "riser",
-                    "bars": "clang", "curtain": "curtain", "window": "wind", "meteor": "starfall"}
+                    "bars": "clang", "curtain": "curtain", "window": "wind", "meteor": "starfall",
+                    "crack": "crack"}
 _OFF = _re.compile(r"^(?P<base>.*?)(?P<off>[+-]\d*\.?\d+)?$")
 
 
@@ -953,7 +1098,7 @@ def _shot_from_spec(sp, ctx: _Ctx):
         t1 = tm(d["to"]) if "to" in d else s1
         sh.image(d["src"], t0, t1, kb_from=tuple(d.get("from", (960, 540, 1.0))), kb_to=tuple(d.get("kb", (960, 540, 1.08))),
                  tone=d.get("tone"), alpha=d.get("alpha", 1.0), fade=d.get("fade", 0.8), out=tm(d.get("out")),
-                 mask=tuple(d["mask"]) if d.get("mask") else None, flip=d.get("flip", False))
+                 mask=tuple(d["mask"]) if d.get("mask") else None, flip=d.get("flip", False), invert=d.get("invert", False))
         sh.layers.insert(i_img, sh.layers.pop())     # pictures sit under everything the scene type drew
         ctx.onsets.append(t0)
         if d.get("moving", True):   # a Ken Burns image keeps the frame alive: count its motion as change
@@ -999,6 +1144,30 @@ def _shot_from_spec(sp, ctx: _Ctx):
         if not d.get("quiet"):
             ctx.cue(t0, "boom", d.get("gain", 0.9))
             ctx.punch(t0, d.get("punch", 0.05))
+        ctx.onsets.append(t0)
+    for d in sp.get("carve", []):
+        t0 = tm(d["at"])
+        n_letters = sum(1 for ch in d["s"] if not ch.isspace())
+        per = d.get("per", 0.07)
+        sh.add(_carve_layer(d["s"], t0, d.get("x", 960), d.get("y", 560), F(d.get("size", "slam")), per,
+                            tm(d.get("out")), gold=d.get("gold", False), seed=d.get("seed", 9)))
+        if not d.get("quiet"):
+            for k in range(0, n_letters, 2):
+                ctx.cue(t0 + k * per, "chisel", d.get("gain", 0.35))
+        ctx.onsets += [t0, t0 + n_letters * per]
+    for d in sp.get("crack", []):
+        t0 = tm(d["at"])
+        dur = d.get("dur", 1.1)
+        sh.add(_crack_layer(t0, dur, d["x"], d["y"], d.get("r", 380), d.get("n", 6), d.get("seed", 4),
+                            tm(d.get("out")), d.get("gold", True), d.get("width", 2.4)))
+        if not d.get("quiet"):
+            ctx.cue(t0, "crack", d.get("gain", 0.7))
+        ctx.onsets += [t0, t0 + dur]
+    for d in sp.get("tear", []):
+        t0 = tm(d["at"])
+        sh.add(_tear_layer(t0, d.get("dur", 2.2), d["x"], d["y"], d.get("len", 150), tm(d.get("out")), d.get("bend", 10)))
+        if not d.get("quiet"):
+            ctx.cue(t0 + 0.2, "shimmer", d.get("gain", 0.25))
         ctx.onsets.append(t0)
     for d in sp.get("bubble", []):
         t0 = tm(d["at"])
@@ -1100,7 +1269,8 @@ def build_shotlist(narr_dir, script, spec, video_dir=None, verbose=True):
         for w in ctx.warnings:
             print("AVISO", w)
     return {"scenes": scenes, "cues": sorted(cues), "end": end, "transitions": transitions, "punches": punches,
-            "warnings": ctx.warnings, "music": sorted(ctx.music), "bed": spec.get("bed")}
+            "warnings": ctx.warnings, "music": sorted(ctx.music), "bed": spec.get("bed"),
+            "score": spec.get("score")}
 
 
 def _gap_check(ctx, sp, max_gap=6.0, max_len=24.0):
@@ -1126,7 +1296,8 @@ def _sequence_checks(ctx, shots, scenes, transitions):
         prev = s.theme
         if run == 6:
             ctx.warnings.append(f"6 cenas seguidas no tema '{s.theme}' até {s.name}: alterne o brilho")
-    light = [(s.start, s.end) for s in scenes if s.theme in ("light", "lamp")]
+    # the brighter backdrops: parchment, the oil lamp and the marble stone (long-form #5)
+    light = [(s.start, s.end) for s in scenes if s.theme in ("light", "lamp", "marble")]
     t, end = 0.0, scenes[-1].end
     while t + 90 < end - 15:
         if not any(a < t + 90 and b > t for a, b in light):

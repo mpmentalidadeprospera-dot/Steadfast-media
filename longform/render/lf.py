@@ -58,6 +58,14 @@ THEMES = {
     # dark video without the white flash of parchment
     "lamp": Theme("lamp", (40, 26, 15), (132, 86, 42), (240, 196, 112), (255, 214, 132), (252, 242, 224),
                   (206, 176, 136), (58, 38, 22), (250, 224, 176), 0.9, False, 0.05, (12, 7, 3), 0.78),
+    # marble: cold grey stone lit from above, faint veins drifting, stone dust falling; pictures become white marble
+    # (long-form #5, "not a statue": the cold half of the video)
+    "marble": Theme("marble", (40, 43, 49), (92, 98, 110), (230, 192, 110), (252, 212, 124), (246, 247, 250),
+                    (172, 178, 190), (56, 60, 68), (226, 231, 240), 0.85, False, 0.05, (9, 10, 13), 0.82),
+    # hearth: human warmth, a low rose-ember glow with sparks rising; pictures turn warm rose (long-form #5, the
+    # warm half: tears, friends, fathers)
+    "hearth": Theme("hearth", (36, 15, 14), (126, 46, 36), (242, 184, 98), (255, 208, 122), (252, 240, 230),
+                    (210, 166, 150), (54, 24, 21), (248, 200, 172), 0.95, False, 0.05, (9, 3, 3), 0.84),
 }
 
 TH: Theme = THEMES["dark"]
@@ -236,9 +244,61 @@ class Backdrop:
                                            [col((255, 170, 80), 0.26 * f), col((255, 150, 70), 0.0)], [0.0, 1.0])
         c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=g))
 
+    def _marble(self, c, t):
+        """Marble: a cold skylight from above, a few soft veins drifting slowly across the stone, fine dust falling."""
+        if "marble_top" not in self._glow:
+            self._glow["marble_top"] = skia.Paint(Shader=skia.GradientShader.MakeRadial(
+                skia.Point(W * 0.5, -H * 0.18), W * 0.75, [col((225, 234, 250), 0.16), col((200, 212, 235), 0.0)], [0.0, 1.0]))
+            rng = np.random.default_rng(23)
+            veins = []
+            for _ in range(7):
+                x0, y0 = rng.uniform(-200, W), rng.uniform(-100, H)
+                ang = rng.uniform(-0.6, 0.6) + (math.pi / 2 if rng.random() < 0.3 else 0)
+                pts, x, y = [], x0, y0
+                for k in range(60):
+                    ang += rng.normal(0, 0.12)
+                    x, y = x + math.cos(ang) * 28, y + math.sin(ang) * 28
+                    pts.append((x, y))
+                veins.append((pts, rng.uniform(0.6, 2.4), rng.uniform(0.03, 0.08)))
+            self._veins = veins
+            self._mdust = rng.random((60, 4))
+        c.drawRect(skia.Rect(0, 0, W, H), self._glow["marble_top"])
+        dx, dy = 14 * math.sin(t * 0.05), 8 * math.cos(t * 0.04)
+        for pts, wdt, al in self._veins:
+            path = skia.Path()
+            path.moveTo(pts[0][0] + dx, pts[0][1] + dy)
+            for x, y in pts[1:]:
+                path.lineTo(x + dx, y + dy)
+            c.drawPath(path, stroke_paint((236, 240, 248), al, wdt, blur=1.5 + wdt))
+            c.drawPath(path, stroke_paint((18, 20, 24), al * 0.6, wdt * 2.5, blur=6))
+        for x, y, s, v in self._mdust:
+            px = (x * W + 10 * math.sin(t * 0.3 + y * 7)) % W
+            py = (y * H + t * (10 + 18 * v)) % H
+            c.drawCircle(px, py, 0.8 + 1.6 * s, fill_paint((232, 236, 244), 0.10 + 0.14 * v, blur=0.8 + s))
+
+    def _hearth(self, c, t):
+        """Hearth: a low rose-ember glow that breathes, and sparks rising and flickering out."""
+        f = 0.85 + 0.12 * math.sin(t * 2.1) * math.sin(t * 0.7 + 1) + 0.04 * math.sin(t * 9.3)
+        g = skia.GradientShader.MakeRadial(skia.Point(W * 0.5, H * 1.12), W * 0.7,
+                                           [col((255, 120, 70), 0.30 * f), col((220, 80, 60), 0.10 * f), col((200, 70, 50), 0.0)],
+                                           [0.0, 0.5, 1.0])
+        c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=g))
+        for x, y, s, v in self.dust[:46]:
+            life = (t * (0.08 + 0.1 * v) + y) % 1.0
+            px = x * W + 40 * math.sin(t * (0.5 + v) + x * 11) * life
+            py = H * (1.05 - life * 0.9)
+            a = (0.5 + 0.5 * math.sin(t * (7 + 5 * v) + x * 30)) * (1 - life) * 0.55
+            c.drawCircle(px, py, 1.0 + 1.8 * s, fill_paint((255, 170, 90), a, blur=1.5 + 2 * s))
+
     def draw(self, c: skia.Canvas, t: float):
         c.clear(col(BG))
         c.drawRect(skia.Rect(0, 0, W, H), self._glow_paint())
+        if TH.name == "marble":
+            self._marble(c, t)
+            return
+        if TH.name == "hearth":
+            self._hearth(c, t)
+            return
         if TH.name == "lamp":
             self._lamp_light(c, t)
         if TH.name == "stage":

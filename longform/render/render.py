@@ -65,6 +65,7 @@ class Film:
         self.punches = built["punches"]
         self.music = built.get("music", [])
         self.bed = built.get("bed")
+        self.score = built.get("score")
         self.back = lf.Backdrop()
         self.surf = [skia.Surface(W, H) for _ in range(3)]  # scene A, scene B, output
 
@@ -174,6 +175,56 @@ class Film:
                                               [0.0, 1 - feather, 1.0])
         c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=mask, BlendMode=skia.BlendMode.kDstIn))
         c.restore()
+
+    _SHARDS: dict = {}
+
+    @classmethod
+    def _shards(cls, x, y, seed=5):
+        """Struck-stone fracture from (x, y): jagged rays out to past the frame edge, cut by two jagged rings.
+        Returns (shards, rays): shards are (path, centre, delay, spin); rays are the crack polylines."""
+        key = (round(x), round(y), seed)
+        if key in cls._SHARDS:
+            return cls._SHARDS[key]
+        rng = np.random.default_rng(seed)
+        n = 11
+        angs = np.sort((np.arange(n) + rng.uniform(-0.3, 0.3, n)) * 2 * math.pi / n + rng.uniform(0, 6.28))
+        radii = [0.0, rng.uniform(150, 230), rng.uniform(470, 620), rng.uniform(900, 1150), DIAG * 1.2]
+        rays = []
+        for th in angs:
+            pts = []
+            for r in radii:
+                j = 0 if r == 0 else rng.normal(0, 0.06)
+                pts.append((x + r * math.cos(th + j), y + r * math.sin(th + j)))
+            fine = [pts[0]]
+            for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+                for k in (0.33, 0.66, 1.0):
+                    px, py = x1 + (x2 - x1) * k, y1 + (y2 - y1) * k
+                    if k < 1:
+                        nx, ny = -(y2 - y1), (x2 - x1)
+                        ln = math.hypot(nx, ny) or 1
+                        off = rng.normal(0, 9 + 0.02 * math.hypot(px - x, py - y))
+                        px, py = px + nx / ln * off, py + ny / ln * off
+                    fine.append((px, py))
+            rays.append(fine)
+        shards = []
+        per = 3          # fine points per ring segment
+        for k in range(n):
+            r1, r2 = rays[k], rays[(k + 1) % n]
+            for j in range(len(radii) - 1):
+                a0, a1 = j * per, (j + 1) * per
+                poly = r1[a0:a1 + 1] + list(reversed(r2[a0:a1 + 1]))
+                path = skia.Path()
+                path.moveTo(*poly[0])
+                for q in poly[1:]:
+                    path.lineTo(*q)
+                path.close()
+                cx_ = sum(q[0] for q in poly) / len(poly)
+                cy_ = sum(q[1] for q in poly) / len(poly)
+                delay = 0.08 * j + rng.uniform(0, 0.22)
+                spin = rng.uniform(-14, 14) * (1 + j * 0.3)
+                shards.append((path, (cx_, cy_), delay, spin))
+        cls._SHARDS[key] = (shards, rays)
+        return cls._SHARDS[key]
 
     def composite(self, c, tr, p, a, b, t):
         kind = tr["kind"]
@@ -360,6 +411,56 @@ class Film:
                 c.drawLine(x2, y2, xx, yy, skia.Paint(Shader=sh, StrokeWidth=rng.uniform(1.5, 3.5), AntiAlias=True,
                                                       Style=skia.Paint.kStroke_Style, BlendMode=skia.BlendMode.kPlus))
                 c.drawCircle(xx, yy, 3.5, lf.fill_paint((240, 246, 255), 0.8, blur=3))
+        elif kind == "crack":
+            # marble world (long-form #5): the frame cracks from `pos` like struck stone, warm light leaks through
+            # the fissures, then the shards fall straight down with gravity and the next scene is behind them
+            x, y = tr.get("pos", (W / 2, H / 2))
+            shards, rays = self._shards(x, y)
+            q1 = clamp(p / 0.36)
+            q2 = clamp((p - 0.34) / 0.66)
+            c.drawImage(b, 0, 0)
+            if q2 > 0:
+                g = skia.GradientShader.MakeRadial(skia.Point(x, y), DIAG * 0.5,
+                                                   [lf.col((255, 214, 150), 0.35 * (1 - q2)), lf.col((255, 200, 130), 0)], [0, 1])
+                c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=g, BlendMode=skia.BlendMode.kPlus))
+            for path, (cx_, cy_), delay, spin in shards:
+                tt = clamp((q2 - delay) / max(0.05, 1 - delay))
+                dy = 1.9 * H * tt * tt
+                if cy_ + dy - 700 > H:
+                    continue
+                c.save()
+                c.translate(0, dy)
+                c.rotate(spin * tt, cx_, cy_)
+                c.clipPath(path, skia.ClipOp.kIntersect, True)
+                c.drawImage(a, 0, 0)
+                if tt > 0:
+                    c.drawRect(skia.Rect(0, 0, W, H), lf.fill_paint((0, 0, 0), 0.35 * tt))
+                c.restore()
+                if tt > 0 and tt < 0.6:
+                    c.save()
+                    c.translate(0, dy)
+                    c.rotate(spin * tt, cx_, cy_)
+                    c.drawPath(path, lf.stroke_paint((255, 226, 170), 0.5 * (1 - tt / 0.6), 2.0, blur=1.5))
+                    c.restore()
+            if q2 < 0.25:
+                fade = 1 - q2 / 0.25
+                for ray in rays:
+                    total = len(ray) - 1
+                    upto = q1 * total
+                    path = skia.Path()
+                    path.moveTo(*ray[0])
+                    for i in range(1, int(upto) + 1):
+                        path.lineTo(*ray[i])
+                    frac = upto - int(upto)
+                    if frac > 0 and int(upto) < total:
+                        (x1, y1), (x2, y2) = ray[int(upto)], ray[int(upto) + 1]
+                        path.lineTo(x1 + (x2 - x1) * frac, y1 + (y2 - y1) * frac)
+                    c.drawPath(path, lf.stroke_paint((10, 10, 12), 0.75 * fade, 5.0, blur=1.0))
+                    c.drawPath(path, lf.stroke_paint((255, 214, 140), 0.85 * fade, 2.2, blur=5.0))
+                    c.drawPath(path, lf.stroke_paint((255, 244, 214), 0.9 * fade, 1.2))
+                puff = bell(clamp(p / 0.3))
+                if puff > 0:
+                    c.drawCircle(x, y, 60 + 120 * clamp(p / 0.3), lf.fill_paint((230, 232, 238), 0.25 * puff, blur=30))
         elif kind == "blur_dissolve":
             self._draw(c, a, alpha=1.0, blur=22 * e)
             self._draw(c, b, alpha=e, blur=22 * (1 - e))
@@ -449,7 +550,8 @@ class Film:
                         str(silent)], check=True)
         themes = [(s.start, s.end, s.theme) for s in self.scenes]
         (workdir / "cues.json").write_text(json.dumps({"duration": self.duration, "cues": self.cues, "themes": themes,
-                                                       "music": self.music, "bed": self.bed}))
+                                                       "music": self.music, "bed": self.bed,
+                                                       "score": self.score}))
         return silent
 
 

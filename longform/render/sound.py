@@ -351,6 +351,86 @@ def signature_fx(seconds=4.2):
 EFFECTS.update({"signature": signature_fx})
 
 
+def crack_fx(seconds=1.6):
+    """Struck stone (marble world, long-form #5): a sharp dry snap, a low body thud and a trickle of grit falling."""
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    rng = np.random.default_rng(17)
+    snap = fft_band(rng.standard_normal(n), 1500, 9000) * np.exp(-t / 0.018) * 1.1
+    body = np.sin(2 * np.pi * (70 * np.exp(-t * 6) + 45) * t) * np.exp(-t / 0.18) * 0.7
+    grit = np.zeros(n)
+    for _ in range(40):
+        i = int(rng.uniform(0.06, seconds * 0.8) * SR)
+        m = min(n - i, int(0.012 * SR))
+        grit[i:i + m] += rng.standard_normal(m) * np.exp(-np.arange(m) / (0.003 * SR)) * rng.uniform(0.05, 0.22)
+    grit = fft_band(grit, 800, 7000) * np.exp(-t / 0.7)
+    return stereo(reverb(snap + body + grit, 1.2, 0.22))
+
+
+def chisel_fx(seconds=0.35):
+    """One chisel blow: a bright metallic tick ringing at ~2.9 kHz over a tiny stone knock."""
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    tick = np.sin(2 * np.pi * 2900 * t) * np.exp(-t / 0.05) * 0.35 + np.sin(2 * np.pi * 4350 * t) * np.exp(-t / 0.03) * 0.15
+    knock = fft_band(np.random.default_rng(3).standard_normal(n), 400, 3000) * np.exp(-t / 0.01) * 0.5
+    return stereo(reverb(tick + knock, 0.8, 0.18))
+
+
+EFFECTS.update({"crack": crack_fx, "chisel": chisel_fx})
+
+
+def _thin_strings(freqs, seconds, seed):
+    """Cold strings: high, thin, glassy (few harmonics, no vibrato) with a slow tremolo, like bows near the bridge."""
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    rng = np.random.default_rng(seed)
+    x = np.zeros(n)
+    for f in freqs:
+        for det in (-0.2, 0.2):
+            ff = f * 2 ** (det / 48)
+            ph = rng.uniform(0, 6.28)
+            for h, g in ((1, 1.0), (2, 0.5), (3, 0.35), (5, 0.12)):
+                x += g * np.sin(2 * np.pi * ff * h * t + ph * h)
+    trem = 0.75 + 0.25 * np.sin(2 * np.pi * 5.5 * t)
+    env = np.minimum(1, t / 2.2) * np.minimum(1, (seconds - t) / 1.8)
+    return x * trem * env / (len(freqs) * 4)
+
+
+def thaw_score(seconds):
+    """Score of long-form #5 ("not a statue"): D minor, i - iv - VI - V (Dm, Gm, Bb, A), 8 s per chord, in two layers
+    the mix crossfades: cold (thin high strings, marble scenes) and warm (full low strings and the piano, hearth
+    scenes and, little by little, the whole ending). Returns (cold, warm)."""
+    n = int(seconds * SR)
+    bar = 8.0
+    full = [(73.42, 146.83, 174.61, 220.0, 293.66), (98.0, 146.83, 196.0, 233.08, 293.66),
+            (58.27, 116.54, 174.61, 233.08, 293.66), (55.0, 110.0, 164.81, 220.0, 277.18)]
+    high = [(587.33, 698.46, 880.0), (587.33, 783.99, 932.33), (587.33, 698.46, 932.33), (554.37, 659.25, 880.0)]
+    warm_r = [_strings_chord(c, bar + 1.6, 51 + i) for i, c in enumerate(full)]
+    cold_r = [_thin_strings(c, bar + 1.6, 61 + i) for i, c in enumerate(high)]
+    warm, cold = np.zeros(n), np.zeros(n)
+    k, i = 0.0, 0
+    while k < seconds:
+        j = int(k * SR)
+        for src, dst in ((warm_r, warm), (cold_r, cold)):
+            x = src[i % 4]
+            m = min(len(x), n - j)
+            dst[j:j + m] += x[:m]
+        k += bar
+        i += 1
+    melody = [440.0, 466.16, 440.0, 392.0, 349.23, 392.0, 329.63, 277.18]
+    k, i = bar * 0.5, 0
+    while k < seconds:
+        pl = pluck(melody[i % len(melody)] / 2, 3.5, 0.3) * 0.22
+        j = int(k * SR)
+        m = min(len(pl), n - j)
+        warm[j:j + m] += pl[:m]
+        k += bar * 2
+        i += 1
+    t = np.arange(n) / SR
+    fade = np.clip(np.minimum(1, np.minimum(t / 3.0, (seconds - t) / 3.0)), 0, 1)
+    return (stereo(reverb(cold, 3.2, 0.38)[:n] * fade * 0.9), stereo(reverb(warm, 2.8, 0.3)[:n] * fade))
+
+
 def _strings_chord(freqs, seconds, seed):
     """A soft string-section chord: each note is a few detuned band-limited saws, slow bow attack and release."""
     n = int(seconds * SR)
@@ -589,7 +669,14 @@ def mix(narr_dir: Path, cues_file: Path, out: Path):
     speech = box(speech, int(0.4 * SR))
     duck = (1 - 0.55 * speech)[:, None]
     themes = data.get("themes")
-    if data.get("bed") == "score":
+    if data.get("bed") == "score" and data.get("score") == "thaw":
+        env = music_envelope(data.get("music", []), n)
+        cold, warm = thaw_score(n / SR)
+        w = theme_masks(themes or [], n, fade=1.5, names=("hearth", "lamp"))
+        arc = np.linspace(0.1, 0.55, n)                       # the whole piece warms slowly toward the end
+        ww = np.clip(np.maximum(np.maximum(w["hearth"], w["lamp"]), arc), 0, 1)
+        bus += (cold * (1 - ww)[:, None] + warm * ww[:, None]) * (0.27 * env)[:, None] * duck
+    elif data.get("bed") == "score":
         env = music_envelope(data.get("music", []), n)
         bus += score_bed(n / SR) * (0.27 * env)[:, None] * duck
     elif themes:

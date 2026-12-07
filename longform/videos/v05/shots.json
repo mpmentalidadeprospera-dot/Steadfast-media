@@ -1,0 +1,339 @@
+{
+  "_": "Vídeo longo #5 no formato v2 (longform/FORMATO.md), Mito × verdade. Mundo novo: mármore frio (pinturas e esculturas CC0/domínio público em duotom de pedra) que vira lareira (tema hearth) quando o vídeo fala de lágrimas e de gente. Novos: transição crack, camadas carve, crack e tear, trilha 'thaw' (cordas frias em ré menor que aquecem). Os 5 primeiros segundos usam a imagem da thumbnail (aic-262) e a palavra dela.",
+  "sfx": "cinema",
+  "bed": "score",
+  "score": "thaw",
+  "end_pad": 12.0,
+  "shots": [
+    {"id": "H1", "theme": "marble", "cam": "push:0.03", "start": 0, "to": "zoom_through 0.8",
+     "img": [
+      {"src": "aichd-262", "from": [960, 560, 1.0], "kb": [960, 520, 1.12], "mask": [960, 470, 900]}],
+     "carve": [
+      {"s": "not a statue", "at": "h01:cold.", "x": 960, "y": 1000, "size": "big", "out": "h02:But-0.25"}],
+     "crack": [
+      {"at": "h02:cried.", "x": 960, "y": 120, "r": 460, "n": 7, "dur": 1.2}],
+     "tear": [
+      {"at": "h02:cried.+0.35", "x": 1168, "y": 335, "len": 200, "dur": 2.4}],
+     "chip": [
+      {"s": "funerals", "at": "h02:funerals.", "x": 420, "y": 880},
+      {"s": "friends", "at": "h02:friends.", "x": 960, "y": 960},
+      {"s": "letters", "at": "h02:letters.", "x": 1500, "y": 880}],
+     "music": [
+      ["h02", "lift", 7]]},
+    {"id": "H2", "theme": "marble", "cam": "drift:-16", "to": "iris_lock 1.0 960,520", "from": "h03",
+     "img": [
+      {"src": "wc-60412699", "from": [960, 540, 1.0], "kb": [1010, 560, 1.15]}],
+     "chip": [
+      {"s": "mastering", "at": "h03:mastering", "x": 960, "y": 330, "strike": "h03:burying"},
+      {"s": "burying", "at": "h03:burying", "x": 960, "y": 760, "gold": true}]},
+    {"id": "P1", "theme": "marble", "cam": "push:0.02", "to": "zoom_through 0.8", "long_ok": true, "from": "p01",
+     "img": [
+      {"src": "wc-78353416", "from": [960, 520, 1.05], "kb": [960, 500, 1.12], "alpha": 0.85}],
+     "label": [
+      {"s": "I", "at": "p01:Feel", "x": 270, "y": 160, "size": "name", "color": "dim"},
+      {"s": "II", "at": "p01:Never", "x": 910, "y": 160, "size": "name", "color": "dim"},
+      {"s": "III", "at": "p01:Keep", "x": 1640, "y": 160, "size": "name", "color": "gold"}],
+     "chip": [
+      {"s": "feel nothing", "at": "p01:Feel", "x": 270, "y": 930},
+      {"s": "never cry", "at": "p01:Never", "x": 910, "y": 930},
+      {"s": "keep your distance", "at": "p01:Keep", "x": 1640, "y": 930, "gold": true}],
+     "glow": [
+      {"x": 1640, "y": 560, "r": 260, "at": "p02:dangerous", "strength": 0.55}],
+     "music": [
+      ["p01>-0.1", "drop", 0.9],
+      ["p02", "lift", 7]]},
+    {"id": "SG", "theme": "marble", "to": "light_sweep 0.9", "type": "signature", "args": {"series": "M Y T H   ×   T R U T H"}, "from": "s00",
+     "music": [
+      ["s00-0.4", "drop", 3.2]],
+     "label": [
+      {"s": "E P I C T E T U S   ·   S E N E C A", "at": "s00:checked", "x": 960, "y": 760, "size": "label", "color": "gold"}]},
+    {"id": "K1", "theme": "hearth", "to": "crack 1.2 960,560", "type": "subscribe", "args": {"line": "k01", "loop": "M Y T H   I I I  ·  T H E   O N E   T H A T   C O S T S   Y O U   T H E M", "gold": ["colder."]}, "from": "k01",
+     "chip": [
+      {"s": "stronger, not colder", "at": "k01:stronger,", "x": 960, "y": 380, "gold": true}],
+     "label": [
+      {"s": "E V E R Y   W E E K", "at": "k01:Every", "x": 960, "y": 700, "size": "label", "color": "gold"}]},
+    {"id": "A0", "theme": "marble", "cam": "push:0.03", "to": "blur_dissolve 1.0", "from": "a01",
+     "carve": [
+      {"s": "myth one", "at": "a01:Myth", "x": 960, "y": 470, "size": "slam", "out": "a02-0.3"}],
+     "label": [
+      {"s": "a Stoic feels nothing", "at": "a01:feels", "x": 960, "y": 640, "size": "mid", "color": "dim", "out": "a02-0.3"},
+      {"s": "E P I C T E T U S", "at": "a02:Epictetus", "x": 1380, "y": 180, "size": "label", "color": "gold"},
+      {"s": "N I C O P O L I S", "at": "a02:Nicopolis,", "x": 1380, "y": 960, "size": "label", "color": "dim"}],
+     "img": [
+      {"src": "wc-74684054", "invert": true, "at": "a02-0.5", "from": [700, 560, 0.62], "kb": [680, 540, 0.7], "mask": [700, 520, 640], "fade": 1.0}],
+     "chip": [
+      {"s": "born a slave", "at": "a02:slave,", "x": 1380, "y": 440},
+      {"s": "a damaged leg", "at": "a02:leg,", "x": 1380, "y": 620}]},
+    {"id": "A1", "theme": "marble", "cam": "rise:30", "to": "light_sweep 1.0", "from": "a03",
+     "img": [
+      {"src": "aic-11625", "from": [1300, 760, 0.42], "kb": [1300, 640, 0.48], "mask": [1300, 540, 700]}],
+     "fig": [
+      {"kind": "walker", "at": "+0.0", "to": "a03:stone.", "from": [-80, 1010], "dest": [560, 1010], "s": 0.5, "facing": 1, "steps": 1.4},
+      {"kind": "walker", "at": "+0.4", "to": "a03:stone.", "from": [-200, 1010], "dest": [420, 1010], "s": 0.46, "facing": 1, "steps": 1.5}],
+     "carve": [
+      {"s": "stone", "at": "a03:stone.", "x": 700, "y": 560, "size": "slam", "gold": true}],
+     "music": [
+      ["a03>-0.1", "drop", 1.0]]},
+    {"id": "A2", "theme": "hearth", "to": "crack 1.1 960,420", "type": "quote", "args": {"lines": "a04", "gold": ["statue,", "son,", "father,", "citizen.”"], "y": 520, "size": "quote_s", "max_w": 1500, "cite": "Epictetus, Discourses III.2  ·  translated by George Long (1877)", "cite_y": 1000}, "from": "a04",
+     "img": [
+      {"src": "aic-268229", "invert": true, "from": [960, 560, 0.95], "kb": [960, 520, 1.05], "alpha": 0.4}],
+     "music": [
+      ["a04", "lift", 8]]},
+    {"id": "A3", "theme": "marble", "cam": "push:0.04", "to": "zoom_through 0.8", "from": "a05",
+     "img": [
+      {"src": "wc-60412856", "from": [960, 600, 1.0], "kb": [960, 520, 1.16], "mask": [960, 480, 860]}],
+     "chip": [
+      {"s": "affects = feelings", "at": "a05:feelings.", "x": 960, "y": 150}],
+     "slam": [
+      {"s": "missed it.", "at": "a05:missed", "x": 960, "y": 960, "size": "big"}]},
+    {"id": "A4", "theme": "marble", "cam": "drift:14", "to": "blur_dissolve 1.0", "from": "a06",
+     "img": [
+      {"src": "aic-89240", "from": [1300, 640, 0.42], "kb": [1300, 600, 0.47], "mask": [1300, 480, 620]}],
+     "chip": [
+      {"s": "apathes", "at": "a06:Greek", "x": 520, "y": 380},
+      {"s": "apathy", "at": "a06:apathy.", "x": 520, "y": 560, "gold": true}],
+     "label": [
+      {"s": "not numbness", "at": "a06:numbness", "x": 520, "y": 780, "size": "mid", "color": "gold"}]},
+    {"id": "A5", "theme": "marble", "cam": "push:0.03", "to": "iris 0.9 960,420", "from": "a07",
+     "img": [
+      {"src": "aic-58135", "from": [960, 600, 0.5], "kb": [960, 560, 0.56], "mask": [960, 520, 640]}],
+     "chip": [
+      {"s": "can't be hurt", "at": "a07:hurt.", "x": 420, "y": 300},
+      {"s": "can't love", "at": "a07:love", "x": 1500, "y": 300},
+      {"s": "can't protect", "at": "a07:protect", "x": 420, "y": 820},
+      {"s": "can't be a father", "at": "a07:father.", "x": 1500, "y": 820, "gold": true}],
+     "crack": [
+      {"at": "a07:father.", "x": 960, "y": 420, "r": 360, "n": 6, "seed": 7, "dur": 1.0}]},
+    {"id": "A6", "theme": "marble", "cam": "push:0.03", "to": "light_sweep 1.2", "from": "a08",
+     "img": [
+      {"src": "wc-60412699", "from": [960, 540, 1.1], "kb": [920, 520, 1.2], "alpha": 0.75}],
+     "fig": [
+      {"kind": "walker", "at": "+0.0", "from": [960, 1000], "s": 0.62, "facing": 1, "stride": 0, "draw": 1.0}],
+     "carve": [
+      {"s": "I'm fine.", "at": "a08:fine.”", "x": 960, "y": 330, "size": "slam"}],
+     "crack": [
+      {"at": "a08:swallowed", "x": 960, "y": 760, "r": 260, "n": 5, "seed": 3, "dur": 1.6, "gold": false}]},
+    {"id": "A7", "theme": "hearth", "cam": "push:0.03", "to": "crack 1.2 960,500", "from": "a09",
+     "img": [
+      {"src": "aic-95604", "invert": true, "from": [960, 540, 1.0], "kb": [960, 600, 1.1], "alpha": 0.45}],
+     "chip": [
+      {"s": "stop feeling", "at": "a09:stop", "x": 960, "y": 300, "strike": "a09:They"}],
+     "carve": [
+      {"s": "dragged", "at": "a09:dragged.", "x": 960, "y": 640, "size": "slam", "gold": true}],
+     "music": [
+      ["a09:dragged.", "lift", 6]]},
+    {"id": "B0", "theme": "marble", "cam": "push:0.03", "to": "iris_lock 1.0 960,560", "from": "b01",
+     "carve": [
+      {"s": "myth two", "at": "b01:Myth", "x": 960, "y": 470, "size": "slam", "out": "b02-0.3"}],
+     "label": [
+      {"s": "a Stoic never cries", "at": "b01:never", "x": 960, "y": 640, "size": "mid", "color": "dim", "out": "b02-0.3"},
+      {"s": "S E N E C A", "at": "b02:Seneca's", "x": 560, "y": 980, "size": "label", "color": "gold"}],
+     "img": [
+      {"src": "aichd-68249", "at": "b02-0.5", "from": [560, 560, 0.7], "kb": [560, 520, 0.78], "mask": [560, 500, 620], "fade": 1.0}],
+     "chip": [
+      {"s": "Lucilius", "at": "b02:Lucilius", "x": 1380, "y": 360},
+      {"s": "lost Flaccus", "at": "b02:Flaccus.", "x": 1380, "y": 540},
+      {"s": "permission", "at": "b02:permission.", "x": 1380, "y": 740, "gold": true}],
+     "music": [
+      ["b02>-0.1", "drop", 1.0]]},
+    {"id": "B1", "theme": "hearth", "to": "blur_dissolve 1.0", "type": "quote", "args": {"lines": "b03", "gold": ["dry", "weep,", "wail.”"], "y": 500, "size": "quote_s", "max_w": 1500, "cite": "Seneca, Moral Letters to Lucilius 63.1  ·  translated by Richard M. Gummere (1917)", "cite_y": 1000}, "from": "b03",
+     "img": [
+      {"src": "aic-198468", "from": [960, 560, 0.95], "kb": [960, 520, 1.05], "alpha": 0.42}],
+     "music": [
+      ["b03", "lift", 8]]},
+    {"id": "B2", "theme": "hearth", "cam": "push:0.05", "to": "zoom_through 0.8", "from": "b04",
+     "img": [
+      {"src": "aichd-262", "from": [960, 560, 1.05], "kb": [960, 520, 1.18], "mask": [960, 470, 900]}],
+     "tear": [
+      {"at": "b04:cry.", "x": 1175, "y": 330, "len": 210, "dur": 2.2}],
+     "chip": [
+      {"s": "a Stoic said this", "at": "b04:Stoic,", "x": 960, "y": 980, "gold": true}]},
+    {"id": "B3", "theme": "hearth", "cam": "drift:-14", "to": "blur_dissolve 1.0", "from": "b05",
+     "img": [
+      {"src": "aic-65825", "invert": true, "from": [960, 560, 1.0], "kb": [1000, 560, 1.12]}],
+     "label": [
+      {"s": "A N N A E U S   S E R E N U S", "at": "b05:Annaeus", "x": 960, "y": 120, "size": "label", "color": "gold"}],
+     "chip": [
+      {"s": "overcome", "at": "b05:overcome.", "x": 960, "y": 980, "gold": true}]},
+    {"id": "B4", "theme": "hearth", "cam": "push:0.02", "to": "iris 0.9 1440,540", "long_ok": true, "from": "b06",
+     "img": [
+      {"src": "aic-198468", "from": [480, 600, 0.5], "kb": [480, 560, 0.55], "mask": [480, 540, 560]},
+      {"src": "aic-95604", "invert": true, "from": [1440, 560, 0.55], "kb": [1440, 540, 0.62], "mask": [1440, 540, 560]}],
+     "carve": [
+      {"s": "weep", "at": "b06:Weep,", "x": 480, "y": 200, "size": "big", "gold": true},
+      {"s": "wail", "at": "b06:wail.", "x": 1440, "y": 200, "size": "big"}],
+     "chip": [
+      {"s": "through you", "at": "b07:through", "x": 480, "y": 940, "gold": true},
+      {"s": "moving in", "at": "b07:in:", "x": 1440, "y": 940}]},
+    {"id": "B5", "theme": "hearth", "cam": "push:0.03", "to": "crack 1.2 960,520", "from": "b08",
+     "img": [
+      {"src": "aic-53169", "invert": true, "from": [960, 560, 1.0], "kb": [1010, 540, 1.12], "alpha": 0.85}],
+     "fig": [
+      {"kind": "walker", "at": "b08:Then", "to": "b08>+0.8", "from": [300, 1010], "dest": [900, 1010], "s": 0.5, "facing": 1, "steps": 1.5}],
+     "chip": [
+      {"s": "not the failure", "at": "b08:failure.", "x": 960, "y": 160},
+      {"s": "home", "at": "b08:home", "x": 1420, "y": 900, "gold": true}],
+     "music": [
+      ["b08:Then", "lift", 6]]},
+    {"id": "C0", "theme": "marble", "cam": "push:0.03", "to": "blur_dissolve 1.0", "long_ok": true, "from": "c01",
+     "carve": [
+      {"s": "myth three", "at": "c01:Myth", "x": 960, "y": 470, "size": "slam", "out": "c02-0.3"}],
+     "label": [
+      {"s": "a Stoic keeps his distance", "at": "c01:keeps", "x": 960, "y": 640, "size": "mid", "color": "dim", "out": "c02-0.3"}],
+     "img": [
+      {"src": "aic-70466", "at": "c02-0.5", "from": [960, 560, 0.44], "kb": [960, 540, 0.5], "mask": [960, 540, 620], "fade": 1.0}],
+     "chip": [
+      {"s": "outside your control", "at": "c02:outside", "x": 420, "y": 360},
+      {"s": "don't need them", "at": "c02:need", "x": 1500, "y": 360},
+      {"s": "arm's length", "at": "c02:arm's", "x": 960, "y": 980, "gold": true}]},
+    {"id": "C1", "theme": "marble", "cam": "drift:-12", "to": "iris 0.9 960,520", "from": "c03",
+     "img": [
+      {"src": "aic-30212", "invert": true, "from": [960, 560, 0.7], "kb": [960, 520, 0.78], "mask": [960, 520, 760]}],
+     "chip": [
+      {"s": "stopped calling", "at": "c03:stopped", "x": 420, "y": 420},
+      {"s": "birthdays", "at": "c03:birthdays,", "x": 1500, "y": 420},
+      {"s": "learned not to ask", "at": "c03:learned", "x": 960, "y": 980, "gold": true}],
+     "music": [
+      ["c03>-0.1", "drop", 0.9]]},
+    {"id": "C2", "theme": "marble", "cam": "push:0.04", "to": "light_sweep 1.0", "from": "c04",
+     "img": [
+      {"src": "wc-74684054", "invert": true, "from": [960, 560, 0.75], "kb": [960, 520, 0.82], "mask": [960, 520, 720]}],
+     "chip": [
+      {"s": "the first half", "at": "c04:first", "x": 380, "y": 420, "strike": "c04:stop."},
+      {"s": "the second", "at": "c04:second.", "x": 1540, "y": 640, "gold": true}]},
+    {"id": "C3", "theme": "hearth", "to": "zoom_through 0.8", "type": "quote", "args": {"lines": "c05", "gold": ["son,", "father,", "citizen.”"], "y": 520, "size": "quote_s", "max_w": 1500, "cite": "Epictetus, Discourses III.2  ·  translated by George Long (1877)", "cite_y": 1000}, "from": "c05",
+     "img": [
+      {"src": "aic-29207", "invert": true, "from": [960, 560, 0.95], "kb": [960, 520, 1.05], "alpha": 0.45}],
+     "music": [
+      ["c05", "lift", 8]]},
+    {"id": "C4", "theme": "hearth", "cam": "push:0.03", "to": "blur_dissolve 1.0", "from": "c06",
+     "img": [
+      {"src": "aic-12581", "invert": true, "from": [960, 600, 1.0], "kb": [960, 500, 1.12], "alpha": 0.8}],
+     "carve": [
+      {"s": "son", "at": "c06:Son.", "x": 420, "y": 300, "size": "big"},
+      {"s": "father", "at": "c06:Father.", "x": 960, "y": 300, "size": "big"},
+      {"s": "citizen", "at": "c06:Citizen.", "x": 1500, "y": 300, "size": "big"},
+      {"s": "the work", "at": "c06:work.#2", "x": 960, "y": 900, "size": "slam", "gold": true}]},
+    {"id": "C5", "theme": "hearth", "cam": "drift:12", "to": "iris_lock 0.9 960,540", "from": "c07",
+     "img": [
+      {"src": "wc-199799463", "invert": true, "from": [960, 560, 1.0], "kb": [960, 540, 1.12], "alpha": 0.85}],
+     "chip": [
+      {"s": "falling apart", "at": "c07:falling", "x": 960, "y": 140}],
+     "label": [
+      {"s": "T H E   M A N U A L", "at": "c07:Manual,", "x": 960, "y": 980, "size": "label", "color": "gold"}],
+     "music": [
+      ["c07>-0.1", "drop", 0.9]]},
+    {"id": "C6", "theme": "hearth", "to": "zoom_through 0.8", "type": "quote", "args": {"lines": "c08", "gold": ["sympathy,", "lament", "internally"], "y": 500, "size": "quote_s", "max_w": 1500, "cite": "Epictetus, Encheiridion XVI  ·  translated by George Long (1877)", "cite_y": 1000}, "from": "c08",
+     "img": [
+      {"src": "aic-27975", "invert": true, "from": [960, 560, 0.95], "kb": [960, 520, 1.05], "alpha": 0.4}],
+     "music": [
+      ["c08", "lift", 8]]},
+    {"id": "C7", "theme": "hearth", "cam": "rise:30", "to": "light_sweep 1.0", "from": "c09",
+     "img": [
+      {"src": "wc-15541926", "from": [960, 420, 1.1], "kb": [960, 620, 1.2], "alpha": 0.9}],
+     "chip": [
+      {"s": "sit with him", "at": "c09:Sit", "x": 420, "y": 200},
+      {"s": "his storm", "at": "c09:storm", "x": 1500, "y": 200},
+      {"s": "not distance", "at": "c09:distance.", "x": 960, "y": 420}],
+     "slam": [
+      {"s": "stay.", "at": "c09:stay.", "x": 960, "y": 900, "size": "big"}]},
+    {"id": "C8", "theme": "marble", "cam": "pull:0.05", "to": "crack 1.2 960,500", "from": "c10",
+     "fig": [
+      {"kind": "walker", "at": "+0.0", "from": [960, 760], "s": 0.36, "facing": 1, "stride": 0, "draw": 1.0}],
+     "glow": [
+      {"x": 960, "y": 680, "r": 200, "at": "+0.2", "strength": 0.35}],
+     "carve": [
+      {"s": "lonely", "at": "c10:lonely,", "x": 960, "y": 330, "size": "slam"},
+      {"s": "better excuses", "at": "c10:better", "x": 960, "y": 950, "size": "big", "gold": true}],
+     "music": [
+      ["c10>-0.1", "drop", 1.2]]},
+    {"id": "D0", "theme": "marble", "cam": "push:0.03", "to": "iris_lock 0.9 960,520", "from": "d01",
+     "img": [
+      {"src": "wc-74784217", "from": [1300, 560, 0.62], "kb": [1300, 520, 0.68], "mask": [1300, 500, 560], "alpha": 0.9}],
+     "chip": [
+      {"s": "feeling less", "at": "d01:feeling", "x": 560, "y": 380, "strike": "d01:what"},
+      {"s": "the same passage", "at": "d01:same", "x": 560, "y": 640, "gold": true}],
+     "label": [
+      {"s": "E P I C T E T U S", "at": "d01:Epictetus", "x": 1300, "y": 1000, "size": "label", "color": "gold"}]},
+    {"id": "D1", "theme": "hearth", "to": "blur_dissolve 1.0", "type": "quote", "args": {"lines": "d02", "gold": ["hurry", "away"], "y": 520, "size": "quote", "max_w": 1500, "cite": "Epictetus, Encheiridion XVI  ·  translated by George Long (1877)", "cite_y": 1000}, "from": "d02",
+     "img": [
+      {"src": "aic-24645", "from": [960, 560, 0.95], "kb": [960, 520, 1.05], "alpha": 0.35}],
+     "music": [
+      ["d01>-0.1", "drop", 0.8],
+      ["d02", "lift", 7]]},
+    {"id": "D2", "theme": "marble", "cam": "push:0.04", "to": "light_sweep 1.1", "long_ok": true, "from": "d03",
+     "img": [
+      {"src": "aic-24645", "from": [880, 560, 1.15], "kb": [1100, 520, 1.4]}],
+     "carve": [
+      {"s": "dragged", "at": "d03:Dragged.", "x": 960, "y": 200, "size": "slam", "out": "d04-0.3"}],
+     "chip": [
+      {"s": "not the feeling", "at": "d03:feeling.", "x": 960, "y": 420, "out": "d04-0.3"},
+      {"s": "the wave", "at": "d04:wave", "x": 420, "y": 200},
+      {"s": "where you end up", "at": "d04:end", "x": 1500, "y": 200}],
+     "slam": [
+      {"s": "stand.", "at": "d04:stand.", "x": 960, "y": 930, "size": "big"}]},
+    {"id": "D3", "theme": "hearth", "cam": "push:0.03", "to": "iris_lock 1.0 960,520", "from": "d05",
+     "fig": [
+      {"kind": "philosopher", "at": "+0.0", "from": [560, 1000], "s": 0.62, "facing": 1, "draw": 1.0, "gesture": ["d05:Name", 1.2, "d05:Feel"], "nod": ["d05:choose", 0.8]}],
+     "label": [
+      {"s": "I", "at": "d05:Name", "x": 1060, "y": 300, "size": "name", "color": "dim"},
+      {"s": "II", "at": "d05:Feel", "x": 1060, "y": 520, "size": "name", "color": "dim"},
+      {"s": "III", "at": "d05:choose", "x": 1060, "y": 740, "size": "name", "color": "gold"}],
+     "chip": [
+      {"s": "name it", "at": "d05:Name", "x": 1420, "y": 300},
+      {"s": "feel it", "at": "d05:Feel", "x": 1420, "y": 520},
+      {"s": "choose the act", "at": "d05:choose", "x": 1420, "y": 740, "gold": true}],
+     "glow": [
+      {"x": 560, "y": 760, "r": 320, "at": "+0.2", "strength": 0.45}]},
+    {"id": "E0", "theme": "hearth", "cam": "push:0.03", "to": "blur_dissolve 1.0", "long_ok": true, "from": "e01",
+     "img": [
+      {"src": "aic-29207", "invert": true, "from": [960, 560, 1.0], "kb": [1000, 520, 1.14], "alpha": 0.8}],
+     "chip": [
+      {"s": "one person", "at": "e01:person.", "x": 420, "y": 180, "out": "e02-0.3"},
+      {"s": "one sentence", "at": "e01:sentence", "x": 1500, "y": 180, "out": "e02-0.3"},
+      {"s": "I missed you.", "at": "e02:missed", "x": 420, "y": 200},
+      {"s": "I was scared", "at": "e02:scared", "x": 1500, "y": 200},
+      {"s": "proud of you", "at": "e02:proud", "x": 960, "y": 380},
+      {"s": "out loud", "at": "e02:loud,", "x": 420, "y": 900},
+      {"s": "nothing broke", "at": "e02:broke.", "x": 1500, "y": 900, "gold": true}],
+     "music": [
+      ["e02:loud,", "lift", 5]]},
+    {"id": "E1", "theme": "hearth", "cam": "push:0.04", "to": "zoom_through 0.8", "from": "e03",
+     "img": [
+      {"src": "wc-148017086", "from": [960, 560, 0.62], "kb": [960, 520, 0.7], "mask": [960, 520, 700]}],
+     "chip": [
+      {"s": "not weakness", "at": "e03:weakness", "x": 420, "y": 200},
+      {"s": "feel everything", "at": "e03:feel", "x": 1500, "y": 200}],
+     "carve": [
+      {"s": "holding the room", "at": "e03:holding", "x": 960, "y": 940, "size": "big", "gold": true}]},
+    {"id": "Z0", "theme": "marble", "cam": "push:0.02", "to": "light_sweep 1.0", "from": "z01",
+     "img": [
+      {"src": "wc-78353416", "from": [960, 520, 1.05], "kb": [960, 500, 1.1], "alpha": 0.85}],
+     "chip": [
+      {"s": "feel nothing", "at": "z01:Feel", "x": 270, "y": 930, "strike": "z01:against"},
+      {"s": "never cry", "at": "z01:Never", "x": 910, "y": 930, "strike": "z01:against+0.3"},
+      {"s": "keep your distance", "at": "z01:Keep", "x": 1640, "y": 930, "strike": "z01:against+0.6"}]},
+    {"id": "Z1", "theme": "hearth", "cam": "push:0.03", "to": "zoom_through 0.8", "from": "z02",
+     "fig": [
+      {"kind": "walker", "at": "+0.0", "from": [760, 1000], "s": 0.6, "facing": 1, "stride": 0, "draw": 1.0},
+      {"kind": "walker", "at": "z02:send", "from": [1160, 1000], "s": 0.6, "facing": -1, "stride": 0, "draw": 1.0, "color": "gold_hi", "glow": 1.3}],
+     "img": [
+      {"src": "wc-199799463", "invert": true, "from": [960, 500, 1.0], "kb": [960, 480, 1.1], "alpha": 0.35}],
+     "chip": [
+      {"s": "“all good”", "at": "z02:good,”", "x": 760, "y": 420, "strike": "z02:fix"},
+      {"s": "it's allowed", "at": "z02:allowed.", "x": 1160, "y": 420, "gold": true}],
+     "cues": [
+      ["z02:send", "swell", 0.5]]},
+    {"id": "Z2", "theme": "marble", "cam": "push:0.03", "to": "blur_dissolve 1.0", "from": "z03",
+     "img": [
+      {"src": "wc-60412856", "from": [1300, 560, 0.8], "kb": [1300, 520, 0.88], "mask": [1300, 520, 640]}],
+     "label": [
+      {"s": "F R I D A Y", "at": "z03:Friday:", "x": 560, "y": 380, "size": "label", "color": "gold"}],
+     "chip": [
+      {"s": "the best revenge", "at": "z03:revenge", "x": 560, "y": 560, "gold": true},
+      {"s": "Marcus Aurelius", "at": "z03:Marcus", "x": 560, "y": 740}]},
+    {"id": "Z3", "theme": "hearth", "type": "endcard", "args": {"line": "z04", "gold": ["dragged."]}, "from": "z04",
+     "cues": [
+      ["z05", "signature", 0.45]]}
+  ]
+}
