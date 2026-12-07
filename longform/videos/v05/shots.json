@@ -20,16 +20,17 @@
       {"s": "letters", "at": "h02:letters.", "x": 1500, "y": 880}],
      "music": [
       ["h02", "lift", 7]]},
-    {"id": "H2", "theme": "marble", "cam": "drift:-16", "to": "iris_lock 1.0 960,520", "from": "h03",
+    {"id": "H2", "theme": "marble", "cam": "drift:-16", "to": "iris 0.9 910,500", "from": "h03",
      "img": [
-      {"src": "wc-60412699", "from": [960, 540, 1.0], "kb": [1010, 560, 1.15]}],
+      {"src": "wc-60412699", "tone": [196, 201, 212], "from": [960, 540, 1.0], "kb": [1010, 560, 1.15]}],
      "chip": [
       {"s": "mastering", "at": "h03:mastering", "x": 960, "y": 330, "strike": "h03:burying"},
       {"s": "burying", "at": "h03:burying", "x": 960, "y": 760, "gold": true}]},
     {"id": "P1", "theme": "marble", "cam": "push:0.02", "to": "zoom_through 0.8", "long_ok": true, "from": "p01",
      "img": [
-      {"src": "wc-78353416", "from": [960, 520, 1.05], "kb": [960, 500, 1.12], "alpha": 0.85}],
+      {"src": "wc-78353416", "tone": [196, 201, 212], "from": [960, 540, 1.0], "kb": [960, 500, 1.15], "alpha": 0.85}],
      "label": [
+      {"s": "T H R E E   M Y T H S", "at": "p01:three", "x": 960, "y": 1020, "size": "label", "color": "gold", "out": "p01:Feel-0.3"},
       {"s": "I", "at": "p01:Feel", "x": 270, "y": 160, "size": "name", "color": "dim"},
       {"s": "II", "at": "p01:Never", "x": 910, "y": 160, "size": "name", "color": "dim"},
       {"s": "III", "at": "p01:Keep", "x": 1640, "y": 160, "size": "name", "color": "gold"}],
@@ -42,7 +43,11 @@
      "music": [
       ["p01>-0.1", "drop", 0.9],
       ["p02", "lift", 7]]},
-    {"id": "SG", "theme": "marble", "to": "light_sweep 0.9", "type": "signature", "args": {"series": "M Y T H   ×   T R U T H"}, "from": "s00",
+    {"id": "SG", "theme": "marble", "cam": "push:0.05", "to": "light_sweep 0.9", "type": "signature", "args": {"series": "M Y T H   ×   T R U T H"}, "from": "s00",
+     "img": [
+      {"src": "aichd-262", "from": [960, 600, 0.85], "kb": [960, 500, 1.15], "alpha": 0.26, "mask": [960, 500, 700]}],
+     "crack": [
+      {"at": "s00:wrote.", "x": 960, "y": 240, "r": 380, "n": 6, "seed": 11, "dur": 1.4, "quiet": true}],
      "music": [
       ["s00-0.4", "drop", 3.2]],
      "label": [
@@ -52,9 +57,11 @@
       {"s": "stronger, not colder", "at": "k01:stronger,", "x": 960, "y": 380, "gold": true}],
      "label": [
       {"s": "E V E R Y   W E E K", "at": "k01:Every", "x": 960, "y": 700, "size": "label", "color": "gold"}]},
-    {"id": "A0", "theme": "marble", "cam": "push:0.03", "to": "blur_dissolve 1.0", "from": "a01",
+    {"id": "A0", "theme": "marble", "cam": "push:0.07", "to": "blur_dissolve 1.0", "from": "a01",
      "carve": [
       {"s": "myth one", "at": "a01:Myth", "x": 960, "y": 470, "size": "slam", "out": "a02-0.3"}],
+     "crack": [
+      {"at": "a01:feels", "x": 960, "y": 1060, "r": 520, "n": 7, "seed": 21, "dur": 2.6, "gold": false, "quiet": true, "out": "a02-0.3"}],
      "label": [
       {"s": "a Stoic feels nothing", "at": "a01:feels", "x": 960, "y": 640, "size": "mid", "color": "dim", "out": "a02-0.3"},
       {"s": "E P I C T E T U S", "at": "a02:Epictetus", "x": 1380, "y": 180, "size": "label", "color": "gold"},
@@ -106,7 +113,7 @@
       {"at": "a07:father.", "x": 960, "y": 420, "r": 360, "n": 6, "seed": 7, "dur": 1.0}]},
     {"id": "A6", "theme": "marble", "cam": "push:0.03", "to": "light_sweep 1.2", "from": "a08",
      "img": [
-      {"src": "wc-60412699", "from": [960, 540, 1.1], "kb": [920, 520, 1.2], "alpha": 0.75}],
+      {"src": "wc-60412699", "tone": [196, 201, 212], "from": [960, 540, 1.1], "kb": [920, 520, 1.2], "alpha": 0.75}],
      "fig": [
       {"kind": "walker", "at": "+0.0", "from": [960, 1000], "s": 0.62, "facing": 1, "stride": 0, "draw": 1.0}],
      "carve": [
@@ -122,9 +129,11 @@
       {"s": "dragged", "at": "a09:dragged.", "x": 960, "y": 640, "size": "slam", "gold": true}],
      "music": [
       ["a09:dragged.", "lift", 6]]},
-    {"id": "B0", "theme": "marble", "cam": "push:0.03", "to": "iris_lock 1.0 960,560", "from": "b01",
+    {"id": "B0", "theme": "marble", "cam": "push:0.07", "to": "iris_lock 1.0 960,560", "from": "b01",
      "carve": [
       {"s": "myth two", "at": "b01:Myth", "x": 960, "y": 470, "size": "slam", "out": "b02-0.3"}],
+     "crack": [
+      {"at": "b01:never", "x": 960, "y": 1060, "r": 520, "n": 7, "seed": 22, "dur": 2.6, "gold": false, "quiet": true, "out": "b02-0.3"}],
      "label": [
       {"s": "a Stoic never cries", "at": "b01:never", "x": 960, "y": 640, "size": "mid", "color": "dim", "out": "b02-0.3"},
       {"s": "S E N E C A", "at": "b02:Seneca's", "x": 560, "y": 980, "size": "label", "color": "gold"}],
@@ -175,9 +184,11 @@
       {"s": "home", "at": "b08:home", "x": 1420, "y": 900, "gold": true}],
      "music": [
       ["b08:Then", "lift", 6]]},
-    {"id": "C0", "theme": "marble", "cam": "push:0.03", "to": "blur_dissolve 1.0", "long_ok": true, "from": "c01",
+    {"id": "C0", "theme": "marble", "cam": "push:0.07", "to": "blur_dissolve 1.0", "long_ok": true, "from": "c01",
      "carve": [
       {"s": "myth three", "at": "c01:Myth", "x": 960, "y": 470, "size": "slam", "out": "c02-0.3"}],
+     "crack": [
+      {"at": "c01:A", "x": 960, "y": 1060, "r": 520, "n": 7, "seed": 23, "dur": 3.0, "gold": false, "quiet": true, "out": "c02-0.3"}],
      "label": [
       {"s": "a Stoic keeps his distance", "at": "c01:keeps", "x": 960, "y": 640, "size": "mid", "color": "dim", "out": "c02-0.3"}],
      "img": [
@@ -237,9 +248,9 @@
       {"s": "not distance", "at": "c09:distance.", "x": 960, "y": 420}],
      "slam": [
       {"s": "stay.", "at": "c09:stay.", "x": 960, "y": 900, "size": "big"}]},
-    {"id": "C8", "theme": "marble", "cam": "pull:0.05", "to": "crack 1.2 960,500", "from": "c10",
+    {"id": "C8", "theme": "marble", "cam": "pull:0.08", "to": "crack 1.2 960,500", "from": "c10",
      "fig": [
-      {"kind": "walker", "at": "+0.0", "from": [960, 760], "s": 0.36, "facing": 1, "stride": 0, "draw": 1.0}],
+      {"kind": "walker", "at": "+0.0", "to": "c10>+1.0", "from": [900, 760], "dest": [1030, 760], "s": 0.36, "facing": 1, "steps": 1.1, "draw": 1.0}],
      "glow": [
       {"x": 960, "y": 680, "r": 200, "at": "+0.2", "strength": 0.35}],
      "carve": [
@@ -263,7 +274,7 @@
       ["d02", "lift", 7]]},
     {"id": "D2", "theme": "marble", "cam": "push:0.04", "to": "light_sweep 1.1", "long_ok": true, "from": "d03",
      "img": [
-      {"src": "aic-24645", "from": [880, 560, 1.15], "kb": [1100, 520, 1.4]}],
+      {"src": "aic-24645", "tone": [196, 201, 212], "from": [880, 560, 1.15], "kb": [1100, 520, 1.4]}],
      "carve": [
       {"s": "dragged", "at": "d03:Dragged.", "x": 960, "y": 200, "size": "slam", "out": "d04-0.3"}],
      "chip": [
@@ -308,7 +319,7 @@
       {"s": "holding the room", "at": "e03:holding", "x": 960, "y": 940, "size": "big", "gold": true}]},
     {"id": "Z0", "theme": "marble", "cam": "push:0.02", "to": "light_sweep 1.0", "from": "z01",
      "img": [
-      {"src": "wc-78353416", "from": [960, 520, 1.05], "kb": [960, 500, 1.1], "alpha": 0.85}],
+      {"src": "wc-78353416", "tone": [196, 201, 212], "from": [960, 540, 1.0], "kb": [960, 500, 1.14], "alpha": 0.85}],
      "chip": [
       {"s": "feel nothing", "at": "z01:Feel", "x": 270, "y": 930, "strike": "z01:against"},
       {"s": "never cry", "at": "z01:Never", "x": 910, "y": 930, "strike": "z01:against+0.3"},

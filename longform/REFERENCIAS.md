@@ -146,7 +146,7 @@ Baixadas pelo workflow "Imagens" com `yt:VIDEOID` para `refs/` na branch `assets
 | #2 Epictetus Was a Slave. He Was Freer Than You. (05/12) | (ver plano de 03/12) | história real, liberdade | sai 05/12 10:00 |
 | #3 You're Not Kind. You're Afraid. (06/12) | Stoic Saga, "Why Being 'Too Nice' Destroys Your Respect" (10,8x) + Stoic Journal, "Why Being 'Too Nice' Costs You Your Self Respect" | tema "nice → perde respeito", confronto em 2ª pessoa; nosso: 4 sinais com cena + Marco XI.18 | (preencher) |
 | #4 Seneca's Warning to Every Man Who Likes Being Alone (07/12) | Stoic Journal, "Being Alone Changes You…" (5,3x) | solidão + curiosidade "muda você"; nosso: a solidão também piora (Crates) | (preencher) |
-| #5 The Stoic Myth That Turns Men Cold (08/12) | Stoic Journal, "7 Stoic Habits… Without Turning Cold" (~3x) | forte sem ser frio; nosso: mito × verdade com a estátua de Epicteto | (preencher) |
+| #5 The Stoic Myth That Turns Men Cold (09/12) | Stoic Journal, "7 Stoic Habits… Without Turning Cold" (~3x) | forte sem ser frio; nosso: mito × verdade com a estátua de Epicteto | (preencher) |
 | #6 The Best Revenge Marcus Aurelius Ever Wrote Down (09/12) | Stoic Journal, "The Less You Respond…" (3,2x) + Stoic Saga, "How to Stay Calm…" (3,0x) | não reagir; nosso: "a melhor vingança" em duelo de rounds | (preencher) |
 | #7 Seneca Lost Everything. Then He Wrote This. (10/12) | Stoic Journal, "The Stoic Way to Turn a Setback…" (4,1x) | revés → força; nosso: história real do exílio | (preencher) |
 | #8 Why You Always Feel Behind (Epictetus' Banquet Rule) (11/12) | Stoic Wisdom Quotes, "After 50, Stop Working…" (17,7x) + Einzelgänger, "You're Trying Too Hard" (3,7x) | idade no gancho, diagnóstico em 2ª pessoa; nosso: um dia aplicado | (preencher) |

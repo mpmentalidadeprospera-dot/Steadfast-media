@@ -2,7 +2,7 @@
 
 Catálogo de tudo que a máquina sabe fazer, e de onde cada peça já foi usada. Serve para que nenhum vídeo repita a combinação do anterior. A rotina de sábado amplia esta biblioteca toda semana (mínimo: 2 tipos de cena, 1 transição, 1 estilo de texto, 3 desenhos, 1 variação de cenário ou paleta) e registra aqui.
 
-Códigos dos vídeos: **P** = piloto (abertura de 1 min), **01** = "The 3 Rules Marcus Aurelius Used to Get Out of Bed", **02** = "Epictetus Was a Slave. He Was Freer Than You.", **03** = "You're Not Kind. You're Afraid." (06/12), **04** = "Seneca's Warning to Every Man Who Likes Being Alone" (07/12; itens marcados *04* entraram em 06/12).
+Códigos dos vídeos: **05** = "The Stoic Myth That Turns Men Cold" (09/12). **P** = piloto (abertura de 1 min), **01** = "The 3 Rules Marcus Aurelius Used to Get Out of Bed", **02** = "Epictetus Was a Slave. He Was Freer Than You.", **03** = "You're Not Kind. You're Afraid." (06/12), **04** = "Seneca's Warning to Every Man Who Likes Being Alone" (07/12; itens marcados *04* entraram em 06/12).
 
 ## Regras fixas de roteiro e tela (Everson, 03/12/2026; formato v2 desde 06/12/2026)
 
@@ -69,6 +69,8 @@ Formate sempre com `python3 longform/tools/shots_fmt.py videos/vNN/shots.json` (
 | Palco: veludo cor de vinho, luz de ribalta subindo do chão e um cone de holofote que balança devagar | `lf.THEMES["stage"]` + `Backdrop._stage_light` | 03 |
 | Lamparina: âmbar de meio-tom com uma poça de luz quente que respira como chama (as cenas "claras" de um vídeo escuro, sem o clarão do pergaminho) | `lf.THEMES["lamp"]` + `Backdrop._lamp_light` | 04b |
 | Noite azul e prata: céu azul-marinho, halo frio de lua no alto à direita, estrelas que piscam e névoa baixa que corre devagar; desenhos em prata, palavra da virada em dourado de lamparina | `lf.THEMES["night"]` + `Backdrop._night_sky` | 04 |
+| Mármore frio: pedra cinza-azulada com luz fria de claraboia, veios que derivam devagar e pó de pedra caindo; as imagens viram mármore branco (é o fundo "claro" do vídeo) | `lf.THEMES["marble"]` + `Backdrop._marble` | 05 |
+| Lareira: brasa rosada que respira embaixo e fagulhas subindo; as imagens ficam em rosa quente (lágrimas, amigos, pais) | `lf.THEMES["hearth"]` + `Backdrop._hearth` | 05 |
 
 ## Tipos de cena (render/lib.py)
 
@@ -109,6 +111,10 @@ Formate sempre com `python3 longform/tools/shots_fmt.py videos/vNN/shots.json` (
 | Camada `img` | pintura, gravura ou escultura real (CC0/domínio público) em duotom do tema, Ken Burns (`from` → `kb`: x, y, escala), `mask` radial, `flip`, `tone`; fica por baixo de tudo da cena | 04b |
 | Camada `fig` | figura que se mexe: `walker` (homem andando de perfil, `from` → `dest` entre `at` e `to`, `steps` por segundo; `stride: 0` = parado) e `philosopher` (manto e cajado; `gesture` = [início, duração, fim] levanta a mão, `nod` acena); silhueta preenchida com o fundo e contorno único | 04b |
 | `endcard_shot` (`"type": "endcard"`) | última frase grande, depois a assinatura à esquerda e a direita livre para a tela final do YouTube | 03 (Z5) |
+| Camada `carve` | palavra cortada na pedra: letra por letra sob a ponta do cinzel, sombra funda, aresta clara, faísca e lascas caindo; som `chisel` a cada 2 letras | 05 |
+| Camada `crack` | rachaduras que se ramificam a partir de um ponto sobre a imagem, com luz dourada vazando (`gold: false` = fissura fria); som `crack` | 05 |
+| Camada `tear` | uma lágrima dourada se forma e escorre deixando um rastro de luz (motivo da thumbnail do #5) | 05 |
+| `img` com `"invert": true` | gravura ou desenho em papel branco: o traço escuro vira traço claro no fundo do tema (sem o retângulo de papel claro). Não use em retrato com sombreado (vira negativo) | 05 |
 
 ## Estilos de texto (lf.kinetic / lf.typewriter)
 
@@ -140,6 +146,7 @@ Formate sempre com `python3 longform/tools/shots_fmt.py videos/vNN/shots.json` (
 | curtain (cortina de veludo cai do alto com franja dourada, quica no chão e sobe na cena seguinte; só vertical) | abertura de capítulo no mundo palco | 03 |
 | window (a cena escurece, uma janela acesa abre em `pos` com a cena seguinte nos vidros e a câmera entra pelo vidro de cima à direita até ele encher a tela; zoom, nunca deslize) | entrar num lugar ou num capítulo (quarto, pergunta nova) | 04 |
 | meteor (uma chuva de riscos de luz prateada cai pela tela e, atrás da frente dela, a cena seguinte já está lá; só vertical) | troca de tema no mundo noite | 04 |
+| crack (o quadro racha como pedra golpeada a partir de `pos`, a luz quente vaza pelas fissuras e os cacos caem para baixo com gravidade, revelando a cena seguinte; só vertical) | abertura de capítulo no mundo mármore, virada forte | 05 |
 
 Regra fixa: nenhuma transição desliza para o lado.
 
@@ -173,12 +180,21 @@ Regra fixa: nenhuma transição desliza para o lado.
 
 ## Efeitos sonoros (render/sound.py)
 
-boom, whoosh, pop, thud, shimmer, ticks, alarm, paper, scribble, swell, lock, spark, flash, riser, page, ink, flip, chain (corrente chacoalhando, 02), clang (barra de ferro caindo, 02), curtain (veludo caindo e baque, 03), snap (corda cortada, 03), wind (rajada de ar noturno com rangido de madeira, 04, som da transição window), starfall (tons de vidro caindo, 04, som da transição meteor). **Formato v2 (04b):** `"sfx": "cinema"` (sem pop automático nem rabisco; transições a 0,35), `"bed": "score"` (uma trilha só, cordas em mi menor i–VI–III–VII com piano esparso, automatizada por `"music"`: `drop` = silêncio antes da frase principal, `lift` = +5 dB nas viradas) e o som `signature` (sopro que sobe, impacto grave, dois sinos em quinta, mi e si, a abertura de todo longo). Voz: `tools/voice_v2.py` (140 palavras/min, citações a 122, -1,5 semitom, graves +2,5 dB, sala nas citações). Trilha (formato antigo): drone grave no escuro, pad aberto no pergaminho, um leito frio em lá menor com batida dupla de coração no tema ferro (02) e, desde o 03, uma valsa lenta de cordas pinçadas em ré menor (i–VI–iv–V) sobre ré e lá graves no tema palco; desde o 04, um noturno no tema noite (`night_bed`: mi e si graves que respiram, sinos esparsos da pentatônica de mi menor em tempo livre, sem compasso, e vento fino); cruzam na troca de tema.
+boom, whoosh, pop, thud, shimmer, ticks, alarm, paper, scribble, swell, lock, spark, flash, riser, page, ink, flip, chain (corrente chacoalhando, 02), clang (barra de ferro caindo, 02), curtain (veludo caindo e baque, 03), snap (corda cortada, 03), wind (rajada de ar noturno com rangido de madeira, 04, som da transição window), starfall (tons de vidro caindo, 04, som da transição meteor), crack (estalo seco de pedra, baque grave e cascalho caindo, 05, som da transição crack e da camada crack), chisel (golpe de cinzel: tique metálico com batida de pedra, 05, camada carve). **Trilha `"score": "thaw"` (05):** ré menor, i–iv–VI–V, em duas camadas que a mixagem cruza: fria (cordas agudas e finas com trêmulo, cenas de mármore) e quente (cordas graves cheias e piano, cenas de lareira e, aos poucos, o fim inteiro). **Formato v2 (04b):** `"sfx": "cinema"` (sem pop automático nem rabisco; transições a 0,35), `"bed": "score"` (uma trilha só, cordas em mi menor i–VI–III–VII com piano esparso, automatizada por `"music"`: `drop` = silêncio antes da frase principal, `lift` = +5 dB nas viradas) e o som `signature` (sopro que sobe, impacto grave, dois sinos em quinta, mi e si, a abertura de todo longo). Voz: `tools/voice_v2.py` (140 palavras/min, citações a 122, -1,5 semitom, graves +2,5 dB, sala nas citações). Trilha (formato antigo): drone grave no escuro, pad aberto no pergaminho, um leito frio em lá menor com batida dupla de coração no tema ferro (02) e, desde o 03, uma valsa lenta de cordas pinçadas em ré menor (i–VI–iv–V) sobre ré e lá graves no tema palco; desde o 04, um noturno no tema noite (`night_bed`: mi e si graves que respiram, sinos esparsos da pentatônica de mi menor em tempo livre, sem compasso, e vento fino); cruzam na troca de tema.
 
 ## Ideias para as próximas semanas
 
 - Pipeline de imagens: em pausa desde 03/12 (o Everson pediu para manter o formato do #1). Retomar só quando ele pedir.
-- Mundos que a semana de 06/12 pede e ainda não existem (a tarefa diária cria, com stills): ~~noite azul e prata (Sêneca, carta 10)~~ (feito no 04), mármore frio (Epicteto, a estátua), arena de areia e bronze (duelo), costa rochosa de ilha (exílio de Sêneca), banquete à luz de velas (Epicteto, Manual 15), céu de crepúsculo (memento mori).
+- Mundos que a semana de 06/12 pede e ainda não existem (a tarefa diária cria, com stills): ~~noite azul e prata (Sêneca, carta 10)~~ (feito no 04), ~~mármore frio (Epicteto, a estátua)~~ (feito no 05, com a lareira), arena de areia e bronze (duelo), costa rochosa de ilha (exílio de Sêneca), banquete à luz de velas (Epicteto, Manual 15), céu de crepúsculo (memento mori).
 - Cenários com profundidade (camadas em paralaxe), mapas que se desenham com a câmera viajando, personagens com gesto depois de desenhados (pedido do Everson para o estilo de caneta de luz).
 - Nova paleta para um capítulo especial (ex.: azul-noite e prata para cenas de madrugada).
 - Transições novas: virar página, recorte em forma de objeto, rasgo de papel.
+
+## Desempenho do render (07/12/2026)
+
+- Gradiente de tela cheia custa ~30 ms por quadro no rasterizador da CPU. Os fixos (brilho do tema, vinheta, lua, ribalta, máscara radial das imagens) são desenhados uma vez e reaproveitados (~1 ms); os que respiram (lamparina, lareira) usam a mesma imagem com alfa variável. Fundo do mármore: 173 → 7 ms; lareira 76 → 3 ms.
+- Partícula com desfoque por círculo é cara: use o sprite `Backdrop._dot` (um círculo macio desenhado uma vez).
+- Imagens do Art Institute vêm com 843 px; para rosto em tela cheia ou thumbnail, peça `aichd:ID` no workflow "Imagens" (1686 px).
+- Nudez de estátua: enquadre para não fechar em nu frontal (no #5 trocamos o Meleagro e um torso por figuras vestidas e cabeças).
+- **Mux do som (corrigido em 07/12):** `-af "loudnorm=I=-13.3:TP=-1.5:LRA=11,alimiter=limit=0.84:level=disabled"` dá -14,1 LUFS e pico de -1,3 dBTP. Sem `level=disabled` o alimiter reajusta o nível sozinho e o #5 saiu a -13,2 LUFS com pico de +0,1 dBFS (risco de distorção no AAC). Meça sempre com `ffmpeg -i final.mp4 -af ebur128=peak=true -f null -`.
+
