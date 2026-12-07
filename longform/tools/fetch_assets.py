@@ -105,6 +105,24 @@ def aic(query: str, limit: int, out: Path) -> int:
     return n
 
 
+def aic_hd(art_id: str, out: Path) -> int:
+    """"aichd:ID": one Art Institute of Chicago work at 1686 px wide (the default search keeps 843 px, too soft for a
+    full-screen face or a thumbnail). Saved as aichd-ID."""
+    r = requests.get(f"https://api.artic.edu/api/v1/artworks/{art_id}",
+                     params={"fields": "id,title,image_id,is_public_domain,date_display,medium_display"}, headers=UA, timeout=30)
+    a = (r.json() if r.status_code == 200 else {}).get("data") or {}
+    if not a.get("is_public_domain") or not a.get("image_id"):
+        print(f"aichd {art_id}: sem imagem em domínio público (HTTP {r.status_code})")
+        return 0
+    meta = {"source": "Art Institute of Chicago", "license": "CC0 1.0", "id": a["id"], "title": a.get("title", ""),
+            "date": a.get("date_display", ""), "medium": a.get("medium_display", ""),
+            "page": f"https://www.artic.edu/artworks/{a['id']}", "query": f"aichd:{art_id}"}
+    for width in (1686, 1200):
+        if save(out, f"aichd-{a['id']}", f"https://www.artic.edu/iiif/2/{a['image_id']}/full/{width},/0/default.jpg", meta):
+            return 1
+    return 0
+
+
 def commons(query: str, limit: int, out: Path) -> int:
     """Wikimedia Commons, only files marked public domain or CC0 (no share-alike strings attached)."""
     r = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=30, params={
@@ -168,6 +186,9 @@ def main() -> None:
     for q in args.query:
         if q.startswith("yt:"):          # "yt:VIDEOID": a reference thumbnail to study (see youtube_ref)
             total += youtube_ref(q[3:].strip(), args.out)
+            continue
+        if q.startswith("aichd:"):       # "aichd:ID": one AIC work at 1686 px (full-screen faces, thumbnails)
+            total += aic_hd(q[6:].strip(), args.out)
             continue
         if "met" in args.sources:
             total += met(q, args.limit, args.out)
