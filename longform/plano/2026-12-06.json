@@ -123,7 +123,7 @@
       "mundo": "Mármore frio (tema novo a criar): estátua que racha e o homem que sai dela; trilha nova (cordas frias que aquecem)",
       "thumbnail": "teste: close extremo nos olhos · pedra clara com texto preto · rachadura e lágrima dourada · 'NOT A STATUE' · Anton preto | conceito original: Rosto de mármore romano (acervo CC0) com uma rachadura e uma única lágrima dourada; texto 'NOT A STATUE'.",
       "hora": "10:00",
-      "status": "agendado (07/12): YouTube pelo motor, 09/12 10:00; 7:54, thumbnail A (NOT A STATUE), playlist Epictetus | Stoic Philosophy"
+      "status": "renderizado (07/12, fora da fila): o Everson achou a narração e as imagens ruins (imagens cruas, sem efeito); refazer antes de publicar. Vídeo e thumbnail continuam na branch media (2026-12/2026-12-09_long05_stoic-myth.*); a fila anterior está no commit e0d7d6c"
     },
     {
       "data": "2026-12-11",
