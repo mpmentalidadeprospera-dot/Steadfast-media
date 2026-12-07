@@ -163,6 +163,12 @@ def validate_raw(raw: dict[str, Any], filename_stem: str | None = None) -> list[
         thumb = yt.get("thumbnail")
         if thumb is not None and not (isinstance(thumb, str) and re.match(r"^[\w./-]+\.(jpg|jpeg|png)$", thumb)):
             errors.append("youtube.thumbnail deve ser um caminho .jpg/.png dentro da branch media")
+        playlist = yt.get("playlist")
+        if playlist is not None:
+            names = [playlist] if isinstance(playlist, str) else playlist
+            if not (isinstance(names, list) and names and all(
+                    isinstance(n, str) and 0 < len(n.strip()) <= 150 and "<" not in n and ">" not in n for n in names)):
+                errors.append("youtube.playlist deve ser o nome da playlist ou uma lista de nomes (até 150 caracteres, sem < >)")
         category = yt.get("category_id", "27")
         if not (isinstance(category, str) and category.isdigit()):
             errors.append("youtube.category_id deve ser texto numérico, ex.: \"27\" (Educação)")

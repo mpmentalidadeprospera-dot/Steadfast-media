@@ -136,7 +136,24 @@ def check_youtube() -> None:
         add("YouTube: permissão de métricas", True, "consigo ler o YouTube Analytics")
     except EngineError as exc:
         add("YouTube: permissão de métricas", False, f"{exc} — a YouTube Analytics API está ativada no projeto?")
-    add("YouTube: permissão de enviar vídeo", None, "só dá para provar no primeiro envio; o escopo foi pedido no token")
+    try:
+        yt._call(yt.reporting.reportTypes().list())
+        add("YouTube: relatório de alcance (impressões e CTR)", True, "a YouTube Reporting API responde")
+    except EngineError as exc:
+        add("YouTube: relatório de alcance (impressões e CTR)", False,
+            f"{exc} — ative a 'YouTube Reporting API' no mesmo projeto do Google Cloud (o resto do motor segue normal)")
+    scopes = yt.granted_scopes()
+    if scopes is None:
+        add("YouTube: permissões do token", None, "não consegui ler as permissões do token")
+        return
+    upload_ok = any(s.endswith(("/youtube", "/youtube.upload", "/youtube.force-ssl")) for s in scopes)
+    add("YouTube: permissão de enviar vídeo", upload_ok,
+        "o token pode subir vídeos" if upload_ok else "falta o escopo youtube.upload no token")
+    playlists_ok = any(s.endswith(("/youtube", "/youtube.force-ssl")) for s in scopes)
+    add("YouTube: permissão de playlists", playlists_ok,
+        "o motor põe cada longo na playlist da série" if playlists_ok else
+        "falta o escopo https://www.googleapis.com/auth/youtube no token: gere um token novo no OAuth "
+        "Playground marcando também esse escopo e troque o secret YT_REFRESH_TOKEN (os vídeos sobem mesmo assim)")
 
 
 def check_pat() -> None:

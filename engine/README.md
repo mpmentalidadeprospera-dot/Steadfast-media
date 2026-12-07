@@ -119,6 +119,7 @@ entre o horário marcado e ~40 min depois.
 | `youtube.category_id` | — | `"27"` Educação (padrão) |
 | `youtube.kind` | — | `"long"` para vídeo longo (horizontal, até 60 min, link `watch?v=`); padrão `"short"` |
 | `youtube.thumbnail` | — | caminho `.jpg`/`.png` na branch media (1280×720, até 2 MB). Se o YouTube recusar, o vídeo sobe mesmo assim e abre uma issue |
+| `youtube.playlist` | — | nome da playlist, ou lista de nomes (até 150 caracteres cada). O motor acha a playlist pelo nome ou cria uma pública, e põe o vídeo nela. Precisa do escopo `youtube` no token; sem ele o vídeo sobe igual e o aviso fica no estado |
 | `"enabled": false` | — | em qualquer rede, desliga só aquela rede para este post |
 
 ## Formato do `engine/data/tiktok/posts.json`

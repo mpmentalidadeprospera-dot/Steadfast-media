@@ -57,7 +57,10 @@ def ig_mode(token: str | None = None) -> str:
     token = token if token is not None else (secret("IG_ACCESS_TOKEN") or "")
     return "instagram" if token.startswith("IG") else "unified"
 
+# Scopes the refresh token should be minted with (OAuth Playground). The engine does not request
+# them on refresh (see youtube.py); "youtube" is needed only to put long videos in playlists.
 YT_SCOPES = [
+    "https://www.googleapis.com/auth/youtube",
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.readonly",
     "https://www.googleapis.com/auth/yt-analytics.readonly",

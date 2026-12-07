@@ -138,3 +138,77 @@ def test_long_video_validation():
     assert any("entre 3 e 180" in e for e in validate_raw(short, "long01"))
     with_ig = dict(base, instagram={"caption": "hi"})
     assert any("não vai para o Instagram" in e for e in validate_raw(with_ig, "long01"))
+
+
+class PlaylistData(FakeData):
+    def __init__(self, existing=None, fail_insert=None):
+        super().__init__(uploads=[])
+        self.existing = existing or []
+        self.created = []
+        self.items_added = []
+        self.fail_insert = fail_insert
+
+    def playlists(self):
+        data = self
+        return SimpleNamespace(
+            list=lambda **kw: Req({"items": [{"id": pid, "snippet": {"title": t}} for pid, t in data.existing]}),
+            insert=lambda **kw: (data.created.append(kw["body"]["snippet"]["title"]) or Req({"id": "PLNEW"})),
+        )
+
+    def playlistItems(self):
+        data = self
+        base = super().playlistItems()
+
+        def insert(**kw):
+            if data.fail_insert:
+                raise data.fail_insert
+            data.items_added.append((kw["body"]["snippet"]["playlistId"], kw["body"]["snippet"]["resourceId"]["videoId"]))
+            return Req({"id": "PI1"})
+
+        return SimpleNamespace(list=base.list, insert=insert)
+
+
+def test_add_to_existing_playlist_matches_title_case_insensitively():
+    data = PlaylistData(existing=[("PL1", "Steadfast Letters")])
+    yt = YouTube("id", "secret", "refresh", data_service=data)
+    assert yt.add_to_playlist("VID", "steadfast letters") is None
+    assert data.created == []
+    assert data.items_added == [("PL1", "VID")]
+
+
+def test_add_to_playlist_creates_it_when_missing():
+    data = PlaylistData()
+    yt = YouTube("id", "secret", "refresh", data_service=data)
+    assert yt.add_to_playlist("VID", "Steadfast Letters") is None
+    assert data.created == ["Steadfast Letters"]
+    assert data.items_added == [("PLNEW", "VID")]
+
+
+def test_playlist_without_permission_is_a_warning_not_a_failure():
+    data = PlaylistData(existing=[("PL1", "Steadfast Letters")], fail_insert=http_error(403, "insufficientPermissions"))
+    warning = YouTube("id", "secret", "refresh", data_service=data).add_to_playlist("VID", "Steadfast Letters")
+    assert warning and "escopo" in warning
+
+
+@responses.activate
+def test_upload_puts_long_video_in_playlist(monkeypatch):
+    monkeypatch.setenv("ENGINE_NOW", "2026-12-01T22:10:00Z")
+    responses.get("https://v/x.mp4", body=b"0" * 20000, content_type="video/mp4")
+    data = PlaylistData(existing=[("PL1", "Steadfast Letters")])
+    result = YouTube("id", "secret", "refresh", data_service=data).upload(
+        "https://v/x.mp4", {"title": "T", "kind": "long", "playlist": ["Steadfast Letters", "Seneca | Stoic Philosophy"]})
+    assert result["playlist"] == ["Steadfast Letters", "Seneca | Stoic Philosophy"]
+    assert data.items_added == [("PL1", "NEW1"), ("PLNEW", "NEW1")]
+
+
+def test_playlist_validation():
+    from steadfast.posts import validate_raw
+
+    base = {"id": "long05", "video": "2026-12/long05.mp4", "publish_at": "2026-12-09T10:00:00-03:00", "duration_s": 500,
+            "youtube": {"title": "T", "kind": "long", "playlist": "Steadfast Letters"}, "instagram": {"enabled": False}}
+    assert not any("playlist" in e for e in validate_raw(base, "long05"))
+    base["youtube"]["playlist"] = ["Steadfast Letters", "Seneca | Stoic Philosophy"]
+    assert not any("playlist" in e for e in validate_raw(base, "long05"))
+    for bad in ("", [], ["ok", ""]):
+        base["youtube"]["playlist"] = bad
+        assert any("playlist" in e for e in validate_raw(base, "long05"))

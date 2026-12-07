@@ -7,6 +7,8 @@ app must be "In production"; in "Testing" Google kills the token after 7 days.
 
 from __future__ import annotations
 
+import csv
+import io
 import re
 import tempfile
 from datetime import date, timedelta
@@ -97,6 +99,7 @@ class YouTube:
         *,
         data_service: Any = None,
         analytics_service: Any = None,
+        reporting_service: Any = None,
     ):
         register_secret(client_secret)
         register_secret(refresh_token)
@@ -106,10 +109,14 @@ class YouTube:
             client_id=client_id,
             client_secret=client_secret,
             token_uri=config.YT_TOKEN_URI,
-            scopes=config.YT_SCOPES,
+            # No scopes on refresh: the access token gets every scope the refresh token was granted.
+            # Asking for a scope the token never had makes Google refuse the refresh, so a newer
+            # scope (playlists) would break publishing for an older token instead of just warning.
+            scopes=None,
         )
         self._data = data_service
         self._analytics = analytics_service
+        self._reporting = reporting_service
 
     @classmethod
     def from_env(cls) -> "YouTube":
@@ -146,6 +153,12 @@ class YouTube:
         if self._analytics is None:
             self._analytics = build("youtubeAnalytics", "v2", credentials=self._creds, cache_discovery=False)
         return self._analytics
+
+    @property
+    def reporting(self) -> Any:
+        if getattr(self, "_reporting", None) is None:
+            self._reporting = build("youtubereporting", "v1", credentials=self._creds, cache_discovery=False)
+        return self._reporting
 
     # ---------------------------------------------------------------- basics
 
@@ -213,6 +226,65 @@ class YouTube:
         finally:
             Path(handle.name).unlink(missing_ok=True)
 
+    def granted_scopes(self) -> list[str] | None:
+        """Scopes of the current access token (asks Google's tokeninfo; the token is never logged)."""
+        try:
+            if not self._creds.valid:
+                from google.auth.transport.requests import Request
+
+                self._creds.refresh(Request())
+            resp = requests.get("https://oauth2.googleapis.com/tokeninfo",
+                                params={"access_token": self._creds.token}, timeout=30)
+            resp.raise_for_status()
+            return (resp.json().get("scope") or "").split()
+        except Exception:  # noqa: BLE001 - diagnostic only
+            return None
+
+    def find_playlist(self, title: str) -> str | None:
+        page_token = None
+        while True:
+            result = self._call(
+                self.data.playlists().list(part="snippet", mine=True, maxResults=50, pageToken=page_token)
+            )
+            for item in result.get("items", []):
+                if (item.get("snippet") or {}).get("title", "").strip().lower() == title.strip().lower():
+                    return item["id"]
+            page_token = result.get("nextPageToken")
+            if not page_token:
+                return None
+
+    def add_to_playlist(self, video_id: str, title: str, description: str = "") -> str | None:
+        """Puts the video in the playlist with this title, creating a public one if needed.
+        Returns a warning instead of failing: the video is already up."""
+        try:
+            playlist_id = self.find_playlist(title)
+            if not playlist_id:
+                created = self._call(
+                    self.data.playlists().insert(
+                        part="snippet,status",
+                        body={
+                            "snippet": {"title": title, "description": description, "defaultLanguage": "en"},
+                            "status": {"privacyStatus": "public"},
+                        },
+                    )
+                )
+                playlist_id = created["id"]
+                log(f"  playlist nova: {title} ({playlist_id})")
+            self._call(
+                self.data.playlistItems().insert(
+                    part="snippet",
+                    body={"snippet": {"playlistId": playlist_id,
+                                      "resourceId": {"kind": "youtube#video", "videoId": video_id}}},
+                )
+            )
+            return None
+        except (EngineError, HttpError) as exc:
+            text = str(exc)
+            if "insufficient" in text.lower() or "forbidden" in text.lower() or "403" in text:
+                return ("o token do YouTube não tem permissão de playlists (falta o escopo "
+                        "https://www.googleapis.com/auth/youtube); o vídeo subiu, ponha na playlist pelo Studio")
+            return f"não consegui pôr na playlist '{title}' ({text})"
+
     def upload(self, video_url: str, block: dict[str, Any], thumb_url: str | None = None) -> dict:
         title = block["title"].strip()
         existing = self.find_recent_by_title(title)
@@ -267,6 +339,21 @@ class YouTube:
             if warning:
                 result["thumbnail_warning"] = warning
                 log(f"  ⚠️ thumbnail: {warning}")
+        playlists = block.get("playlist") or []
+        if isinstance(playlists, str):
+            playlists = [playlists]
+        added, warnings = [], []
+        for name in (p.strip() for p in playlists if p and p.strip()):
+            warning = self.add_to_playlist(video_id, name)
+            if warning:
+                warnings.append(warning)
+                log(f"  ⚠️ playlist: {warning}")
+            else:
+                added.append(name)
+        if added:
+            result["playlist"] = added[0] if len(added) == 1 else added
+        if warnings:
+            result["playlist_warning"] = "; ".join(dict.fromkeys(warnings))
         requested = body["status"]["privacyStatus"]
         got = (response.get("status") or {}).get("privacyStatus")
         if got and got != requested:
@@ -394,6 +481,56 @@ class YouTube:
             sort="-views",
         )
         return {row["insightTrafficSourceType"]: row["views"] for row in rows}
+
+
+    # ------------------------------------------------------- reach (CTR)
+
+    REACH_REPORT = "channel_reach_basic_a1"
+
+    def _download_report(self, url: str) -> str:
+        from google.auth.transport.requests import AuthorizedSession
+
+        try:
+            resp = AuthorizedSession(self._creds).get(url, timeout=120)
+        except requests.RequestException as exc:
+            raise TransientError(f"não consegui baixar o relatório de alcance: {exc}") from exc
+        if resp.status_code >= 400:
+            raise TransientError(f"relatório de alcance recusado ({resp.status_code})")
+        return resp.content.decode("utf-8-sig")
+
+    def reach_rows(self, done: set[str], max_reports: int = 60) -> tuple[list[dict], list[str], str]:
+        """Thumbnail impressions and CTR per video and day, from the YouTube Reporting API.
+        The first call creates the reporting job; YouTube starts delivering daily files within ~2 days.
+        Returns (rows, report ids read, note)."""
+        types = self._call(self.reporting.reportTypes().list()).get("reportTypes", [])
+        ids = [t.get("id", "") for t in types]
+        type_id = self.REACH_REPORT if self.REACH_REPORT in ids else next(
+            (i for i in ids if "reach" in i and "combined" not in i), None)
+        if not type_id:
+            return [], [], "o YouTube não oferece o relatório de alcance para este canal"
+        jobs = self._call(self.reporting.jobs().list()).get("jobs", [])
+        job = next((j for j in jobs if j.get("reportTypeId") == type_id), None)
+        if not job:
+            job = self._call(self.reporting.jobs().create(body={"reportTypeId": type_id, "name": "steadfast-reach"}))
+            log(f"  relatório de alcance: job criado ({type_id})")
+            return [], [], "job criado hoje; o YouTube entrega os primeiros arquivos em até 48 h"
+        reports: list[dict] = []
+        page_token = None
+        while True:
+            result = self._call(self.reporting.jobs().reports().list(jobId=job["id"], pageToken=page_token))
+            reports += result.get("reports", [])
+            page_token = result.get("nextPageToken")
+            if not page_token:
+                break
+        pending = sorted((r for r in reports if r.get("id") not in done), key=lambda r: r.get("createTime", ""))
+        rows: list[dict] = []
+        read: list[str] = []
+        for report in pending[:max_reports]:
+            text = self._download_report(report["downloadUrl"])
+            rows += list(csv.DictReader(io.StringIO(text)))
+            read.append(report["id"])
+        note = "" if reports else "job ativo; o YouTube ainda não entregou nenhum arquivo"
+        return rows, read, note
 
 
 def _int(value: Any) -> int | None:

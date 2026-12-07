@@ -243,7 +243,54 @@ def collect_youtube(yt: Any) -> dict[str, Any]:
         DATA / "youtube" / "posts.json",
         {"collected_at": iso(utcnow()), "channel": channel.get("snippet", {}).get("title"), "videos": videos},
     )
+    collect_reach(yt)
     return {"videos": len(videos), "subscribers": stats.get("subscriberCount")}
+
+
+def _ctr_ratio(value: Any) -> float | None:
+    ctr = _num(value)
+    if ctr is None:
+        return None
+    return ctr / 100 if ctr > 1 else ctr
+
+
+def collect_reach(yt: Any) -> None:
+    """Thumbnail impressions and CTR (Reporting API). Optional: any failure is logged, never raised."""
+    path = DATA / "youtube" / "reach.json"
+    reach = read_json(path, default={}) or {}
+    done = set(reach.get("reports_done", []))
+    try:
+        rows, read, note = yt.reach_rows(done)
+    except EngineError as exc:
+        reach["note"] = f"não consegui ler o relatório de alcance: {exc}"
+        reach["checked_at"] = iso(utcnow())
+        write_json(path, reach)
+        log(f"  YouTube alcance: {exc}")
+        return
+    daily = reach.setdefault("daily", {})
+    for row in rows:
+        video_id, day = row.get("video_id"), row.get("date")
+        impressions = _num(row.get("video_thumbnail_impressions"))
+        if not video_id or not day or impressions is None:
+            continue
+        daily.setdefault(video_id, {})[day] = [impressions, _ctr_ratio(row.get("video_thumbnail_impressions_ctr"))]
+    reach["reports_done"] = sorted(done | set(read))[-500:]
+    reach["note"] = note
+    reach["checked_at"] = iso(utcnow())
+    write_json(path, reach)
+    log(f"  YouTube alcance: {len(read)} arquivo(s) novo(s), {len(rows)} linha(s){'; ' + note if note else ''}")
+
+
+def reach_totals(video_id: str) -> tuple[float | None, float | None]:
+    """(impressions, CTR as %) summed over every day we have for the video."""
+    days = ((read_json(DATA / "youtube" / "reach.json", default={}) or {}).get("daily") or {}).get(video_id) or {}
+    impressions = clicks = 0.0
+    for impr, ctr in days.values():
+        impressions += impr or 0
+        clicks += (impr or 0) * (ctr or 0)
+    if not impressions:
+        return None, None
+    return impressions, 100 * clicks / impressions
 
 
 # ------------------------------------------------------------------ unify
@@ -444,6 +491,49 @@ def _followers_line(network: str, path: str, key: str) -> str:
     return f"- **{network}:** {_fmt(current)}{delta}"
 
 
+SOURCE_LABEL = {
+    "RELATED_VIDEO": "sugeridos", "YT_SEARCH": "busca", "SHORTS": "Shorts", "PLAYLIST": "playlist",
+    "SUBSCRIBER": "inscritos", "BROWSE": "início", "YT_CHANNEL": "canal", "END_SCREEN": "tela final",
+    "NOTIFICATION": "notificação", "EXT_URL": "externo", "YT_OTHER_PAGE": "outras páginas",
+    "NO_LINK_OTHER": "direto/outros", "HASHTAGS": "hashtags",
+}
+LONG_MIN_SECONDS = 180
+
+
+def _long_videos_section() -> list[str]:
+    data = read_json(DATA / "youtube" / "posts.json", default={}) or {}
+    longs = [v for v in data.get("videos", []) if (_num(v.get("duration_s")) or 0) >= LONG_MIN_SECONDS]
+    if not longs:
+        return []
+    lines = [
+        "",
+        "## Vídeos longos (YouTube)",
+        "| Data | Vídeo | Views | Impressões | CTR | Duração média | Retenção | Inscritos | De onde vêm |",
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
+    for v in sorted(longs, key=lambda v: v.get("published_at") or "", reverse=True)[:12]:
+        a = v.get("analytics") or {}
+        impressions, ctr = reach_totals(v["id"])
+        avg = _num(a.get("averageViewDuration"))
+        sources = v.get("traffic_sources") or {}
+        total = sum(_num(x) or 0 for x in sources.values())
+        top = sorted(sources.items(), key=lambda kv: _num(kv[1]) or 0, reverse=True)[:2]
+        where = ", ".join(f"{SOURCE_LABEL.get(k, k.lower())} {100 * (_num(n) or 0) / total:.0f}%" for k, n in top) if total else "—"
+        title = (v.get("title") or "").replace("|", "/")[:50]
+        lines.append(
+            f"| {_local_date_str(v.get('published_at'))[:10]} | [{title}](https://www.youtube.com/watch?v={v['id']}) | "
+            f"{_fmt(a.get('views', v.get('views_public')))} | {_fmt(impressions)} | {f'{ctr:.1f}%' if ctr is not None else '—'} | "
+            f"{f'{int(avg) // 60}:{int(avg) % 60:02d}' if avg else '—'} | {_fmt(a.get('averageViewPercentage'), '%')} | "
+            f"{_fmt(a.get('subscribersGained'))} | {where} |"
+        )
+    note = (read_json(DATA / "youtube" / "reach.json", default={}) or {}).get("note")
+    if note:
+        lines.append(f"\n_Impressões e CTR: {note}._")
+    lines.append("\n_Views, retenção e inscritos do YouTube chegam com 2 a 3 dias de atraso; CTR é o das thumbnails "
+                 "(relatório de alcance). Referência de CTR para canal pequeno: 2–10%._")
+    return lines
+
+
 def write_report(rows: list[dict[str, Any]]) -> str:
     now_local = utcnow().astimezone(LOCAL_TZ)
     cutoff = (now_local - timedelta(days=30)).strftime("%Y-%m-%d")
@@ -493,6 +583,7 @@ def write_report(rows: list[dict[str, Any]]) -> str:
             f"{_fmt(r.get('hook_pct'), '%')} | {_fmt(r.get('watch_pct'), '%')} | {_fmt(r.get('full_watch_pct'), '%')} | "
             f"{_fmt(r.get('rewatch_pct'), '%')} | {_fmt(r.get('shares'))} | {_fmt(r.get('saves'))} |"
         )
+    lines += _long_videos_section()
     lines += [
         "",
         "**Como ler:** *Gancho* = % de quem não pulou nos primeiros segundos (Instagram: 100 − taxa de pulo; "

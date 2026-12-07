@@ -1,3 +1,6 @@
+import json
+
+from steadfast import metrics as metrics_mod  # noqa: E402
 import csv
 
 from conftest import make_post
@@ -99,3 +102,54 @@ def test_unify_without_any_data(engine_tmp):
     write_unified(rows)
     assert rows == []
     assert "sem dados ainda" in write_report(rows)
+
+
+class FakeReachYT:
+    def __init__(self, rows, read, note="", fail=None):
+        self.rows, self.read, self.note, self.fail = rows, read, note, fail
+        self.asked_done = None
+
+    def reach_rows(self, done):
+        self.asked_done = set(done)
+        if self.fail:
+            raise self.fail
+        return self.rows, self.read, self.note
+
+
+def test_reach_is_stored_and_shown_for_long_videos(engine_tmp, monkeypatch):
+    from steadfast.util import write_json
+
+    monkeypatch.setenv("ENGINE_NOW", "2026-12-07T12:00:00Z")
+    data = config.DATA_DIR
+    write_json(data / "youtube" / "posts.json", {"videos": [
+        {"id": "LONG1", "title": "The 3 Rules", "published_at": "2026-12-04T13:07:56Z", "duration_s": 579,
+         "analytics": {"views": 139, "averageViewDuration": 137, "averageViewPercentage": 23.8, "subscribersGained": 1},
+         "traffic_sources": {"RELATED_VIDEO": 129, "YT_SEARCH": 10}},
+        {"id": "SHORT1", "title": "Rep 07", "published_at": "2026-12-06T13:03:00Z", "duration_s": 19},
+    ]})
+    rows = [
+        {"date": "20261204", "channel_id": "UC1", "video_id": "LONG1", "video_thumbnail_impressions": "1000",
+         "video_thumbnail_impressions_ctr": "0.05"},
+        {"date": "20261205", "channel_id": "UC1", "video_id": "LONG1", "video_thumbnail_impressions": "1000",
+         "video_thumbnail_impressions_ctr": "0.03"},
+    ]
+    metrics_mod.collect_reach(FakeReachYT(rows, ["R1", "R2"]))
+    impressions, ctr = metrics_mod.reach_totals("LONG1")
+    assert impressions == 2000 and abs(ctr - 4.0) < 1e-9
+
+    yt = FakeReachYT([], [])
+    metrics_mod.collect_reach(yt)
+    assert yt.asked_done == {"R1", "R2"}
+
+    text = metrics_mod.write_report([])
+    assert "## Vídeos longos (YouTube)" in text
+    assert "2k | 4.0% | 2:17 | 24% | 1 | sugeridos 93%, busca 7% |" in text
+    assert "Rep 07" not in text.split("## Vídeos longos")[1]
+
+
+def test_reach_failure_never_breaks_collection(engine_tmp):
+    from steadfast.errors import AuthError
+
+    metrics_mod.collect_reach(FakeReachYT([], [], fail=AuthError("YouTube (403): accessNotConfigured")))
+    reach = json.loads((config.DATA_DIR / "youtube" / "reach.json").read_text())
+    assert "accessNotConfigured" in reach["note"]

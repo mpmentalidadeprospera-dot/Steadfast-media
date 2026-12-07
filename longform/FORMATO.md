@@ -25,6 +25,7 @@ O que a revisão mediu no formato antigo (o #4 original, `videos/v04`): 89 de 89
 
 ## 4. Roteiro
 
+- **Os primeiros 5 s confirmam o clique (desde 07/12/2026).** A primeira frase falada repete a promessa do título com as mesmas palavras-chave (título "Seneca's Warning to Every Man Who Likes Being Alone" → a primeira frase já diz "Seneca had a warning for every man who likes being alone"), e a primeira cena usa a mesma imagem de acervo da thumbnail, com a palavra da thumbnail em `slam`. A história ou a cena fria vem logo depois, não antes. Por quê: no #1, 22% saíram nos primeiros 11 s e metade até 0:30, e quem clicou numa promessa precisa reconhecê-la de cara. Como a thumbnail é feita no fim, a imagem dela é escolhida no plano (`"thumbnail"`) e usada na cena 1.
 - A promessa é paga até 1:30: a primeira parte prometida (pergunta, regra, sinal) começa até aí.
 - O contexto (quem, quando, a carta, o livro) entra dentro dos blocos, onde é usado, nunca antes deles.
 - Mantém: gancho no primeiro segundo, promessa com loop aberto, pedido de inscrição logo depois da promessa retomando a palavra dela, pedido de envio e chamada do próximo vídeo no fim, citações exatas de domínio público.
@@ -41,8 +42,11 @@ O que a revisão mediu no formato antigo (o #4 original, `videos/v04`): 89 de 89
 - **Séries:**
   - Segunda: **Steadfast Letters**, uma carta estoica (Sêneca, Gummere) lida para a vida de hoje. Abertura falada: "This is Steadfast Letters. One Stoic letter, read for the life you're living now." Despedida: "Until the next letter. Stay steadfast."
   - Quarta e sexta: os outros formatos do catálogo em `VARIEDADE.md`, com a mesma assinatura; a abertura falada diz o nome do formato e a despedida é "Stay steadfast."
+- **Playlists (desde 07/12/2026):** todo longo entra na fila com `youtube.playlist`, e o motor põe o vídeo nelas na publicação (cria a playlist pública se ainda não existir). Segunda: `["Steadfast Letters", "Seneca | Stoic Philosophy"]`. Quarta e sexta: `"<Filósofo> | Stoic Philosophy"` (Marcus Aurelius, Seneca ou Epictetus). Playlist com nome de filósofo também aparece na busca e faz quem gostou de um vídeo assistir o próximo.
 - **Cadência:** 3 longos por semana, segunda, quarta e sexta, às 10:00 de Brasília. A tarefa diária produz o longo na véspera; a rotina de sábado planeja só esses 3.
 
 ## Como medir
 
-Revisão crítica antes de entregar, na folha de contato do vídeo final e nas medidas do som: tela com conteúdo (meta: pelo menos 30% da tela na mediana), nenhum trecho de 3 s parado, nenhuma frase da narração inteira na tela, ritmo entre 135 e 145 palavras/min, a primeira parte prometida antes de 1:30. Depois de publicar, retenção aos 30 s, 1 min e no meio, e inscritos por vídeo, comparados com o #1 ao #3.
+Revisão crítica antes de entregar, na folha de contato do vídeo final e nas medidas do som: tela com conteúdo (meta: pelo menos 30% da tela na mediana), nenhum trecho de 3 s parado, nenhuma frase da narração inteira na tela, ritmo entre 135 e 145 palavras/min, a primeira parte prometida antes de 1:30, a primeira frase com as palavras-chave do título e a cena 1 com a imagem da thumbnail. Depois de publicar, impressões e CTR da thumbnail (relatório de alcance do motor, a partir de 07/12), retenção aos 30 s, 1 min e no meio, de onde vêm as views (sugeridos, busca, Shorts, playlist) e inscritos por vídeo, comparados com o #1 ao #3.
+
+Referência medida do #1 (04/12, 3 dias): 52% ainda assistindo aos 0:30, 41% em 1:00, média de 2:17 de 9:39 (24%), retenção relativa do YouTube ~0,25 (abaixo de ~75% dos vídeos de duração parecida), 93% das views vindas de sugeridos e nenhuma da busca.
