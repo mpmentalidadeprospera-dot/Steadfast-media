@@ -1,0 +1,47 @@
+{
+ "title": "v05 n2",
+ "lines": [
+  {
+   "id": "a01",
+   "text": "Myth one. A Stoic feels nothing.",
+   "pause_after": 0.8,
+   "say": "Myth one. A Stowick feels nothing."
+  },
+  {
+   "id": "a02",
+   "text": "Epictetus knew a thing or two about pain. He was born a slave, he walked with a damaged leg, and later he ran a school in Nicopolis, in western Greece.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "a03",
+   "text": "Young men came to him wanting to become unshakable. Some of them, honestly, wanted to become stone. Here's what he told them.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "a05",
+   "text": "Not like a statue. Affects are feelings. Epictetus is saying, in plain words, that a man who feels nothing hasn't reached the goal. He's missed it.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "a06",
+   "text": "The Greek word he uses there for that stone-like state shares a root with our word apathy. The calm he taught was never the numbness of a statue.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "a07",
+   "text": "A statue can't be hurt. That's true. It also can't love anyone, can't protect anyone, and can't be anybody's father.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "a08",
+   "text": "Think about the man who answers every question with “I'm fine.” He's not calm. He's carving himself into stone, one swallowed feeling at a time.",
+   "pause_after": 0.6,
+   "say": "Think about the man who answers every question with, I'm fine. He's not calm. He's carving himself into stone, one swallowed feeling at a time."
+  },
+  {
+   "id": "a09",
+   "text": "The Stoics never asked you to stop feeling. They asked you not to be dragged. Keep that word. We'll need it.",
+   "pause_after": 1.0
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "title": "v05 n4",
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Myth three. A Stoic keeps his distance.",
+   "pause_after": 0.8,
+   "say": "Myth three. A Stowick keeps his distance."
+  },
+  {
+   "id": "c02",
+   "text": "This one sounds the most reasonable. Other people are outside your control. So don't need them. Don't lean on anyone. Keep everyone at arm's length, and nothing can hurt you.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "c03",
+   "text": "And it works, for a while. Then one day your friends have stopped calling, your brother only texts on birthdays, and the people closest to you have learned not to ask.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "c04",
+   "text": "Go back to Epictetus and the statue. Most people remember the first half and stop. Look at the second.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "c06",
+   "text": "Son. Father. Citizen. For Epictetus, your relationships weren't a distraction from the work. They were the work.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "c07",
+   "text": "And when someone you care about is falling apart, he doesn't tell you to step back. In the Manual, the handbook of his teaching, he puts it like this.",
+   "pause_after": 0.4
+  }
+ ]
+}

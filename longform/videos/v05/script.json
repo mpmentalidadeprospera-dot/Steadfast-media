@@ -1,0 +1,264 @@
+{
+ "title": "The Stoic Myth That Turns Men Cold",
+ "language": "en",
+ "format": "v2 (FORMATO.md, 06/12/2026): one line = one short paragraph, generated with its context; 'voice': 'quote' lines use the quote voice settings and are slowed and given a little room. First 5 s confirm the click (07/12/2026).",
+ "notes": "Long-form #5, Myth versus Truth (Wednesday). Quotes checked 07/12/2026: Epictetus, Discourses III.2 and Encheiridion XVI, George Long (A Selection from the Discourses of Epictetus with the Encheiridion, Project Gutenberg #10661); Seneca, Moral Letters to Lucilius 63.1, Richard M. Gummere (1917), Wikisource. Long's bracketed Greek glosses ([Greek: apathae], [Greek: scheseis]) are left out of the on-screen quote.",
+ "lines": [
+  {
+   "id": "h01",
+   "text": "There's a Stoic myth that turns men cold. It says a strong man feels nothing.",
+   "pause_after": 0.8,
+   "say": "There's a Stowick myth that turns men cold. It says a strong man feels nothing."
+  },
+  {
+   "id": "h02",
+   "text": "But the Stoics cried. At funerals. Over friends. In their letters. And they still called themselves Stoics.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "h03",
+   "text": "Somewhere between them and us, a philosophy about mastering your feelings became an excuse for burying them.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "p01",
+   "text": "Here are three things men think Stoicism asks of them. Feel nothing. Never cry. Keep your distance. And here's what the Stoics actually wrote about each one.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "p02",
+   "text": "The third myth is the dangerous one. It's quietly costing you the people you love.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "s00",
+   "text": "This is Myth versus Truth. What you were told about Stoicism, checked against what the Stoics actually wrote.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "k01",
+   "text": "If you were taught that strong men don't feel, subscribe. Every week, one Stoic practice that makes you stronger, not colder.",
+   "pause_after": 1.0,
+   "say": "If you were taught that strong men don't feel, subscribe. Every week, one Stowick practice that makes you stronger, not colder."
+  },
+  {
+   "id": "a01",
+   "text": "Myth one. A Stoic feels nothing.",
+   "pause_after": 0.8,
+   "say": "Myth one. A Stowick feels nothing."
+  },
+  {
+   "id": "a02",
+   "text": "Epictetus knew a thing or two about pain. He was born a slave, he walked with a damaged leg, and later he ran a school in Nicopolis, in western Greece.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "a03",
+   "text": "Young men came to him wanting to become unshakable. Some of them, honestly, wanted to become stone. Here's what he told them.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "a04",
+   "text": "“…I ought not to be free from affects like a statue, but I ought to maintain the relations natural and acquired, as a pious man, as a son, as a father, as a citizen.”",
+   "pause_after": 1.0,
+   "say": "I ought not to be free from affects like a statue. But I ought to maintain the relations, natural and acquired, as a pious man, as a son, as a father, as a citizen.",
+   "voice": "quote"
+  },
+  {
+   "id": "a05",
+   "text": "Not like a statue. Affects are feelings. Epictetus is saying, in plain words, that a man who feels nothing hasn't reached the goal. He's missed it.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "a06",
+   "text": "The Greek word he uses there for that stone-like state shares a root with our word apathy. The calm he taught was never the numbness of a statue.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "a07",
+   "text": "A statue can't be hurt. That's true. It also can't love anyone, can't protect anyone, and can't be anybody's father.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "a08",
+   "text": "Think about the man who answers every question with “I'm fine.” He's not calm. He's carving himself into stone, one swallowed feeling at a time.",
+   "pause_after": 0.6,
+   "say": "Think about the man who answers every question with, I'm fine. He's not calm. He's carving himself into stone, one swallowed feeling at a time."
+  },
+  {
+   "id": "a09",
+   "text": "The Stoics never asked you to stop feeling. They asked you not to be dragged. Keep that word. We'll need it.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "b01",
+   "text": "Myth two. A Stoic never cries.",
+   "pause_after": 0.8,
+   "say": "Myth two. A Stowick never cries."
+  },
+  {
+   "id": "b02",
+   "text": "Seneca's friend Lucilius had just lost a close friend of his own, a man named Flaccus. So Seneca wrote to him about grief. And the first thing he gave him was permission.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "b03",
+   "text": "“Let not the eyes be dry when we have lost a friend, nor let them overflow. We may weep, but we must not wail.”",
+   "pause_after": 1.0,
+   "say": "Let not the eyes be dry when we have lost a friend, nor let them overflow. We may weep, but we must not wail.",
+   "voice": "quote"
+  },
+  {
+   "id": "b04",
+   "text": "Let not the eyes be dry. That's a Stoic, telling a grieving man to cry.",
+   "pause_after": 0.7,
+   "say": "Let not the eyes be dry. That's a Stowick, telling a grieving man to cry."
+  },
+  {
+   "id": "b05",
+   "text": "And Seneca wasn't writing from a safe distance. Later in the same letter he admits that when his friend Annaeus Serenus died, he wept so hard he counted himself among the men grief had overcome.",
+   "pause_after": 0.7,
+   "say": "And Seneca wasn't writing from a safe distance. Later in the same letter he admits that when his friend Anay-us Serenus died, he wept so hard he counted himself among the men grief had overcome."
+  },
+  {
+   "id": "b06",
+   "text": "So where is the line? Weep, but don't wail.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "b07",
+   "text": "Weeping is grief moving through you. Wailing is grief moving in: taking over the house, running your days, becoming who you are.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "b08",
+   "text": "Tears aren't the failure. Living inside them is. A Stoic cries at the funeral. Then he goes home and feeds the kids.",
+   "pause_after": 1.1,
+   "say": "Tears aren't the failure. Living inside them is. A Stowick cries at the funeral. Then he goes home and feeds the kids."
+  },
+  {
+   "id": "c01",
+   "text": "Myth three. A Stoic keeps his distance.",
+   "pause_after": 0.8,
+   "say": "Myth three. A Stowick keeps his distance."
+  },
+  {
+   "id": "c02",
+   "text": "This one sounds the most reasonable. Other people are outside your control. So don't need them. Don't lean on anyone. Keep everyone at arm's length, and nothing can hurt you.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "c03",
+   "text": "And it works, for a while. Then one day your friends have stopped calling, your brother only texts on birthdays, and the people closest to you have learned not to ask.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "c04",
+   "text": "Go back to Epictetus and the statue. Most people remember the first half and stop. Look at the second.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "c05",
+   "text": "“…but I ought to maintain the relations natural and acquired, as a pious man, as a son, as a father, as a citizen.”",
+   "pause_after": 1.0,
+   "say": "But I ought to maintain the relations, natural and acquired, as a pious man, as a son, as a father, as a citizen.",
+   "voice": "quote"
+  },
+  {
+   "id": "c06",
+   "text": "Son. Father. Citizen. For Epictetus, your relationships weren't a distraction from the work. They were the work.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "c07",
+   "text": "And when someone you care about is falling apart, he doesn't tell you to step back. In the Manual, the handbook of his teaching, he puts it like this.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "c08",
+   "text": "“So far as words then do not be unwilling to show him sympathy, and even if it happens so, to lament with him. But take care that you do not lament internally also.”",
+   "pause_after": 1.0,
+   "say": "So far as words, then, do not be unwilling to show him sympathy. And even if it happens so, to lament with him. But take care that you do not lament internally also.",
+   "voice": "quote"
+  },
+  {
+   "id": "c09",
+   "text": "Sit with him. Grieve with him, even. Just don't let his storm become your whole sky. That's not distance. That's how you stay strong enough to stay.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "c10",
+   "text": "The man who needs no one isn't Stoic. He's just lonely, with better excuses.",
+   "pause_after": 1.2,
+   "say": "The man who needs no one isn't Stowick. He's just lonely, with better excuses."
+  },
+  {
+   "id": "d01",
+   "text": "So if Stoicism isn't about feeling less, what is it about? Epictetus answers in that same passage on weeping.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "d02",
+   "text": "“…take care that the appearance do not hurry you away with it…”",
+   "pause_after": 0.9,
+   "say": "Take care that the appearance do not hurry you away with it.",
+   "voice": "quote"
+  },
+  {
+   "id": "d03",
+   "text": "Hurry you away. Dragged. That's the only thing the Stoics fought. Not the feeling. Being carried off by it.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "d04",
+   "text": "Feeling is the wave hitting you. Being dragged is letting it decide where you end up. You can be soaked to the bone and still choose where you stand.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "d05",
+   "text": "In practice, it's three moves. Name it: this is anger, this is grief. Feel it, without arguing with it. Then choose the act a son, a father, a friend would choose.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "e01",
+   "text": "Here's the practice for this week. One person. One sentence you would normally swallow.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "e02",
+   "text": "I missed you. I was scared when you were in the hospital. I'm proud of you. Say it out loud, not in a text. Then notice that nothing in you broke.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "e03",
+   "text": "That's not weakness leaking out. That's a man who can feel everything, and still be the one holding the room together.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "z01",
+   "text": "Feel nothing. Never cry. Keep your distance. Three myths, and the Stoics wrote against every one of them.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "z02",
+   "text": "If a name came to mind, the friend who answers everything with “all good,” send him this. Not to fix him. To let him know it's allowed.",
+   "pause_after": 0.7,
+   "say": "If a name came to mind, the friend who answers everything with, all good, send him this. Not to fix him. To let him know it's allowed."
+  },
+  {
+   "id": "z03",
+   "text": "On Friday: the best revenge Marcus Aurelius ever wrote down. It's not the one you're thinking of.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "z04",
+   "text": "Feel it. Don't be dragged.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "z05",
+   "text": "Stay steadfast.",
+   "pause_after": 1.5
+  }
+ ]
+}

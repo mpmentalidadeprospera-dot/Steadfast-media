@@ -1,0 +1,31 @@
+{
+ "title": "v05 n7",
+ "lines": [
+  {
+   "id": "z01",
+   "text": "Feel nothing. Never cry. Keep your distance. Three myths, and the Stoics wrote against every one of them.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "z02",
+   "text": "If a name came to mind, the friend who answers everything with “all good,” send him this. Not to fix him. To let him know it's allowed.",
+   "pause_after": 0.7,
+   "say": "If a name came to mind, the friend who answers everything with, all good, send him this. Not to fix him. To let him know it's allowed."
+  },
+  {
+   "id": "z03",
+   "text": "On Friday: the best revenge Marcus Aurelius ever wrote down. It's not the one you're thinking of.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "z04",
+   "text": "Feel it. Don't be dragged.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "z05",
+   "text": "Stay steadfast.",
+   "pause_after": 1.5
+  }
+ ]
+}
