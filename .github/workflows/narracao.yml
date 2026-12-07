@@ -87,6 +87,12 @@ jobs:
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q chatterbox-tts==0.1.7 faster-whisper soundfile librosa
 
+      - name: Instalar Kokoro (só quando o pedido usa engine kokoro)
+        if: matrix.engine == 'kokoro'
+        run: |
+          sudo apt-get install -y -qq espeak-ng > /dev/null
+          pip install -q "kokoro>=0.9.4"
+
       - name: Narrar
         env:
           SCRIPT: ${{ matrix.script || needs.plan.outputs.script }}
@@ -94,9 +100,13 @@ jobs:
           REF: ${{ matrix.ref }}
           EXAG: ${{ matrix.exaggeration }}
           CFG: ${{ matrix.cfg }}
+          ENGINE: ${{ matrix.engine }}
+          VOICE: ${{ matrix.voice }}
+          SPEED: ${{ matrix.speed }}
         run: |
           python longform/tools/narrate.py --script "$SCRIPT" --out "out/$NAME" \
-            ${REF:+--ref "$REF"} --exaggeration "${EXAG:-0.5}" --cfg "${CFG:-0.45}"
+            ${REF:+--ref "$REF"} --exaggeration "${EXAG:-0.5}" --cfg "${CFG:-0.45}" \
+            --engine "${ENGINE:-chatterbox}" ${VOICE:+--voice "$VOICE"} ${SPEED:+--speed "$SPEED"}
 
       - name: Conferir o que foi falado
         env:

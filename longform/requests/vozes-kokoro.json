@@ -1,0 +1,40 @@
+{
+ "script": "",
+ "variants": [
+  {
+   "name": "amostra-am_michael",
+   "script": "longform/videos/v05/narr/amostra.json",
+   "engine": "kokoro",
+   "voice": "am_michael",
+   "speed": 0.92
+  },
+  {
+   "name": "amostra-am_fenrir",
+   "script": "longform/videos/v05/narr/amostra.json",
+   "engine": "kokoro",
+   "voice": "am_fenrir",
+   "speed": 0.92
+  },
+  {
+   "name": "amostra-am_puck",
+   "script": "longform/videos/v05/narr/amostra.json",
+   "engine": "kokoro",
+   "voice": "am_puck",
+   "speed": 0.92
+  },
+  {
+   "name": "amostra-bm_george",
+   "script": "longform/videos/v05/narr/amostra.json",
+   "engine": "kokoro",
+   "voice": "bm_george",
+   "speed": 0.92
+  },
+  {
+   "name": "amostra-bm_fable",
+   "script": "longform/videos/v05/narr/amostra.json",
+   "engine": "kokoro",
+   "voice": "bm_fable",
+   "speed": 0.92
+  }
+ ]
+}
