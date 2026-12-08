@@ -199,11 +199,32 @@ def cutout(src, tone):
     return out
 
 
+# Closed-form damped spring (step response 0 -> 1, zero initial velocity), ported from Barty-Bart/motion-graphics
+# (skills/motion-broll/engine/motion.js, MIT (c) 2026 Bart). Every value is a pure function of t, so parallel and
+# partial renders stay identical. Presets (omega, zeta): MORPH 15/0.84, FAST 27/0.86, SLOW 12.5/0.9, PAPER 11/0.55
+# (paper puppet: visible overshoot and settle), STAMP 45/1 then 22/0.72 (press dip).
+SPRINGS = {"MORPH": (15, 0.84), "FAST": (27, 0.86), "SLOW": (12.5, 0.9), "SOFT": (10, 0.95), "CAM": (7.5, 1.0),
+           "PAPER": (11, 0.55)}
+
+
+def spring(tau, w=11.0, z=0.55):
+    if tau <= 0:
+        return 0.0
+    if z < 1:
+        wd = w * math.sqrt(1 - z * z)
+        return 1 - math.exp(-z * w * tau) * (math.cos(wd * tau) + z * w / wd * math.sin(wd * tau))
+    if z > 1 + 1e-6:
+        q = w * math.sqrt(z * z - 1)
+        r1, r2 = -z * w + q, -z * w - q
+        return 1 - (r2 * math.exp(r1 * tau) - r1 * math.exp(r2 * tau)) / (r2 - r1)
+    return 1 - math.exp(-w * tau) * (1 + w * tau)
+
+
 def _spring(k):
-    """0..1 with a little overshoot and settle (paper puppet entrance)."""
+    """0..1 with overshoot and settle over k in 0..1 (0.7 s of time), the PAPER preset."""
     if k >= 1:
         return 1.0
-    return 1 - math.exp(-6 * k) * math.cos(9 * k)
+    return spring(k * 0.7, *SPRINGS["PAPER"])
 
 
 OFFSCREEN = {"up": (0, 1), "down": (0, -1), "left": (-1, 0), "right": (1, 0)}
