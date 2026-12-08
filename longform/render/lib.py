@@ -1392,8 +1392,8 @@ def _sequence_checks(ctx, shots, scenes, transitions):
         prev = s.theme
         if run == 6:
             ctx.warnings.append(f"6 cenas seguidas no tema '{s.theme}' até {s.name}: alterne o brilho")
-    # the brighter backdrops: parchment, the oil lamp and the marble stone (long-form #5)
-    light = [(s.start, s.end) for s in scenes if s.theme in ("light", "lamp", "marble")]
+    # the brighter backdrops: parchment, the oil lamp, the marble stone (long-form #5) and the collage paper (#5 remake)
+    light = [(s.start, s.end) for s in scenes if s.theme in ("light", "lamp", "marble", "paper")]
     t, end = 0.0, scenes[-1].end
     while t + 90 < end - 15:
         if not any(a < t + 90 and b > t for a, b in light):
