@@ -1179,6 +1179,57 @@ def _shot_from_spec(sp, ctx: _Ctx):
         if d.get("trace") and not d.get("quiet"):
             ctx.cue(t0_, "scribble", d.get("gain", 0.25))
         ctx.onsets += [t0_ + k * 3.0 for k in range(1, int((t1_ - t0_) / 3.0) + 1)]
+    if sp.get("collage") is not None:
+        import collage as _cl
+        cg = sp["collage"]
+        sh.layers.insert(0, _cl.collage_bg_layer(cg.get("seed", 1), cg.get("sun"), True, cg.get("wash", True), t0=s0))
+    for i_c, d in enumerate(sp.get("cut", [])):
+        import collage as _cl
+        t0_ = tm(d.get("at", "+0.0"))
+        sh.add(_cl.cut_layer(d["src"], t0_, tm(d.get("out")), d.get("x", 960), d.get("y", 540), d.get("s", 0.8),
+                             enter=d.get("enter", "up"), exit_=d.get("exit", "down"), sway=d.get("sway", 1.2),
+                             tone=d.get("tone", "bw"), shadow=d.get("shadow", True), drift=d.get("to"), t_end=s1, seed=i_c))
+        ctx.onsets.append(t0_)
+        if not d.get("quiet"):
+            ctx.cue(t0_, d.get("sound", "paper"), d.get("gain", 0.35))
+    if sp.get("collage") is not None and sp["collage"].get("hills", True):
+        import collage as _cl
+        sh.add(_cl.hills_layer(sp["collage"].get("seed", 1), t0=s0))
+    if sp.get("leaves"):
+        import collage as _cl
+        sh.add(_cl.leaves_layer(sp["leaves"].get("n", 8), sp["leaves"].get("seed", 3), t0=s0))
+        ctx.onsets += [s0 + k * 2.0 for k in range(1, int((s1 - s0) / 2.0) + 1)]
+    for d in sp.get("anno", []):
+        import collage as _cl
+        t0_ = tm(d["at"])
+        sh.add(_cl.anno_layer(t0_, tm(d.get("out")), d["box"], d.get("tag"), d.get("tag2"), tm(d.get("at2"))))
+        ctx.onsets.append(t0_)
+        if d.get("at2"):
+            ctx.onsets.append(tm(d["at2"]))
+            ctx.cue(tm(d["at2"]), "ticks", 0.25)
+    for d in sp.get("stamp", []):
+        import collage as _cl
+        t0_ = tm(d["at"])
+        sh.add(_cl.stamp_layer(d["s"], t0_, tm(d.get("out")), d.get("x", 960), d.get("y", 200), d.get("size", 150),
+                               d.get("rot", -3), d.get("color", "coral")))
+        ctx.onsets.append(t0_)
+        if not d.get("quiet"):
+            ctx.cue(t0_, "thud", d.get("gain", 0.6))
+            ctx.punch(t0_, d.get("punch", 0.03))
+    for d in sp.get("strip", []):
+        import collage as _cl
+        t0_ = tm(d["at"])
+        sh.add(_cl.strip_layer(d["s"], t0_, tm(d.get("out")), d.get("x", 960), d.get("y", 120), d.get("rot", -2), d.get("w")))
+        ctx.onsets.append(t0_)
+        if not d.get("quiet"):
+            ctx.cue(t0_, "paper", d.get("gain", 0.4))
+    for d in sp.get("marker", []):
+        import collage as _cl
+        t0_ = tm(d["at"])
+        sh.add(_cl.marker_layer(t0_, d["x"], d["y"], d.get("rx", 160), d.get("ry", 70), d.get("dur", 0.7), tm(d.get("out"))))
+        ctx.onsets.append(t0_)
+        if not d.get("quiet"):
+            ctx.cue(t0_, "scribble", d.get("gain", 0.35))
     if sp.get("atmo") and sp["atmo"].get("front", True):
         import statue as _st
         a = sp["atmo"]
@@ -1234,6 +1285,11 @@ def _shot_from_spec(sp, ctx: _Ctx):
         ctx.punch(tm(t_), strength)
     if sp.get("py"):
         ctx.extra(sp["py"])(sh, ctx, sp)
+    if getattr(ctx, "captions", False) and not sp.get("no_captions"):
+        import collage as _cl
+        words = [w for lid, ws in T.words.items() for w in ws if w.end > s0 - 0.5 and w.start < s1 + 0.5]
+        words.sort(key=lambda w: w.start)
+        sh.add(_cl.captions_layer(words, s0, s1))
     return sh
 
 
@@ -1260,6 +1316,7 @@ def build_shotlist(narr_dir, script, spec, video_dir=None, verbose=True):
     ctx = _Ctx(T, cues, punches, Path(video_dir) if video_dir else None)
     ctx.warnings = []
     ctx.cinema = spec.get("sfx") == "cinema"
+    ctx.captions = bool(spec.get("captions"))
     ctx.music = []
     shots = spec["shots"]
     lead = spec.get("lead", 0.35)

@@ -1,0 +1,61 @@
+{
+  "_": "Teste do #5 no estilo colagem de papel (referência do Everson, 07/12): papel creme com aquarela, sol mostarda, morros de papel rasgado, recortes que entram com mola e balançam, colchetes coral com etiquetas, carimbos coral, tiras datilografadas, folhas caindo, legenda palavra por palavra.",
+  "sfx": "cinema",
+  "bed": "score",
+  "score": "thaw",
+  "music_gain": 0.18,
+  "captions": true,
+  "end_pad": 1.5,
+  "shots": [
+    {"id": "C1", "theme": "paper", "cam": "push:0.02", "start": 0, "to": "cut 0.25", "collage": {"seed": 1, "sun": [1180, 470, 300]}, "leaves": {"n": 6, "seed": 3},
+     "cut": [
+      {"src": "aichd-262", "tone": "bw", "x": 1180, "y": 560, "s": 0.95, "enter": "up", "at": "+0.05", "sway": 0.6, "out": "h02:funerals.-0.7", "exit": "right"}],
+     "anno": [
+      {"at": "h01:myth", "box": [920, 110, 1440, 790], "tag": "feelings: 0", "tag2": "feelings: 100", "at2": "h02:cried.", "out": "h02:funerals.-0.8"}],
+     "stamp": [
+      {"s": "NOT A STATUE", "at": "h01:cold.", "x": 470, "y": 420, "size": 96, "rot": -4, "out": "h02:But"}],
+     "tear": [
+      {"at": "h02:cried.", "x": 1296, "y": 492, "len": 210, "dur": 1.0, "size": 1.6, "out": "h02:funerals.-0.8"}]},
+    {"id": "C2", "theme": "paper", "cam": "push:0.03", "from": "h02:funerals.", "to": "cut 0.2", "collage": {"seed": 1, "sun": [1250, 450, 270]}, "leaves": {"n": 5, "seed": 4},
+     "cut": [
+      {"src": "wc-148017086", "tone": "sepia", "x": 1250, "y": 560, "s": 0.86, "enter": "right", "sway": 0.8, "out": "h02:Over-0.45", "exit": "left"}],
+     "anno": [
+      {"at": "h02:funerals.+0.2", "box": [870, 150, 1640, 960], "tag": "funeral stele · Greek"}]},
+    {"id": "C3", "theme": "paper", "cam": "push:0.03", "from": "h02:Over", "to": "cut 0.2", "collage": {"seed": 1, "sun": [700, 450, 270]},
+     "cut": [
+      {"src": "aic-198468", "tone": "sepia", "x": 700, "y": 560, "s": 0.86, "enter": "left", "sway": 0.8, "out": "h02:letters.-0.45", "exit": "up"}],
+     "anno": [
+      {"at": "h02:friends.", "box": [330, 140, 1070, 980], "tag": "two friends · 4th c. BC"}]},
+    {"id": "C4", "theme": "paper", "cam": "push:0.03", "from": "h02:letters.", "to": "cut 0.2", "collage": {"seed": 1, "sun": [1220, 430, 260]}, "leaves": {"n": 4, "seed": 6},
+     "cut": [
+      {"src": "wc-146878854", "tone": "warm", "x": 1180, "y": 600, "s": 0.8, "enter": "right", "sway": 0.6, "out": "h02:And-0.45", "exit": "down"}],
+     "anno": [
+      {"at": "h02:letters.+0.1", "box": [760, 240, 1620, 960], "tag": "Seneca · Letter 63"}]},
+    {"id": "C5", "theme": "paper", "cam": "push:0.04", "from": "h02:And", "to": "cut 0.25", "collage": {"seed": 1, "sun": [960, 470, 320]}, "leaves": {"n": 6, "seed": 7},
+     "cut": [
+      {"src": "aic-11625", "tone": "bw", "x": 960, "y": 600, "s": 1.0, "enter": "up", "sway": 0.7, "out": "h03-0.5", "exit": "down"}],
+     "stamp": [
+      {"s": "STOICS", "at": "h02:Stoics.#2", "x": 430, "y": 330, "size": 150, "rot": -5}]},
+    {"id": "C6", "theme": "paper", "cam": "push:0.03", "from": "h03", "to": "cut 0.25", "collage": {"seed": 1, "sun": [1240, 420, 280]},
+     "cut": [
+      {"src": "aic-58135", "tone": "bw", "x": 1200, "y": 520, "s": 0.8, "enter": "pop", "sway": 0.5, "to": [1200, 860, 1.0]}],
+     "strip": [
+      {"s": "mastering your feelings", "at": "h03:mastering", "x": 560, "y": 300, "rot": -3}],
+     "stamp": [
+      {"s": "BURYING", "at": "h03:burying", "x": 560, "y": 520, "size": 140, "rot": -6}]},
+    {"id": "C7", "theme": "paper", "cam": "push:0.02", "from": "p01", "to": "cut 0.25", "long_ok": true, "collage": {"seed": 1, "sun": [960, 520, 330]}, "leaves": {"n": 6, "seed": 8},
+     "cut": [
+      {"src": "wc-78353416", "tone": "bw", "x": 960, "y": 620, "s": 0.85, "enter": "up", "sway": 0.4}],
+     "strip": [
+      {"s": "1 · feel nothing", "at": "p01:Feel", "x": 487, "y": 170, "rot": -3},
+      {"s": "2 · never cry", "at": "p01:Never", "x": 930, "y": 185, "rot": 2},
+      {"s": "3 · keep your distance", "at": "p01:Keep", "x": 1440, "y": 165, "rot": -2}]},
+    {"id": "C8", "theme": "paper", "cam": "push:0.04", "from": "p02", "collage": {"seed": 1, "sun": [960, 520, 360]}, "leaves": {"n": 5, "seed": 9},
+     "cut": [
+      {"src": "wc-78353416", "tone": "warm", "x": -133, "y": 560, "s": 2.0, "enter": "pop", "sway": 0.3}],
+     "marker": [
+      {"at": "p02:dangerous", "x": 960, "y": 520, "rx": 330, "ry": 360, "dur": 0.8}],
+     "stamp": [
+      {"s": "MYTH III", "at": "p02:third", "x": 1560, "y": 220, "size": 120, "rot": 4}]}
+  ]
+}
