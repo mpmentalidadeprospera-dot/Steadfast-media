@@ -71,6 +71,8 @@ Formate sempre com `python3 longform/tools/shots_fmt.py videos/vNN/shots.json` (
 | Noite azul e prata: céu azul-marinho, halo frio de lua no alto à direita, estrelas que piscam e névoa baixa que corre devagar; desenhos em prata, palavra da virada em dourado de lamparina | `lf.THEMES["night"]` + `Backdrop._night_sky` | 04 |
 | Mármore frio: pedra cinza-azulada com luz fria de claraboia, veios que derivam devagar e pó de pedra caindo; as imagens viram mármore branco (é o fundo "claro" do vídeo) | `lf.THEMES["marble"]` + `Backdrop._marble` | 05 |
 | Lareira: brasa rosada que respira embaixo e fagulhas subindo; as imagens ficam em rosa quente (lágrimas, amigos, pais) | `lf.THEMES["hearth"]` + `Backdrop._hearth` | 05 |
+| Colagem de papel (a referência do Everson, 07/12): papel creme envelhecido com aquarela, sol mostarda que respira, morros de papel rasgado que derivam; recortes de esculturas (rembg) e impressões rasgadas de gravuras e pinturas entram com mola e balançam como bonecos de papel; carimbos coral de 1 a 3 palavras, tiras datilografadas com fita, colchetes coral com etiqueta mono (que se redigita), círculo de marcador, folhas caindo, legenda em blocos de até 3 palavras | `lf.THEMES["paper"]` + `render/collage.py` (camadas `collage`, `cut`, `stamp`, `strip`, `anno`, `marker`, `leaves`; `"captions": true`). Recortes: `tools/cutouts.py cut ID` (escultura) ou `torn ID` (pintura e gravura) | 05 (refeito, v05b) |
+| Cartões escuros da marca no meio da colagem: citações, assinatura e tela final em `charcoal`; pedido de inscrição em `lamp`. Quebram a sequência de papel a cada 5 ou 6 cenas e deixam a citação legível em dourado | `lf.THEMES["charcoal"]`, `lf.THEMES["lamp"]` | 05 (v05b) |
 
 ## Tipos de cena (render/lib.py)
 
