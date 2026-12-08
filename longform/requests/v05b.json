@@ -1,0 +1,61 @@
+{
+ "script": "",
+ "variants": [
+  {
+   "name": "v05b-n1",
+   "script": "longform/videos/v05b/narr/n1.json",
+   "engine": "kokoro",
+   "voice": "am_michael",
+   "speed": 0.85
+  },
+  {
+   "name": "v05b-n2",
+   "script": "longform/videos/v05b/narr/n2.json",
+   "engine": "kokoro",
+   "voice": "am_michael",
+   "speed": 0.85
+  },
+  {
+   "name": "v05b-n3",
+   "script": "longform/videos/v05b/narr/n3.json",
+   "engine": "kokoro",
+   "voice": "am_michael",
+   "speed": 0.85
+  },
+  {
+   "name": "v05b-n4",
+   "script": "longform/videos/v05b/narr/n4.json",
+   "engine": "kokoro",
+   "voice": "am_michael",
+   "speed": 0.85
+  },
+  {
+   "name": "v05b-n5",
+   "script": "longform/videos/v05b/narr/n5.json",
+   "engine": "kokoro",
+   "voice": "am_michael",
+   "speed": 0.85
+  },
+  {
+   "name": "v05b-n6",
+   "script": "longform/videos/v05b/narr/n6.json",
+   "engine": "kokoro",
+   "voice": "am_michael",
+   "speed": 0.85
+  },
+  {
+   "name": "v05b-n7",
+   "script": "longform/videos/v05b/narr/n7.json",
+   "engine": "kokoro",
+   "voice": "am_michael",
+   "speed": 0.85
+  },
+  {
+   "name": "v05b-q",
+   "script": "longform/videos/v05b/narr/q.json",
+   "engine": "kokoro",
+   "voice": "am_michael",
+   "speed": 0.8
+  }
+ ]
+}

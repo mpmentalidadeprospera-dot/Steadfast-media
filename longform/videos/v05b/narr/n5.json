@@ -1,0 +1,31 @@
+{
+ "title": "v05b n5",
+ "lines": [
+  {
+   "id": "c09",
+   "text": "Sit with him. Grieve with him, even. Just don't let his storm become your whole sky. That's not distance. That's how you stay strong enough to stay.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "c10",
+   "text": "The man who needs no one isn't Stoic. He's just lonely, with better excuses.",
+   "pause_after": 1.2,
+   "say": "The man who needs no one isn't Stowick. He's just lonely, with better excuses."
+  },
+  {
+   "id": "d01",
+   "text": "So if Stoicism isn't about feeling less, what is it about? Epictetus answers in that same passage on weeping.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "d03",
+   "text": "Hurry you away. Dragged. That's the only thing the Stoics fought. Not the feeling. Being carried off by it.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "d04",
+   "text": "Feeling is the wave hitting you. Being dragged is letting it decide where you end up. You can be soaked to the bone and still choose where you stand.",
+   "pause_after": 0.6
+  }
+ ]
+}

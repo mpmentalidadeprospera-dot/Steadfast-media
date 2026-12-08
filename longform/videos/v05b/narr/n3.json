@@ -1,0 +1,44 @@
+{
+ "title": "v05b n3",
+ "lines": [
+  {
+   "id": "b01",
+   "text": "Myth two. A Stoic never cries.",
+   "pause_after": 0.8,
+   "say": "Myth two. A Stowick never cries."
+  },
+  {
+   "id": "b02",
+   "text": "Seneca's friend Lucilius had just lost a close friend of his own, a man named Flaccus. So Seneca wrote to him about grief. And the first thing he gave him was permission.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "b04",
+   "text": "Let not the eyes be dry. That's a Stoic, telling a grieving man to cry.",
+   "pause_after": 0.7,
+   "say": "Let not the eyes be dry. That's a Stowick, telling a grieving man to cry."
+  },
+  {
+   "id": "b05",
+   "text": "And Seneca wasn't writing from a safe distance. Later in the same letter he admits that when his friend Annaeus Serenus died, he wept so hard he counted himself among the men grief had overcome.",
+   "pause_after": 0.7,
+   "say": "And Seneca wasn't writing from a safe distance. Later in the same letter he admits that when his friend Anay-us Serenus died, he wept so hard he counted himself among the men grief had overcome."
+  },
+  {
+   "id": "b06",
+   "text": "So where is the line? Weep, but don't wail.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "b07",
+   "text": "Weeping is grief moving through you. Wailing is grief moving in: taking over the house, running your days, becoming who you are.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "b08",
+   "text": "Tears aren't the failure. Living inside them is. A Stoic cries at the funeral. Then he goes home and feeds the kids.",
+   "pause_after": 1.1,
+   "say": "Tears aren't the failure. Living inside them is. A Stowick cries at the funeral. Then he goes home and feeds the kids."
+  }
+ ]
+}

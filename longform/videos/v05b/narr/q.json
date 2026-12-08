@@ -1,0 +1,40 @@
+{
+ "title": "v05b quotes",
+ "lines": [
+  {
+   "id": "a04",
+   "text": "“…I ought not to be free from affects like a statue, but I ought to maintain the relations natural and acquired, as a pious man, as a son, as a father, as a citizen.”",
+   "pause_after": 1.0,
+   "say": "I ought not to be free from affects like a statue. But I ought to maintain the relations, natural and acquired, as a pious man, as a son, as a father, as a citizen.",
+   "voice": "quote"
+  },
+  {
+   "id": "b03",
+   "text": "“Let not the eyes be dry when we have lost a friend, nor let them overflow. We may weep, but we must not wail.”",
+   "pause_after": 1.0,
+   "say": "Let not the eyes be dry when we have lost a friend, nor let them overflow. We may weep, but we must not wail.",
+   "voice": "quote"
+  },
+  {
+   "id": "c05",
+   "text": "“…but I ought to maintain the relations natural and acquired, as a pious man, as a son, as a father, as a citizen.”",
+   "pause_after": 1.0,
+   "say": "But I ought to maintain the relations, natural and acquired, as a pious man, as a son, as a father, as a citizen.",
+   "voice": "quote"
+  },
+  {
+   "id": "c08",
+   "text": "“So far as words then do not be unwilling to show him sympathy, and even if it happens so, to lament with him. But take care that you do not lament internally also.”",
+   "pause_after": 1.0,
+   "say": "So far as words, then, do not be unwilling to show him sympathy. And even if it happens so, to lament with him. But take care that you do not lament internally also.",
+   "voice": "quote"
+  },
+  {
+   "id": "d02",
+   "text": "“…take care that the appearance do not hurry you away with it…”",
+   "pause_after": 0.9,
+   "say": "Take care that the appearance do not hurry you away with it.",
+   "voice": "quote"
+  }
+ ]
+}
