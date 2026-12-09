@@ -103,10 +103,18 @@ jobs:
           ENGINE: ${{ matrix.engine }}
           VOICE: ${{ matrix.voice }}
           SPEED: ${{ matrix.speed }}
+          MODEL: ${{ matrix.model }}
+          STABILITY: ${{ matrix.stability }}
+          STYLE: ${{ matrix.style }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: |
+          if [ "$ENGINE" = "elevenlabs" ] && [ -z "$ELEVENLABS_API_KEY" ]; then
+            echo "::error::Falta o secret ELEVENLABS_API_KEY (Settings > Secrets and variables > Actions)"; exit 1
+          fi
           python longform/tools/narrate.py --script "$SCRIPT" --out "out/$NAME" \
             ${REF:+--ref "$REF"} --exaggeration "${EXAG:-0.5}" --cfg "${CFG:-0.45}" \
-            --engine "${ENGINE:-chatterbox}" ${VOICE:+--voice "$VOICE"} ${SPEED:+--speed "$SPEED"}
+            --engine "${ENGINE:-chatterbox}" ${VOICE:+--voice "$VOICE"} ${SPEED:+--speed "$SPEED"} \
+            ${MODEL:+--model "$MODEL"} ${STABILITY:+--stability "$STABILITY"} ${STYLE:+--style "$STYLE"}
 
       - name: Conferir o que foi falado
         env:

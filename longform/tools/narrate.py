@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
-"""Narrate a script one line at a time, with Chatterbox (MIT, default) or Kokoro (Apache-2.0, --engine kokoro).
+"""Narrate a script one line at a time, with Chatterbox (MIT, default), Kokoro (Apache-2.0, --engine kokoro) or
+ElevenLabs (paid plan with commercial rights, --engine elevenlabs; needs ELEVENLABS_API_KEY, the repository secret).
 
     python narrate.py --script longform/pilot/script.json --out out/default
     python narrate.py --script ... --ref longform/voices/ref_bm_lewis.wav --out out/lewis
     python narrate.py --script ... --engine kokoro --voice am_fenrir --speed 0.92 --out out/fenrir
+    python narrate.py --script ... --engine elevenlabs --voice nPczCjzI2devNBz1zQrb --speed 0.92 --out out/brian
+
+ElevenLabs reads "say_11" when a line has it, else the on-screen text without quote marks. Each line is sent with
+the line before and after it (previous_text / next_text), so the delivery flows like one read instead of 50 takes.
+Only ElevenLabs' own voices (premade or Voice Library, used under the plan's licence) - never a clone of a real
+person without their consent.
 
 Kokoro reads "say_kokoro" when a line has it, else the on-screen text without quote marks (its own G2P knows
 "Stoic"; the "say" spellings like "Stowick" are tuned for Chatterbox).
@@ -48,14 +55,55 @@ def main() -> None:
     ap.add_argument("--cfg", type=float, default=0.45)
     ap.add_argument("--temperature", type=float, default=0.8)
     ap.add_argument("--seed", type=int, default=7)
-    ap.add_argument("--engine", default="chatterbox", choices=["chatterbox", "kokoro"])
+    ap.add_argument("--engine", default="chatterbox", choices=["chatterbox", "kokoro", "elevenlabs"])
+    ap.add_argument("--model", default="eleven_multilingual_v2", help="ElevenLabs model id")
+    ap.add_argument("--stability", type=float, default=0.45, help="ElevenLabs stability (lower = more expressive)")
+    ap.add_argument("--style", type=float, default=0.25, help="ElevenLabs style exaggeration")
     ap.add_argument("--voice", default="am_michael", help="Kokoro voice (a* = American, b* = British); 'x,y' blends")
     ap.add_argument("--speed", type=float, default=1.0, help="Kokoro speaking speed")
     args = ap.parse_args()
 
     torch.set_num_threads(os.cpu_count() or 4)
     t0 = time.time()
-    if args.engine == "kokoro":
+    script_lines = json.loads(Path(args.script).read_text(encoding="utf-8"))["lines"]
+    if args.engine == "elevenlabs":
+        import subprocess
+        import tempfile
+        import urllib.request
+
+        key = os.environ["ELEVENLABS_API_KEY"]
+        sr = 24000
+        clean = lambda ln: (ln.get("say_11") or ln["text"]).replace("“", "").replace("”", "").replace("…", "").strip()
+        order = [ln["id"] for ln in script_lines]
+
+        def speak(line):
+            i = order.index(line["id"])
+            body = {"text": clean(line), "model_id": args.model, "seed": args.seed + i,
+                    "voice_settings": {"stability": args.stability, "similarity_boost": 0.8, "style": args.style,
+                                       "use_speaker_boost": True, "speed": args.speed}}
+            if args.model.startswith("eleven_multilingual") or args.model.startswith("eleven_turbo"):
+                if i > 0:
+                    body["previous_text"] = clean(script_lines[i - 1])
+                if i + 1 < len(script_lines):
+                    body["next_text"] = clean(script_lines[i + 1])
+            req = urllib.request.Request(
+                f"https://api.elevenlabs.io/v1/text-to-speech/{args.voice}?output_format=mp3_44100_128",
+                data=json.dumps(body).encode(), headers={"xi-api-key": key, "Content-Type": "application/json"})
+            for attempt in range(4):
+                try:
+                    mp3 = urllib.request.urlopen(req, timeout=120).read()
+                    break
+                except Exception as e:                      # rate limit or a dropped connection: wait and retry
+                    print(f"  retry {attempt + 1}: {e}", flush=True)
+                    time.sleep(5 * (attempt + 1))
+            else:
+                raise SystemExit(f"ElevenLabs failed on {line['id']}")
+            with tempfile.TemporaryDirectory() as d:
+                (Path(d) / "a.mp3").write_bytes(mp3)
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{d}/a.mp3", "-ac", "1", "-ar", str(sr), f"{d}/a.wav"], check=True)
+                wav, _ = sf.read(f"{d}/a.wav", dtype="float32")
+            return wav
+    elif args.engine == "kokoro":
         from kokoro import KPipeline
 
         pipe = KPipeline(lang_code=args.voice.split(",")[0][0])
@@ -113,6 +161,7 @@ def main() -> None:
     total_audio = sum(t["end"] - t["start"] for t in timings)
     stats = {
         "voice": (f"kokoro:{args.voice}@{args.speed}" if args.engine == "kokoro"
+                  else f"elevenlabs:{args.voice}:{args.model}@{args.speed}" if args.engine == "elevenlabs"
                   else (Path(args.ref).stem if args.ref else "chatterbox-default")),
         "sample_rate": sr,
         "duration_s": round(len(narration) / sr, 2),
