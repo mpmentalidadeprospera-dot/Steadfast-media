@@ -1,11 +1,19 @@
 #!/usr/bin/env python3
 """Narrate a script one line at a time, with Chatterbox (MIT, default), Kokoro (Apache-2.0, --engine kokoro) or
-ElevenLabs (paid plan with commercial rights, --engine elevenlabs; needs ELEVENLABS_API_KEY, the repository secret).
+ElevenLabs (paid plan with commercial rights, --engine elevenlabs; needs ELEVENLABS_API_KEY, the repository secret)
+or Qwen3-TTS (Apache-2.0, free for commercial use, --engine qwen3).
 
     python narrate.py --script longform/pilot/script.json --out out/default
     python narrate.py --script ... --ref longform/voices/ref_bm_lewis.wav --out out/lewis
     python narrate.py --script ... --engine kokoro --voice am_fenrir --speed 0.92 --out out/fenrir
     python narrate.py --script ... --engine elevenlabs --voice nPczCjzI2devNBz1zQrb --speed 0.92 --out out/brian
+    python narrate.py --script ... --engine qwen3 --voice "design:A deep, calm male narrator..." --out out/design
+    python narrate.py --script ... --engine qwen3 --voice longform/voices/qwen_narrator.wav --out out/narrator
+
+Qwen3-TTS: "design:<description>" makes a voice from words (VoiceDesign 1.7B) - use it once, on a short line, to
+create a synthetic reference clip; a .wav path clones that clip (Base 1.7B, the transcript beside it in a .txt with
+the same name, or --ref-text), so every line of every video keeps the same voice. Synthetic voices only - never a
+clone of a real person.
 
 ElevenLabs reads "say_11" when a line has it, else the on-screen text without quote marks. Each line is sent with
 the line before and after it (previous_text / next_text), so the delivery flows like one read instead of 50 takes.
@@ -55,7 +63,9 @@ def main() -> None:
     ap.add_argument("--cfg", type=float, default=0.45)
     ap.add_argument("--temperature", type=float, default=0.8)
     ap.add_argument("--seed", type=int, default=7)
-    ap.add_argument("--engine", default="chatterbox", choices=["chatterbox", "kokoro", "elevenlabs", "fetch"])
+    ap.add_argument("--engine", default="chatterbox", choices=["chatterbox", "kokoro", "elevenlabs", "fetch", "qwen3"])
+    ap.add_argument("--ref-text", default=None, help="qwen3 clone: transcript of the reference clip")
+    ap.add_argument("--qwen-size", default="1.7B", help="qwen3 model size (1.7B or 0.6B)")
     ap.add_argument("--urls", default=None, help="fetch: JSON {line id: audio URL} (a voiceover made elsewhere, e.g. vidIQ)")
     ap.add_argument("--model", default="eleven_multilingual_v2", help="ElevenLabs model id")
     ap.add_argument("--stability", type=float, default=0.45, help="ElevenLabs stability (lower = more expressive)")
@@ -118,6 +128,27 @@ def main() -> None:
                 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{d}/a.mp3", "-ac", "1", "-ar", str(sr), f"{d}/a.wav"], check=True)
                 wav, _ = sf.read(f"{d}/a.wav", dtype="float32")
             return wav
+    elif args.engine == "qwen3":
+        import librosa
+        from qwen_tts import Qwen3TTSModel
+
+        sr = 24000
+        clean = lambda ln: (ln.get("say_qwen") or ln["text"]).replace("“", "").replace("”", "").replace("…", "").strip()
+        design = args.voice.startswith("design:")
+        repo = f"Qwen/Qwen3-TTS-12Hz-{args.qwen_size}-{'VoiceDesign' if design else 'Base'}"
+        model = Qwen3TTSModel.from_pretrained(repo, device_map="cpu", dtype=torch.float32, attn_implementation="sdpa")
+        if not design:
+            ref_text = args.ref_text or Path(args.voice).with_suffix(".txt").read_text(encoding="utf-8").strip()
+            prompt = model.create_voice_clone_prompt(ref_audio=args.voice, ref_text=ref_text)
+
+        def speak(line):
+            if design:
+                wavs, osr = model.generate_voice_design(text=clean(line), instruct=args.voice[len("design:"):].strip(),
+                                                        language="English")
+            else:
+                wavs, osr = model.generate_voice_clone(text=clean(line), language="English", voice_clone_prompt=prompt)
+            wav = np.asarray(wavs[0], dtype=np.float32).reshape(-1)
+            return wav if osr == sr else librosa.resample(wav, orig_sr=osr, target_sr=sr).astype(np.float32)
     elif args.engine == "kokoro":
         from kokoro import KPipeline
 
@@ -178,6 +209,7 @@ def main() -> None:
         "voice": (f"kokoro:{args.voice}@{args.speed}" if args.engine == "kokoro"
                   else f"elevenlabs:{args.voice}:{args.model}@{args.speed}" if args.engine == "elevenlabs"
                   else f"fetch:{args.voice}" if args.engine == "fetch"
+                  else f"qwen3-{args.qwen_size}:{args.voice[:80]}" if args.engine == "qwen3"
                   else (Path(args.ref).stem if args.ref else "chatterbox-default")),
         "sample_rate": sr,
         "duration_s": round(len(narration) / sr, 2),

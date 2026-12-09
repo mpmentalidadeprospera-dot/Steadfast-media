@@ -93,6 +93,12 @@ jobs:
           sudo apt-get install -y -qq espeak-ng > /dev/null
           pip install -q "kokoro>=0.9.4"
 
+      - name: Instalar Qwen3-TTS (só quando o pedido usa engine qwen3; Apache-2.0)
+        if: matrix.engine == 'qwen3'
+        run: |
+          sudo apt-get install -y -qq sox > /dev/null
+          pip install -q "qwen-tts==0.1.1"
+
       - name: Instalar ffmpeg (ElevenLabs e locução importada chegam em MP3)
         if: matrix.engine == 'elevenlabs' || matrix.engine == 'fetch'
         run: sudo apt-get install -y -qq ffmpeg > /dev/null
@@ -111,6 +117,8 @@ jobs:
           STABILITY: ${{ matrix.stability }}
           STYLE: ${{ matrix.style }}
           URLS: ${{ matrix.urls && toJSON(matrix.urls) || '' }}
+          REF_TEXT: ${{ matrix.ref_text }}
+          QWEN_SIZE: ${{ matrix.qwen_size }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: |
           if [ "$ENGINE" = "elevenlabs" ] && [ -z "$ELEVENLABS_API_KEY" ]; then
@@ -120,7 +128,7 @@ jobs:
             ${REF:+--ref "$REF"} --exaggeration "${EXAG:-0.5}" --cfg "${CFG:-0.45}" \
             --engine "${ENGINE:-chatterbox}" ${VOICE:+--voice "$VOICE"} ${SPEED:+--speed "$SPEED"} \
             ${MODEL:+--model "$MODEL"} ${STABILITY:+--stability "$STABILITY"} ${STYLE:+--style "$STYLE"} \
-            ${URLS:+--urls "$URLS"}
+            ${URLS:+--urls "$URLS"} ${REF_TEXT:+--ref-text "$REF_TEXT"} ${QWEN_SIZE:+--qwen-size "$QWEN_SIZE"}
 
       - name: Conferir o que foi falado
         env:

@@ -1,0 +1,26 @@
+{
+ "script": "",
+ "variants": [
+  {
+   "name": "qwen-design-a",
+   "script": "longform/voices/qwen_ref_script.json",
+   "engine": "qwen3",
+   "voice": "design:A deep, resonant American male narrator in his forties. Warm, calm and grounded, with a low chest voice and very clear articulation. He speaks at a measured, unhurried documentary pace with natural pauses, like the voice-over of a cinematic history documentary.",
+   "qwen_size": "1.7B"
+  },
+  {
+   "name": "qwen-design-b",
+   "script": "longform/voices/qwen_ref_script.json",
+   "engine": "qwen3",
+   "voice": "design:A mature American man with a low, slightly husky baritone. Serious, intimate and steady, as if speaking to one person late at night. Slow, deliberate delivery with gravitas, never theatrical.",
+   "qwen_size": "1.7B"
+  },
+  {
+   "name": "qwen-design-c",
+   "script": "longform/voices/qwen_ref_script.json",
+   "engine": "qwen3",
+   "voice": "design:A confident male narrator with a deep, rich voice and a neutral American accent. Authoritative but warm, like a premium YouTube documentary narrator. Moderate pace, crisp consonants, strong presence.",
+   "qwen_size": "1.7B"
+  }
+ ]
+}
