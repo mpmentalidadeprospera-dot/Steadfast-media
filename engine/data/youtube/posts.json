@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-08T21:27:59Z",
+  "collected_at": "2026-12-09T09:23:29Z",
   "channel": "The Steadfast",
   "videos": [
     {
@@ -8,8 +8,8 @@
       "published_at": "2026-12-08T13:07:47Z",
       "duration_s": 19.0,
       "privacy": "public",
-      "views_public": 394,
-      "likes_public": 13,
+      "views_public": 967,
+      "likes_public": 15,
       "comments_public": 0,
       "analytics": {},
       "traffic_sources": {}
@@ -20,7 +20,7 @@
       "published_at": "2026-12-07T13:07:47Z",
       "duration_s": 19.0,
       "privacy": "public",
-      "views_public": 137,
+      "views_public": 142,
       "likes_public": 1,
       "comments_public": 0,
       "analytics": {},
@@ -32,7 +32,7 @@
       "published_at": "2026-12-06T13:07:58Z",
       "duration_s": 519.0,
       "privacy": "public",
-      "views_public": 31,
+      "views_public": 34,
       "likes_public": 1,
       "comments_public": 0,
       "analytics": {
@@ -119,7 +119,7 @@
       "published_at": "2026-12-05T13:04:19Z",
       "duration_s": 17.0,
       "privacy": "public",
-      "views_public": 1231,
+      "views_public": 1232,
       "likes_public": 20,
       "comments_public": 0,
       "analytics": {
@@ -135,10 +135,11 @@
         "subscribersLost": 0
       },
       "traffic_sources": {
-        "SHORTS": 1176,
+        "SHORTS": 1172,
         "YT_OTHER_PAGE": 24,
         "YT_SEARCH": 23,
         "YT_CHANNEL": 6,
+        "NOTIFICATION": 4,
         "NO_LINK_OTHER": 0
       }
     },
@@ -164,8 +165,8 @@
         "subscribersLost": 0
       },
       "traffic_sources": {
-        "RELATED_VIDEO": 153,
-        "NO_LINK_OTHER": 7,
+        "RELATED_VIDEO": 154,
+        "NO_LINK_OTHER": 6,
         "SUBSCRIBER": 6,
         "YT_OTHER_PAGE": 3,
         "YT_CHANNEL": 1,
@@ -194,11 +195,11 @@
         "subscribersLost": 0
       },
       "traffic_sources": {
-        "SHORTS": 63,
+        "SHORTS": 59,
         "YT_SEARCH": 5,
         "YT_CHANNEL": 4,
+        "NOTIFICATION": 3,
         "YT_OTHER_PAGE": 2,
-        "NOTIFICATION": 1,
         "NO_LINK_OTHER": 0
       }
     },
