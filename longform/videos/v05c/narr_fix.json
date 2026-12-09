@@ -1,0 +1,32 @@
+{
+ "title": "v05c fix (Qwen3)",
+ "lines": [
+  {
+   "id": "b01",
+   "text": "Myth two. A Stoic never cries.",
+   "pause_after": 0.8,
+   "say": "Myth two. A Stowick never cries.",
+   "say_qwen": "Myth two. A Stoic... never cries."
+  },
+  {
+   "id": "b04",
+   "text": "Let not the eyes be dry. That's a Stoic, telling a grieving man to cry.",
+   "pause_after": 0.7,
+   "say": "Let not the eyes be dry. That's a Stowick, telling a grieving man to cry.",
+   "say_qwen": "Let not the eyes be dry. That's a Stoic... telling a grieving man to cry."
+  },
+  {
+   "id": "c01",
+   "text": "Myth three. A Stoic keeps his distance.",
+   "pause_after": 0.8,
+   "say": "Myth three. A Stowick keeps his distance.",
+   "say_qwen": "Myth three. A Stoic... keeps his distance."
+  },
+  {
+   "id": "z05",
+   "text": "Stay steadfast.",
+   "pause_after": 1.5,
+   "say_qwen": "Stay... steadfast."
+  }
+ ]
+}
