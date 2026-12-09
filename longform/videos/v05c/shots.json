@@ -171,7 +171,7 @@
       {"src": "aic-198468", "from": [960, 560, 0.95], "kb": [960, 520, 1.06], "alpha": 0.3, "mask": [960, 520, 760]}],
      "music": [
       ["b03", "lift", 8]]},
-    {"id": "B2", "theme": "paper", "cam": "push:0.03", "from": "b04", "to": "iris 0.9 1200,520", "collage": {"seed": 11, "sun": [700, 420, 260], "mood": "ember"}, "grade": {"contrast": 1.255, "sat": 1.27, "shadows": [20, -4, -16], "highlights": [24, 8, -12], "vignette": 0.558}, "leak": {"color": [255, 120, 40], "strength": 0.35, "seed": 13},
+    {"id": "B2", "theme": "paper", "cam": "push:0.03", "from": "b04", "to": "iris 0.9 1200,520", "collage": {"seed": 11, "sun": [1520, 300, 230], "mood": "ember"}, "grade": {"contrast": 1.255, "sat": 1.27, "shadows": [20, -4, -16], "highlights": [24, 8, -12], "vignette": 0.558}, "leak": {"color": [255, 120, 40], "strength": 0.35, "seed": 13},
      "cut": [
       {"src": "aic-191184", "tone": "gold", "x": 1250, "y": 560, "s": 0.86, "enter": "up", "at": "+0.1", "sway": 0.5, "out": "b05:Later-0.4", "exit": "down", "light": "left"},
       {"src": "aic-65825", "tone": "pop", "x": 1200, "y": 500, "s": 0.62, "enter": "right", "at": "b05:Later", "sway": 0.6}],

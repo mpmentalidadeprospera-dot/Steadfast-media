@@ -1,0 +1,44 @@
+{
+  "_": "Short-ponte 2 do #5 (corte de Reels no estilo agressivo, pedido do Everson em 09/12): a08, o homem que responde 'I'm fine' e vai virando pedra. 1080x1920 (STEADFAST_SIZE). Socos com flash, cortes em série, rachadura e palavra entalhada; final aberto e loop no quadro 0.",
+  "sfx": "cinema",
+  "bed": "score",
+  "score": "thaw",
+  "music_gain": 0.2,
+  "captions": true,
+  "end_pad": 0.8,
+  "lead": 0.2,
+  "fade_out": false,
+  "shots": [
+    {"id": "T1", "theme": "paper", "cam": "push:0.10", "to": "punch_cut 0.25", "start": 0, "collage": {"seed": 21, "mood": "cold", "sun": [820, 300, 170]}, "grade": {"contrast": 1.32, "sat": 1.05, "shadows": [-14, 0, 26], "highlights": [0, 6, 18], "vignette": 0.66},
+     "cut": [
+      {"src": "aic-22278", "tone": "steel", "light": "right", "x": 560, "y": 1080, "s": 0.9, "enter": "none", "at": "+0.0", "sway": 0.2, "push": 0.1, "quiet": true}],
+     "stamp": [
+      {"s": "“I'M FINE.”", "at": -0.3, "x": 540, "y": 330, "size": 120, "rot": -5, "color": "crimson", "punch": 0.0}],
+     "anno": [
+      {"at": "a08:answers", "box": [230, 470, 790, 1150], "tag": "every question"}],
+     "cues": [
+      ["+0.0", "boom", 0.55]]},
+    {"id": "T2", "theme": "paper", "cam": "push:0.14", "from": "a08:He's", "to": "punch_cut 0.25", "collage": {"seed": 22, "mood": "storm", "sun": [300, 330, 190]}, "grade": {"contrast": 1.34, "sat": 1.15, "shadows": [-10, 6, 8], "highlights": [10, 12, 6], "vignette": 0.66},
+     "cut": [
+      {"src": "aic-22278", "tone": "marble", "light": "left", "x": 540, "y": 1060, "s": 1.05, "enter": "none", "at": "+0.0", "sway": 0.15, "push": 0.12, "quiet": true}],
+     "stamp": [
+      {"s": "NOT CALM.", "at": "a08:calm.", "x": 540, "y": 340, "size": 118, "rot": 5, "color": "amber", "punch": 0.09}]},
+    {"id": "T3", "theme": "paper", "cam": "push:0.16", "from": "a08:He's#2", "to": "punch_cut 0.25", "collage": {"seed": 23, "mood": "storm", "sun": [820, 300, 170]}, "grade": {"contrast": 1.34, "sat": 1.15, "shadows": [-10, 6, 8], "highlights": [10, 12, 6], "vignette": 0.66},
+     "cut": [
+      {"src": "aic-58135", "tone": "marble", "light": "right", "x": 540, "y": 1040, "s": 0.95, "enter": "none", "at": "+0.0", "sway": 0.2, "push": 0.12, "quiet": true}],
+     "carve": [
+      {"s": "STONE", "at": "a08:stone,", "x": 540, "y": 360, "size": "slam", "per": 0.06}],
+     "crack": [
+      {"at": "a08:carving", "x": 540, "y": 760, "r": 460, "n": 7, "seed": 5, "gold": true}]},
+    {"id": "T4", "theme": "paper", "cam": "push:0.18", "from": "a08:one", "to": "zoom_through 0.5", "collage": {"seed": 24, "mood": "night", "sun": [760, 360, 200]}, "grade": {"contrast": 1.32, "sat": 1.1, "shadows": [-6, 0, 22], "highlights": [12, 8, 0], "vignette": 0.7},
+     "cut": [
+      {"src": "wc-60412856", "tone": "moon", "light": "top", "x": 540, "y": 1040, "s": 0.95, "enter": "none", "at": "+0.0", "sway": 0.2, "push": 0.12, "quiet": true}],
+     "stamp": [
+      {"s": "ONE AT A TIME", "at": "a08:time.", "x": 540, "y": 340, "size": 84, "rot": -4, "color": "amber", "punch": 0.09}]},
+    {"id": "T5", "theme": "paper", "cam": "push:0.0", "from": "a08>+0.1", "collage": {"seed": 21, "mood": "cold", "sun": [820, 300, 170]}, "grade": {"contrast": 1.32, "sat": 1.05, "shadows": [-14, 0, 26], "highlights": [0, 6, 18], "vignette": 0.66},
+     "cut": [
+      {"src": "aic-22278", "tone": "steel", "light": "right", "x": 560, "y": 1080, "s": 0.9, "enter": "none", "at": "+0.0", "sway": 0.2, "push": 0.0, "quiet": true}],
+     "stamp": [
+      {"s": "“I'M FINE.”", "at": -0.3, "x": 540, "y": 330, "size": 120, "rot": -5, "color": "crimson", "punch": 0.0}]}
+  ]
+}
