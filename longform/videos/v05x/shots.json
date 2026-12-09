@@ -1,0 +1,72 @@
+{
+  "_": "Teste do visual v2 (08/12, pedido do Everson: mais cor, contraste e emoção): cor por parte da história (cold, ember, night, storm), estátuas com luz dura de um lado e sombra funda, close no rosto maior que a tela, câmera que avança, socos nas palavras-chave, cortes secos com flash, rasgo de papel e vazamento de luz.",
+  "sfx": "cinema",
+  "bed": "score",
+  "score": "thaw",
+  "music_gain": 0.2,
+  "captions": true,
+  "end_pad": 2.0,
+  "lead": 0.2,
+  "shots": [
+    {"id": "X1", "theme": "paper", "cam": "push:0.10", "to": "punch_cut 0.3", "collage": {"seed": 1, "mood": "cold", "sun": [1250, 300, 250]}, "grade": {"contrast": 1.28, "sat": 1.05, "shadows": [-12, 0, 24], "highlights": [0, 6, 16], "vignette": 0.6}, "start": 0,
+     "cut": [
+      {"src": "aichd-262", "tone": "steel", "light": "right", "x": 1180, "y": 700, "s": 1.85, "enter": "none", "at": "+0.0", "sway": 0.25, "push": 0.1, "quiet": true}],
+     "stamp": [
+      {"s": "NOT A STATUE", "at": "h01:cold.", "x": 600, "y": 330, "size": 104, "rot": -6, "color": "crimson", "punch": 0.07}],
+     "anno": [
+      {"at": "h01:feels", "box": [860, 60, 1560, 900], "tag": "feelings: 0"}]},
+    {"id": "X2", "theme": "paper", "cam": "push:0.08", "from": "h02", "to": "punch_cut 0.3", "collage": {"seed": 1, "mood": "ember", "sun": [700, 330, 300]}, "grade": {"contrast": 1.3, "sat": 1.3, "shadows": [20, -4, -16], "highlights": [24, 8, -12], "vignette": 0.62}, "leak": {"color": [255, 120, 40], "strength": 0.5},
+     "cut": [
+      {"src": "aichd-262", "tone": "gold", "light": "left", "x": 760, "y": 720, "s": 1.9, "enter": "none", "at": "+0.0", "sway": 0.2, "push": 0.08, "quiet": true}],
+     "tear": [
+      {"at": "h02:cried.", "x": 868, "y": 610, "len": 260, "dur": 1.1, "size": 2.0}],
+     "stamp": [
+      {"s": "CRIED", "at": "h02:cried.", "x": 1650, "y": 330, "size": 120, "rot": 5, "color": "blood", "punch": 0.07}]},
+    {"id": "X3", "theme": "paper", "cam": "push:0.12", "from": "h02:At", "to": "punch_cut 0.25", "collage": {"seed": 3, "mood": "ember", "sun": [1500, 300, 220]}, "grade": {"contrast": 1.3, "sat": 1.3, "shadows": [20, -4, -16], "highlights": [24, 8, -12], "vignette": 0.62},
+     "cut": [
+      {"src": "wc-148017086", "tone": "gold", "light": "left", "x": 1000, "y": 560, "s": 1.25, "enter": "none", "at": "+0.0", "sway": 0.3, "push": 0.1, "quiet": true}],
+     "strip": [
+      {"s": "funerals", "at": "h02:funerals.", "x": 430, "y": 250, "rot": -4}]},
+    {"id": "X4", "theme": "paper", "cam": "push:0.12", "from": "h02:Over", "to": "punch_cut 0.25", "collage": {"seed": 4, "mood": "ember", "sun": [460, 320, 220]}, "grade": {"contrast": 1.3, "sat": 1.3, "shadows": [20, -4, -16], "highlights": [24, 8, -12], "vignette": 0.62},
+     "cut": [
+      {"src": "aic-198468", "tone": "gold", "light": "right", "x": 1000, "y": 600, "s": 1.2, "enter": "none", "at": "+0.0", "sway": 0.3, "push": 0.1, "quiet": true}],
+     "strip": [
+      {"s": "friends", "at": "h02:friends.", "x": 1500, "y": 250, "rot": 3}]},
+    {"id": "X5", "theme": "paper", "cam": "push:0.12", "from": "h02:their", "to": "punch_cut 0.25", "collage": {"seed": 5, "mood": "ember", "sun": [1500, 330, 220]}, "grade": {"contrast": 1.3, "sat": 1.3, "shadows": [20, -4, -16], "highlights": [24, 8, -12], "vignette": 0.62},
+     "cut": [
+      {"src": "wc-146878854", "tone": "pop", "x": 960, "y": 560, "s": 0.95, "enter": "none", "at": "+0.0", "sway": 0.4, "push": 0.08, "quiet": true}],
+     "strip": [
+      {"s": "letters", "at": "h02:letters.", "x": 430, "y": 230, "rot": -3}]},
+    {"id": "X6", "theme": "paper", "cam": "push:0.06", "from": "h02:And", "to": "tear 0.9 960,560", "collage": {"seed": 6, "mood": "ember", "sun": [1250, 430, 330]}, "grade": {"contrast": 1.3, "sat": 1.3, "shadows": [20, -4, -16], "highlights": [24, 8, -12], "vignette": 0.62}, "leak": {"color": [255, 140, 50], "strength": 0.45, "seed": 3},
+     "cut": [
+      {"src": "aic-11625", "tone": "gold", "light": "left", "x": 1250, "y": 640, "s": 1.25, "enter": "up", "at": "+0.0", "sway": 0.5, "push": 0.06}],
+     "stamp": [
+      {"s": "STOICS", "at": "h02:Stoics.#2", "x": 560, "y": 420, "size": 210, "rot": -5, "color": "blood", "punch": 0.08}]},
+    {"id": "X7", "theme": "paper", "cam": "push:0.05", "from": "h03", "to": "zoom_through 0.6", "collage": {"seed": 7, "mood": "night", "sun": [1450, 260, 150]}, "grade": {"contrast": 1.3, "sat": 1.1, "shadows": [-6, 0, 22], "highlights": [12, 8, 0], "vignette": 0.68},
+     "cut": [
+      {"src": "aic-58135", "tone": "moon", "light": "top", "x": 1250, "y": 520, "s": 1.1, "enter": "up", "at": "+0.1", "sway": 0.3, "to": [1250, 900, 1.05]}],
+     "strip": [
+      {"s": "mastering your feelings", "at": "h03:mastering", "x": 560, "y": 300, "rot": -3}],
+     "stamp": [
+      {"s": "BURYING", "at": "h03:burying", "x": 560, "y": 520, "size": 170, "rot": -6, "color": "cream", "punch": 0.07}]},
+    {"id": "X8", "theme": "paper", "cam": "push:0.05", "from": "p01", "to": "punch_cut 0.3", "collage": {"seed": 8, "mood": "storm", "sun": [960, 330, 280]}, "grade": {"contrast": 1.32, "sat": 1.15, "shadows": [-10, 6, 8], "highlights": [10, 12, 6], "vignette": 0.62}, "long_ok": true,
+     "cut": [
+      {"src": "wc-78353416", "tone": "marble", "light": "top", "x": 960, "y": 680, "s": 0.9, "enter": "up", "at": "+0.0", "sway": 0.3, "push": 0.06}],
+     "strip": [
+      {"s": "1 · feel nothing", "at": "p01:Feel", "x": 420, "y": 170, "rot": -3},
+      {"s": "2 · never cry", "at": "p01:Never", "x": 960, "y": 150, "rot": 2},
+      {"s": "3 · keep your distance", "at": "p01:Keep", "x": 1500, "y": 170, "rot": -2}],
+     "stamp": [
+      {"s": "3 MYTHS", "at": "p01:three", "x": 960, "y": 170, "size": 150, "rot": -3, "color": "amber", "punch": 0.06, "out": "p01:Feel-0.2"}],
+     "marker": [
+      {"at": "p01:Keep+0.3", "x": 1500, "y": 540, "rx": 230, "ry": 280}]},
+    {"id": "X9", "theme": "paper", "cam": "push:0.10", "from": "p02", "collage": {"seed": 9, "mood": "ember", "sun": [600, 360, 300]}, "grade": {"contrast": 1.3, "sat": 1.3, "shadows": [20, -4, -16], "highlights": [24, 8, -12], "vignette": 0.62}, "leak": {"color": [255, 90, 40], "strength": 0.5, "seed": 5},
+     "cut": [
+      {"src": "wc-78353416", "tone": "blood", "light": "right", "x": -420, "y": 700, "s": 2.3, "enter": "none", "at": "+0.0", "sway": 0.2, "push": 0.1, "quiet": true}],
+     "stamp": [
+      {"s": "MYTH III", "at": "p02:third", "x": 560, "y": 300, "size": 150, "rot": -5, "color": "cream", "punch": 0.07},
+      {"s": "DANGEROUS", "at": "p02:dangerous", "x": 560, "y": 520, "size": 120, "rot": -3, "color": "ink", "punch": 0.06}],
+     "marker": [
+      {"at": "p02:love.", "x": 1300, "y": 560, "rx": 330, "ry": 420}]}
+  ]
+}

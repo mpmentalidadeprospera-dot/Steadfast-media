@@ -850,7 +850,7 @@ STYLES = ("pop", "rise", "blur", "forge", "spot", "frost")
 TRANSITION_SOUND = {"flash_reveal": "flash", "zoom_through": "whoosh", "iris": "riser", "light_sweep": "shimmer",
                     "split": "whoosh", "blur_dissolve": "swell", "ink_spread": "ink", "iris_lock": "riser",
                     "bars": "clang", "curtain": "curtain", "window": "wind", "meteor": "starfall",
-                    "crack": "crack", "cut": None}
+                    "crack": "crack", "cut": None, "tear": "paper", "punch_cut": "whoosh"}
 _OFF = _re.compile(r"^(?P<base>.*?)(?P<off>[+-]\d*\.?\d+)?$")
 
 
@@ -1182,23 +1182,30 @@ def _shot_from_spec(sp, ctx: _Ctx):
     if sp.get("collage") is not None:
         import collage as _cl
         cg = sp["collage"]
-        sh.layers.insert(0, _cl.collage_bg_layer(cg.get("seed", 1), cg.get("sun"), True, cg.get("wash", True), t0=s0))
+        sh.layers.insert(0, _cl.collage_bg_layer(cg.get("seed", 1), cg.get("sun"), True, cg.get("wash", True), t0=s0,
+                                                 mood=cg.get("mood", "classic")))
     for i_c, d in enumerate(sp.get("cut", [])):
         import collage as _cl
         t0_ = tm(d.get("at", "+0.0"))
         sh.add(_cl.cut_layer(d["src"], t0_, tm(d.get("out")), d.get("x", 960), d.get("y", 540), d.get("s", 0.8),
                              enter=d.get("enter", "up"), exit_=d.get("exit", "down"), sway=d.get("sway", 1.2),
-                             tone=d.get("tone", "bw"), shadow=d.get("shadow", True), drift=d.get("to"), t_end=s1, seed=i_c))
+                             tone=d.get("tone", "bw"), shadow=d.get("shadow", True), drift=d.get("to"), t_end=s1, seed=i_c,
+                             light=d.get("light"), push=d.get("push", 0.05)))
         ctx.onsets.append(t0_)
         if not d.get("quiet"):
             ctx.cue(t0_, d.get("sound", "paper"), d.get("gain", 0.35))
     if sp.get("collage") is not None and sp["collage"].get("hills", True):
         import collage as _cl
-        sh.add(_cl.hills_layer(sp["collage"].get("seed", 1), t0=s0))
+        sh.add(_cl.hills_layer(sp["collage"].get("seed", 1), t0=s0, mood=sp["collage"].get("mood", "classic")))
     if sp.get("leaves"):
         import collage as _cl
         sh.add(_cl.leaves_layer(sp["leaves"].get("n", 8), sp["leaves"].get("seed", 3), t0=s0))
         ctx.onsets += [s0 + k * 2.0 for k in range(1, int((s1 - s0) / 2.0) + 1)]
+    if sp.get("leak"):
+        import collage as _cl
+        lk = sp["leak"]
+        sh.add(_cl.leak_layer(tm(lk.get("at", "+0.0")), tm(lk["to"]) if "to" in lk else s1, tuple(lk.get("color", (255, 150, 60))),
+                              lk.get("strength", 0.45), lk.get("seed", 1)))
     for d in sp.get("anno", []):
         import collage as _cl
         t0_ = tm(d["at"])
@@ -1336,7 +1343,9 @@ def build_shotlist(narr_dir, script, spec, video_dir=None, verbose=True):
         if ctx.s1 - ctx.s0 < 0.6:
             raise ShotListError(f"[{sp['id']}] cena com {ctx.s1 - ctx.s0:.2f}s: confira 'from'")
         ctx.onsets = [ctx.s0]
-        scenes.append(_shot_from_spec(sp, ctx).scene())
+        scn = _shot_from_spec(sp, ctx).scene()
+        scn.grade = sp.get("grade", spec.get("grade"))      # per-scene colour grade (render.py), 08/12/2026
+        scenes.append(scn)
         _gap_check(ctx, sp)
         if i + 1 < len(shots):
             tr = sp.get("to")

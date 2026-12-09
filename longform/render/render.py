@@ -104,8 +104,55 @@ class Film:
         c.translate(-W / 2, -H / 2)
         s.draw(c, t)
         c.restore()
+        g = getattr(s, "grade", None)
+        if g:
+            self._grade(c, surf, g)
         self.back.grain_over(c, n)
         return surf.makeImageSnapshot()
+
+    _GRADES: dict = {}
+
+    def _grade(self, c, surf, g):
+        """Colour grade a finished scene frame (08/12/2026, the 'no emotion' note): contrast S-curve, saturation, split
+        toning (tint the shadows one way and the highlights another) and a heavy vignette. Built once per grade."""
+        key = json.dumps(g, sort_keys=True)
+        if key not in self._GRADES:
+            con, sat = g.get("contrast", 1.2), g.get("sat", 1.2)
+            sh = g.get("shadows", (0, 0, 0))
+            hl = g.get("highlights", (0, 0, 0))
+            lift = g.get("lift", 0.0)
+            tables = []
+            for ch in range(3):
+                tab = []
+                for x in range(256):
+                    v = x / 255
+                    v = min(1.0, max(0.0, 0.5 + (v - 0.5) * con))
+                    v = v * (1 - 0.6) + v * v * (3 - 2 * v) * 0.6
+                    v += sh[ch] / 255 * (1 - v) ** 3 + hl[ch] / 255 * v ** 3
+                    v = lift + v * (1 - lift)
+                    tab.append(int(round(min(1.0, max(0.0, v)) * 255)))
+                tables.append(tab)
+            lr, lg, lb = 0.2126, 0.7152, 0.0722
+            sm = [lr * (1 - sat) + sat, lg * (1 - sat), lb * (1 - sat), 0, 0,
+                  lr * (1 - sat), lg * (1 - sat) + sat, lb * (1 - sat), 0, 0,
+                  lr * (1 - sat), lg * (1 - sat), lb * (1 - sat) + sat, 0, 0,
+                  0, 0, 0, 1, 0]
+            cf = skia.ColorFilters.Compose(skia.TableColorFilter.MakeARGB(None, *tables), skia.ColorFilters.Matrix(sm))
+            vig = None
+            if g.get("vignette", 0) > 0:
+                vs = skia.Surface(W, H)
+                vs.getCanvas().clear(skia.Color(0, 0, 0, 0))
+                sh_ = skia.GradientShader.MakeRadial(skia.Point(W / 2, H / 2), DIAG * 0.62,
+                                                     [lf.col((0, 0, 0), 0.0), lf.col((0, 0, 0), 0.0), lf.col((0, 0, 0), g["vignette"])],
+                                                     [0, 0.55, 1])
+                vs.getCanvas().drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=sh_))
+                vig = vs.makeImageSnapshot()
+            self._GRADES[key] = (cf, vig)
+        cf, vig = self._GRADES[key]
+        snap = surf.makeImageSnapshot()
+        c.drawImage(snap, 0, 0, skia.SamplingOptions(), skia.Paint(ColorFilter=cf))
+        if vig is not None:
+            c.drawImage(vig, 0, 0)
 
     # ------------------------------------------------------------ whole frame
 
@@ -226,6 +273,33 @@ class Film:
                 shards.append((path, (cx_, cy_), delay, spin))
         cls._SHARDS[key] = (shards, rays)
         return cls._SHARDS[key]
+
+    _TEARS: dict = {}
+
+    def _tear_paths(self, pos):
+        key = tuple(pos)
+        if key not in self._TEARS:
+            rng = np.random.default_rng(int(pos[0] * 7 + pos[1]))
+            y_left, y_right = pos[1] - 140, pos[1] + 140
+            pts, x = [], -60.0
+            while x <= W + 60:
+                u = (x + 60) / (W + 120)
+                y = y_left + (y_right - y_left) * u + 26 * math.sin(x / 140 + 1.3) + rng.normal(0, 7)
+                pts.append((x, y))
+                x += rng.uniform(8, 22)
+            top, bot = skia.Path(), skia.Path()
+            top.moveTo(-200, -400)
+            top.lineTo(W + 200, -400)
+            for q in reversed(pts):
+                top.lineTo(*q)
+            top.close()
+            bot.moveTo(-200, H + 400)
+            bot.lineTo(W + 200, H + 400)
+            for q in reversed(pts):
+                bot.lineTo(*q)
+            bot.close()
+            self._TEARS[key] = (top, bot, pts)
+        return self._TEARS[key]
 
     def composite(self, c, tr, p, a, b, t):
         kind = tr["kind"]
@@ -462,6 +536,51 @@ class Film:
                 puff = bell(clamp(p / 0.3))
                 if puff > 0:
                     c.drawCircle(x, y, 60 + 120 * clamp(p / 0.3), lf.fill_paint((230, 232, 238), 0.25 * puff, blur=30))
+        elif kind == "tear":
+            # paper collage (08/12/2026): the frame rips along a jagged diagonal (the tear runs left to right in the
+            # first fifth), then the top half is pulled up and the bottom half falls down with gravity, both turning
+            # a little; the next scene is underneath. Vertical motion only.
+            top, bot, edge = self._tear_paths(tr.get("pos", (W / 2, H / 2)))
+            c.drawImage(b, 0, 0)
+            q1 = clamp(p / 0.22)
+            q2 = clamp((p - 0.2) / 0.8)
+            m = q2 * q2
+            for path, dy, rot in ((top, -1.05 * H * m, -5 * m), (bot, 1.15 * H * m, 6 * m)):
+                c.save()
+                c.translate(0, dy)
+                c.rotate(rot, W / 2, H / 2)
+                c.save()
+                c.translate(10, 16)
+                c.drawPath(path, lf.fill_paint((0, 0, 0), 0.45 * clamp(q2 * 4), blur=14))
+                c.restore()
+                c.save()
+                c.clipPath(path, skia.ClipOp.kIntersect, True)
+                c.drawImage(a, 0, 0)
+                c.restore()
+                c.restore()
+            n = max(2, int(len(edge) * q1))
+            for dy, rot in ((-1.05 * H * m, -5 * m), (1.15 * H * m, 6 * m)):
+                c.save()
+                c.translate(0, dy)
+                c.rotate(rot, W / 2, H / 2)
+                ep = skia.Path()
+                ep.moveTo(*edge[0])
+                for pt in edge[1:n]:
+                    ep.lineTo(*pt)
+                c.drawPath(ep, lf.stroke_paint((250, 246, 236), 0.95, 7))
+                c.drawPath(ep, lf.stroke_paint((210, 200, 180), 0.6, 2))
+                c.restore()
+        elif kind == "punch_cut":
+            # a hard cut on a hit: the next scene slams in 8% too big and settles in 0.2 s, with a white flash frame
+            c.drawImage(b, 0, 0)
+            k = clamp(p / 0.35)
+            if p < 0.18:
+                c.drawImage(a, 0, 0)
+            else:
+                self._draw(c, b, scale=1.08 - 0.08 * ease_out(k), alpha=1.0, blur=6 * (1 - k))
+            fl = bell(clamp((p - 0.1) / 0.25))
+            if fl > 0:
+                c.drawRect(skia.Rect(0, 0, W, H), lf.fill_paint((255, 250, 240), 0.32 * fl))
         elif kind == "cut":
             # a hard cut softened by a few frames of crossfade (the outliers' edit: cuts every 3-6 s)
             c.drawImage(a, 0, 0)

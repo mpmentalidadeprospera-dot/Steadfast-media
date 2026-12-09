@@ -34,8 +34,32 @@ PAPER = (236, 227, 205)
 CORAL = (210, 104, 82)
 MUSTARD = (210, 168, 66)
 INK = (34, 28, 22)
-COLORS = {"coral": CORAL, "ink": INK, "gold": (186, 140, 40), "mustard": MUSTARD}
+COLORS = {"coral": CORAL, "ink": INK, "gold": (186, 140, 40), "mustard": MUSTARD,
+          "crimson": (186, 26, 30), "cream": (246, 236, 214), "blood": (150, 14, 20), "amber": (238, 156, 40)}
 _C: dict = {}
+
+# Colour script (08/12/2026, the "no emotion" note): each part of a video gets a mood, so the colour follows the story.
+# paper = base paper, washes = watercolour stains (colour, count), sun = disc colour, hills = three bands, vig = how
+# dark the burnt edges get (0..1), dark = True when the paper is dark (stamps and tags then use light colours).
+MOODS = {
+    "classic": {"paper": (239, 231, 210), "washes": (((132, 182, 180), 3), ((168, 194, 168), 2), ((218, 178, 166), 2)),
+                "sun": MUSTARD, "hills": ((178, 192, 158), (216, 178, 164), (146, 162, 114)), "vig": 0.16, "dark": False},
+    # the myth of stone: cold steel paper, ink-blue stains, a pale cold disc, slate hills; crimson is the one warm note
+    "cold": {"paper": (200, 208, 214), "washes": (((58, 84, 118), 3), ((96, 128, 160), 2), ((150, 164, 178), 2)),
+             "sun": (226, 232, 238), "hills": ((92, 108, 128), (60, 74, 96), (34, 44, 60)), "vig": 0.55, "dark": False},
+    # grief and tears: burnt orange paper, blood-red stains, a low red sun, maroon hills
+    "ember": {"paper": (232, 190, 140), "washes": (((196, 82, 40), 3), ((150, 30, 24), 2), ((236, 150, 70), 2)),
+              "sun": (214, 52, 30), "hills": ((150, 60, 36), (104, 30, 24), (58, 18, 16)), "vig": 0.6, "dark": False},
+    # distance and loneliness: night-blue paper, a cream moon, near-black hills
+    "night": {"paper": (30, 40, 66), "washes": (((54, 76, 122), 3), ((20, 26, 44), 2), ((80, 96, 140), 1)),
+              "sun": (244, 236, 214), "hills": ((40, 52, 80), (24, 32, 52), (12, 16, 28)), "vig": 0.7, "dark": True},
+    # the storm (being dragged): dark teal-green paper, foam-white disc, black-teal hills
+    "storm": {"paper": (40, 70, 74), "washes": (((22, 40, 44), 3), ((70, 112, 112), 2), ((120, 150, 140), 1)),
+              "sun": (226, 236, 226), "hills": ((34, 62, 64), (20, 40, 44), (8, 20, 22)), "vig": 0.65, "dark": True},
+    # the answer: gold dawn paper, amber and rose stains, a big gold sun, warm hills
+    "dawn": {"paper": (246, 214, 150), "washes": (((240, 160, 60), 3), ((214, 110, 80), 2), ((250, 200, 110), 2)),
+             "sun": (244, 176, 30), "hills": ((206, 130, 60), (170, 82, 50), (110, 50, 34)), "vig": 0.45, "dark": False},
+}
 
 
 def _img(arr):
@@ -59,18 +83,19 @@ def _noise(shape, scale, rng):
     return np.asarray(im).astype(np.float32) / 255
 
 
-def paper(seed=1, wash=True):
-    """Aged cream paper: fine fibre grain, a gentle mottle, soft watercolour washes with a darker dried rim, two pale
-    stains and a light warm vignette (baked once)."""
-    key = ("paper", seed, wash)
+def paper(seed=1, wash=True, mood="classic"):
+    """Aged paper in the mood's colour: fine fibre grain, a mottle, watercolour washes with a darker dried rim, two
+    stains and burnt edges (a vignette as dark as the mood asks; baked once)."""
+    key = ("paper", seed, wash, mood)
     if key in _C:
         return _C[key]
+    M = MOODS[mood]
     rng = np.random.default_rng(seed)
     h, w = H, W
-    base = np.ones((h, w, 3), np.float32) * np.array((239, 231, 210), np.float32)
+    base = np.ones((h, w, 3), np.float32) * np.array(M["paper"], np.float32)
     base += ((rng.random((h, w)).astype(np.float32) - 0.5) * 7 + (_noise((h, w), 120, rng) - 0.5) * 9)[..., None]
     if wash:
-        for col, n in (((132, 182, 180), 3), ((168, 194, 168), 2), ((218, 178, 166), 2)):
+        for col, n in M["washes"]:
             for _ in range(n):
                 cx, cy = rng.uniform(-100, w + 100), rng.uniform(60, h * 0.7)
                 rx, ry = rng.uniform(260, 560), rng.uniform(110, 240)
@@ -89,23 +114,28 @@ def paper(seed=1, wash=True):
         ring = np.clip(1 - np.abs(d - 1) / 0.08, 0, 1) * 0.10
         base -= (ring * 60)[..., None] * np.array((0.5, 0.75, 1.0))
     vig = ((xs / w - 0.5) ** 2 + (ys / h - 0.5) ** 2) * 1.4
-    base -= (np.clip(vig - 0.2, 0, 1) * 40)[..., None] * np.array((0.6, 0.8, 1.0))
-    img = _img(np.dstack([base, np.full((h, w), 255.0)]))
+    if mood == "classic":
+        base -= (np.clip(vig - 0.2, 0, 1) * 40)[..., None] * np.array((0.6, 0.8, 1.0))
+    else:                       # burnt edges: multiply towards black, with a little noise so the burn is uneven
+        burn = np.clip((vig - 0.12) * 1.6 + (_noise((h, w), 60, rng) - 0.5) * 0.25, 0, 1) * M["vig"]
+        base *= (1 - burn)[..., None]
+    img = _img(np.dstack([np.clip(base, 0, 255), np.full((h, w), 255.0)]))
     _C[key] = img
     return img
 
 
-def hills(seed=1):
+def hills(seed=1, mood="classic"):
     """Torn-paper hills along the bottom: three smooth rolling bands, each with a thin irregular white torn edge and a
     soft shadow on the band behind (baked once)."""
-    key = ("hills", seed)
+    key = ("hills", seed, mood)
     if key in _C:
         return _C[key]
     rng = np.random.default_rng(seed + 50)
+    hc = MOODS[mood]["hills"]
     s = skia.Surface(W + 200, 420)
     c = s.getCanvas()
     c.clear(skia.Color(0, 0, 0, 0))
-    bands = [((178, 192, 158), 175), ((216, 178, 164), 235), ((146, 162, 114), 300)]
+    bands = [(hc[0], 175), (hc[1], 235), (hc[2], 300)]
     for col, top in bands:
         pts = []
         a1, a2 = rng.uniform(22, 40), rng.uniform(8, 16)
@@ -151,8 +181,8 @@ def Image_from(img):
     return Image.fromarray(arr, "RGBA")
 
 
-def sun_sprite(r):
-    key = ("sun", int(r))
+def sun_sprite(r, color=MUSTARD):
+    key = ("sun", int(r), tuple(color))
     if key in _C:
         return _C[key]
     rng = np.random.default_rng(int(r))
@@ -160,7 +190,7 @@ def sun_sprite(r):
     ys, xs = np.mgrid[0:n, 0:n]
     d = np.sqrt((xs - n / 2) ** 2 + (ys - n / 2) ** 2)
     a = np.clip((r - d) / 1.5, 0, 1)
-    col = np.ones((n, n, 3), np.float32) * np.array(MUSTARD, np.float32)
+    col = np.ones((n, n, 3), np.float32) * np.array(color, np.float32)
     col += ((_noise((n, n), 40, rng) - 0.5) * 12 + (rng.random((n, n)) - 0.5) * 6)[..., None]
     col -= (np.clip((d - r * 0.82) / (r * 0.18), 0, 1) * 18)[..., None]
     out = _img(np.dstack([col * a[..., None], a * 255]))
@@ -168,14 +198,55 @@ def sun_sprite(r):
     return out
 
 
-def cutout(src, tone):
-    """A cut-out in vintage print tones (black-and-white, sepia or warm) with its drop shadow."""
-    key = ("cut", src, tone)
+# Dramatic grades for cut-outs (08/12/2026): a hard key light from one side, deep shadow on the other, local contrast,
+# a rim of light on the lit edge and split toning. shadow, mid, highlight, rim.
+DRAMA = {
+    "steel": ((6, 9, 16), (92, 110, 134), (240, 244, 250), (200, 226, 255)),
+    "gold": ((14, 8, 4), (150, 96, 40), (255, 234, 190), (255, 196, 96)),
+    "blood": ((12, 4, 4), (134, 40, 30), (255, 222, 196), (255, 110, 70)),
+    "moon": ((4, 7, 16), (70, 92, 130), (236, 238, 246), (226, 236, 255)),
+    "marble": ((10, 10, 12), (124, 120, 116), (252, 250, 246), (255, 236, 200)),
+}
+
+
+def _relight(arr, alpha, light, grade):
+    """Key light from `light` (left | right | top), local contrast, crushed blacks, split toning and a rim light."""
+    h, w = alpha.shape
+    lum = arr[..., 0] * 0.3 + arr[..., 1] * 0.59 + arr[..., 2] * 0.11
+    fg = lum[alpha > 0.5]
+    lo, hi = np.percentile(fg, 1.0), np.percentile(fg, 99.6)
+    v = np.clip((lum - lo) / max(1e-3, hi - lo), 0, 1)
+    v = np.clip(v + 0.9 * (v - _blur(v, 18)), 0, 1)                 # local contrast: the carving reads
+    ys, xs = np.nonzero(alpha > 0.5)
+    x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
+    X = (np.arange(w)[None, :] - x0) / max(1, x1 - x0)
+    Y = (np.arange(h)[:, None] - y0) / max(1, y1 - y0)
+    k = {"left": 1 - X, "right": X, "top": 1 - Y + 0 * X}.get(light, 0.5 + 0 * X)
+    k = np.clip(k, 0, 1) * np.ones((h, w))
+    key = 0.22 + 1.05 * (k ** 1.4)                                    # dark side falls to ~22%
+    v = np.clip(v * key, 0, 1)
+    v = np.clip((v - 0.06) / 0.94, 0, 1)
+    v = 1 / (1 + np.exp(-(v - 0.48) * 6.0))
+    v = (v - v.min()) / max(1e-6, v.max() - v.min())
+    sh, mid, hl, rim = (np.array(c_, np.float32) / 255 for c_ in DRAMA[grade])
+    lo_ = np.clip(v / 0.5, 0, 1)[..., None]
+    hi_ = np.clip((v - 0.5) / 0.5, 0, 1)[..., None]
+    rgb = np.where(v[..., None] < 0.5, sh + (mid - sh) * lo_, mid + (hl - mid) * hi_)
+    inner = _blur((alpha > 0.5).astype(np.float32), 6)
+    edge = np.clip((alpha - inner) * 3.0, 0, 1) * (k ** 2)          # the lit edge only
+    rgb = np.clip(rgb + rim[None, None, :] * edge[..., None] * 1.1, 0, 1)
+    return rgb
+
+
+def cutout(src, tone, light=None):
+    """A cut-out in vintage print tones (black-and-white, sepia or warm) with its drop shadow, or, with `light`, a
+    dramatic relit grade (tone = steel | gold | blood | moon | marble)."""
+    key = ("cut", src, tone, light)
     if key in _C:
         return _C[key]
     from PIL import Image
     im = Image.open(ROOT / src / "cutout.png").convert("RGBA")
-    im.thumbnail((1500, 1500))
+    im.thumbnail((2200, 2200) if tone in DRAMA else (1500, 1500))
     arr = np.asarray(im).astype(np.float32) / 255
     alpha = np.where(arr[..., 3] > 0.05, arr[..., 3], 0)
     lum = arr[..., 0] * 0.3 + arr[..., 1] * 0.59 + arr[..., 2] * 0.11
@@ -184,7 +255,15 @@ def cutout(src, tone):
     v = np.clip((lum - lo) / max(1e-3, hi - lo), 0, 1)
     v = 1 / (1 + np.exp(-(v - 0.5) * 4.2))
     v = (v - v.min()) / max(1e-6, v.max() - v.min())
-    if tone == "color":
+    if tone in DRAMA:
+        rgb = _relight(arr, alpha, light, tone)
+    elif tone == "pop":                 # a painting or print in punchy colour: contrast and saturation up
+        rgb = arr[..., :3]
+        m = rgb.mean(axis=2, keepdims=True)
+        rgb = np.clip(m + (rgb - m) * 1.45, 0, 1)
+        rgb = np.clip((rgb - 0.05) / 0.9, 0, 1)
+        rgb = rgb * rgb * (3 - 2 * rgb)
+    elif tone == "color":
         rgb = arr[..., :3]
     else:
         dark, light = {"bw": ((22, 22, 24), (246, 244, 238)), "sepia": ((40, 28, 18), (244, 230, 204)),
@@ -192,7 +271,7 @@ def cutout(src, tone):
         dark, light = np.array(dark, np.float32) / 255, np.array(light, np.float32) / 255
         rgb = dark + (light - dark) * v[..., None]
     body = _img(np.dstack([rgb * alpha[..., None], alpha]) * 255)
-    sh = _blur(alpha, 10) * 0.42
+    sh = _blur(alpha, 14 if tone in DRAMA else 10) * (0.62 if tone in DRAMA else 0.42)
     shadow = _img(np.dstack([np.zeros_like(rgb), sh]) * 255)
     out = {"body": body, "shadow": shadow, "w": alpha.shape[1], "h": alpha.shape[0]}
     _C[key] = out
@@ -231,11 +310,11 @@ OFFSCREEN = {"up": (0, 1), "down": (0, -1), "left": (-1, 0), "right": (1, 0)}
 
 
 def cut_layer(src, t0, out, x, y, s, enter="up", exit_="down", sway=1.2, tone="bw", shadow=True, drift=None,
-              t_end=None, seed=0):
+              t_end=None, seed=0, light=None, push=0.05):
     def layer(c, t):
-        if t < t0 - 0.01:
+        if t < t0 - (0.6 if enter == "none" else 0.01):   # on a hard cut it is already there during the transition
             return
-        A = cutout(src, tone)
+        A = cutout(src, tone, light)
         sc = s * H / A["h"]
         w, h = A["w"] * sc, A["h"] * sc
         k = clamp((t - t0) / 0.7)
@@ -246,11 +325,13 @@ def cut_layer(src, t0, out, x, y, s, enter="up", exit_="down", sway=1.2, tone="b
                 px, py = x + (drift[0] - x) * q, y + (drift[1] - y) * q
                 sc *= 1 + (drift[2] - 1) * q if len(drift) > 2 else 1
             else:
-                sc *= 1 + 0.05 * q          # a slow push on every cut-out
+                sc *= 1 + push * q          # a slow push on every cut-out
             w, h = A["w"] * sc, A["h"] * sc
         rot = 0.0
         scale = 1.0
-        if enter == "pop":
+        if enter == "none":             # already there on the cut (hard cuts on a hit)
+            pass
+        elif enter == "pop":
             scale = _spring(k)
             rot = (1 - _spring(k)) * -6
         else:
@@ -452,23 +533,49 @@ def marker_layer(t0, x, y, rx, ry, dur=0.7, out=None):
     return layer
 
 
-def collage_bg_layer(seed=1, sun=None, show_hills=True, wash=True, t0=0.0):
+def leak_layer(t0, t1, color=(255, 150, 60), strength=0.45, seed=1):
+    """A film light leak: two soft warm blobs that drift across the frame and breathe (screen blend)."""
+    rng = np.random.default_rng(seed)
+    P = rng.random((2, 4))
+
+    def layer(c, t):
+        if t < t0 or t > t1:
+            return
+        k = clamp((t - t0) / 0.8) * clamp((t1 - t) / 0.8)
+        for i, (a, b, ph, sz) in enumerate(P):
+            u = (t - t0) / max(1.0, t1 - t0)
+            x = (-0.2 + 1.4 * ((a + u * (0.35 + 0.3 * b)) % 1.0)) * W
+            y = (0.15 + 0.7 * b) * H + 120 * math.sin(t * 0.5 + ph * 6)
+            r = (500 + 500 * sz) * (1 + 0.15 * math.sin(t * 0.9 + ph * 4))
+            al = strength * k * (0.55 + 0.45 * math.sin(t * 0.7 + ph * 5)) * (0.7 if i else 1.0)
+            g = skia.GradientShader.MakeRadial(skia.Point(x, y), r, [lf.col(color, al), lf.col(color, 0.0)], [0, 1])
+            c.drawCircle(x, y, r, skia.Paint(Shader=g, BlendMode=skia.BlendMode.kScreen))
+    return layer
+
+
+def collage_bg_layer(seed=1, sun=None, show_hills=True, wash=True, t0=0.0, mood="classic"):
+    M = MOODS[mood]
+
     def layer(c, t):
         tt = t - t0
-        c.drawImage(paper(seed, wash), 0, 0)
+        c.drawImage(paper(seed, wash, mood), 0, 0)
         if sun:
             sx, sy, r = sun
             r2 = r * (1 + 0.015 * math.sin(tt * 0.6))
-            img = sun_sprite(r)
+            if mood != "classic":           # the disc glows into the paper (moon, red sun, gold dawn)
+                g = skia.GradientShader.MakeRadial(skia.Point(sx, sy), r * 2.4,
+                                                   [lf.col(M["sun"], 0.42 if M["dark"] else 0.30), lf.col(M["sun"], 0.0)], [0, 1])
+                c.drawCircle(sx, sy, r * 2.4, skia.Paint(Shader=g, BlendMode=skia.BlendMode.kScreen if M["dark"] else skia.BlendMode.kSrcOver))
+            img = sun_sprite(r, M["sun"])
             c.drawImageRect(img, skia.Rect(sx - r2, sy - r2, sx + r2, sy + r2), skia.SamplingOptions(skia.FilterMode.kLinear),
                             skia.Paint())
     return layer
 
 
-def hills_layer(seed=1, t0=0.0):
+def hills_layer(seed=1, t0=0.0, mood="classic"):
     def layer(c, t):
         dx = -40 - 30 * math.sin((t - t0) * 0.15)
-        c.drawImage(hills(seed), dx, H - 380)
+        c.drawImage(hills(seed, mood), dx, H - 380)
     return layer
 
 
