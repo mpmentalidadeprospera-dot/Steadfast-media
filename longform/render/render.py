@@ -67,6 +67,7 @@ class Film:
         self.bed = built.get("bed")
         self.score = built.get("score")
         self.music_gain = built.get("music_gain")
+        self.fade_out = built.get("fade_out", True)   # false for looping Shorts: the last frame must meet frame 0
         self.back = lf.Backdrop()
         self.surf = [skia.Surface(W, H) for _ in range(3)]  # scene A, scene B, output
 
@@ -170,7 +171,7 @@ class Film:
             s = self.scene_at(t)
             img = self.draw_scene(s, t, n, self.surf[0])
             c.drawImage(img, 0, 0)
-        fade = prog(t, self.duration - 0.9, 0.9)
+        fade = prog(t, self.duration - 0.9, 0.9) if self.fade_out else 0.0
         if fade > 0:
             c.drawRect(skia.Rect(0, 0, W, H), lf.fill_paint((6, 5, 4), fade))
         return out

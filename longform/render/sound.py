@@ -703,6 +703,10 @@ def mix(narr_dir: Path, cues_file: Path, out: Path):
         i = int(t * SR)
         if i >= n:
             continue
+        if i < 0:                       # a cue before frame 0 (e.g. a stamp already on screen at frame 0): keep its tail
+            fx, i = fx[-i:], 0
+            if not len(fx):
+                continue
         m = min(len(fx), n - i)
         bus[i : i + m] += fx[:m] * 0.42 * gain
 

@@ -591,17 +591,23 @@ def captions_layer(words, s0, s1):
     if cur:
         chunks.append(cur)
     f = lf.font(lf.newsreader(560, 48), 66)
+    # 16:9: captions at the bottom edge. 9:16: above the bottom 420 px the Shorts/Reels UI covers.
+    band_top, band_bot, cap_y = (H - 260, H, H - 78) if not lf.VERTICAL else (H - 760, H - 470, H - 540)
     band = None
 
     def layer(c, t):
         nonlocal band
         if band is None:
             if "band" not in _C:
-                g = skia.GradientShader.MakeLinear([skia.Point(0, H - 260), skia.Point(0, H)],
+                g = skia.GradientShader.MakeLinear([skia.Point(0, band_top), skia.Point(0, band_bot)],
                                                    [lf.col((20, 16, 12), 0.0), lf.col((20, 16, 12), 0.55)], [0, 1])
                 sf = skia.Surface(W, H)
                 sf.getCanvas().clear(skia.Color(0, 0, 0, 0))
-                sf.getCanvas().drawRect(skia.Rect(0, H - 260, W, H), skia.Paint(Shader=g))
+                sf.getCanvas().drawRect(skia.Rect(0, band_top, W, band_bot), skia.Paint(Shader=g))
+                if lf.VERTICAL:     # fade the band back out below the captions (platform UI lives there)
+                    g2 = skia.GradientShader.MakeLinear([skia.Point(0, band_bot), skia.Point(0, band_bot + 160)],
+                                                        [lf.col((20, 16, 12), 0.55), lf.col((20, 16, 12), 0.0)], [0, 1])
+                    sf.getCanvas().drawRect(skia.Rect(0, band_bot, W, band_bot + 160), skia.Paint(Shader=g2))
                 _C["band"] = sf.makeImageSnapshot()
             band = _C["band"]
         c.drawImage(band, 0, 0)
@@ -618,7 +624,7 @@ def captions_layer(words, s0, s1):
         full = " ".join(w.text for w in live)
         wfull = f.measureText(full)
         x = W / 2 - wfull / 2
-        y = H - 78
+        y = cap_y
         c.drawString(text, x + 2, y + 3, f, lf.fill_paint((0, 0, 0), 0.55, blur=5))
         c.drawString(text, x, y, f, skia.Paint(Color4f=skia.Color4f(1, 0.99, 0.96, 1), AntiAlias=True))
     return layer

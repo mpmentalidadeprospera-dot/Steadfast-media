@@ -16,7 +16,12 @@ from pathlib import Path
 import numpy as np
 import skia
 
-W, H, FPS = 1920, 1080, 30
+# Frame size: 1920x1080 for the long videos; STEADFAST_SIZE=1080x1920 renders the same kit natively in 9:16
+# (Shorts-ponte, shorts-from-long skill). Shot lists carry their own coordinates for the size they target.
+import os as _os
+W, H = (int(v) for v in _os.environ.get("STEADFAST_SIZE", "1920x1080").lower().split("x"))
+FPS = 30
+VERTICAL = H > W
 ROOT = Path(__file__).resolve().parent
 FONT_DIR = ROOT / "fonts"
 

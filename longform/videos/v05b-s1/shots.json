@@ -1,0 +1,56 @@
+{
+  "_": "Short-ponte 1 do #5 (prévia), 1080x1920 (render com STEADFAST_SIZE=1080x1920). Trecho h01-h02 do v05x (visual v2 + voz Brian), reenquadrado para 9:16: texto entre y 300 e 1300, legenda acima da zona de 420 px de baixo. Passagens carregadas (one-take): a estátua fria racha e é a mesma estátua quente; a rajada 'funerals · friends · letters' é corte seco de propósito; o papel rasga para a última cena; no fim a câmera volta à estátua fria do quadro 0 (loop).",
+  "sfx": "cinema",
+  "bed": "score",
+  "score": "thaw",
+  "music_gain": 0.2,
+  "captions": true,
+  "end_pad": 0.8,
+  "lead": 0.2,
+  "fade_out": false,
+  "shots": [
+    {"id": "S1", "theme": "paper", "cam": "push:0.08", "to": "crack 0.8 540,760", "collage": {"seed": 1, "mood": "cold", "sun": [820, 300, 170]}, "grade": {"contrast": 1.28, "sat": 1.05, "shadows": [-12, 0, 24], "highlights": [0, 6, 16], "vignette": 0.6}, "start": 0,
+     "cut": [
+      {"src": "aichd-262", "tone": "steel", "light": "right", "x": 560, "y": 1020, "s": 0.92, "enter": "none", "at": "+0.0", "sway": 0.25, "push": 0.1, "quiet": true}],
+     "stamp": [
+      {"s": "A STOIC MYTH", "at": -0.3, "x": 540, "y": 330, "size": 100, "rot": -5, "color": "crimson", "punch": 0.0},
+      {"s": "TURNS MEN COLD", "at": "h01:turns", "x": 540, "y": 1250, "size": 84, "rot": 3, "color": "cream", "punch": 0.07, "out": "h01:feels-0.25"},
+      {"s": "FEELS NOTHING", "at": "h01:feels", "x": 540, "y": 1250, "size": 84, "rot": -3, "color": "cream", "punch": 0.07}],
+     "anno": [
+      {"at": "h01:It", "box": [230, 470, 790, 1150], "tag": "a strong man"}],
+     "cues": [
+      ["+0.0", "boom", 0.55]]},
+    {"id": "S2", "theme": "paper", "cam": "push:0.08", "from": "h02", "to": "punch_cut 0.3", "collage": {"seed": 1, "mood": "ember", "sun": [300, 330, 200]}, "grade": {"contrast": 1.3, "sat": 1.3, "shadows": [20, -4, -16], "highlights": [24, 8, -12], "vignette": 0.62}, "leak": {"color": [255, 120, 40], "strength": 0.5},
+     "cut": [
+      {"src": "aichd-262", "tone": "gold", "light": "left", "x": 560, "y": 1020, "s": 0.92, "enter": "none", "at": "+0.0", "sway": 0.2, "push": 0.08, "quiet": true}],
+     "tear": [
+      {"at": "h02:cried.", "x": 640, "y": 760, "len": 300, "dur": 1.1, "size": 2.2}],
+     "stamp": [
+      {"s": "CRIED", "at": "h02:cried.", "x": 540, "y": 360, "size": 170, "rot": 5, "color": "blood", "punch": 0.07}]},
+    {"id": "S3", "theme": "paper", "cam": "push:0.12", "from": "h02:At", "to": "punch_cut 0.25", "collage": {"seed": 3, "mood": "ember", "sun": [820, 330, 180]}, "grade": {"contrast": 1.3, "sat": 1.3, "shadows": [20, -4, -16], "highlights": [24, 8, -12], "vignette": 0.62}, "no_captions": true,
+     "cut": [
+      {"src": "wc-148017086", "tone": "gold", "light": "left", "x": 540, "y": 980, "s": 0.58, "enter": "none", "at": "+0.0", "sway": 0.3, "push": 0.1, "quiet": true}],
+     "stamp": [
+      {"s": "FUNERALS", "at": "h02:funerals.", "x": 540, "y": 300, "size": 140, "rot": -4, "color": "cream", "punch": 0.07}]},
+    {"id": "S4", "theme": "paper", "cam": "push:0.12", "from": "h02:Over", "to": "punch_cut 0.25", "collage": {"seed": 4, "mood": "ember", "sun": [260, 330, 180]}, "grade": {"contrast": 1.3, "sat": 1.3, "shadows": [20, -4, -16], "highlights": [24, 8, -12], "vignette": 0.62}, "no_captions": true,
+     "cut": [
+      {"src": "aic-198468", "tone": "gold", "light": "right", "x": 540, "y": 1000, "s": 0.58, "enter": "none", "at": "+0.0", "sway": 0.3, "push": 0.1, "quiet": true}],
+     "stamp": [
+      {"s": "FRIENDS", "at": "h02:friends.", "x": 540, "y": 300, "size": 140, "rot": 3, "color": "cream", "punch": 0.07}]},
+    {"id": "S5", "theme": "paper", "cam": "push:0.12", "from": "h02:In", "to": "tear 0.9 540,900", "collage": {"seed": 5, "mood": "ember", "sun": [820, 330, 180]}, "grade": {"contrast": 1.3, "sat": 1.3, "shadows": [20, -4, -16], "highlights": [24, 8, -12], "vignette": 0.62}, "no_captions": true,
+     "cut": [
+      {"src": "wc-146878854", "tone": "pop", "x": 540, "y": 960, "s": 0.4, "enter": "none", "at": "+0.0", "sway": 0.4, "push": 0.08, "quiet": true}],
+     "stamp": [
+      {"s": "LETTERS", "at": "h02:letters.", "x": 540, "y": 300, "size": 140, "rot": -3, "color": "cream", "punch": 0.07}]},
+    {"id": "S6", "theme": "paper", "cam": "push:0.06", "from": "h02:And", "to": "zoom_through 0.6", "collage": {"seed": 6, "mood": "ember", "sun": [760, 420, 240]}, "grade": {"contrast": 1.3, "sat": 1.3, "shadows": [20, -4, -16], "highlights": [24, 8, -12], "vignette": 0.62}, "leak": {"color": [255, 140, 50], "strength": 0.45, "seed": 3},
+     "cut": [
+      {"src": "aic-11625", "tone": "gold", "light": "left", "x": 640, "y": 1000, "s": 0.72, "enter": "up", "at": "+0.0", "sway": 0.5, "push": 0.06}],
+     "stamp": [
+      {"s": "STOICS", "at": "h02:Stoics.#2", "x": 540, "y": 420, "size": 170, "rot": -5, "color": "blood", "punch": 0.08}]},
+    {"id": "S7", "theme": "paper", "cam": "push:0.0", "from": "h02>+0.1", "collage": {"seed": 1, "mood": "cold", "sun": [820, 300, 170]}, "grade": {"contrast": 1.28, "sat": 1.05, "shadows": [-12, 0, 24], "highlights": [0, 6, 16], "vignette": 0.6},
+     "cut": [
+      {"src": "aichd-262", "tone": "steel", "light": "right", "x": 560, "y": 1020, "s": 0.92, "enter": "none", "at": "+0.0", "sway": 0.25, "push": 0.0, "quiet": true}],
+     "stamp": [
+      {"s": "A STOIC MYTH", "at": -0.3, "x": 540, "y": 330, "size": 100, "rot": -5, "color": "crimson", "punch": 0.0}]}
+  ]
+}

@@ -1375,7 +1375,8 @@ def build_shotlist(narr_dir, script, spec, video_dir=None, verbose=True):
             print("AVISO", w)
     return {"scenes": scenes, "cues": sorted(cues), "end": end, "transitions": transitions, "punches": punches,
             "warnings": ctx.warnings, "music": sorted(ctx.music), "bed": spec.get("bed"),
-            "score": spec.get("score"), "music_gain": spec.get("music_gain")}
+            "score": spec.get("score"), "music_gain": spec.get("music_gain"),
+            "fade_out": spec.get("fade_out", True)}
 
 
 def _gap_check(ctx, sp, max_gap=6.0, max_len=24.0):
