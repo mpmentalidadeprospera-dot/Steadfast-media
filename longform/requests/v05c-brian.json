@@ -1,0 +1,61 @@
+{
+ "script": "",
+ "variants": [
+  {
+   "name": "v05c-n1",
+   "script": "longform/videos/v05b/narr/n1.json",
+   "engine": "elevenlabs",
+   "voice": "nPczCjzI2devNBz1zQrb",
+   "speed": 1.0
+  },
+  {
+   "name": "v05c-n2",
+   "script": "longform/videos/v05b/narr/n2.json",
+   "engine": "elevenlabs",
+   "voice": "nPczCjzI2devNBz1zQrb",
+   "speed": 1.0
+  },
+  {
+   "name": "v05c-n3",
+   "script": "longform/videos/v05b/narr/n3.json",
+   "engine": "elevenlabs",
+   "voice": "nPczCjzI2devNBz1zQrb",
+   "speed": 1.0
+  },
+  {
+   "name": "v05c-n4",
+   "script": "longform/videos/v05b/narr/n4.json",
+   "engine": "elevenlabs",
+   "voice": "nPczCjzI2devNBz1zQrb",
+   "speed": 1.0
+  },
+  {
+   "name": "v05c-n5",
+   "script": "longform/videos/v05b/narr/n5.json",
+   "engine": "elevenlabs",
+   "voice": "nPczCjzI2devNBz1zQrb",
+   "speed": 1.0
+  },
+  {
+   "name": "v05c-n6",
+   "script": "longform/videos/v05b/narr/n6.json",
+   "engine": "elevenlabs",
+   "voice": "nPczCjzI2devNBz1zQrb",
+   "speed": 1.0
+  },
+  {
+   "name": "v05c-n7",
+   "script": "longform/videos/v05b/narr/n7.json",
+   "engine": "elevenlabs",
+   "voice": "nPczCjzI2devNBz1zQrb",
+   "speed": 1.0
+  },
+  {
+   "name": "v05c-q",
+   "script": "longform/videos/v05b/narr/q.json",
+   "engine": "elevenlabs",
+   "voice": "nPczCjzI2devNBz1zQrb",
+   "speed": 0.9
+  }
+ ]
+}
