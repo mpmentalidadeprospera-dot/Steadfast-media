@@ -94,7 +94,7 @@
   },
   {
    "data": "2026-12-09",
-   "video": "v05b",
+   "video": "v05c",
    "titulo": "The Stoic Myth That Turns Men Cold",
    "titulos_top3": [
     "The Stoic Myth That Turns Men Cold (21/25)",
@@ -123,7 +123,7 @@
    "mundo": "Mármore frio (tema novo a criar): estátua que racha e o homem que sai dela; trilha nova (cordas frias que aquecem)",
    "thumbnail": "teste: close extremo nos olhos · pedra clara com texto preto · rachadura e lágrima dourada · 'NOT A STATUE' · Anton preto | conceito original: Rosto de mármore romano (acervo CC0) com uma rachadura e uma única lágrima dourada; texto 'NOT A STATUE'.",
    "hora": "10:00",
-   "status": "renderizado (08/12 22:45, fora da fila): o Everson achou a narração Kokoro ruim (quer qualidade ElevenLabs) e as imagens e cores 'equilibradas demais, sem emoção', inclusive as estátuas; refazer voz e visual antes de publicar. Vídeo na branch media (2026-12/2026-12-09_long05b_stoic-myth.*); a fila anterior está no commit 62cead6",
+   "status": "roteiro (09/12): versão final v05c montada: abertura do v05x e corpo do v05b no visual v2 (roteiro de cor cold/ember/night/storm/dawn, estátuas com luz dura, passagens carregadas; corte seco só na rajada funerals/friends/letters), 43 cenas conferidas com tempos provisórios. Falta a narração na voz Brian: o pedido longform/requests/v05c-brian.json falhou porque o secret ELEVENLABS_API_KEY não existe (o Everson decide a assinatura; recomendado Creator, US$ 22/mês). Com a chave: rodar o pedido de novo, juntar com tools/voice_v2.py sem baixar o tom, render, revisão e agendar com aviso. Prévia/Short-ponte 1: videos/v05b-s1 (aprovado pelo Everson em 09/12).",
    "status_anterior": "renderizado (07/12, fora da fila): o Everson achou a narração e as imagens ruins (imagens cruas, sem efeito); refazer antes de publicar. Vídeo e thumbnail continuam na branch media (2026-12/2026-12-09_long05_stoic-myth.*); a fila anterior está no commit e0d7d6c"
   },
   {

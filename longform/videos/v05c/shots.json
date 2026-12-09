@@ -1,61 +1,367 @@
 {
-  "_": "Teste do #5 no estilo colagem de papel (referência do Everson, 07/12): papel creme com aquarela, sol mostarda, morros de papel rasgado, recortes que entram com mola e balançam, colchetes coral com etiquetas, carimbos coral, tiras datilografadas, folhas caindo, legenda palavra por palavra.",
+  "_": "Longo #5 final (v05c, 09/12/2026): abertura do v05x (visual v2: cor por parte da história, estátuas com luz dura) e corpo do v05b regradado no mesmo roteiro de cor (cold = o mito, ember = o sentimento, night = a solidão, storm = ser arrastado, dawn = a resposta), um pouco mais suave que o gancho. Equilíbrio de longo: passagens carregadas (rachar, rasgar, entrar na imagem); corte seco só no ritmo funerals · friends · letters. O estilo agressivo (socos com flash, cortes em série) fica para os cortes de Reels. Voz Brian (ElevenLabs).",
   "sfx": "cinema",
   "bed": "score",
   "score": "thaw",
-  "music_gain": 0.18,
+  "music_gain": 0.2,
   "captions": true,
-  "end_pad": 1.5,
+  "end_pad": 12.0,
   "shots": [
-    {"id": "C1", "theme": "paper", "cam": "push:0.02", "start": 0, "to": "cut 0.25", "collage": {"seed": 1, "sun": [1180, 470, 300]}, "leaves": {"n": 6, "seed": 3},
+    {"id": "X1", "theme": "paper", "cam": "push:0.10", "to": "crack 0.9 1180,520", "collage": {"seed": 1, "mood": "cold", "sun": [1250, 300, 250]}, "grade": {"contrast": 1.28, "sat": 1.05, "shadows": [-12, 0, 24], "highlights": [0, 6, 16], "vignette": 0.6}, "start": 0,
      "cut": [
-      {"src": "aichd-262", "tone": "bw", "x": 1180, "y": 560, "s": 0.95, "enter": "up", "at": "+0.05", "sway": 0.6, "out": "h02:funerals.-0.7", "exit": "right"}],
-     "anno": [
-      {"at": "h01:myth", "box": [920, 110, 1440, 790], "tag": "feelings: 0", "tag2": "feelings: 100", "at2": "h02:cried.", "out": "h02:funerals.-0.8"}],
+      {"src": "aichd-262", "tone": "steel", "light": "right", "x": 1180, "y": 700, "s": 1.85, "enter": "none", "at": "+0.0", "sway": 0.25, "push": 0.1, "quiet": true}],
      "stamp": [
-      {"s": "NOT A STATUE", "at": "h01:cold.", "x": 470, "y": 420, "size": 96, "rot": -4, "out": "h02:But"}],
+      {"s": "NOT A STATUE", "at": "h01:cold.", "x": 600, "y": 330, "size": 104, "rot": -6, "color": "crimson", "punch": 0.07}],
+     "anno": [
+      {"at": "h01:feels", "box": [860, 60, 1560, 900], "tag": "feelings: 0"}],
+     "music": [
+      ["h02", "lift", 7]]},
+    {"id": "X2", "theme": "paper", "cam": "push:0.08", "from": "h02", "to": "cut 0.2", "collage": {"seed": 1, "mood": "ember", "sun": [700, 330, 300]}, "grade": {"contrast": 1.3, "sat": 1.3, "shadows": [20, -4, -16], "highlights": [24, 8, -12], "vignette": 0.62}, "leak": {"color": [255, 120, 40], "strength": 0.5},
+     "cut": [
+      {"src": "aichd-262", "tone": "gold", "light": "left", "x": 760, "y": 720, "s": 1.9, "enter": "none", "at": "+0.0", "sway": 0.2, "push": 0.08, "quiet": true}],
      "tear": [
-      {"at": "h02:cried.", "x": 1296, "y": 492, "len": 210, "dur": 1.0, "size": 1.6, "out": "h02:funerals.-0.8"}]},
-    {"id": "C2", "theme": "paper", "cam": "push:0.03", "from": "h02:funerals.", "to": "cut 0.2", "collage": {"seed": 1, "sun": [1250, 450, 270]}, "leaves": {"n": 5, "seed": 4},
-     "cut": [
-      {"src": "wc-148017086", "tone": "sepia", "x": 1250, "y": 560, "s": 0.86, "enter": "right", "sway": 0.8, "out": "h02:Over-0.45", "exit": "left"}],
-     "anno": [
-      {"at": "h02:funerals.+0.2", "box": [870, 150, 1640, 960], "tag": "funeral stele · Greek"}]},
-    {"id": "C3", "theme": "paper", "cam": "push:0.03", "from": "h02:Over", "to": "cut 0.2", "collage": {"seed": 1, "sun": [700, 450, 270]},
-     "cut": [
-      {"src": "aic-198468", "tone": "sepia", "x": 700, "y": 560, "s": 0.86, "enter": "left", "sway": 0.8, "out": "h02:letters.-0.45", "exit": "up"}],
-     "anno": [
-      {"at": "h02:friends.", "box": [330, 140, 1070, 980], "tag": "two friends · 4th c. BC"}]},
-    {"id": "C4", "theme": "paper", "cam": "push:0.03", "from": "h02:letters.", "to": "cut 0.2", "collage": {"seed": 1, "sun": [1220, 430, 260]}, "leaves": {"n": 4, "seed": 6},
-     "cut": [
-      {"src": "wc-146878854", "tone": "warm", "x": 1180, "y": 600, "s": 0.8, "enter": "right", "sway": 0.6, "out": "h02:And-0.45", "exit": "down"}],
-     "anno": [
-      {"at": "h02:letters.+0.1", "box": [760, 240, 1620, 960], "tag": "Seneca · Letter 63"}]},
-    {"id": "C5", "theme": "paper", "cam": "push:0.04", "from": "h02:And", "to": "cut 0.25", "collage": {"seed": 1, "sun": [960, 470, 320]}, "leaves": {"n": 6, "seed": 7},
-     "cut": [
-      {"src": "aic-11625", "tone": "bw", "x": 960, "y": 600, "s": 1.0, "enter": "up", "sway": 0.7, "out": "h03-0.5", "exit": "down"}],
+      {"at": "h02:cried.", "x": 868, "y": 610, "len": 260, "dur": 1.1, "size": 2.0}],
      "stamp": [
-      {"s": "STOICS", "at": "h02:Stoics.#2", "x": 430, "y": 330, "size": 150, "rot": -5}]},
-    {"id": "C6", "theme": "paper", "cam": "push:0.03", "from": "h03", "to": "cut 0.25", "collage": {"seed": 1, "sun": [1240, 420, 280]},
+      {"s": "CRIED", "at": "h02:cried.", "x": 1650, "y": 330, "size": 120, "rot": 5, "color": "blood", "punch": 0.07}]},
+    {"id": "X3", "theme": "paper", "cam": "push:0.12", "from": "h02:At", "to": "cut 0.2", "collage": {"seed": 3, "mood": "ember", "sun": [1500, 300, 220]}, "grade": {"contrast": 1.3, "sat": 1.3, "shadows": [20, -4, -16], "highlights": [24, 8, -12], "vignette": 0.62},
      "cut": [
-      {"src": "aic-58135", "tone": "bw", "x": 1200, "y": 520, "s": 0.8, "enter": "pop", "sway": 0.5, "to": [1200, 860, 1.0]}],
+      {"src": "wc-148017086", "tone": "gold", "light": "left", "x": 1000, "y": 560, "s": 1.25, "enter": "none", "at": "+0.0", "sway": 0.3, "push": 0.1, "quiet": true}],
+     "strip": [
+      {"s": "funerals", "at": "h02:funerals.", "x": 430, "y": 250, "rot": -4}]},
+    {"id": "X4", "theme": "paper", "cam": "push:0.12", "from": "h02:Over", "to": "cut 0.2", "collage": {"seed": 4, "mood": "ember", "sun": [460, 320, 220]}, "grade": {"contrast": 1.3, "sat": 1.3, "shadows": [20, -4, -16], "highlights": [24, 8, -12], "vignette": 0.62},
+     "cut": [
+      {"src": "aic-198468", "tone": "gold", "light": "right", "x": 1000, "y": 600, "s": 1.2, "enter": "none", "at": "+0.0", "sway": 0.3, "push": 0.1, "quiet": true}],
+     "strip": [
+      {"s": "friends", "at": "h02:friends.", "x": 1500, "y": 250, "rot": 3}]},
+    {"id": "X5", "theme": "paper", "cam": "push:0.12", "from": "h02:their", "to": "cut 0.2", "collage": {"seed": 5, "mood": "ember", "sun": [1500, 330, 220]}, "grade": {"contrast": 1.3, "sat": 1.3, "shadows": [20, -4, -16], "highlights": [24, 8, -12], "vignette": 0.62},
+     "cut": [
+      {"src": "wc-146878854", "tone": "pop", "x": 960, "y": 560, "s": 0.95, "enter": "none", "at": "+0.0", "sway": 0.4, "push": 0.08, "quiet": true}],
+     "strip": [
+      {"s": "letters", "at": "h02:letters.", "x": 430, "y": 230, "rot": -3}]},
+    {"id": "X6", "theme": "paper", "cam": "push:0.06", "from": "h02:And", "to": "tear 0.9 960,560", "collage": {"seed": 6, "mood": "ember", "sun": [1250, 430, 330]}, "grade": {"contrast": 1.3, "sat": 1.3, "shadows": [20, -4, -16], "highlights": [24, 8, -12], "vignette": 0.62}, "leak": {"color": [255, 140, 50], "strength": 0.45, "seed": 3},
+     "cut": [
+      {"src": "aic-11625", "tone": "gold", "light": "left", "x": 1250, "y": 640, "s": 1.25, "enter": "up", "at": "+0.0", "sway": 0.5, "push": 0.06}],
+     "stamp": [
+      {"s": "STOICS", "at": "h02:Stoics.#2", "x": 560, "y": 420, "size": 210, "rot": -5, "color": "blood", "punch": 0.08}]},
+    {"id": "X7", "theme": "paper", "cam": "push:0.05", "from": "h03", "to": "zoom_through 0.6", "collage": {"seed": 7, "mood": "night", "sun": [1450, 260, 150]}, "grade": {"contrast": 1.3, "sat": 1.1, "shadows": [-6, 0, 22], "highlights": [12, 8, 0], "vignette": 0.68},
+     "cut": [
+      {"src": "aic-58135", "tone": "moon", "light": "top", "x": 1250, "y": 520, "s": 1.1, "enter": "up", "at": "+0.1", "sway": 0.3, "to": [1250, 900, 1.05]}],
      "strip": [
       {"s": "mastering your feelings", "at": "h03:mastering", "x": 560, "y": 300, "rot": -3}],
      "stamp": [
-      {"s": "BURYING", "at": "h03:burying", "x": 560, "y": 520, "size": 140, "rot": -6}]},
-    {"id": "C7", "theme": "paper", "cam": "push:0.02", "from": "p01", "to": "cut 0.25", "long_ok": true, "collage": {"seed": 1, "sun": [960, 520, 330]}, "leaves": {"n": 6, "seed": 8},
+      {"s": "BURYING", "at": "h03:burying", "x": 560, "y": 520, "size": 170, "rot": -6, "color": "cream", "punch": 0.07}]},
+    {"id": "X8", "theme": "paper", "cam": "push:0.05", "from": "p01", "to": "iris 0.9 1500,540", "collage": {"seed": 8, "mood": "storm", "sun": [960, 330, 280]}, "grade": {"contrast": 1.32, "sat": 1.15, "shadows": [-10, 6, 8], "highlights": [10, 12, 6], "vignette": 0.62}, "long_ok": true,
      "cut": [
-      {"src": "wc-78353416", "tone": "bw", "x": 960, "y": 620, "s": 0.85, "enter": "up", "sway": 0.4}],
+      {"src": "wc-78353416", "tone": "marble", "light": "top", "x": 960, "y": 680, "s": 0.9, "enter": "up", "at": "+0.0", "sway": 0.3, "push": 0.06}],
      "strip": [
-      {"s": "1 · feel nothing", "at": "p01:Feel", "x": 487, "y": 170, "rot": -3},
-      {"s": "2 · never cry", "at": "p01:Never", "x": 930, "y": 185, "rot": 2},
-      {"s": "3 · keep your distance", "at": "p01:Keep", "x": 1440, "y": 165, "rot": -2}]},
-    {"id": "C8", "theme": "paper", "cam": "push:0.04", "from": "p02", "collage": {"seed": 1, "sun": [960, 520, 360]}, "leaves": {"n": 5, "seed": 9},
-     "cut": [
-      {"src": "wc-78353416", "tone": "warm", "x": -133, "y": 560, "s": 2.0, "enter": "pop", "sway": 0.3}],
-     "marker": [
-      {"at": "p02:dangerous", "x": 960, "y": 520, "rx": 330, "ry": 360, "dur": 0.8}],
+      {"s": "1 · feel nothing", "at": "p01:Feel", "x": 420, "y": 170, "rot": -3},
+      {"s": "2 · never cry", "at": "p01:Never", "x": 960, "y": 150, "rot": 2},
+      {"s": "3 · keep your distance", "at": "p01:Keep", "x": 1500, "y": 170, "rot": -2}],
      "stamp": [
-      {"s": "MYTH III", "at": "p02:third", "x": 1560, "y": 220, "size": 120, "rot": 4}]}
+      {"s": "3 MYTHS", "at": "p01:three", "x": 960, "y": 170, "size": 150, "rot": -3, "color": "amber", "punch": 0.06, "out": "p01:Feel-0.2"}],
+     "marker": [
+      {"at": "p01:Keep+0.3", "x": 1500, "y": 540, "rx": 230, "ry": 280}],
+     "music": [
+      ["p01>-0.1", "drop", 0.9]]},
+    {"id": "X9", "theme": "paper", "cam": "push:0.10", "from": "p02", "collage": {"seed": 9, "mood": "ember", "sun": [600, 360, 300]}, "grade": {"contrast": 1.3, "sat": 1.3, "shadows": [20, -4, -16], "highlights": [24, 8, -12], "vignette": 0.62}, "leak": {"color": [255, 90, 40], "strength": 0.5, "seed": 5}, "to": "ink_spread 0.9 960,520",
+     "cut": [
+      {"src": "wc-78353416", "tone": "blood", "light": "right", "x": -420, "y": 700, "s": 2.3, "enter": "none", "at": "+0.0", "sway": 0.2, "push": 0.1, "quiet": true}],
+     "stamp": [
+      {"s": "MYTH III", "at": "p02:third", "x": 560, "y": 300, "size": 150, "rot": -5, "color": "cream", "punch": 0.07},
+      {"s": "DANGEROUS", "at": "p02:dangerous", "x": 560, "y": 520, "size": 120, "rot": -3, "color": "ink", "punch": 0.06}],
+     "marker": [
+      {"at": "p02:love.", "x": 1300, "y": 560, "rx": 330, "ry": 420}],
+     "music": [
+      ["p02", "lift", 7]]},
+    {"id": "SG", "theme": "charcoal", "cam": "push:0.05", "from": "s00", "to": "light_sweep 0.9", "type": "signature", "args": {"series": "M Y T H   ×   T R U T H"}, "no_captions": true,
+     "img": [
+      {"src": "aichd-262", "from": [960, 600, 0.85], "kb": [960, 500, 1.15], "alpha": 0.22, "mask": [960, 500, 700]}],
+     "label": [
+      {"s": "E P I C T E T U S   ·   S E N E C A", "at": "s00:checked", "x": 960, "y": 760, "size": "label", "color": "gold"}],
+     "music": [
+      ["s00-0.4", "drop", 3.2]]},
+    {"id": "K1", "theme": "lamp", "cam": "push:0.02", "from": "k01", "to": "crack 1.1 960,560", "type": "subscribe", "args": {"line": "k01", "loop": "M Y T H   I I I  ·  T H E   O N E   T H A T   C O S T S   Y O U   T H E M", "gold": ["colder."]}, "no_captions": true,
+     "chip": [
+      {"s": "stronger, not colder", "at": "k01:stronger,", "x": 960, "y": 380, "gold": true}],
+     "label": [
+      {"s": "E V E R Y   W E E K", "at": "k01:Every", "x": 960, "y": 700, "size": "label", "color": "gold"}]},
+    {"id": "A0", "theme": "paper", "cam": "push:0.03", "from": "a01", "to": "zoom_through 0.8", "collage": {"seed": 3, "sun": [1320, 420, 300], "mood": "cold"}, "grade": {"contrast": 1.238, "sat": 1.045, "shadows": [-12, 0, 24], "highlights": [0, 6, 16], "vignette": 0.54},
+     "stamp": [
+      {"s": "MYTH I", "at": "a01:one.", "x": 520, "y": 300, "size": 170, "rot": -5, "color": "crimson", "punch": 0.05}],
+     "strip": [
+      {"s": "a stoic feels nothing", "at": "a01:feels", "x": 520, "y": 470, "rot": -2, "out": "a02:born-0.3"},
+      {"s": "born a slave", "at": "a02:slave,", "x": 470, "y": 470, "rot": 2},
+      {"s": "a damaged leg", "at": "a02:leg,", "x": 500, "y": 580, "rot": -3},
+      {"s": "Nicopolis · Greece", "at": "a02:Nicopolis,", "x": 470, "y": 690, "rot": 1}],
+     "cut": [
+      {"src": "wc-74784217", "tone": "pop", "x": 1240, "y": 520, "s": 0.78, "enter": "right", "at": "a02:Epictetus", "sway": 0.5}],
+     "anno": [
+      {"at": "a02:Epictetus+0.4", "box": [930, 110, 1530, 930], "tag": "Epictetus · c. 50–135"}]},
+    {"id": "A1", "theme": "paper", "cam": "push:0.04", "from": "a03", "to": "ink_spread 0.9 960,560", "collage": {"seed": 4, "sun": [960, 430, 280], "mood": "cold"}, "leaves": {"n": 5, "seed": 12}, "grade": {"contrast": 1.238, "sat": 1.045, "shadows": [-12, 0, 24], "highlights": [0, 6, 16], "vignette": 0.54},
+     "cut": [
+      {"src": "wc-60412856", "tone": "steel", "x": 960, "y": 560, "s": 0.86, "enter": "up", "at": "+0.1", "sway": 0.6, "light": "right"}],
+     "strip": [
+      {"s": "unshakable", "at": "a03:unshakable.", "x": 470, "y": 300, "rot": -3}],
+     "stamp": [
+      {"s": "STONE", "at": "a03:stone.", "x": 1530, "y": 300, "size": 160, "rot": 5, "color": "crimson", "punch": 0.05}]},
+    {"id": "A2", "theme": "charcoal", "cam": "push:0.03", "from": "a04", "to": "flash_reveal 0.8", "type": "quote", "args": {"lines": "a04", "gold": ["statue,", "son,", "father,", "citizen.”"], "y": 500, "size": "quote_s", "max_w": 1500, "cite": "Epictetus, Discourses III.2  ·  translated by George Long (1877)", "cite_y": 1000}, "no_captions": true,
+     "img": [
+      {"src": "aic-268229", "from": [960, 560, 0.95], "kb": [960, 520, 1.06], "alpha": 0.3, "mask": [960, 520, 760]}],
+     "music": [
+      ["a04", "lift", 8]]},
+    {"id": "A3", "theme": "paper", "cam": "push:0.03", "from": "a05", "to": "tear 0.9 960,560", "collage": {"seed": 5, "sun": [560, 420, 260], "mood": "ember"}, "leaves": {"n": 4, "seed": 21}, "grade": {"contrast": 1.255, "sat": 1.27, "shadows": [20, -4, -16], "highlights": [24, 8, -12], "vignette": 0.558},
+     "cut": [
+      {"src": "aic-268229", "tone": "pop", "x": 1250, "y": 540, "s": 0.82, "enter": "up", "at": "+0.1", "sway": 0.5}],
+     "stamp": [
+      {"s": "NOT LIKE A STATUE", "at": "a05:Not", "x": 560, "y": 260, "size": 92, "rot": -4, "out": "a05:Affects-0.2", "color": "blood", "punch": 0.05},
+      {"s": "MISSED IT", "at": "a05:missed", "x": 560, "y": 520, "size": 140, "rot": -6, "color": "blood", "punch": 0.05}],
+     "strip": [
+      {"s": "the goal", "at": "a05:goal.", "x": 560, "y": 700, "rot": 2}],
+     "anno": [
+      {"at": "a05:Affects", "box": [930, 90, 1580, 960], "tag": "affects", "tag2": "affects = feelings", "at2": "a05:feelings."}]},
+    {"id": "A4", "theme": "paper", "cam": "push:0.03", "from": "a06", "to": "zoom_through 0.8", "collage": {"seed": 6, "sun": [1380, 400, 260], "mood": "dawn"}, "grade": {"contrast": 1.204, "sat": 1.225, "shadows": [10, 0, -6], "highlights": [22, 14, -4], "vignette": 0.45},
+     "cut": [
+      {"src": "aic-89240", "tone": "gold", "x": 1380, "y": 560, "s": 0.9, "enter": "up", "at": "+0.1", "sway": 0.4, "light": "left"}],
+     "strip": [
+      {"s": "apatheia", "at": "a06:Greek", "x": 560, "y": 260, "rot": -3},
+      {"s": "apathy", "at": "a06:apathy.", "x": 560, "y": 380, "rot": 2}],
+     "stamp": [
+      {"s": "NOT NUMBNESS", "at": "a06:numbness", "x": 600, "y": 560, "size": 110, "rot": -5, "color": "blood", "punch": 0.05}]},
+    {"id": "A5", "theme": "paper", "cam": "push:0.04", "from": "a07", "to": "iris_lock 0.9 960,520", "collage": {"seed": 7, "sun": [960, 420, 300], "mood": "night"}, "grade": {"contrast": 1.255, "sat": 1.09, "shadows": [-6, 0, 22], "highlights": [12, 8, 0], "vignette": 0.612},
+     "cut": [
+      {"src": "aic-58135", "tone": "moon", "x": 960, "y": 540, "s": 0.76, "enter": "pop", "at": "+0.1", "sway": 0.4, "light": "right"}],
+     "strip": [
+      {"s": "can't be hurt", "at": "a07:hurt.", "x": 420, "y": 230, "rot": -3},
+      {"s": "can't love", "at": "a07:love", "x": 1500, "y": 260, "rot": 3},
+      {"s": "can't protect", "at": "a07:protect", "x": 400, "y": 520, "rot": 2},
+      {"s": "can't be a father", "at": "a07:father.", "x": 1500, "y": 560, "rot": -2}]},
+    {"id": "A6", "theme": "paper", "cam": "push:0.03", "from": "a08", "to": "tear 0.9 960,560", "collage": {"seed": 8, "sun": [600, 400, 250], "mood": "cold"}, "grade": {"contrast": 1.238, "sat": 1.045, "shadows": [-12, 0, 24], "highlights": [0, 6, 16], "vignette": 0.54},
+     "cut": [
+      {"src": "aic-22278", "tone": "steel", "x": 1300, "y": 560, "s": 0.78, "enter": "right", "at": "+0.1", "sway": 0.5, "light": "left"}],
+     "strip": [
+      {"s": "“I'm fine.”", "at": "a08:fine.”", "x": 560, "y": 300, "rot": -4}],
+     "stamp": [
+      {"s": "CARVING", "at": "a08:carving", "x": 520, "y": 560, "size": 130, "rot": -5, "color": "crimson", "punch": 0.05}],
+     "marker": [
+      {"at": "a08:stone,", "x": 1300, "y": 470, "rx": 330, "ry": 380, "dur": 0.8}]},
+    {"id": "A7", "theme": "paper", "cam": "push:0.03", "from": "a09", "to": "crack 1.1 960,520", "collage": {"seed": 9, "sun": [960, 450, 320], "mood": "storm"}, "grade": {"contrast": 1.272, "sat": 1.135, "shadows": [-10, 6, 8], "highlights": [10, 12, 6], "vignette": 0.558},
+     "cut": [
+      {"src": "wc-74684054", "tone": "pop", "x": 1400, "y": 560, "s": 0.56, "enter": "up", "at": "+0.1", "sway": 0.4}],
+     "stamp": [
+      {"s": "DRAGGED", "at": "a09:dragged.", "x": 560, "y": 380, "size": 170, "rot": -4, "color": "amber", "punch": 0.05}],
+     "anno": [
+      {"at": "a09:Keep", "box": [330, 230, 920, 520], "tag": "keep this word"}],
+     "music": [
+      ["a09:They-0.15", "drop", 0.8],
+      ["a09:dragged.", "lift", 6]]},
+    {"id": "B0", "theme": "paper", "cam": "push:0.03", "from": "b01", "to": "ink_spread 0.9 1350,420", "collage": {"seed": 10, "sun": [1350, 420, 290], "mood": "night"}, "grade": {"contrast": 1.255, "sat": 1.09, "shadows": [-6, 0, 22], "highlights": [12, 8, 0], "vignette": 0.612},
+     "stamp": [
+      {"s": "MYTH II", "at": "b01:two.", "x": 520, "y": 300, "size": 170, "rot": -5, "out": "b02:Lucilius-0.3", "color": "amber", "punch": 0.05},
+      {"s": "PERMISSION", "at": "b02:permission.", "x": 560, "y": 300, "size": 100, "rot": -4, "color": "amber", "punch": 0.05}],
+     "strip": [
+      {"s": "a stoic never cries", "at": "b01:never", "x": 520, "y": 470, "rot": 2, "out": "b02:Lucilius-0.3"},
+      {"s": "Lucilius lost Flaccus", "at": "b02:Flaccus.", "x": 520, "y": 470, "rot": -2},
+      {"s": "a letter on grief", "at": "b02:grief.", "x": 520, "y": 590, "rot": 2}],
+     "cut": [
+      {"src": "aichd-68249", "tone": "moon", "x": 1350, "y": 540, "s": 0.86, "enter": "up", "at": "b02:Seneca's", "sway": 0.5, "light": "left"}],
+     "anno": [
+      {"at": "b02:Seneca's+0.4", "box": [1040, 90, 1560, 960], "tag": "Seneca · Letter 63"}]},
+    {"id": "B1", "theme": "charcoal", "cam": "push:0.03", "from": "b03", "to": "light_sweep 0.9", "type": "quote", "args": {"lines": "b03", "gold": ["dry", "weep,", "wail.”"], "y": 500, "size": "quote_s", "max_w": 1500, "cite": "Seneca, Moral Letters to Lucilius 63.1  ·  translated by Richard M. Gummere (1917)", "cite_y": 1000}, "no_captions": true,
+     "img": [
+      {"src": "aic-198468", "from": [960, 560, 0.95], "kb": [960, 520, 1.06], "alpha": 0.3, "mask": [960, 520, 760]}],
+     "music": [
+      ["b03", "lift", 8]]},
+    {"id": "B2", "theme": "paper", "cam": "push:0.03", "from": "b04", "to": "iris 0.9 1200,520", "collage": {"seed": 11, "sun": [700, 420, 260], "mood": "ember"}, "grade": {"contrast": 1.255, "sat": 1.27, "shadows": [20, -4, -16], "highlights": [24, 8, -12], "vignette": 0.558}, "leak": {"color": [255, 120, 40], "strength": 0.35, "seed": 13},
+     "cut": [
+      {"src": "aic-191184", "tone": "gold", "x": 1250, "y": 560, "s": 0.86, "enter": "up", "at": "+0.1", "sway": 0.5, "out": "b05:Later-0.4", "exit": "down", "light": "left"},
+      {"src": "aic-65825", "tone": "pop", "x": 1200, "y": 500, "s": 0.62, "enter": "right", "at": "b05:Later", "sway": 0.6}],
+     "stamp": [
+      {"s": "CRY", "at": "b04:cry.", "x": 560, "y": 380, "size": 200, "rot": -6, "out": "b05:Later-0.2", "color": "blood", "punch": 0.05},
+      {"s": "WEPT", "at": "b05:wept", "x": 460, "y": 520, "size": 170, "rot": -5, "color": "blood", "punch": 0.05}],
+     "anno": [
+      {"at": "b05:Serenus", "box": [840, 160, 1560, 860], "tag": "Annaeus Serenus"}],
+     "tear": [
+      {"at": "b04:dry.", "x": 1238, "y": 360, "len": 180, "dur": 1.6, "size": 1.4, "out": "b05:Later-0.4"}]},
+    {"id": "B3", "theme": "paper", "cam": "push:0.04", "from": "b06", "to": "zoom_through 0.8", "collage": {"seed": 12, "sun": [960, 440, 300], "mood": "storm"}, "grade": {"contrast": 1.272, "sat": 1.135, "shadows": [-10, 6, 8], "highlights": [10, 12, 6], "vignette": 0.558},
+     "stamp": [
+      {"s": "WEEP", "at": "b06:Weep,", "x": 560, "y": 420, "size": 190, "rot": -5, "color": "amber", "out": "b07:Weeping-0.2", "punch": 0.05},
+      {"s": "WAIL", "at": "b06:wail.", "x": 1360, "y": 420, "size": 190, "rot": 4, "out": "b07:Weeping-0.2", "color": "amber", "punch": 0.05}],
+     "cut": [
+      {"src": "aic-95604", "tone": "pop", "x": 960, "y": 640, "s": 0.5, "enter": "up", "at": "b07:Weeping", "sway": 0.5}],
+     "strip": [
+      {"s": "moving through", "at": "b07:through", "x": 430, "y": 620, "rot": -3},
+      {"s": "moving in", "at": "b07:Wailing", "x": 1490, "y": 620, "rot": 3}],
+     "marker": [
+      {"at": "b07:taking", "x": 1490, "y": 620, "rx": 200, "ry": 80, "dur": 0.8}]},
+    {"id": "B4", "theme": "paper", "cam": "push:0.03", "from": "b08", "to": "crack 1.1 960,520", "collage": {"seed": 13, "sun": [1350, 420, 280], "mood": "dawn"}, "leaves": {"n": 4, "seed": 22}, "grade": {"contrast": 1.204, "sat": 1.225, "shadows": [10, 0, -6], "highlights": [22, 14, -4], "vignette": 0.45},
+     "cut": [
+      {"src": "aic-29207", "tone": "pop", "x": 1320, "y": 540, "s": 0.78, "enter": "right", "at": "+0.1", "sway": 0.5}],
+     "strip": [
+      {"s": "tears: not the failure", "at": "b08:Tears", "x": 560, "y": 300, "rot": -3}],
+     "stamp": [
+      {"s": "FEEDS THE KIDS", "at": "b08:feeds", "x": 490, "y": 520, "size": 88, "rot": -5, "color": "blood", "punch": 0.05}],
+     "marker": [
+      {"at": "b08:funeral.", "x": 1320, "y": 470, "rx": 300, "ry": 330, "dur": 0.8}],
+     "music": [
+      ["b08:Then-0.15", "drop", 0.7],
+      ["b08:feeds", "lift", 6]]},
+    {"id": "C0", "theme": "paper", "cam": "push:0.03", "from": "c01", "to": "zoom_through 0.8", "collage": {"seed": 14, "sun": [1350, 420, 290], "mood": "cold"}, "grade": {"contrast": 1.238, "sat": 1.045, "shadows": [-12, 0, 24], "highlights": [0, 6, 16], "vignette": 0.54},
+     "stamp": [
+      {"s": "MYTH III", "at": "c01:three.", "x": 500, "y": 300, "size": 150, "rot": -5, "color": "crimson", "punch": 0.05}],
+     "strip": [
+      {"s": "a stoic keeps his distance", "at": "c01:keeps", "x": 560, "y": 470, "rot": -2, "out": "c02:Other-0.3"},
+      {"s": "don't need them", "at": "c02:need", "x": 520, "y": 470, "rot": 2},
+      {"s": "arm's length", "at": "c02:length,", "x": 520, "y": 600, "rot": -3},
+      {"s": "outside your control", "at": "c02:outside", "x": 520, "y": 730, "rot": 1}],
+     "cut": [
+      {"src": "wc-199799463", "tone": "pop", "x": 1420, "y": 520, "s": 0.54, "enter": "up", "at": "c02:This", "sway": 0.5}]},
+    {"id": "C1x", "theme": "paper", "cam": "push:0.03", "from": "c03", "to": "iris 0.9 1240,520", "collage": {"seed": 15, "sun": [560, 420, 260], "mood": "night"}, "grade": {"contrast": 1.255, "sat": 1.09, "shadows": [-6, 0, 22], "highlights": [12, 8, 0], "vignette": 0.612},
+     "cut": [
+      {"src": "aic-30212", "tone": "pop", "x": 1260, "y": 520, "s": 0.8, "enter": "up", "at": "+0.1", "sway": 0.5}],
+     "anno": [
+      {"at": "c03:friends", "box": [900, 80, 1620, 960], "tag": "calls: weekly", "tag2": "calls: 0", "at2": "c03:stopped"}],
+     "strip": [
+      {"s": "birthdays only", "at": "c03:birthdays,", "x": 520, "y": 330, "rot": -3},
+      {"s": "learned not to ask", "at": "c03:ask.", "x": 520, "y": 480, "rot": 2}]},
+    {"id": "C2x", "theme": "paper", "cam": "push:0.03", "from": "c04", "to": "ink_spread 0.9 960,560", "collage": {"seed": 1, "sun": [1300, 430, 280], "mood": "cold"}, "grade": {"contrast": 1.238, "sat": 1.045, "shadows": [-12, 0, 24], "highlights": [0, 6, 16], "vignette": 0.54},
+     "cut": [
+      {"src": "aichd-262", "tone": "steel", "x": 1300, "y": 560, "s": 0.9, "enter": "pop", "at": "+0.1", "sway": 0.5, "light": "left"}],
+     "strip": [
+      {"s": "1 · like a statue", "at": "c04:first", "x": 540, "y": 300, "rot": -3},
+      {"s": "2 · the relations", "at": "c04:second.", "x": 540, "y": 450, "rot": 2}],
+     "marker": [
+      {"at": "c04:second.+0.3", "x": 540, "y": 450, "rx": 300, "ry": 90, "dur": 0.8}]},
+    {"id": "C3x", "theme": "charcoal", "cam": "push:0.03", "from": "c05", "to": "light_sweep 0.9", "type": "quote", "args": {"lines": "c05", "gold": ["son,", "father,", "citizen.”"], "y": 500, "size": "quote_s", "max_w": 1500, "cite": "Epictetus, Discourses III.2  ·  translated by George Long (1877)", "cite_y": 1000}, "no_captions": true,
+     "img": [
+      {"src": "aic-12581", "from": [960, 560, 0.95], "kb": [960, 520, 1.06], "alpha": 0.3, "mask": [960, 520, 760]}],
+     "music": [
+      ["c05", "lift", 8]]},
+    {"id": "C4x", "theme": "paper", "cam": "push:0.03", "from": "c06", "to": "zoom_through 0.8", "collage": {"seed": 16, "sun": [1350, 420, 280], "mood": "ember"}, "grade": {"contrast": 1.255, "sat": 1.27, "shadows": [20, -4, -16], "highlights": [24, 8, -12], "vignette": 0.558}, "leak": {"color": [255, 130, 50], "strength": 0.35, "seed": 20},
+     "cut": [
+      {"src": "aic-12581", "tone": "pop", "x": 1350, "y": 540, "s": 0.82, "enter": "up", "at": "+0.1", "sway": 0.5}],
+     "stamp": [
+      {"s": "SON", "at": "c06:Son.", "x": 400, "y": 260, "size": 150, "rot": -5, "out": "c06:For-0.1", "color": "blood", "punch": 0.05},
+      {"s": "FATHER", "at": "c06:Father.", "x": 640, "y": 430, "size": 150, "rot": 3, "out": "c06:For-0.1", "color": "blood", "punch": 0.05},
+      {"s": "CITIZEN", "at": "c06:Citizen.", "x": 460, "y": 610, "size": 150, "rot": -3, "out": "c06:For-0.1", "color": "blood", "punch": 0.05},
+      {"s": "THE WORK", "at": "c06:work.#2", "x": 520, "y": 520, "size": 150, "rot": -4, "color": "blood", "punch": 0.05}],
+     "strip": [
+      {"s": "not a distraction", "at": "c06:distraction", "x": 520, "y": 300, "rot": -3}],
+     "anno": [
+      {"at": "c06:relationships", "box": [1010, 100, 1620, 980], "tag": "relationships"}]},
+    {"id": "C5x", "theme": "paper", "cam": "push:0.03", "from": "c07", "to": "ink_spread 0.9 960,520", "collage": {"seed": 17, "sun": [560, 420, 260], "mood": "ember"}, "grade": {"contrast": 1.255, "sat": 1.27, "shadows": [20, -4, -16], "highlights": [24, 8, -12], "vignette": 0.558},
+     "cut": [
+      {"src": "wc-146878854", "tone": "pop", "x": 1250, "y": 520, "s": 0.62, "enter": "right", "at": "+0.1", "sway": 0.5}],
+     "stamp": [
+      {"s": "STEP BACK?", "at": "c07:step", "x": 440, "y": 300, "size": 96, "rot": -5, "color": "blood", "punch": 0.05}],
+     "strip": [
+      {"s": "the Manual", "at": "c07:Manual,", "x": 520, "y": 520, "rot": 2}],
+     "anno": [
+      {"at": "c07:handbook", "box": [830, 160, 1520, 880], "tag": "Encheiridion · c. 125"}]},
+    {"id": "C6x", "theme": "charcoal", "cam": "push:0.03", "from": "c08", "to": "light_sweep 0.9", "type": "quote", "args": {"lines": "c08", "gold": ["sympathy,", "lament", "internally"], "y": 500, "size": "quote_s", "max_w": 1500, "cite": "Epictetus, Encheiridion XVI  ·  translated by George Long (1877)", "cite_y": 1000}, "no_captions": true,
+     "img": [
+      {"src": "aic-27975", "from": [960, 560, 0.95], "kb": [960, 520, 1.06], "alpha": 0.3, "mask": [960, 520, 760]}],
+     "music": [
+      ["c08", "lift", 8]]},
+    {"id": "C7x", "theme": "paper", "cam": "push:0.03", "from": "c09", "to": "iris 0.9 1240,520", "collage": {"seed": 18, "sun": [1300, 420, 280], "mood": "storm"}, "grade": {"contrast": 1.272, "sat": 1.135, "shadows": [-10, 6, 8], "highlights": [10, 12, 6], "vignette": 0.558},
+     "cut": [
+      {"src": "aic-27975", "tone": "pop", "x": 1250, "y": 520, "s": 0.56, "enter": "up", "at": "+0.1", "sway": 0.5, "out": "c09:storm-0.4", "exit": "down"},
+      {"src": "wc-15541926", "tone": "pop", "x": 1260, "y": 520, "s": 0.56, "enter": "up", "at": "c09:storm", "sway": 0.6}],
+     "strip": [
+      {"s": "sit with him", "at": "c09:Sit", "x": 480, "y": 260, "rot": -3},
+      {"s": "grieve with him", "at": "c09:Grieve", "x": 480, "y": 390, "rot": 2}],
+     "stamp": [
+      {"s": "NOT DISTANCE", "at": "c09:distance.", "x": 430, "y": 580, "size": 80, "rot": -4, "color": "amber", "punch": 0.05}]},
+    {"id": "C8x", "theme": "paper", "cam": "push:0.05", "from": "c10", "to": "zoom_through 0.8", "collage": {"seed": 19, "sun": [960, 430, 330], "mood": "night"}, "grade": {"contrast": 1.255, "sat": 1.09, "shadows": [-6, 0, 22], "highlights": [12, 8, 0], "vignette": 0.612},
+     "cut": [
+      {"src": "aic-70466", "tone": "moon", "x": 960, "y": 560, "s": 0.9, "enter": "up", "at": "+0.1", "sway": 0.4, "light": "right"}],
+     "stamp": [
+      {"s": "LONELY", "at": "c10:lonely,", "x": 1530, "y": 360, "size": 120, "rot": 5, "color": "amber", "punch": 0.05}],
+     "strip": [
+      {"s": "better excuses", "at": "c10:excuses.", "x": 470, "y": 360, "rot": -3}],
+     "music": [
+      ["c10-0.2", "drop", 1.0],
+      ["c10:lonely,", "lift", 6]]},
+    {"id": "D0", "theme": "paper", "cam": "push:0.03", "from": "d01", "to": "ink_spread 0.9 960,520", "collage": {"seed": 20, "sun": [1350, 420, 280], "mood": "dawn"}, "grade": {"contrast": 1.204, "sat": 1.225, "shadows": [10, 0, -6], "highlights": [22, 14, -4], "vignette": 0.45},
+     "cut": [
+      {"src": "wc-74784217", "tone": "pop", "x": 1330, "y": 520, "s": 0.74, "enter": "right", "at": "+0.1", "sway": 0.5}],
+     "stamp": [
+      {"s": "FEELING LESS?", "at": "d01:less,", "x": 520, "y": 300, "size": 96, "rot": -5, "color": "blood", "punch": 0.05}],
+     "strip": [
+      {"s": "the same passage", "at": "d01:same", "x": 520, "y": 500, "rot": 2}]},
+    {"id": "D1", "theme": "charcoal", "cam": "push:0.03", "from": "d02", "to": "light_sweep 0.9", "type": "quote", "args": {"lines": "d02", "gold": ["hurry", "away"], "y": 500, "size": "quote", "max_w": 1500, "cite": "Epictetus, Encheiridion XVI  ·  translated by George Long (1877)", "cite_y": 1000}, "no_captions": true,
+     "img": [
+      {"src": "aic-24645", "from": [960, 560, 0.95], "kb": [960, 520, 1.06], "alpha": 0.3, "mask": [960, 520, 760]}],
+     "music": [
+      ["d01>-0.1", "drop", 0.8],
+      ["d02", "lift", 7]]},
+    {"id": "D2", "theme": "paper", "cam": "push:0.03", "from": "d03", "to": "iris_lock 0.9 960,520", "collage": {"seed": 21, "sun": [1500, 360, 220], "mood": "storm"}, "leaves": {"n": 5, "seed": 23}, "long_ok": true, "grade": {"contrast": 1.272, "sat": 1.135, "shadows": [-10, 6, 8], "highlights": [10, 12, 6], "vignette": 0.558},
+     "cut": [
+      {"src": "aic-24645", "tone": "pop", "x": 1250, "y": 560, "s": 0.56, "enter": "up", "at": "+0.1", "sway": 0.4}],
+     "stamp": [
+      {"s": "DRAGGED", "at": "d03:Dragged.", "x": 470, "y": 260, "size": 140, "rot": -5, "out": "d04-0.2", "color": "amber", "punch": 0.05},
+      {"s": "CHOOSE", "at": "d04:choose", "x": 360, "y": 580, "size": 120, "rot": -4, "color": "amber", "punch": 0.05}],
+     "strip": [
+      {"s": "feeling = the wave", "at": "d04:wave", "x": 520, "y": 300, "rot": -3},
+      {"s": "hurry you away", "at": "d03+0.1", "x": 1180, "y": 150, "rot": 2, "out": "d04-0.2"},
+      {"s": "being dragged", "at": "d04:Being", "x": 520, "y": 420, "rot": 2},
+      {"s": "soaked to the bone", "at": "d04:soaked", "x": 1480, "y": 150, "rot": -2}],
+     "marker": [
+      {"at": "d04:stand.", "x": 520, "y": 560, "rx": 260, "ry": 120, "dur": 0.8}]},
+    {"id": "D3", "theme": "paper", "cam": "push:0.04", "from": "d05", "to": "tear 0.9 960,560", "collage": {"seed": 22, "sun": [960, 440, 300], "mood": "dawn"}, "grade": {"contrast": 1.204, "sat": 1.225, "shadows": [10, 0, -6], "highlights": [22, 14, -4], "vignette": 0.45}, "leak": {"color": [255, 180, 70], "strength": 0.35, "seed": 28},
+     "cut": [
+      {"src": "aic-11625", "tone": "gold", "x": 960, "y": 560, "s": 0.96, "enter": "up", "at": "+0.1", "sway": 0.6, "light": "right"}],
+     "strip": [
+      {"s": "1 · name it", "at": "d05:Name", "x": 430, "y": 260, "rot": -3},
+      {"s": "2 · feel it", "at": "d05:Feel", "x": 1490, "y": 300, "rot": 3},
+      {"s": "3 · choose the act", "at": "d05:Then", "x": 470, "y": 520, "rot": 2}]},
+    {"id": "E0", "theme": "paper", "cam": "push:0.03", "from": "e01", "to": "zoom_through 0.8", "collage": {"seed": 23, "sun": [1350, 400, 280], "mood": "ember"}, "long_ok": true, "grade": {"contrast": 1.255, "sat": 1.27, "shadows": [20, -4, -16], "highlights": [24, 8, -12], "vignette": 0.558}, "leak": {"color": [255, 140, 60], "strength": 0.35, "seed": 29},
+     "stamp": [
+      {"s": "THIS WEEK", "at": "e01:practice", "x": 560, "y": 260, "size": 130, "rot": -5, "color": "blood", "punch": 0.05}],
+     "strip": [
+      {"s": "one person", "at": "e01:person.", "x": 500, "y": 420, "rot": -2},
+      {"s": "one sentence", "at": "e01:sentence", "x": 520, "y": 530, "rot": 2},
+      {"s": "“I missed you.”", "at": "e02:missed", "x": 1380, "y": 180, "rot": 3},
+      {"s": "“I'm proud of you.”", "at": "e02:proud", "x": 1380, "y": 290, "rot": -2},
+      {"s": "out loud", "at": "e02:loud,", "x": 520, "y": 660, "rot": -3}],
+     "cut": [
+      {"src": "wc-148017086", "tone": "gold", "x": 1350, "y": 700, "s": 0.62, "enter": "up", "at": "+0.1", "sway": 0.5, "light": "left"}]},
+    {"id": "E1", "theme": "paper", "cam": "push:0.04", "from": "e03", "to": "iris 0.9 960,520", "collage": {"seed": 24, "sun": [960, 430, 320], "mood": "dawn"}, "leaves": {"n": 5, "seed": 24}, "grade": {"contrast": 1.204, "sat": 1.225, "shadows": [10, 0, -6], "highlights": [22, 14, -4], "vignette": 0.45},
+     "cut": [
+      {"src": "aic-198468", "tone": "gold", "x": 960, "y": 580, "s": 0.62, "enter": "pop", "at": "+0.1", "sway": 0.5, "light": "right"}],
+     "strip": [
+      {"s": "not weakness", "at": "e03:weakness", "x": 380, "y": 330, "rot": -3},
+      {"s": "holding the room", "at": "e03:holding", "x": 1560, "y": 330, "rot": 3}],
+     "music": [
+      ["e03:That's#2", "lift", 6]],
+     "marker": [
+      {"at": "e03:everything,", "x": 960, "y": 540, "rx": 290, "ry": 340, "dur": 0.8}]},
+    {"id": "Z0", "theme": "paper", "cam": "push:0.03", "from": "z01", "to": "zoom_through 0.8", "collage": {"seed": 25, "sun": [960, 440, 300], "mood": "cold"}, "grade": {"contrast": 1.238, "sat": 1.045, "shadows": [-12, 0, 24], "highlights": [0, 6, 16], "vignette": 0.54},
+     "cut": [
+      {"src": "wc-78353416", "tone": "steel", "x": 960, "y": 720, "s": 0.45, "enter": "up", "at": "+0.1", "sway": 0.4, "light": "right"}],
+     "strip": [
+      {"s": "feel nothing", "at": "z01:Feel", "x": 420, "y": 230, "rot": -3},
+      {"s": "never cry", "at": "z01:Never", "x": 960, "y": 200, "rot": 2},
+      {"s": "keep your distance", "at": "z01:Keep", "x": 1500, "y": 230, "rot": -2}],
+     "stamp": [
+      {"s": "MYTHS", "at": "z01:myths,", "x": 960, "y": 370, "size": 120, "rot": -4, "color": "crimson", "punch": 0.05}]},
+    {"id": "Z1", "theme": "paper", "cam": "push:0.03", "from": "z02", "to": "iris_lock 0.9 960,520", "collage": {"seed": 26, "sun": [1350, 420, 280], "mood": "ember"}, "grade": {"contrast": 1.255, "sat": 1.27, "shadows": [20, -4, -16], "highlights": [24, 8, -12], "vignette": 0.558}, "leak": {"color": [255, 150, 60], "strength": 0.35, "seed": 32},
+     "cut": [
+      {"src": "aic-53169", "tone": "pop", "x": 1320, "y": 520, "s": 0.6, "enter": "right", "at": "+0.1", "sway": 0.5}],
+     "strip": [
+      {"s": "“all good”", "at": "z02:good,”", "x": 520, "y": 300, "rot": -3}],
+     "stamp": [
+      {"s": "SEND HIM THIS", "at": "z02:send", "x": 470, "y": 500, "size": 84, "rot": -5, "color": "blood", "punch": 0.05}]},
+    {"id": "Z2", "theme": "paper", "cam": "push:0.04", "from": "z03", "to": "ink_spread 0.9 960,560", "collage": {"seed": 27, "sun": [960, 430, 300], "mood": "dawn"}, "grade": {"contrast": 1.204, "sat": 1.225, "shadows": [10, 0, -6], "highlights": [22, 14, -4], "vignette": 0.45},
+     "cut": [
+      {"src": "aic-67584", "tone": "color", "x": 1240, "y": 540, "s": 0.72, "enter": "pop", "at": "+0.1", "sway": 0.5}],
+     "stamp": [
+      {"s": "FRIDAY", "at": "z03+0.15", "x": 480, "y": 300, "size": 140, "rot": -5, "color": "blood", "punch": 0.05}],
+     "strip": [
+      {"s": "the best revenge", "at": "z03:revenge", "x": 520, "y": 500, "rot": 3}],
+     "anno": [
+      {"at": "z03:Marcus", "box": [920, 110, 1560, 960], "tag": "Marcus Aurelius"}]},
+    {"id": "Z3", "theme": "charcoal", "from": "z04", "type": "endcard", "args": {"line": "z04", "gold": ["dragged."]}, "no_captions": true,
+     "cues": [
+      ["z05", "signature", 0.45]]}
   ]
 }
