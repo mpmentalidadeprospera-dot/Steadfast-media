@@ -1,0 +1,18 @@
+{
+ "script": "",
+ "variants": [
+  {
+   "name": "hook-brian",
+   "script": "longform/videos/v05b/narr/hook.json",
+   "engine": "fetch",
+   "voice": "vidiq-elevenlabs-brian",
+   "urls": {
+    "h01": "https://assets.vidiq.com/voiceovers/8cbf6e8f-e8b7-4558-8f54-c7d02886592f/b6eb1a36-ad62-432e-aa27-e1a92b29478e.mp3",
+    "h02": "https://assets.vidiq.com/voiceovers/8cbf6e8f-e8b7-4558-8f54-c7d02886592f/eb0c8bc2-fa02-41f2-88ee-64b369dd74b5.mp3",
+    "h03": "https://assets.vidiq.com/voiceovers/8cbf6e8f-e8b7-4558-8f54-c7d02886592f/8f71c59e-1e4e-4873-8f99-9b51dbb7dc82.mp3",
+    "p01": "https://assets.vidiq.com/voiceovers/8cbf6e8f-e8b7-4558-8f54-c7d02886592f/cb75ba18-c618-42f6-b1a7-05fa3c22a977.mp3",
+    "p02": "https://assets.vidiq.com/voiceovers/8cbf6e8f-e8b7-4558-8f54-c7d02886592f/7aa4dac1-2da9-442e-8bb2-5163a779adcc.mp3"
+   }
+  }
+ ]
+}

@@ -55,7 +55,8 @@ def main() -> None:
     ap.add_argument("--cfg", type=float, default=0.45)
     ap.add_argument("--temperature", type=float, default=0.8)
     ap.add_argument("--seed", type=int, default=7)
-    ap.add_argument("--engine", default="chatterbox", choices=["chatterbox", "kokoro", "elevenlabs"])
+    ap.add_argument("--engine", default="chatterbox", choices=["chatterbox", "kokoro", "elevenlabs", "fetch"])
+    ap.add_argument("--urls", default=None, help="fetch: JSON {line id: audio URL} (a voiceover made elsewhere, e.g. vidIQ)")
     ap.add_argument("--model", default="eleven_multilingual_v2", help="ElevenLabs model id")
     ap.add_argument("--stability", type=float, default=0.45, help="ElevenLabs stability (lower = more expressive)")
     ap.add_argument("--style", type=float, default=0.25, help="ElevenLabs style exaggeration")
@@ -66,7 +67,21 @@ def main() -> None:
     torch.set_num_threads(os.cpu_count() or 4)
     t0 = time.time()
     script_lines = json.loads(Path(args.script).read_text(encoding="utf-8"))["lines"]
-    if args.engine == "elevenlabs":
+    if args.engine == "fetch":
+        import subprocess
+        import tempfile
+        import urllib.request
+
+        urls = json.loads(args.urls)
+        sr = 24000
+
+        def speak(line):
+            with tempfile.TemporaryDirectory() as d:
+                (Path(d) / "a.mp3").write_bytes(urllib.request.urlopen(urls[line["id"]], timeout=120).read())
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{d}/a.mp3", "-ac", "1", "-ar", str(sr), f"{d}/a.wav"], check=True)
+                wav, _ = sf.read(f"{d}/a.wav", dtype="float32")
+            return wav
+    elif args.engine == "elevenlabs":
         import subprocess
         import tempfile
         import urllib.request
@@ -162,6 +177,7 @@ def main() -> None:
     stats = {
         "voice": (f"kokoro:{args.voice}@{args.speed}" if args.engine == "kokoro"
                   else f"elevenlabs:{args.voice}:{args.model}@{args.speed}" if args.engine == "elevenlabs"
+                  else f"fetch:{args.voice}" if args.engine == "fetch"
                   else (Path(args.ref).stem if args.ref else "chatterbox-default")),
         "sample_rate": sr,
         "duration_s": round(len(narration) / sr, 2),

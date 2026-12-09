@@ -1,0 +1,31 @@
+{
+ "title": "v05b teste ElevenLabs (vidIQ)",
+ "lines": [
+  {
+   "id": "h01",
+   "text": "There's a Stoic myth that turns men cold. It says a strong man feels nothing.",
+   "pause_after": 0.8,
+   "say": "There's a Stowick myth that turns men cold. It says a strong man feels nothing."
+  },
+  {
+   "id": "h02",
+   "text": "But the Stoics cried. At funerals. Over friends. In their letters. And they still called themselves Stoics.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "h03",
+   "text": "Somewhere between them and us, a philosophy about mastering your feelings became an excuse for burying them.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "p01",
+   "text": "Here are three things men think Stoicism asks of them. Feel nothing. Never cry. Keep your distance. And here's what the Stoics actually wrote about each one.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "p02",
+   "text": "The third myth is the dangerous one. It's quietly costing you the people you love.",
+   "pause_after": 1.0
+  }
+ ]
+}
