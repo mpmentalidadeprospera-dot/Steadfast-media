@@ -32,7 +32,15 @@ def save(out: Path, key: str, url: str, meta: dict) -> bool:
     folder = out / key
     if (folder / "image.jpg").exists():
         return False
-    r = requests.get(url, headers=UA, timeout=60)
+    for attempt in range(4):  # Commons answers 429 when downloads come too fast: wait and retry
+        try:
+            r = requests.get(url, headers=UA, timeout=60)
+        except requests.RequestException as e:
+            print(f"  {key}: {type(e).__name__}")
+            return False
+        if r.status_code != 429:
+            break
+        time.sleep(6 * (attempt + 1))
     if r.status_code != 200 or not r.headers.get("content-type", "").startswith("image"):
         print(f"  {key}: imagem HTTP {r.status_code} {r.headers.get('content-type')}")
         return False
@@ -146,7 +154,7 @@ def commons(query: str, limit: int, out: Path) -> int:
                 "author": re.sub("<[^>]+>", "", artist).strip()[:120], "date": em.get("DateTimeOriginal", {}).get("value", "")[:40],
                 "page": info.get("descriptionurl", ""), "query": query}
         n += save(out, f"wc-{pg['pageid']}", info.get("thumburl") or info["url"], meta)
-        time.sleep(0.3)
+        time.sleep(1.5)
     return n
 
 
@@ -190,12 +198,12 @@ def main() -> None:
         if q.startswith("aichd:"):       # "aichd:ID": one AIC work at 1686 px (full-screen faces, thumbnails)
             total += aic_hd(q[6:].strip(), args.out)
             continue
-        if "met" in args.sources:
-            total += met(q, args.limit, args.out)
-        if "aic" in args.sources:
-            total += aic(q, args.limit, args.out)
-        if "commons" in args.sources:
-            total += commons(q, args.limit, args.out)
+        for name, fn in (("met", met), ("aic", aic), ("commons", commons)):
+            if name in args.sources:
+                try:  # one slow or failing source must not lose the images already saved by the others
+                    total += fn(q, args.limit, args.out)
+                except Exception as e:  # noqa: BLE001
+                    print(f"{name} '{q}': falhou ({type(e).__name__}: {str(e)[:120]})")
     print(f"total novas: {total}")
 
 
