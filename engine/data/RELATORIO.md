@@ -1,16 +1,16 @@
 # Relatório do Steadfast
-_Atualizado em 09/12/2026 21:13 (horário de Brasília). Gerado pelo motor; não edite à mão._
+_Atualizado em 10/12/2026 06:23 (horário de Brasília). Gerado pelo motor; não edite à mão._
 
 ## Seguidores
 - **Instagram:** sem dados ainda
-- **YouTube:** 18
+- **YouTube:** 18 (+6 em 7 dias)
 - **TikTok:** sem dados ainda
 
 ## Últimos 30 dias por rede
 | Rede | Posts | Views | Média de views | Gancho médio | Retenção média | Chegam ao fim | Reveem | Compart. por 100 views |
 |---|---|---|---|---|---|---|---|---|
 | instagram | 0 | — | — | — | — | — | — | — |
-| youtube | 23 | 11.8k | 512 | 47% | 53% | 15% | 14% | 0% |
+| youtube | 22 | 11.7k | 534 | 48% | 54% | 15% | 14% | 0% |
 | tiktok | 0 | — | — | — | — | — | — | — |
 
 ## Top 10 dos últimos 30 dias
@@ -30,7 +30,7 @@ _Atualizado em 09/12/2026 21:13 (horário de Brasília). Gerado pelo motor; não
 ## Vídeos longos (YouTube)
 | Data | Vídeo | Views | Impressões | CTR | Duração média | Retenção | Inscritos | De onde vêm |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-06 | [You're Not Kind. You're Afraid.](https://www.youtube.com/watch?v=oimcXmqgDlU) | 26 | — | — | 2:46 | 32% | 1 | sugeridos 73%, inscritos 15% |
+| 2026-12-06 | [You're Not Kind. You're Afraid.](https://www.youtube.com/watch?v=oimcXmqgDlU) | 26 | — | — | 2:46 | 32% | 1 | sugeridos 77%, inscritos 15% |
 | 2026-12-05 | [Epictetus Was a Slave. He Was Freer Than You.](https://www.youtube.com/watch?v=V0k8tBnwAmk) | 38 | — | — | 3:37 | 43% | 0 | sugeridos 53%, inscritos 37% |
 | 2026-12-04 | [The 3 Rules Marcus Aurelius Used to Get Out of Bed](https://www.youtube.com/watch?v=Oz9vCZtSUkQ) | 181 | — | — | 2:07 | 22% | 1 | sugeridos 88%, inscritos 6% |
 
