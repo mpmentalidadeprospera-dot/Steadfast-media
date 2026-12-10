@@ -1,0 +1,12 @@
+{
+ "script": "",
+ "variants": [
+  {
+   "name": "v06-n1",
+   "script": "longform/videos/v06/narr/n1.json",
+   "engine": "qwen3",
+   "voice": "longform/voices/qwen_narrator.wav",
+   "qwen_size": "1.7B"
+  }
+ ]
+}

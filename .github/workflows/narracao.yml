@@ -90,18 +90,18 @@ jobs:
       - name: Instalar Kokoro (só quando o pedido usa engine kokoro)
         if: matrix.engine == 'kokoro'
         run: |
-          sudo apt-get install -y -qq espeak-ng > /dev/null
+          sudo apt-get update -qq > /dev/null || true; sudo apt-get install -y -qq espeak-ng > /dev/null
           pip install -q "kokoro>=0.9.4"
 
       - name: Instalar Qwen3-TTS (só quando o pedido usa engine qwen3; Apache-2.0)
         if: matrix.engine == 'qwen3'
         run: |
-          sudo apt-get install -y -qq sox > /dev/null
+          sudo apt-get update -qq > /dev/null || true; sudo apt-get install -y -qq sox > /dev/null
           pip install -q "qwen-tts==0.1.1"
 
       - name: Instalar ffmpeg (ElevenLabs e locução importada chegam em MP3)
         if: matrix.engine == 'elevenlabs' || matrix.engine == 'fetch'
-        run: sudo apt-get install -y -qq ffmpeg > /dev/null
+        run: sudo apt-get update -qq > /dev/null || true; sudo apt-get install -y -qq ffmpeg > /dev/null
 
       - name: Narrar
         env:
