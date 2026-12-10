@@ -1,15 +1,27 @@
 {
-  "collected_at": "2026-12-09T09:23:29Z",
+  "collected_at": "2026-12-10T00:13:57Z",
   "channel": "The Steadfast",
   "videos": [
+    {
+      "id": "UOsD-17HAIk",
+      "title": "14 drafts of the text you'll send him. – Marcus Aurelius | The Counter, Rep 10",
+      "published_at": "2026-12-09T13:07:45Z",
+      "duration_s": 22.0,
+      "privacy": "public",
+      "views_public": 246,
+      "likes_public": 6,
+      "comments_public": 0,
+      "analytics": {},
+      "traffic_sources": {}
+    },
     {
       "id": "ojpNSWkxLGk",
       "title": "9 years without crying. He calls it strength. – Seneca | The Counter, Rep 09",
       "published_at": "2026-12-08T13:07:47Z",
       "duration_s": 19.0,
       "privacy": "public",
-      "views_public": 967,
-      "likes_public": 15,
+      "views_public": 1161,
+      "likes_public": 17,
       "comments_public": 0,
       "analytics": {},
       "traffic_sources": {}
@@ -20,11 +32,27 @@
       "published_at": "2026-12-07T13:07:47Z",
       "duration_s": 19.0,
       "privacy": "public",
-      "views_public": 142,
+      "views_public": 161,
       "likes_public": 1,
       "comments_public": 0,
-      "analytics": {},
-      "traffic_sources": {}
+      "analytics": {
+        "views": 132,
+        "engagedViews": 58,
+        "estimatedMinutesWatched": 12,
+        "averageViewDuration": 10,
+        "averageViewPercentage": 54.24,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      },
+      "traffic_sources": {
+        "SHORTS": 129,
+        "YT_OTHER_PAGE": 2,
+        "YT_SEARCH": 1,
+        "NO_LINK_OTHER": 0
+      }
     },
     {
       "id": "oimcXmqgDlU",
@@ -32,15 +60,15 @@
       "published_at": "2026-12-06T13:07:58Z",
       "duration_s": 519.0,
       "privacy": "public",
-      "views_public": 34,
+      "views_public": 35,
       "likes_public": 1,
       "comments_public": 0,
       "analytics": {
-        "views": 24,
-        "engagedViews": 20,
+        "views": 26,
+        "engagedViews": 22,
         "estimatedMinutesWatched": 65,
-        "averageViewDuration": 180,
-        "averageViewPercentage": 34.85,
+        "averageViewDuration": 166,
+        "averageViewPercentage": 32.01,
         "likes": 1,
         "comments": 0,
         "shares": 1,
@@ -48,8 +76,8 @@
         "subscribersLost": 0
       },
       "traffic_sources": {
-        "RELATED_VIDEO": 18,
-        "SUBSCRIBER": 3,
+        "RELATED_VIDEO": 19,
+        "SUBSCRIBER": 4,
         "NO_LINK_OTHER": 1,
         "YT_CHANNEL": 1,
         "YT_SEARCH": 1
@@ -61,15 +89,15 @@
       "published_at": "2026-12-06T13:03:00Z",
       "duration_s": 19.0,
       "privacy": "public",
-      "views_public": 506,
+      "views_public": 510,
       "likes_public": 2,
       "comments_public": 0,
       "analytics": {
-        "views": 499,
-        "engagedViews": 193,
+        "views": 508,
+        "engagedViews": 196,
         "estimatedMinutesWatched": 38,
         "averageViewDuration": 9,
-        "averageViewPercentage": 49.6,
+        "averageViewPercentage": 49.55,
         "likes": 2,
         "comments": 0,
         "shares": 0,
@@ -77,7 +105,7 @@
         "subscribersLost": 0
       },
       "traffic_sources": {
-        "SHORTS": 474,
+        "SHORTS": 483,
         "YT_OTHER_PAGE": 14,
         "YT_SEARCH": 8,
         "YT_CHANNEL": 3,
@@ -94,11 +122,11 @@
       "likes_public": 1,
       "comments_public": 0,
       "analytics": {
-        "views": 32,
-        "engagedViews": 22,
-        "estimatedMinutesWatched": 84,
-        "averageViewDuration": 226,
-        "averageViewPercentage": 44.58,
+        "views": 38,
+        "engagedViews": 23,
+        "estimatedMinutesWatched": 85,
+        "averageViewDuration": 217,
+        "averageViewPercentage": 42.73,
         "likes": 1,
         "comments": 0,
         "shares": 1,
@@ -107,8 +135,9 @@
       },
       "traffic_sources": {
         "RELATED_VIDEO": 20,
-        "SUBSCRIBER": 9,
+        "SUBSCRIBER": 14,
         "YT_CHANNEL": 2,
+        "YT_SEARCH": 1,
         "YT_OTHER_PAGE": 1,
         "NO_LINK_OTHER": 0
       }
@@ -119,23 +148,23 @@
       "published_at": "2026-12-05T13:04:19Z",
       "duration_s": 17.0,
       "privacy": "public",
-      "views_public": 1232,
+      "views_public": 1237,
       "likes_public": 20,
       "comments_public": 0,
       "analytics": {
-        "views": 1229,
-        "engagedViews": 591,
+        "views": 1230,
+        "engagedViews": 592,
         "estimatedMinutesWatched": 130,
         "averageViewDuration": 11,
-        "averageViewPercentage": 67.42,
-        "likes": 19,
+        "averageViewPercentage": 67.43,
+        "likes": 20,
         "comments": 0,
         "shares": 0,
         "subscribersGained": 2,
         "subscribersLost": 0
       },
       "traffic_sources": {
-        "SHORTS": 1172,
+        "SHORTS": 1173,
         "YT_OTHER_PAGE": 24,
         "YT_SEARCH": 23,
         "YT_CHANNEL": 6,
@@ -149,15 +178,15 @@
       "published_at": "2026-12-04T13:07:56Z",
       "duration_s": 579.0,
       "privacy": "public",
-      "views_public": 182,
+      "views_public": 183,
       "likes_public": 6,
       "comments_public": 0,
       "analytics": {
-        "views": 171,
-        "engagedViews": 156,
-        "estimatedMinutesWatched": 370,
-        "averageViewDuration": 131,
-        "averageViewPercentage": 22.65,
+        "views": 181,
+        "engagedViews": 162,
+        "estimatedMinutesWatched": 372,
+        "averageViewDuration": 127,
+        "averageViewPercentage": 21.94,
         "likes": 6,
         "comments": 0,
         "shares": 2,
@@ -165,9 +194,9 @@
         "subscribersLost": 0
       },
       "traffic_sources": {
-        "RELATED_VIDEO": 154,
+        "RELATED_VIDEO": 159,
+        "SUBSCRIBER": 11,
         "NO_LINK_OTHER": 6,
-        "SUBSCRIBER": 6,
         "YT_OTHER_PAGE": 3,
         "YT_CHANNEL": 1,
         "PLAYLIST": 1
@@ -487,12 +516,6 @@
         "shares": 0,
         "subscribersGained": 0,
         "subscribersLost": 0
-      },
-      "traffic_sources": {
-        "SHORTS": 22,
-        "YT_CHANNEL": 3,
-        "YT_OTHER_PAGE": 1,
-        "NO_LINK_OTHER": 0
       }
     },
     {
