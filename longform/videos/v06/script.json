@@ -237,7 +237,8 @@
   {
    "id": "z02",
    "text": "Send this to the friend who's heard you talk about him one too many times. They'll get it.",
-   "pause_after": 0.8
+   "pause_after": 0.8,
+   "say_qwen": "Send this... to the friend who's heard you talk about him one too many times. They'll get it."
   },
   {
    "id": "z03",
@@ -247,12 +248,14 @@
   {
    "id": "z04",
    "text": "Don't get even. Get free.",
-   "pause_after": 1.0
+   "pause_after": 1.0,
+   "say_qwen": "Don't get even... Get free."
   },
   {
    "id": "z05",
    "text": "Stay steadfast.",
-   "pause_after": 0.5
+   "pause_after": 0.5,
+   "say_qwen": "Stay... steadfast."
   }
  ]
 }

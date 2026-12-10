@@ -1,0 +1,12 @@
+{
+ "script": "",
+ "variants": [
+  {
+   "name": "v06-zfix",
+   "script": "longform/videos/v06/narr/zfix.json",
+   "engine": "qwen3",
+   "voice": "longform/voices/qwen_narrator.wav",
+   "qwen_size": "1.7B"
+  }
+ ]
+}
