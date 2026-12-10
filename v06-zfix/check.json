@@ -1,0 +1,49 @@
+{
+  "mean_wer": 0.0,
+  "worst": [
+    {
+      "id": "z02",
+      "script": "Send this to the friend who's heard you talk about him one too many times. They'll get it.",
+      "heard": "Send this to the friend who's heard you talk about him one too many times. They'll get it.",
+      "wer": 0.0,
+      "median_f0_hz": 108.8
+    },
+    {
+      "id": "z04",
+      "script": "Don't get even. Get free.",
+      "heard": "Don't get even. Get free.",
+      "wer": 0.0,
+      "median_f0_hz": 87.3
+    },
+    {
+      "id": "z05",
+      "script": "Stay steadfast.",
+      "heard": "Stay steadfast.",
+      "wer": 0.0,
+      "median_f0_hz": 78.3
+    }
+  ],
+  "lines": [
+    {
+      "id": "z02",
+      "script": "Send this to the friend who's heard you talk about him one too many times. They'll get it.",
+      "heard": "Send this to the friend who's heard you talk about him one too many times. They'll get it.",
+      "wer": 0.0,
+      "median_f0_hz": 108.8
+    },
+    {
+      "id": "z04",
+      "script": "Don't get even. Get free.",
+      "heard": "Don't get even. Get free.",
+      "wer": 0.0,
+      "median_f0_hz": 87.3
+    },
+    {
+      "id": "z05",
+      "script": "Stay steadfast.",
+      "heard": "Stay steadfast.",
+      "wer": 0.0,
+      "median_f0_hz": 78.3
+    }
+  ]
+}

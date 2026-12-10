@@ -1,0 +1,35 @@
+{
+  "stats": {
+    "voice": "qwen3-1.7B:longform/voices/qwen_narrator.wav",
+    "sample_rate": 24000,
+    "duration_s": 12.5,
+    "model_load_s": 38.8,
+    "generation_s": 180.2,
+    "seconds_of_compute_per_second_of_audio": 18.39,
+    "settings": {
+      "exaggeration": 0.5,
+      "cfg_weight": 0.45,
+      "temperature": 0.8
+    }
+  },
+  "lines": [
+    {
+      "id": "z02",
+      "text": "Send this to the friend who's heard you talk about him one too many times. They'll get it.",
+      "start": 0.4,
+      "end": 5.705
+    },
+    {
+      "id": "z04",
+      "text": "Don't get even. Get free.",
+      "start": 6.505,
+      "end": 9.091
+    },
+    {
+      "id": "z05",
+      "text": "Stay steadfast.",
+      "start": 10.091,
+      "end": 11.999
+    }
+  ]
+}
