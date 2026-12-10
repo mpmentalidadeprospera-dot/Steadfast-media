@@ -42,7 +42,8 @@ jobs:
           args=()
           IFS=';' read -ra qs <<< "$QUERIES"
           for q in "${qs[@]}"; do q="$(echo "$q" | xargs)"; [ -n "$q" ] && args+=(--query "$q"); done
-          python longform/tools/fetch_assets.py "${args[@]}" --limit "$LIMIT" --out ../assets/img
+          # stop downloading at 20 min so the images already saved are always published (the job dies at 30)
+          timeout 20m python longform/tools/fetch_assets.py "${args[@]}" --limit "$LIMIT" --out ../assets/img || echo "::warning::busca interrompida; publicando o que já baixou"
       - name: Publicar na branch assets
         run: |
           cd ../assets
