@@ -1,0 +1,36 @@
+{
+ "title": "v06 n5",
+ "lines": [
+  {
+   "id": "d01",
+   "text": "So what did Marcus do, when it was his turn?",
+   "pause_after": 0.8
+  },
+  {
+   "id": "d02",
+   "text": "In the year 175, Avidius Cassius, his most trusted general, the man he'd put in charge of the whole East, declared himself emperor. A friend, trying to take his throne.",
+   "pause_after": 0.7,
+   "say_qwen": "In the year one seventy-five, Avidius Cassius, his most trusted general, the man he'd put in charge of the whole East, declared himself emperor. A friend, trying to take his throne."
+  },
+  {
+   "id": "d03",
+   "text": "Marcus told his soldiers he hoped Cassius would be taken alive, so he could pardon him. He never got the chance. Cassius's own officers killed him, and brought his head to the emperor.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "d04",
+   "text": "Marcus refused to look at it. He ordered it buried.",
+   "pause_after": 1.2
+  },
+  {
+   "id": "d05",
+   "text": "Then, with the rebels at his mercy, he put almost no one to death. He even had the records against one of them burned, so no shame would follow the man home.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "d06",
+   "text": "That's the best revenge, in practice. Cassius tried to make him an enemy. Marcus refused to become one.",
+   "pause_after": 1.1
+  }
+ ]
+}

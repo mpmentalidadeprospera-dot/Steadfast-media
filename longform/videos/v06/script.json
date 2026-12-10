@@ -1,0 +1,258 @@
+{
+ "title": "The Best Revenge Marcus Aurelius Ever Wrote Down",
+ "language": "en",
+ "format": "v2 (FORMATO.md): one line = one short paragraph; 'voice': 'quote' lines are slowed and given a little room. First 5 s confirm the click (07/12/2026). Voice: Qwen3-TTS channel narrator (qwen_narrator.wav).",
+ "notes": "Long-form #6, The Duel (Friday 11/12/2026). Quotes checked 10/12/2026 against George Long's translation (Project Gutenberg #6920, Standard Ebooks, MIT Classics): Meditations VI.6 (Long's bracketed '[the wrong-doer]' shown without brackets), XI.18 (eighth) and IV.18 (first clause). Cassius story: Cassius Dio, Roman History, Epitome of Book 72 (LCL vol. IX, 71.27-28): head refused and buried, no one put to death in the provinces, records of Flavius Calvisius burned; hope to pardon him from Dio's speech (71.26). Unique element: the Avidius Cassius episode.",
+ "lines": [
+  {
+   "id": "h01",
+   "text": "Marcus Aurelius wrote down the best revenge there is. One line, in a private notebook. And it's the opposite of what you want to do.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "h02",
+   "text": "So first, a question. Who are you still trying to get even with?",
+   "pause_after": 1.2
+  },
+  {
+   "id": "h03",
+   "text": "Don't say the name. You already thought it.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "h04",
+   "text": "An ex. A brother. The friend who took the credit. The boss who made you small in front of everyone. Somewhere in your head, that fight is still going.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "p01",
+   "text": "So let's settle it properly. Three rounds. In one corner, what the world tells you to do when someone wrongs you. In the other, what an emperor wrote in a notebook nobody was meant to read.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "p02",
+   "text": "And watch round three. The world's advice wins it on points, and still loses the fight.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "s00",
+   "text": "This is The Duel. The world's advice in one corner. A Stoic emperor in the other.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "k01",
+   "text": "If someone's still living rent-free in your head, subscribe. Every week, one Stoic practice to evict him.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "a01",
+   "text": "Round one. Hit back.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "a02",
+   "text": "The world's advice is simple. He hurt you, so hurt him back. Harder, and faster. Show him what happens to people who cross you. It feels like strength. And for about an hour, it is.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "a03",
+   "text": "Then you look at what you actually did. You yelled the way he yells. You lied the way he lies. You sent the message you'd hate to see screenshotted.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "a04",
+   "text": "Marcus answered this round in a single line.",
+   "pause_after": 1.1
+  },
+  {
+   "id": "a05",
+   "text": "“The best way of avenging thyself is not to become like the wrong-doer.”",
+   "pause_after": 1.0,
+   "say": "The best way of avenging thyself, is not to become like the wrong-doer.",
+   "voice": "quote",
+   "say_qwen": "The best way of avenging thyself, is not to become like the wrong-doer."
+  },
+  {
+   "id": "a06",
+   "text": "Not to become like him. That's the whole revenge. Because the worst thing he can do to you isn't the lie or the insult. It's turning you into a second copy of himself.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "a07",
+   "text": "Hit back in kind, and he wins twice. Once when he hurt you. And again when you started acting like him.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "a08",
+   "text": "Round one goes to Marcus.",
+   "pause_after": 0.9
+  },
+  {
+   "id": "b01",
+   "text": "Round two. Never forget.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "b02",
+   "text": "Fine, says the world. Don't hit back. But don't let it go, either. Keep the grudge. Replay it. Remember exactly what he said, so it never happens again.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "b03",
+   "text": "So you carry it. In the shower. At the gym. At three in the morning, winning arguments with a man who isn't even in the room.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "b04",
+   "text": "Marcus kept a list of nine things to remember when someone wrongs you. Number eight ends this round.",
+   "pause_after": 1.1
+  },
+  {
+   "id": "b05",
+   "text": "“Eighth, consider how much more pain is brought on us by the anger and vexation caused by such acts than by the acts themselves, at which we are angry and vexed.”",
+   "pause_after": 1.0,
+   "say": "Eighth, consider how much more pain is brought on us by the anger and vexation caused by such acts, than by the acts themselves, at which we are angry and vexed.",
+   "voice": "quote",
+   "say_qwen": "Eighth, consider how much more pain is brought on us by the anger and vexation caused by such acts, than by the acts themselves, at which we are angry and vexed."
+  },
+  {
+   "id": "b06",
+   "text": "Do the math on your own grudge. What he did took a minute. Maybe a week. What you've done with it since has taken months.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "b07",
+   "text": "He hurt you once. The grudge hurts you every single day, and he doesn't even feel it. You're serving his sentence for him.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "b08",
+   "text": "Round two. Marcus again.",
+   "pause_after": 0.9
+  },
+  {
+   "id": "c01",
+   "text": "Round three. Prove them wrong.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "c02",
+   "text": "This is the world's best punch, and it's a good one. Don't fight him. Don't brood. Just win. Get rich, get strong, get successful, and let him watch.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "c03",
+   "text": "And honestly? It works. Spite has built gyms, companies, whole careers. On points, the world takes this round.",
+   "pause_after": 1.1
+  },
+  {
+   "id": "c04",
+   "text": "But ask who the win is for. You pick the car he'll notice. You post the photo he'll see. You check whether he's watching.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "c05",
+   "text": "Every rep, every raise, every move still has his name on it. You haven't left the fight. You've just made him the judge.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "c06",
+   "text": "Marcus saw that trap, too.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "c07",
+   "text": "“How much trouble he avoids who does not look to see what his neighbour says or does or thinks, but only to what he does himself, that it may be just and pure…”",
+   "pause_after": 1.0,
+   "say": "How much trouble he avoids, who does not look to see what his neighbour says, or does, or thinks, but only to what he does himself, that it may be just and pure.",
+   "voice": "quote",
+   "say_qwen": "How much trouble he avoids, who does not look to see what his neighbour says, or does, or thinks, but only to what he does himself, that it may be just and pure."
+  },
+  {
+   "id": "c08",
+   "text": "Win, by all means. But if the scoreboard is his face, he owns the scoreboard. That's how the world's advice wins on points, and loses the fight.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "d01",
+   "text": "So what did Marcus do, when it was his turn?",
+   "pause_after": 0.8
+  },
+  {
+   "id": "d02",
+   "text": "In the year 175, Avidius Cassius, his most trusted general, the man he'd put in charge of the whole East, declared himself emperor. A friend, trying to take his throne.",
+   "pause_after": 0.7,
+   "say_qwen": "In the year one seventy-five, Avidius Cassius, his most trusted general, the man he'd put in charge of the whole East, declared himself emperor. A friend, trying to take his throne."
+  },
+  {
+   "id": "d03",
+   "text": "Marcus told his soldiers he hoped Cassius would be taken alive, so he could pardon him. He never got the chance. Cassius's own officers killed him, and brought his head to the emperor.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "d04",
+   "text": "Marcus refused to look at it. He ordered it buried.",
+   "pause_after": 1.2
+  },
+  {
+   "id": "d05",
+   "text": "Then, with the rebels at his mercy, he put almost no one to death. He even had the records against one of them burned, so no shame would follow the man home.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "d06",
+   "text": "That's the best revenge, in practice. Cassius tried to make him an enemy. Marcus refused to become one.",
+   "pause_after": 1.1
+  },
+  {
+   "id": "e01",
+   "text": "Here's how to use it this week, the next time someone wrongs you.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "e02",
+   "text": "First, name the act, not the man. He lied about me, is a fact you can deal with. He's a snake, is a fight you'll carry for years.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "e03",
+   "text": "Second, give it one sentence. Not a speech. Not a thread. One calm sentence that sets the line. That wasn't true, and I won't accept it again.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "e04",
+   "text": "Third, go silent, and go back to your own line. Marcus called it running straight, without looking round. No checking his page. No rehearsing the argument.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "e05",
+   "text": "Silence after one sentence isn't weakness. It's the one thing he can't hit back.",
+   "pause_after": 1.2
+  },
+  {
+   "id": "z01",
+   "text": "Final scorecard. Round one, Marcus. Round two, Marcus. Round three, the world, on points. The fight? Marcus.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "z02",
+   "text": "Send this to the friend who's heard you talk about him one too many times. They'll get it.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "z03",
+   "text": "On Monday, a new Steadfast Letter. One letter from Seneca, read for the life you're living now.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "z04",
+   "text": "Don't get even. Get free.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "z05",
+   "text": "Stay steadfast.",
+   "pause_after": 0.5
+  }
+ ]
+}

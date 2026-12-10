@@ -1,0 +1,61 @@
+{
+ "script": "",
+ "variants": [
+  {
+   "name": "v06-n1",
+   "script": "longform/videos/v06/narr/n1.json",
+   "engine": "qwen3",
+   "voice": "longform/voices/qwen_narrator.wav",
+   "qwen_size": "1.7B"
+  },
+  {
+   "name": "v06-n2",
+   "script": "longform/videos/v06/narr/n2.json",
+   "engine": "qwen3",
+   "voice": "longform/voices/qwen_narrator.wav",
+   "qwen_size": "1.7B"
+  },
+  {
+   "name": "v06-n3",
+   "script": "longform/videos/v06/narr/n3.json",
+   "engine": "qwen3",
+   "voice": "longform/voices/qwen_narrator.wav",
+   "qwen_size": "1.7B"
+  },
+  {
+   "name": "v06-n4",
+   "script": "longform/videos/v06/narr/n4.json",
+   "engine": "qwen3",
+   "voice": "longform/voices/qwen_narrator.wav",
+   "qwen_size": "1.7B"
+  },
+  {
+   "name": "v06-n5",
+   "script": "longform/videos/v06/narr/n5.json",
+   "engine": "qwen3",
+   "voice": "longform/voices/qwen_narrator.wav",
+   "qwen_size": "1.7B"
+  },
+  {
+   "name": "v06-n6",
+   "script": "longform/videos/v06/narr/n6.json",
+   "engine": "qwen3",
+   "voice": "longform/voices/qwen_narrator.wav",
+   "qwen_size": "1.7B"
+  },
+  {
+   "name": "v06-n7",
+   "script": "longform/videos/v06/narr/n7.json",
+   "engine": "qwen3",
+   "voice": "longform/voices/qwen_narrator.wav",
+   "qwen_size": "1.7B"
+  },
+  {
+   "name": "v06-q",
+   "script": "longform/videos/v06/narr/q.json",
+   "engine": "qwen3",
+   "voice": "longform/voices/qwen_narrator.wav",
+   "qwen_size": "1.7B"
+  }
+ ]
+}

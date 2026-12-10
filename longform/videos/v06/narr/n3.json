@@ -1,0 +1,40 @@
+{
+ "title": "v06 n3",
+ "lines": [
+  {
+   "id": "b01",
+   "text": "Round two. Never forget.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "b02",
+   "text": "Fine, says the world. Don't hit back. But don't let it go, either. Keep the grudge. Replay it. Remember exactly what he said, so it never happens again.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "b03",
+   "text": "So you carry it. In the shower. At the gym. At three in the morning, winning arguments with a man who isn't even in the room.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "b04",
+   "text": "Marcus kept a list of nine things to remember when someone wrongs you. Number eight ends this round.",
+   "pause_after": 1.1
+  },
+  {
+   "id": "b06",
+   "text": "Do the math on your own grudge. What he did took a minute. Maybe a week. What you've done with it since has taken months.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "b07",
+   "text": "He hurt you once. The grudge hurts you every single day, and he doesn't even feel it. You're serving his sentence for him.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "b08",
+   "text": "Round two. Marcus again.",
+   "pause_after": 0.9
+  }
+ ]
+}

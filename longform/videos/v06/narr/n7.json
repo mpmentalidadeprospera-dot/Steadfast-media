@@ -1,0 +1,30 @@
+{
+ "title": "v06 n7",
+ "lines": [
+  {
+   "id": "z01",
+   "text": "Final scorecard. Round one, Marcus. Round two, Marcus. Round three, the world, on points. The fight? Marcus.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "z02",
+   "text": "Send this to the friend who's heard you talk about him one too many times. They'll get it.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "z03",
+   "text": "On Monday, a new Steadfast Letter. One letter from Seneca, read for the life you're living now.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "z04",
+   "text": "Don't get even. Get free.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "z05",
+   "text": "Stay steadfast.",
+   "pause_after": 0.5
+  }
+ ]
+}

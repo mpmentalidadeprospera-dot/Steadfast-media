@@ -1,0 +1,29 @@
+{
+ "title": "v06 q",
+ "lines": [
+  {
+   "id": "a05",
+   "text": "“The best way of avenging thyself is not to become like the wrong-doer.”",
+   "pause_after": 1.0,
+   "say": "The best way of avenging thyself, is not to become like the wrong-doer.",
+   "voice": "quote",
+   "say_qwen": "The best way of avenging thyself, is not to become like the wrong-doer."
+  },
+  {
+   "id": "b05",
+   "text": "“Eighth, consider how much more pain is brought on us by the anger and vexation caused by such acts than by the acts themselves, at which we are angry and vexed.”",
+   "pause_after": 1.0,
+   "say": "Eighth, consider how much more pain is brought on us by the anger and vexation caused by such acts, than by the acts themselves, at which we are angry and vexed.",
+   "voice": "quote",
+   "say_qwen": "Eighth, consider how much more pain is brought on us by the anger and vexation caused by such acts, than by the acts themselves, at which we are angry and vexed."
+  },
+  {
+   "id": "c07",
+   "text": "“How much trouble he avoids who does not look to see what his neighbour says or does or thinks, but only to what he does himself, that it may be just and pure…”",
+   "pause_after": 1.0,
+   "say": "How much trouble he avoids, who does not look to see what his neighbour says, or does, or thinks, but only to what he does himself, that it may be just and pure.",
+   "voice": "quote",
+   "say_qwen": "How much trouble he avoids, who does not look to see what his neighbour says, or does, or thinks, but only to what he does himself, that it may be just and pure."
+  }
+ ]
+}

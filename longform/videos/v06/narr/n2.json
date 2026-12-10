@@ -1,0 +1,40 @@
+{
+ "title": "v06 n2",
+ "lines": [
+  {
+   "id": "a01",
+   "text": "Round one. Hit back.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "a02",
+   "text": "The world's advice is simple. He hurt you, so hurt him back. Harder, and faster. Show him what happens to people who cross you. It feels like strength. And for about an hour, it is.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "a03",
+   "text": "Then you look at what you actually did. You yelled the way he yells. You lied the way he lies. You sent the message you'd hate to see screenshotted.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "a04",
+   "text": "Marcus answered this round in a single line.",
+   "pause_after": 1.1
+  },
+  {
+   "id": "a06",
+   "text": "Not to become like him. That's the whole revenge. Because the worst thing he can do to you isn't the lie or the insult. It's turning you into a second copy of himself.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "a07",
+   "text": "Hit back in kind, and he wins twice. Once when he hurt you. And again when you started acting like him.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "a08",
+   "text": "Round one goes to Marcus.",
+   "pause_after": 0.9
+  }
+ ]
+}

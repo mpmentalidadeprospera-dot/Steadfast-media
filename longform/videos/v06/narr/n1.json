@@ -1,0 +1,45 @@
+{
+ "title": "v06 n1",
+ "lines": [
+  {
+   "id": "h01",
+   "text": "Marcus Aurelius wrote down the best revenge there is. One line, in a private notebook. And it's the opposite of what you want to do.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "h02",
+   "text": "So first, a question. Who are you still trying to get even with?",
+   "pause_after": 1.2
+  },
+  {
+   "id": "h03",
+   "text": "Don't say the name. You already thought it.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "h04",
+   "text": "An ex. A brother. The friend who took the credit. The boss who made you small in front of everyone. Somewhere in your head, that fight is still going.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "p01",
+   "text": "So let's settle it properly. Three rounds. In one corner, what the world tells you to do when someone wrongs you. In the other, what an emperor wrote in a notebook nobody was meant to read.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "p02",
+   "text": "And watch round three. The world's advice wins it on points, and still loses the fight.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "s00",
+   "text": "This is The Duel. The world's advice in one corner. A Stoic emperor in the other.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "k01",
+   "text": "If someone's still living rent-free in your head, subscribe. Every week, one Stoic practice to evict him.",
+   "pause_after": 1.0
+  }
+ ]
+}
