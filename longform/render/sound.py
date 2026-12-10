@@ -377,6 +377,7 @@ def chisel_fx(seconds=0.35):
 
 
 EFFECTS.update({"crack": crack_fx, "chisel": chisel_fx})
+EFFECTS.update({"ringbell": lambda: ringbell_fx(), "sand": lambda: sand_fx()})
 
 
 def _thin_strings(freqs, seconds, seed):
@@ -429,6 +430,93 @@ def thaw_score(seconds):
     t = np.arange(n) / SR
     fade = np.clip(np.minimum(1, np.minimum(t / 3.0, (seconds - t) / 3.0)), 0, 1)
     return (stereo(reverb(cold, 3.2, 0.38)[:n] * fade * 0.9), stereo(reverb(warm, 2.8, 0.3)[:n] * fade))
+
+
+def ringbell_fx(seconds=2.6):
+    """Long-form #6 (the duel): the boxing-ring bell, two quick strikes (ding ding), bright inharmonic partials."""
+    n = int(seconds * SR)
+    x = np.zeros(n)
+    for t0, g in ((0.0, 1.0), (0.27, 0.85)):
+        i = int(t0 * SR)
+        tt = np.arange(n - i) / SR
+        y = np.zeros(n - i)
+        for f, a, d in ((880, 1.0, 1.4), (1647, 0.55, 0.9), (2413, 0.38, 0.6), (3520, 0.18, 0.35), (4610, 0.1, 0.2)):
+            y += a * np.sin(2 * np.pi * f * tt) * np.exp(-tt / d)
+        y[: int(0.004 * SR)] += RNG.normal(0, 0.8, int(0.004 * SR))
+        x[i:] += g * y * 0.32
+    return stereo(reverb(x, 1.2, 0.2), 0.05)
+
+
+def sand_fx(seconds=1.5):
+    """Long-form #6: sand pouring (the sandfall transition): a soft hiss that swells and settles, with grain crackle."""
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    hiss = fft_band(RNG.standard_normal(n), 1500, 9000) * np.sin(np.pi * np.clip(t / seconds, 0, 1)) ** 1.5 * 0.12
+    grains = np.zeros(n)
+    for i in RNG.integers(0, n - 200, 260):
+        grains[i:i + 60] += RNG.normal(0, 0.12) * np.exp(-np.arange(60) / 12)
+    thump = np.sin(2 * np.pi * 70 * t) * np.exp(-np.maximum(t - 0.55, 0) / 0.25) * (t > 0.55) * 0.12
+    return stereo(reverb(hiss + grains * np.sin(np.pi * t / seconds) + thump, 1.0, 0.2))
+
+
+def _drum(kind, seconds=0.9):
+    """Dry frame drum: 'doum' (low, pitch dropping) or 'tek' (rim, short and bright)."""
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    if kind == "doum":
+        f = 62 + 50 * np.exp(-t / 0.05)
+        x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.28)
+        x += fft_band(RNG.standard_normal(n), 80, 900) * np.exp(-t / 0.03) * 0.3
+    else:
+        x = fft_band(RNG.standard_normal(n), 1200, 6000) * np.exp(-t / 0.035) * 0.55
+        x += np.sin(2 * np.pi * 410 * t) * np.exp(-t / 0.05) * 0.25
+    return x
+
+
+def arena_score(seconds):
+    """Score of long-form #6 ("the duel"): dry frame-drum percussion at 72 bpm (doum on 1 and 3, tek in between),
+    a low D phrygian string drone (Dm - Eb - Dm - C, 2 bars each) and a lyre answering every 4 bars. Percussion
+    is quiet at first and fills in over the first minute."""
+    n = int(seconds * SR)
+    beat = 60 / 72
+    bar = beat * 4
+    out = np.zeros(n)
+    chords = [(73.42, 110.0, 146.83, 174.61, 220.0), (77.78, 116.54, 155.56, 196.0, 233.08),
+              (73.42, 110.0, 146.83, 174.61, 220.0), (65.41, 98.0, 130.81, 164.81, 196.0)]
+    rendered = [_strings_chord(c, bar * 2 + 1.6, 71 + i) for i, c in enumerate(chords)]
+    k, i = 0.0, 0
+    while k < seconds:
+        x = rendered[i % 4]
+        j = int(k * SR)
+        m = min(len(x), n - j)
+        out[j:j + m] += x[:m] * 0.8
+        k += bar * 2
+        i += 1
+    doum, tek = _drum("doum"), _drum("tek")
+    perc = np.zeros(n)
+    pattern = ((0.0, doum, 1.0), (1.5, tek, 0.6), (2.0, doum, 0.8), (3.0, tek, 0.7), (3.5, tek, 0.45))
+    k = 0.0
+    while k < seconds:
+        for off, hit, g in pattern:
+            j = int((k + off * beat) * SR)
+            if j >= n:
+                continue
+            m = min(len(hit), n - j)
+            perc[j:j + m] += hit[:m] * g
+        k += bar
+    t = np.arange(n) / SR
+    perc *= np.clip(0.35 + 0.65 * t / 60.0, 0, 1) * 0.09
+    melody = [293.66, 311.13, 349.23, 293.66, 261.63, 311.13, 293.66, 220.0]
+    k, i = bar * 2, 0
+    while k < seconds:
+        pl = pluck(melody[i % len(melody)], 3.0, 0.6) * 0.16
+        j = int(k * SR)
+        m = min(len(pl), n - j)
+        out[j:j + m] += pl[:m]
+        k += bar * 4
+        i += 1
+    fade = np.clip(np.minimum(1, np.minimum(t / 3.0, (seconds - t) / 3.0)), 0, 1)
+    return stereo((reverb(out, 2.4, 0.28)[:n] + reverb(perc, 0.6, 0.08)[:n]) * fade)
 
 
 def _strings_chord(freqs, seconds, seed):
@@ -677,6 +765,9 @@ def mix(narr_dir: Path, cues_file: Path, out: Path):
         ww = np.clip(np.maximum(np.maximum(np.maximum(w["hearth"], w["lamp"]), w["charcoal"] * 0.8), arc), 0, 1)
         gain = data.get("music_gain") or 0.27
         bus += (cold * (1 - ww)[:, None] + warm * ww[:, None]) * (gain * env)[:, None] * duck
+    elif data.get("bed") == "score" and data.get("score") == "arena":
+        env = music_envelope(data.get("music", []), n)
+        bus += arena_score(n / SR) * ((data.get("music_gain") or 0.27) * env)[:, None] * duck
     elif data.get("bed") == "score":
         env = music_envelope(data.get("music", []), n)
         bus += score_bed(n / SR) * (0.27 * env)[:, None] * duck

@@ -850,7 +850,8 @@ STYLES = ("pop", "rise", "blur", "forge", "spot", "frost")
 TRANSITION_SOUND = {"flash_reveal": "flash", "zoom_through": "whoosh", "iris": "riser", "light_sweep": "shimmer",
                     "split": "whoosh", "blur_dissolve": "swell", "ink_spread": "ink", "iris_lock": "riser",
                     "bars": "clang", "curtain": "curtain", "window": "wind", "meteor": "starfall",
-                    "crack": "crack", "cut": None, "tear": "paper", "punch_cut": "whoosh"}
+                    "crack": "crack", "cut": None, "tear": "paper", "punch_cut": "whoosh",
+                    "sandfall": "sand"}
 _OFF = _re.compile(r"^(?P<base>.*?)(?P<off>[+-]\d*\.?\d+)?$")
 
 

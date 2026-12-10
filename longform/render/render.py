@@ -582,6 +582,44 @@ class Film:
             fl = bell(clamp((p - 0.1) / 0.25))
             if fl > 0:
                 c.drawRect(skia.Rect(0, 0, W, H), lf.fill_paint((255, 250, 240), 0.32 * fl))
+        elif kind == "sandfall":
+            # arena world (long-form #6, 10/12/2026): sand pours down the frame like an hourglass emptying; above the
+            # uneven falling front the next scene is already there, with a dust band and streaking grains at the
+            # edge. Vertical only.
+            e2 = ease_in_out(p)
+            front = -180 + (H + 360) * e2
+            c.drawImage(a, 0, 0)
+            edge = skia.Path()
+            edge.moveTo(0, 0)
+            xs_ = np.linspace(0, W, 49)
+            fy = front + 34 * np.sin(xs_ / 210 + 2.0 * p) + 16 * np.sin(xs_ / 77 + 1.3)
+            for xx, yy in zip(xs_, fy):
+                edge.lineTo(float(xx), float(yy))
+            edge.lineTo(W, 0)
+            edge.close()
+            c.save()
+            c.clipPath(edge, skia.ClipOp.kIntersect, True)
+            c.drawImage(b, 0, 0)
+            c.restore()
+            band = skia.GradientShader.MakeLinear([skia.Point(0, front - 200), skia.Point(0, front + 50)],
+                                                  [lf.col((214, 170, 104), 0), lf.col((226, 186, 120), 0.7),
+                                                   lf.col((196, 150, 90), 0)], [0.0, 0.82, 1.0])
+            c.drawRect(skia.Rect(0, front - 200, W, front + 50), skia.Paint(Shader=band))
+            rng = np.random.default_rng(13)
+            gx = rng.uniform(0, W, 900)
+            lag = rng.uniform(-40, 300, 900)
+            ln = rng.uniform(4, 20, 900)
+            gy = front - lag + 30 * np.sin(gx / 210 + 2.0 * p)
+            for k_, colr in enumerate(((236, 204, 140), (196, 140, 76), (150, 98, 50))):
+                sel = slice(k_ * 300, (k_ + 1) * 300)
+                pts = []
+                for xx, yy, l_ in zip(gx[sel], gy[sel], ln[sel]):
+                    if -30 < yy < H + 30:
+                        pts += [skia.Point(float(xx), float(yy - l_)), skia.Point(float(xx), float(yy))]
+                if pts:
+                    c.drawPoints(skia.Canvas.kLines_PointMode, pts,
+                                 skia.Paint(Color=lf.col(colr, 0.85), StrokeWidth=2.2 + k_ * 0.6, AntiAlias=True,
+                                            StrokeCap=skia.Paint.kRound_Cap))
         elif kind == "cut":
             # a hard cut softened by a few frames of crossfade (the outliers' edit: cuts every 3-6 s)
             c.drawImage(a, 0, 0)

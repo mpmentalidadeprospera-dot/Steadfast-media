@@ -1,0 +1,375 @@
+{
+  "_": "Longo #6 (v06, 10/12/2026), The Duel: mundo arena (colagem com paletas novas sand = a luta, rust = o rancor, verdigris = a resposta de Marco), bronze e pátina nas estátuas, transições sandfall (nova), bars (portão da arena), punch_cut, split, blur_dissolve; sino de ringue no começo de cada round; trilha arena (percussão seca em ré frígio). Voz do canal (Qwen3-TTS).",
+  "sfx": "cinema",
+  "bed": "score",
+  "score": "arena",
+  "music_gain": 0.2,
+  "captions": true,
+  "end_pad": 12.0,
+  "shots": [
+    {"id": "X1", "theme": "paper", "cam": "push:0.10", "to": "cut 0.2", "collage": {"seed": 1, "mood": "sand", "sun": [1450, 300, 250]}, "grade": {"contrast": 1.26, "sat": 1.15, "shadows": [14, 4, -12], "highlights": [20, 12, -6], "vignette": 0.58}, "start": 0,
+     "cut": [
+      {"src": "wc-145689130", "tone": "bronze", "x": 1300, "y": 640, "s": 0.92, "enter": "none", "at": "+0.0", "sway": 0.2, "push": 0.1, "light": "left", "quiet": true}],
+     "strip": [
+      {"s": "the best revenge", "at": "h01:best", "x": 520, "y": 250, "rot": -3}],
+     "stamp": [
+      {"s": "NOT LIKE HIM.", "at": "h01:revenge", "x": 560, "y": 430, "size": 96, "rot": -6, "color": "crimson", "punch": 0.05}],
+     "music": [
+      ["h01:One", "lift", 4]]},
+    {"id": "X1b", "theme": "paper", "cam": "push:0.08", "to": "punch_cut 0.3", "collage": {"seed": 2, "mood": "verdigris", "sun": [560, 300, 220]}, "grade": {"contrast": 1.26, "sat": 1.1, "shadows": [-10, 6, 4], "highlights": [16, 10, -4], "vignette": 0.6}, "from": "h01:One",
+     "cut": [
+      {"src": "wc-84488018", "tone": "patina", "x": 1220, "y": 640, "s": 0.72, "enter": "up", "at": "+0.0", "sway": 0.4, "push": 0.06, "light": "right"}],
+     "strip": [
+      {"s": "one line", "at": "h01:One", "x": 460, "y": 230, "rot": -4}],
+     "anno": [
+      {"at": "h01:private", "box": [880, 120, 1560, 1000], "tag": "private notebook"}],
+     "stamp": [
+      {"s": "THE OPPOSITE", "at": "h01:opposite", "x": 470, "y": 470, "size": 110, "rot": -5, "color": "ink", "punch": 0.05}]},
+    {"id": "X2", "theme": "paper", "cam": "push:0.10", "to": "cut 0.2", "collage": {"seed": 3, "mood": "rust", "sun": [1500, 300, 230]}, "grade": {"contrast": 1.32, "sat": 1.2, "shadows": [18, -6, -14], "highlights": [26, 6, -10], "vignette": 0.7}, "from": "h02",
+     "cut": [
+      {"src": "wc-169013691", "tone": "blood", "x": 1180, "y": 560, "s": 1.25, "enter": "none", "at": "+0.0", "sway": 0.2, "push": 0.1, "light": "right", "quiet": true}],
+     "stamp": [
+      {"s": "GET EVEN?", "at": "h02:even", "x": 520, "y": 440, "size": 150, "rot": -5, "color": "cream", "punch": 0.05}]},
+    {"id": "X3", "theme": "paper", "cam": "push:0.06", "to": "sandfall 1.0", "collage": {"seed": 4, "mood": "rust", "sun": [1450, 260, 160]}, "grade": {"contrast": 1.32, "sat": 1.2, "shadows": [18, -6, -14], "highlights": [26, 6, -10], "vignette": 0.7}, "from": "h03",
+     "cut": [
+      {"src": "aic-197574", "tone": "sepia", "x": 1300, "y": 560, "s": 0.62, "enter": "up", "at": "+0.0", "sway": 0.4, "push": 0.06}],
+     "strip": [
+      {"s": "name: ____________", "at": "h03:name.", "x": 520, "y": 330, "rot": -3}],
+     "marker": [
+      {"at": "h03:thought", "x": 560, "y": 330, "rx": 330, "ry": 90}],
+     "stamp": [
+      {"s": "YOU THOUGHT IT.", "at": "h03:thought", "x": 520, "y": 560, "size": 96, "rot": -4, "color": "cream", "punch": 0.05}]},
+    {"id": "X4", "theme": "paper", "cam": "push:0.05", "to": "split 0.9", "collage": {"seed": 5, "mood": "sand", "sun": [1500, 280, 220]}, "grade": {"contrast": 1.26, "sat": 1.15, "shadows": [14, 4, -12], "highlights": [20, 12, -6], "vignette": 0.58}, "from": "h04", "long_ok": true, "leak": {"color": [255, 150, 60], "strength": 0.4, "seed": 2},
+     "cut": [
+      {"src": "wc-84693281", "tone": "pop", "x": 960, "y": 640, "s": 1.2, "enter": "none", "at": "+0.0", "sway": 0.25, "push": 0.08, "quiet": true}],
+     "strip": [
+      {"s": "an ex", "at": "h04:ex.", "x": 360, "y": 170, "rot": -4},
+      {"s": "a brother", "at": "h04:brother.", "x": 900, "y": 150, "rot": 3},
+      {"s": "the friend", "at": "h04:friend", "x": 1420, "y": 190, "rot": -2},
+      {"s": "the boss", "at": "h04:boss", "x": 600, "y": 300, "rot": 2}],
+     "stamp": [
+      {"s": "STILL GOING", "at": "h04:still", "x": 1300, "y": 380, "size": 120, "rot": -4, "color": "crimson", "punch": 0.05}]},
+    {"id": "X5", "theme": "paper", "cam": "push:0.06", "to": "bars 1.2", "collage": {"seed": 6, "mood": "sand", "sun": [1450, 250, 200]}, "grade": {"contrast": 1.26, "sat": 1.15, "shadows": [14, 4, -12], "highlights": [20, 12, -6], "vignette": 0.58}, "from": "p01", "long_ok": true,
+     "cut": [
+      {"src": "wc-5765775", "tone": "sepia", "x": 960, "y": 620, "s": 1.05, "enter": "none", "at": "+0.0", "sway": 0.2, "push": 0.08, "quiet": true}],
+     "stamp": [
+      {"s": "3 ROUNDS", "at": "p01:Three", "x": 960, "y": 200, "size": 170, "rot": -3, "color": "crimson", "punch": 0.05}],
+     "strip": [
+      {"s": "corner 1: the world", "at": "p01:world", "x": 520, "y": 900, "rot": -3},
+      {"s": "corner 2: Marcus", "at": "p01:emperor", "x": 1380, "y": 940, "rot": 2}],
+     "music": [
+      ["p01:Three", "lift", 5]]},
+    {"id": "X6", "theme": "paper", "cam": "push:0.08", "to": "blur_dissolve 0.9", "collage": {"seed": 7, "mood": "rust", "sun": [560, 300, 220]}, "grade": {"contrast": 1.32, "sat": 1.2, "shadows": [18, -6, -14], "highlights": [26, 6, -10], "vignette": 0.7}, "from": "p02",
+     "cut": [
+      {"src": "aic-150788", "tone": "sepia", "x": 1380, "y": 560, "s": 0.72, "enter": "up", "at": "+0.0", "sway": 0.3, "push": 0.06}],
+     "stamp": [
+      {"s": "ROUND III", "at": "p02:three.", "x": 500, "y": 300, "size": 130, "rot": -5, "color": "cream", "punch": 0.05},
+      {"s": "LOSES THE FIGHT", "at": "p02:loses", "x": 560, "y": 640, "size": 100, "rot": -3, "color": "amber", "punch": 0.05}],
+     "strip": [
+      {"s": "wins on points", "at": "p02:points,", "x": 520, "y": 480, "rot": -2}],
+     "music": [
+      ["p02>-0.1", "drop", 0.8]]},
+    {"id": "SG", "theme": "charcoal", "cam": "push:0.05", "from": "s00", "to": "split 0.9", "type": "signature", "args": {"series": "T H E   D U E L"}, "no_captions": true,
+     "img": [
+      {"src": "wc-145689130", "from": [960, 600, 0.85], "kb": [960, 500, 1.15], "alpha": 0.22, "mask": [960, 500, 700]}],
+     "label": [
+      {"s": "T H E   W O R L D   ×   M A R C U S   A U R E L I U S", "at": "s00:emperor", "x": 960, "y": 760, "size": "label", "color": "gold"}],
+     "music": [
+      ["s00-0.4", "drop", 3.2]]},
+    {"id": "K1", "theme": "lamp", "cam": "push:0.02", "from": "k01", "to": "bars 1.2", "type": "subscribe", "args": {"line": "k01", "loop": "R O U N D   I I I  ·  W I N S   O N   P O I N T S ,   L O S E S   T H E   F I G H T", "gold": ["evict"]}, "no_captions": true,
+     "chip": [
+      {"s": "evict him", "at": "k01:evict", "x": 960, "y": 380, "gold": true}],
+     "label": [
+      {"s": "E V E R Y   W E E K", "at": "k01:Every", "x": 960, "y": 700, "size": "label", "color": "gold"}]},
+    {"id": "A0", "theme": "paper", "cam": "push:0.08", "to": "cut 0.2", "collage": {"seed": 8, "mood": "sand", "sun": [1450, 280, 220]}, "grade": {"contrast": 1.26, "sat": 1.15, "shadows": [14, 4, -12], "highlights": [20, 12, -6], "vignette": 0.58}, "from": "a01",
+     "cut": [
+      {"src": "wc-126611172", "tone": "sepia", "x": 1380, "y": 600, "s": 0.68, "enter": "none", "at": "+0.0", "sway": 0.25, "push": 0.08, "quiet": true}],
+     "stamp": [
+      {"s": "ROUND I", "at": "a01:one.", "x": 480, "y": 380, "size": 170, "rot": -5, "color": "crimson", "punch": 0.05}],
+     "strip": [
+      {"s": "hit back", "at": "a01:Hit", "x": 520, "y": 590, "rot": -3}],
+     "cues": [
+      ["a01-0.2", "ringbell", 0.55]]},
+    {"id": "A1", "theme": "paper", "cam": "push:0.07", "to": "punch_cut 0.3", "collage": {"seed": 9, "mood": "sand", "sun": [1500, 260, 240]}, "grade": {"contrast": 1.26, "sat": 1.15, "shadows": [14, 4, -12], "highlights": [20, 12, -6], "vignette": 0.58}, "from": "a02", "leak": {"color": [255, 140, 50], "strength": 0.45, "seed": 4},
+     "cut": [
+      {"src": "wc-12278", "tone": "pop", "x": 960, "y": 600, "s": 1.15, "enter": "none", "at": "+0.0", "sway": 0.2, "push": 0.1, "quiet": true}],
+     "strip": [
+      {"s": "the world's advice", "at": "a02:world's", "x": 420, "y": 160, "rot": -3}],
+     "stamp": [
+      {"s": "HARDER.", "at": "a02:Harder,", "x": 1450, "y": 230, "size": 130, "rot": 4, "color": "cream", "punch": 0.05, "out": "a02:Show-0.1"},
+      {"s": "FASTER.", "at": "a02:faster.", "x": 1450, "y": 400, "size": 130, "rot": -3, "color": "cream", "punch": 0.05, "out": "a02:Show-0.1"},
+      {"s": "STRENGTH?", "at": "a02:strength.", "x": 1450, "y": 300, "size": 120, "rot": -4, "color": "cream", "punch": 0.05}]},
+    {"id": "A2", "theme": "paper", "cam": "push:0.06", "to": "sandfall 1.0", "collage": {"seed": 10, "mood": "rust", "sun": [560, 280, 200]}, "grade": {"contrast": 1.32, "sat": 1.2, "shadows": [18, -6, -14], "highlights": [26, 6, -10], "vignette": 0.7}, "from": "a03",
+     "cut": [
+      {"src": "wc-61325900top", "tone": "blood", "x": 1250, "y": 620, "s": 1.55, "enter": "up", "at": "+0.0", "sway": 0.3, "push": 0.06, "light": "left"}],
+     "strip": [
+      {"s": "yelled like him", "at": "a03:yelled", "x": 460, "y": 300, "rot": -3},
+      {"s": "lied like him", "at": "a03:lied", "x": 480, "y": 470, "rot": 2},
+      {"s": "sent the message", "at": "a03:sent", "x": 470, "y": 640, "rot": -2}],
+     "stamp": [
+      {"s": "SCREENSHOTTED", "at": "a03:screenshotted.", "x": 520, "y": 830, "size": 90, "rot": -4, "color": "cream", "punch": 0.05}]},
+    {"id": "A3", "theme": "paper", "cam": "push:0.06", "to": "blur_dissolve 0.9", "collage": {"seed": 11, "mood": "verdigris", "sun": [1450, 280, 240]}, "grade": {"contrast": 1.26, "sat": 1.1, "shadows": [-10, 6, 4], "highlights": [16, 10, -4], "vignette": 0.6}, "from": "a04",
+     "cut": [
+      {"src": "wc-145689193", "tone": "patina", "x": 1200, "y": 600, "s": 0.72, "enter": "up", "at": "+0.0", "sway": 0.35, "push": 0.06, "light": "right"}],
+     "strip": [
+      {"s": "Meditations VI.6", "at": "a04:single", "x": 520, "y": 400, "rot": -3}],
+     "stamp": [
+      {"s": "ONE LINE", "at": "a04:line.", "x": 520, "y": 560, "size": 140, "rot": -4, "color": "ink", "punch": 0.05}],
+     "music": [
+      ["a04>-0.1", "drop", 1.0]]},
+    {"id": "A4", "theme": "charcoal", "cam": "push:0.03", "from": "a05", "to": "sandfall 1.0", "type": "quote", "args": {"lines": "a05", "gold": ["avenging", "become", "wrong-doer.”"], "y": 500, "size": "quote_s", "max_w": 1500, "cite": "Marcus Aurelius, Meditations VI.6  ·  translated by George Long (1862)", "cite_y": 1000}, "no_captions": true,
+     "img": [
+      {"src": "wc-145689130", "from": [960, 560, 0.95], "kb": [960, 520, 1.06], "alpha": 0.3, "mask": [960, 520, 760]}]},
+    {"id": "A5", "theme": "paper", "cam": "push:0.05", "to": "split 0.9", "collage": {"seed": 12, "mood": "verdigris", "sun": [960, 260, 200]}, "grade": {"contrast": 1.26, "sat": 1.1, "shadows": [-10, 6, 4], "highlights": [16, 10, -4], "vignette": 0.6}, "from": "a06", "long_ok": true,
+     "cut": [
+      {"src": "wc-169013691", "tone": "patina", "x": 600, "y": 680, "s": 0.85, "enter": "none", "at": "+0.0", "sway": 0.25, "push": 0.06, "light": "right", "quiet": true},
+      {"src": "wc-169013691", "tone": "blood", "x": 1340, "y": 680, "s": 0.85, "enter": "up", "at": "a06:copy", "sway": 0.25, "push": 0.06, "light": "left"}],
+     "stamp": [
+      {"s": "NOT LIKE HIM", "at": "a06:Not", "x": 960, "y": 110, "size": 100, "rot": -3, "color": "ink", "punch": 0.05},
+      {"s": "A COPY", "at": "a06:copy", "x": 1320, "y": 960, "size": 110, "rot": 4, "color": "crimson", "punch": 0.05}],
+     "strip": [
+      {"s": "the whole revenge", "at": "a06:whole", "x": 1340, "y": 260, "rot": -2, "out": "a06:lie-0.2"},
+      {"s": "not the insult", "at": "a06:lie", "x": 1340, "y": 260, "rot": -2, "out": "a06:copy-0.2"}],
+     "marker": [
+      {"at": "a06:himself.", "x": 1320, "y": 600, "rx": 300, "ry": 380}]},
+    {"id": "A6", "theme": "paper", "cam": "push:0.07", "to": "bars 1.2", "collage": {"seed": 13, "mood": "sand", "sun": [1480, 280, 220]}, "grade": {"contrast": 1.26, "sat": 1.15, "shadows": [14, 4, -12], "highlights": [20, 12, -6], "vignette": 0.58}, "from": "a07",
+     "cut": [
+      {"src": "wc-84613550", "tone": "sepia", "x": 1360, "y": 580, "s": 0.78, "enter": "none", "at": "+0.0", "sway": 0.25, "push": 0.08, "quiet": true}],
+     "stamp": [
+      {"s": "HE WINS TWICE", "at": "a07:twice.", "x": 480, "y": 260, "size": 96, "rot": -5, "color": "crimson", "punch": 0.05}],
+     "strip": [
+      {"s": "1 · his blow", "at": "a07:Once", "x": 520, "y": 470, "rot": -3},
+      {"s": "2 · your copy", "at": "a07:again", "x": 540, "y": 620, "rot": 2},
+      {"s": "round I · Marcus", "at": "a08:Marcus.", "x": 520, "y": 900, "rot": -2}]},
+    {"id": "B0", "theme": "paper", "cam": "push:0.08", "to": "cut 0.2", "collage": {"seed": 14, "mood": "rust", "sun": [1460, 260, 180]}, "grade": {"contrast": 1.32, "sat": 1.2, "shadows": [18, -6, -14], "highlights": [26, 6, -10], "vignette": 0.7}, "from": "b01",
+     "cut": [
+      {"src": "wc-145489226", "tone": "sepia", "x": 1380, "y": 580, "s": 0.6, "enter": "none", "at": "+0.0", "sway": 0.25, "push": 0.08, "quiet": true}],
+     "stamp": [
+      {"s": "ROUND II", "at": "b01:two.", "x": 480, "y": 380, "size": 170, "rot": -5, "color": "cream", "punch": 0.05}],
+     "strip": [
+      {"s": "never forget", "at": "b01:Never", "x": 520, "y": 590, "rot": -3}],
+     "cues": [
+      ["b01-0.2", "ringbell", 0.5]]},
+    {"id": "B1", "theme": "paper", "cam": "push:0.06", "to": "sandfall 1.0", "collage": {"seed": 15, "mood": "rust", "sun": [560, 280, 200]}, "grade": {"contrast": 1.32, "sat": 1.2, "shadows": [18, -6, -14], "highlights": [26, 6, -10], "vignette": 0.7}, "from": "b02",
+     "cut": [
+      {"src": "aic-197574", "tone": "warm", "x": 1300, "y": 580, "s": 0.75, "enter": "up", "at": "+0.0", "sway": 0.3, "push": 0.06}],
+     "strip": [
+      {"s": "keep the grudge", "at": "b02:Keep", "x": 480, "y": 330, "rot": -3},
+      {"s": "replay it", "at": "b02:Replay", "x": 470, "y": 500, "rot": 2}],
+     "anno": [
+      {"at": "b02:exactly", "box": [960, 120, 1640, 1000], "tag": "word for word"}],
+     "marker": [
+      {"at": "b02:Fine,", "x": 470, "y": 330, "rx": 260, "ry": 70, "out": "b02:Keep-0.2"}],
+     "stamp": [
+      {"s": "NEVER AGAIN", "at": "b02:happens", "x": 480, "y": 720, "size": 110, "rot": -4, "color": "cream", "punch": 0.05}]},
+    {"id": "B2", "theme": "paper", "cam": "push:0.05", "to": "blur_dissolve 0.9", "collage": {"seed": 16, "mood": "rust", "sun": [1500, 220, 150]}, "grade": {"contrast": 1.32, "sat": 1.2, "shadows": [18, -6, -14], "highlights": [26, 6, -10], "vignette": 0.7}, "from": "b03",
+     "cut": [
+      {"src": "aic-85575", "tone": "sepia", "x": 1320, "y": 580, "s": 0.8, "enter": "up", "at": "+0.0", "sway": 0.4, "push": 0.06}],
+     "strip": [
+      {"s": "in the shower", "at": "b03:shower.", "x": 460, "y": 230, "rot": -3},
+      {"s": "at the gym", "at": "b03:gym.", "x": 500, "y": 380, "rot": 2},
+      {"s": "3:00 a.m.", "at": "b03:three", "x": 460, "y": 530, "rot": -2}],
+     "stamp": [
+      {"s": "NOT EVEN HERE", "at": "b03:isn't", "x": 560, "y": 760, "size": 84, "rot": -4, "color": "cream", "punch": 0.05}]},
+    {"id": "B3", "theme": "paper", "cam": "push:0.06", "to": "split 0.9", "collage": {"seed": 17, "mood": "verdigris", "sun": [560, 280, 220]}, "grade": {"contrast": 1.26, "sat": 1.1, "shadows": [-10, 6, 4], "highlights": [16, 10, -4], "vignette": 0.6}, "from": "b04",
+     "cut": [
+      {"src": "wc-192788512", "tone": "bronze", "x": 1240, "y": 620, "s": 0.85, "enter": "up", "at": "+0.0", "sway": 0.35, "push": 0.06, "light": "left"}],
+     "strip": [
+      {"s": "Meditations XI.18", "at": "b04:nine", "x": 520, "y": 360, "rot": -3}],
+     "stamp": [
+      {"s": "No. 8", "at": "b04:eight", "x": 520, "y": 560, "size": 170, "rot": -5, "color": "ink", "punch": 0.05}],
+     "music": [
+      ["b04>-0.1", "drop", 1.0]]},
+    {"id": "B4", "theme": "charcoal", "cam": "push:0.03", "from": "b05", "to": "sandfall 1.0", "type": "quote", "args": {"lines": "b05", "gold": ["pain", "anger", "themselves,"], "y": 500, "size": "quote_s", "max_w": 1500, "cite": "Marcus Aurelius, Meditations XI.18  ·  translated by George Long (1862)", "cite_y": 1000}, "no_captions": true,
+     "img": [
+      {"src": "wc-84488018", "from": [960, 560, 0.95], "kb": [960, 520, 1.06], "alpha": 0.3, "mask": [960, 520, 760]}]},
+    {"id": "B5", "theme": "paper", "cam": "push:0.05", "to": "cut 0.2", "collage": {"seed": 18, "mood": "sand", "sun": [1480, 280, 220]}, "grade": {"contrast": 1.26, "sat": 1.15, "shadows": [14, 4, -12], "highlights": [20, 12, -6], "vignette": 0.58}, "from": "b06",
+     "cut": [
+      {"src": "aic-219254", "tone": "pop", "x": 1200, "y": 600, "s": 0.95, "enter": "none", "at": "+0.0", "sway": 0.25, "push": 0.08, "quiet": true}],
+     "anno": [
+      {"at": "b06:minute.", "box": [300, 220, 860, 520], "tag": "his act: a minute"},
+      {"at": "b06:months.", "box": [300, 600, 860, 900], "tag": "your grudge: months"}],
+     "stamp": [
+      {"s": "MONTHS", "at": "b06:months.", "x": 1300, "y": 200, "size": 150, "rot": 4, "color": "crimson", "punch": 0.05}]},
+    {"id": "B6", "theme": "paper", "cam": "push:0.07", "to": "bars 1.2", "collage": {"seed": 19, "mood": "rust", "sun": [560, 280, 200]}, "grade": {"contrast": 1.32, "sat": 1.2, "shadows": [18, -6, -14], "highlights": [26, 6, -10], "vignette": 0.7}, "from": "b07",
+     "cut": [
+      {"src": "aic-56166", "tone": "bronze", "x": 1300, "y": 600, "s": 1.15, "enter": "up", "at": "+0.0", "sway": 0.3, "push": 0.06, "light": "right"}],
+     "strip": [
+      {"s": "hurt you once", "at": "b07:once.", "x": 480, "y": 260, "rot": -3},
+      {"s": "round II · Marcus", "at": "b08:Marcus", "x": 520, "y": 900, "rot": -2}],
+     "stamp": [
+      {"s": "HE FEELS NOTHING", "at": "b07:feel", "x": 520, "y": 420, "size": 84, "rot": -4, "color": "amber", "punch": 0.05},
+      {"s": "HIS SENTENCE", "at": "b07:sentence", "x": 520, "y": 620, "size": 110, "rot": -5, "color": "cream", "punch": 0.05}]},
+    {"id": "C0", "theme": "paper", "cam": "push:0.08", "to": "cut 0.2", "collage": {"seed": 20, "mood": "sand", "sun": [1460, 270, 220]}, "grade": {"contrast": 1.26, "sat": 1.15, "shadows": [14, 4, -12], "highlights": [20, 12, -6], "vignette": 0.58}, "from": "c01",
+     "cut": [
+      {"src": "aic-9593", "tone": "sepia", "x": 1380, "y": 600, "s": 0.78, "enter": "none", "at": "+0.0", "sway": 0.25, "push": 0.08, "quiet": true}],
+     "stamp": [
+      {"s": "ROUND III", "at": "c01:three.", "x": 480, "y": 380, "size": 160, "rot": -5, "color": "crimson", "punch": 0.05}],
+     "strip": [
+      {"s": "prove them wrong", "at": "c01:Prove", "x": 520, "y": 590, "rot": -3}],
+     "cues": [
+      ["c01-0.2", "ringbell", 0.55]]},
+    {"id": "C1", "theme": "paper", "cam": "push:0.08", "to": "punch_cut 0.3", "collage": {"seed": 21, "mood": "sand", "sun": [560, 260, 260]}, "grade": {"contrast": 1.26, "sat": 1.15, "shadows": [14, 4, -12], "highlights": [20, 12, -6], "vignette": 0.58}, "from": "c02", "leak": {"color": [255, 170, 70], "strength": 0.5, "seed": 6},
+     "cut": [
+      {"src": "wc-169013691", "tone": "bronze", "x": 1400, "y": 600, "s": 1.0, "enter": "none", "at": "+0.0", "sway": 0.2, "push": 0.1, "light": "left", "quiet": true}],
+     "strip": [
+      {"s": "get rich", "at": "c02:rich,", "x": 420, "y": 260, "rot": -3},
+      {"s": "get strong", "at": "c02:strong,", "x": 450, "y": 400, "rot": 2},
+      {"s": "get successful", "at": "c02:successful,", "x": 440, "y": 540, "rot": -2}],
+     "anno": [
+      {"at": "c02:punch,", "box": [900, 80, 1880, 1010], "tag": "the world's best punch"}],
+     "stamp": [
+      {"s": "JUST WIN.", "at": "c02:Just", "x": 560, "y": 130, "size": 90, "rot": -2, "color": "ink", "punch": 0.05, "out": "c02:rich,-0.1"},
+      {"s": "LET HIM WATCH", "at": "c02:watch.", "x": 520, "y": 760, "size": 110, "rot": -4, "color": "crimson", "punch": 0.05}]},
+    {"id": "C2", "theme": "paper", "cam": "push:0.06", "to": "sandfall 1.0", "collage": {"seed": 22, "mood": "sand", "sun": [1480, 280, 240]}, "grade": {"contrast": 1.26, "sat": 1.15, "shadows": [14, 4, -12], "highlights": [20, 12, -6], "vignette": 0.58}, "from": "c03",
+     "cut": [
+      {"src": "aic-150788", "tone": "pop", "x": 1380, "y": 600, "s": 0.8, "enter": "none", "at": "+0.0", "sway": 0.25, "push": 0.08, "quiet": true}],
+     "stamp": [
+      {"s": "IT WORKS", "at": "c03:works.", "x": 500, "y": 260, "size": 130, "rot": -5, "color": "crimson", "punch": 0.05},
+      {"s": "ON POINTS: THE WORLD", "at": "c03:points,", "x": 560, "y": 760, "size": 88, "rot": -3, "color": "ink", "punch": 0.05}],
+     "strip": [
+      {"s": "gyms · companies · careers", "at": "c03:gyms,", "x": 520, "y": 470, "rot": -2}],
+     "music": [
+      ["c03", "lift", 6]]},
+    {"id": "C3", "theme": "paper", "cam": "push:0.06", "to": "cut 0.2", "collage": {"seed": 23, "mood": "rust", "sun": [560, 260, 200]}, "grade": {"contrast": 1.32, "sat": 1.2, "shadows": [18, -6, -14], "highlights": [26, 6, -10], "vignette": 0.7}, "from": "c04",
+     "cut": [
+      {"src": "wc-84693281", "tone": "pop", "x": 1100, "y": 640, "s": 1.15, "enter": "none", "at": "+0.0", "sway": 0.25, "push": 0.08, "quiet": true}],
+     "strip": [
+      {"s": "the car", "at": "c04:car", "x": 420, "y": 200, "rot": -3},
+      {"s": "the photo", "at": "c04:photo", "x": 1400, "y": 200, "rot": 2}],
+     "anno": [
+      {"at": "c04:watching.", "box": [520, 420, 1700, 1000], "tag": "is he watching?"}]},
+    {"id": "C4", "theme": "paper", "cam": "push:0.06", "to": "blur_dissolve 0.9", "collage": {"seed": 24, "mood": "rust", "sun": [1480, 240, 180]}, "grade": {"contrast": 1.32, "sat": 1.2, "shadows": [18, -6, -14], "highlights": [26, 6, -10], "vignette": 0.7}, "from": "c05",
+     "cut": [
+      {"src": "aic-137059", "tone": "warm", "x": 1240, "y": 600, "s": 0.9, "enter": "up", "at": "+0.0", "sway": 0.3, "push": 0.06}],
+     "strip": [
+      {"s": "his name", "at": "c05:name", "x": 480, "y": 300, "rot": -3}],
+     "stamp": [
+      {"s": "HE'S THE JUDGE", "at": "c05:judge.", "x": 520, "y": 520, "size": 110, "rot": -5, "color": "cream", "punch": 0.05}]},
+    {"id": "C5", "theme": "paper", "cam": "push:0.06", "to": "split 0.9", "collage": {"seed": 25, "mood": "verdigris", "sun": [1450, 280, 220]}, "grade": {"contrast": 1.26, "sat": 1.1, "shadows": [-10, 6, 4], "highlights": [16, 10, -4], "vignette": 0.6}, "from": "c06",
+     "cut": [
+      {"src": "wc-101243770", "tone": "patina", "x": 1240, "y": 640, "s": 0.85, "enter": "up", "at": "+0.0", "sway": 0.35, "push": 0.06, "light": "right"}],
+     "strip": [
+      {"s": "Meditations IV.18", "at": "c06:trap,", "x": 520, "y": 460, "rot": -3}],
+     "music": [
+      ["c06>-0.1", "drop", 0.9]]},
+    {"id": "C6", "theme": "charcoal", "cam": "push:0.03", "from": "c07", "to": "sandfall 1.0", "type": "quote", "args": {"lines": "c07", "gold": ["trouble", "neighbour", "himself,"], "y": 500, "size": "quote_s", "max_w": 1500, "cite": "Marcus Aurelius, Meditations IV.18  ·  translated by George Long (1862)", "cite_y": 1000}, "no_captions": true,
+     "img": [
+      {"src": "wc-145689193", "from": [960, 560, 0.95], "kb": [960, 520, 1.06], "alpha": 0.3, "mask": [960, 520, 760]}]},
+    {"id": "C7", "theme": "paper", "cam": "push:0.06", "to": "split 0.9", "collage": {"seed": 26, "mood": "sand", "sun": [560, 280, 220]}, "grade": {"contrast": 1.26, "sat": 1.15, "shadows": [14, 4, -12], "highlights": [20, 12, -6], "vignette": 0.58}, "from": "c08",
+     "cut": [
+      {"src": "aic-113309", "tone": "sepia", "x": 1250, "y": 600, "s": 0.95, "enter": "none", "at": "+0.0", "sway": 0.3, "push": 0.08, "quiet": true}],
+     "stamp": [
+      {"s": "WINS ON POINTS", "at": "c08:points,", "x": 520, "y": 360, "size": 110, "rot": -4, "color": "ink", "punch": 0.05},
+      {"s": "LOSES THE FIGHT", "at": "c08:loses", "x": 540, "y": 560, "size": 110, "rot": -3, "color": "crimson", "punch": 0.05}],
+     "strip": [
+      {"s": "win", "at": "c08:Win,", "x": 520, "y": 180, "rot": -3},
+      {"s": "his face = scoreboard", "at": "c08:scoreboard", "x": 1300, "y": 940, "rot": 2}],
+     "marker": [
+      {"at": "c08:owns", "x": 1300, "y": 940, "rx": 360, "ry": 70}]},
+    {"id": "D0", "theme": "paper", "cam": "push:0.05", "to": "cut 0.2", "collage": {"seed": 27, "mood": "verdigris", "sun": [1500, 260, 220]}, "grade": {"contrast": 1.26, "sat": 1.1, "shadows": [-10, 6, 4], "highlights": [16, 10, -4], "vignette": 0.6}, "from": "d01", "long_ok": true,
+     "cut": [
+      {"src": "wc-145689193", "tone": "patina", "x": 520, "y": 620, "s": 0.66, "enter": "none", "at": "+0.0", "sway": 0.3, "push": 0.05, "light": "right", "quiet": true},
+      {"src": "aic-30", "tone": "sepia", "x": 1320, "y": 560, "s": 0.62, "enter": "up", "at": "d02:Avidius", "sway": 0.3, "push": 0.06}],
+     "stamp": [
+      {"s": "HIS TURN", "at": "d01:turn?", "x": 1320, "y": 200, "size": 140, "rot": 4, "color": "ink", "punch": 0.05, "out": "d02-0.1"},
+      {"s": "EMPEROR?", "at": "d02:emperor.", "x": 1320, "y": 920, "size": 120, "rot": -4, "color": "crimson", "punch": 0.05}],
+     "strip": [
+      {"s": "AD 175", "at": "d02:175,", "x": 1320, "y": 170, "rot": -3},
+      {"s": "Avidius Cassius", "at": "d02:general,", "x": 1300, "y": 300, "rot": 2}]},
+    {"id": "D1", "theme": "paper", "cam": "push:0.05", "to": "blur_dissolve 1.0", "collage": {"seed": 28, "mood": "rust", "sun": [560, 240, 180]}, "grade": {"contrast": 1.32, "sat": 1.2, "shadows": [18, -6, -14], "highlights": [26, 6, -10], "vignette": 0.7}, "from": "d03",
+     "cut": [
+      {"src": "aic-4528", "tone": "pop", "x": 1380, "y": 560, "s": 1.05, "enter": "up", "at": "+0.0", "sway": 0.3, "push": 0.06}],
+     "stamp": [
+      {"s": "PARDON", "at": "d03:pardon", "x": 480, "y": 300, "size": 130, "rot": -5, "color": "cream", "punch": 0.05}],
+     "strip": [
+      {"s": "no chance", "at": "d03:never", "x": 500, "y": 500, "rot": -2},
+      {"s": "his own officers", "at": "d03:officers", "x": 500, "y": 660, "rot": 2}],
+     "music": [
+      ["d03>-0.1", "drop", 1.1]]},
+    {"id": "D2", "theme": "paper", "cam": "push:0.07", "to": "sandfall 1.0", "collage": {"seed": 29, "mood": "verdigris", "sun": [1450, 300, 200]}, "grade": {"contrast": 1.26, "sat": 1.1, "shadows": [-10, 6, 4], "highlights": [16, 10, -4], "vignette": 0.6}, "from": "d04",
+     "cut": [
+      {"src": "wc-145689130", "tone": "patina", "x": 1350, "y": 660, "s": 0.8, "enter": "none", "at": "+0.0", "sway": 0.15, "push": 0.08, "light": "left", "quiet": true}],
+     "stamp": [
+      {"s": "HE LOOKED AWAY", "at": "d04:refused", "x": 560, "y": 360, "size": 84, "rot": -5, "color": "ink", "punch": 0.05}],
+     "strip": [
+      {"s": "buried", "at": "d04:buried.", "x": 480, "y": 560, "rot": -3}]},
+    {"id": "D3", "theme": "paper", "cam": "push:0.05", "to": "split 0.9", "collage": {"seed": 30, "mood": "verdigris", "sun": [560, 280, 220]}, "grade": {"contrast": 1.26, "sat": 1.1, "shadows": [-10, 6, 4], "highlights": [16, 10, -4], "vignette": 0.6}, "from": "d05",
+     "cut": [
+      {"src": "wc-60164251", "tone": "pop", "x": 1400, "y": 600, "s": 0.6, "enter": "up", "at": "+0.0", "sway": 0.3, "push": 0.06}],
+     "stamp": [
+      {"s": "MERCY", "at": "d05:mercy,", "x": 480, "y": 280, "size": 150, "rot": -5, "color": "crimson", "punch": 0.05}],
+     "strip": [
+      {"s": "almost no executions", "at": "d05:almost", "x": 520, "y": 470, "rot": -2},
+      {"s": "the records burned", "at": "d05:burned,", "x": 520, "y": 620, "rot": 2}]},
+    {"id": "D4", "theme": "paper", "cam": "push:0.06", "to": "blur_dissolve 0.9", "collage": {"seed": 31, "mood": "sand", "sun": [1480, 260, 260]}, "grade": {"contrast": 1.26, "sat": 1.15, "shadows": [14, 4, -12], "highlights": [20, 12, -6], "vignette": 0.58}, "from": "d06", "leak": {"color": [255, 180, 80], "strength": 0.45, "seed": 8},
+     "cut": [
+      {"src": "wc-43809303", "tone": "pop", "x": 1420, "y": 600, "s": 0.6, "enter": "none", "at": "+0.0", "sway": 0.25, "push": 0.08, "quiet": true}],
+     "stamp": [
+      {"s": "THE BEST REVENGE", "at": "d06:best", "x": 580, "y": 300, "size": 84, "rot": -4, "color": "crimson", "punch": 0.05},
+      {"s": "NOT AN ENEMY", "at": "d06:refused", "x": 580, "y": 500, "size": 80, "rot": -3, "color": "ink", "punch": 0.05}],
+     "music": [
+      ["d06", "lift", 6]]},
+    {"id": "E0", "theme": "paper", "cam": "push:0.05", "to": "cut 0.2", "collage": {"seed": 32, "mood": "verdigris", "sun": [1450, 280, 220]}, "grade": {"contrast": 1.26, "sat": 1.1, "shadows": [-10, 6, 4], "highlights": [16, 10, -4], "vignette": 0.6}, "from": "e01", "long_ok": true,
+     "cut": [
+      {"src": "wc-84488018", "tone": "patina", "x": 1260, "y": 640, "s": 0.72, "enter": "none", "at": "+0.0", "sway": 0.3, "push": 0.05, "light": "left", "quiet": true}],
+     "strip": [
+      {"s": "this week", "at": "e01:week,", "x": 480, "y": 200, "rot": -3},
+      {"s": "1 · name the act", "at": "e02:First,", "x": 480, "y": 360, "rot": -2}],
+     "stamp": [
+      {"s": "THE ACT", "at": "e02:act,", "x": 480, "y": 540, "size": 130, "rot": -4, "color": "ink", "punch": 0.05},
+      {"s": "NOT THE MAN", "at": "e02:man.", "x": 500, "y": 720, "size": 110, "rot": -3, "color": "crimson", "punch": 0.05}],
+     "anno": [
+      {"at": "e02:fact", "box": [900, 100, 1640, 1010], "tag": "a fact", "tag2": "a fight: years", "at2": "e02:years."}]},
+    {"id": "E1", "theme": "paper", "cam": "push:0.06", "to": "sandfall 1.0", "collage": {"seed": 33, "mood": "sand", "sun": [560, 260, 220]}, "grade": {"contrast": 1.26, "sat": 1.15, "shadows": [14, 4, -12], "highlights": [20, 12, -6], "vignette": 0.58}, "from": "e03",
+     "cut": [
+      {"src": "wc-192788512", "tone": "bronze", "x": 1400, "y": 640, "s": 0.78, "enter": "up", "at": "+0.0", "sway": 0.3, "push": 0.06, "light": "right"}],
+     "strip": [
+      {"s": "2 · one sentence", "at": "e03:Second,", "x": 480, "y": 240, "rot": -3}],
+     "stamp": [
+      {"s": "NOT A SPEECH", "at": "e03:speech.", "x": 500, "y": 430, "size": 96, "rot": -4, "color": "ink", "punch": 0.05},
+      {"s": "ONE CALM SENTENCE", "at": "e03:calm", "x": 520, "y": 620, "size": 84, "rot": -3, "color": "crimson", "punch": 0.05}],
+     "marker": [
+      {"at": "e03:line.", "x": 520, "y": 620, "rx": 380, "ry": 80}]},
+    {"id": "E2", "theme": "paper", "cam": "push:0.04", "to": "split 0.9", "collage": {"seed": 34, "mood": "verdigris", "sun": [1450, 260, 220]}, "grade": {"contrast": 1.26, "sat": 1.1, "shadows": [-10, 6, 4], "highlights": [16, 10, -4], "vignette": 0.6}, "from": "e04",
+     "cut": [
+      {"src": "wc-145689193", "tone": "patina", "x": 1500, "y": 620, "s": 0.66, "enter": "none", "at": "+0.0", "sway": 0.2, "push": 0.0, "light": "left", "quiet": true, "to": [900, 620, 0.7]}],
+     "strip": [
+      {"s": "3 · go silent", "at": "e04:Third,", "x": 480, "y": 220, "rot": -3},
+      {"s": "run straight", "at": "e04:running", "x": 480, "y": 380, "rot": 2}],
+     "anno": [
+      {"at": "e04:checking", "box": [160, 520, 860, 900], "tag": "not his page"}],
+     "music": [
+      ["e04>-0.1", "drop", 1.0]]},
+    {"id": "E3", "theme": "paper", "cam": "push:0.07", "to": "bars 1.2", "collage": {"seed": 35, "mood": "verdigris", "sun": [960, 240, 200]}, "grade": {"contrast": 1.26, "sat": 1.1, "shadows": [-10, 6, 4], "highlights": [16, 10, -4], "vignette": 0.6}, "from": "e05",
+     "cut": [
+      {"src": "wc-145689130", "tone": "patina", "x": 960, "y": 720, "s": 0.66, "enter": "none", "at": "+0.0", "sway": 0.15, "push": 0.08, "light": "right", "quiet": true}],
+     "stamp": [
+      {"s": "SILENCE", "at": "e05:Silence", "x": 960, "y": 130, "size": 130, "rot": -3, "color": "ink", "punch": 0.05},
+      {"s": "CAN'T HIT BACK", "at": "e05:can't", "x": 960, "y": 960, "size": 90, "rot": -2, "color": "cream", "punch": 0.05}]},
+    {"id": "Z0", "theme": "paper", "cam": "push:0.05", "to": "split 0.9", "collage": {"seed": 36, "mood": "sand", "sun": [1480, 260, 240]}, "grade": {"contrast": 1.26, "sat": 1.15, "shadows": [14, 4, -12], "highlights": [20, 12, -6], "vignette": 0.58}, "from": "z01",
+     "cut": [
+      {"src": "wc-128653441", "tone": "pop", "x": 1300, "y": 600, "s": 0.75, "enter": "none", "at": "+0.0", "sway": 0.25, "push": 0.06, "quiet": true}],
+     "strip": [
+      {"s": "I · Marcus", "at": "z01:one,", "x": 440, "y": 200, "rot": -3},
+      {"s": "II · Marcus", "at": "z01:two,", "x": 450, "y": 340, "rot": 2},
+      {"s": "III · the world", "at": "z01:three,", "x": 470, "y": 480, "rot": -2}],
+     "stamp": [
+      {"s": "THE FIGHT: MARCUS", "at": "z01:Marcus.#3", "x": 520, "y": 700, "size": 100, "rot": -4, "color": "crimson", "punch": 0.05}],
+     "cues": [
+      ["z01:Marcus.#3", "ringbell", 0.5]],
+     "music": [
+      ["z01", "lift", 6]]},
+    {"id": "Z1", "theme": "paper", "cam": "push:0.05", "to": "blur_dissolve 0.9", "collage": {"seed": 37, "mood": "verdigris", "sun": [560, 260, 220]}, "grade": {"contrast": 1.26, "sat": 1.1, "shadows": [-10, 6, 4], "highlights": [16, 10, -4], "vignette": 0.6}, "from": "z02",
+     "cut": [
+      {"src": "wc-81362287", "tone": "pop", "x": 1250, "y": 580, "s": 0.72, "enter": "none", "at": "+0.0", "sway": 0.25, "push": 0.06, "quiet": true}],
+     "strip": [
+      {"s": "send this", "at": "z02:friend", "x": 520, "y": 200, "rot": -2},
+      {"s": "Monday · Steadfast Letters", "at": "z03:Monday,", "x": 520, "y": 800, "rot": -3}],
+     "stamp": [
+      {"s": "SENECA", "at": "z03:Seneca,", "x": 520, "y": 640, "size": 150, "rot": -4, "color": "crimson", "punch": 0.05}]},
+    {"id": "Z3", "theme": "charcoal", "from": "z04", "type": "endcard", "args": {"line": "z04", "gold": ["free."]}, "no_captions": true,
+     "cues": [
+      ["z05", "signature", 0.45]]}
+  ]
+}

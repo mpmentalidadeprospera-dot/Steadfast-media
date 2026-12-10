@@ -35,7 +35,8 @@ CORAL = (210, 104, 82)
 MUSTARD = (210, 168, 66)
 INK = (34, 28, 22)
 COLORS = {"coral": CORAL, "ink": INK, "gold": (186, 140, 40), "mustard": MUSTARD,
-          "crimson": (186, 26, 30), "cream": (246, 236, 214), "blood": (150, 14, 20), "amber": (238, 156, 40)}
+          "crimson": (186, 26, 30), "cream": (246, 236, 214), "blood": (150, 14, 20), "amber": (238, 156, 40),
+          "bronze": (176, 112, 46), "sand": (240, 214, 160)}
 _C: dict = {}
 
 # Colour script (08/12/2026, the "no emotion" note): each part of a video gets a mood, so the colour follows the story.
@@ -59,6 +60,16 @@ MOODS = {
     # the answer: gold dawn paper, amber and rose stains, a big gold sun, warm hills
     "dawn": {"paper": (246, 214, 150), "washes": (((240, 160, 60), 3), ((214, 110, 80), 2), ((250, 200, 110), 2)),
              "sun": (244, 176, 30), "hills": ((206, 130, 60), (170, 82, 50), (110, 50, 34)), "vig": 0.45, "dark": False},
+    # arena world (long-form #6, 10/12/2026): the fight in daylight: sand paper, sienna and ochre stains, a white-hot
+    # sun, the arena's tiers as three bands of baked clay
+    "sand": {"paper": (226, 196, 146), "washes": (((176, 104, 52), 3), ((214, 160, 80), 2), ((196, 128, 100), 2)),
+             "sun": (252, 236, 196), "hills": ((168, 120, 72), (124, 82, 48), (78, 50, 30)), "vig": 0.5, "dark": False},
+    # the grudge (#6): oxblood night, rust stains, a dull red sun, near-black tiers
+    "rust": {"paper": (64, 30, 22), "washes": (((110, 44, 26), 3), ((36, 14, 10), 2), ((150, 70, 34), 1)),
+             "sun": (226, 96, 44), "hills": ((70, 30, 20), (44, 18, 12), (20, 8, 6)), "vig": 0.7, "dark": True},
+    # the answer (#6): bronze gone green with time, verdigris paper with bronze showing through, a warm sun
+    "verdigris": {"paper": (124, 160, 142), "washes": (((52, 104, 92), 3), ((176, 200, 180), 2), ((150, 110, 60), 1)),
+                  "sun": (236, 208, 150), "hills": ((70, 110, 96), (44, 78, 70), (22, 44, 40)), "vig": 0.55, "dark": False},
 }
 
 
@@ -202,6 +213,8 @@ def sun_sprite(r, color=MUSTARD):
 # a rim of light on the lit edge and split toning. shadow, mid, highlight, rim.
 DRAMA = {
     "steel": ((6, 9, 16), (92, 110, 134), (240, 244, 250), (200, 226, 255)),
+    "bronze": ((10, 6, 2), (128, 78, 34), (255, 220, 160), (255, 170, 80)),       # #6: cast bronze in hard sun
+    "patina": ((6, 14, 12), (58, 112, 96), (222, 240, 222), (255, 206, 130)),      # #6: verdigris with a warm rim
     "gold": ((14, 8, 4), (150, 96, 40), (255, 234, 190), (255, 196, 96)),
     "blood": ((12, 4, 4), (134, 40, 30), (255, 222, 196), (255, 110, 70)),
     "moon": ((4, 7, 16), (70, 92, 130), (236, 238, 246), (226, 236, 255)),
