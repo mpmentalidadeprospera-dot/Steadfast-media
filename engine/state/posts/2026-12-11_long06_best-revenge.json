@@ -1,0 +1,12 @@
+{
+  "youtube": {
+    "status": "published",
+    "attempts": 0,
+    "last_try_at": "2026-12-11T13:07:30Z",
+    "video_id": "VOuNTT2a5SY",
+    "url": "https://www.youtube.com/watch?v=VOuNTT2a5SY",
+    "published_at": "2026-12-11T13:07:36Z",
+    "playlist_warning": "o token do YouTube não tem permissão de playlists (falta o escopo https://www.googleapis.com/auth/youtube); o vídeo subiu, ponha na playlist pelo Studio"
+  },
+  "id": "2026-12-11_long06_best-revenge"
+}
