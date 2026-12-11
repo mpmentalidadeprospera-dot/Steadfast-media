@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-11T02:45:55Z",
+  "collected_at": "2026-12-11T09:23:28Z",
   "channel": "The Steadfast",
   "videos": [
     {
@@ -8,7 +8,7 @@
       "published_at": "2026-12-10T13:07:49Z",
       "duration_s": 20.0,
       "privacy": "public",
-      "views_public": 114,
+      "views_public": 116,
       "likes_public": 2,
       "comments_public": 0,
       "analytics": {},
@@ -20,8 +20,8 @@
       "published_at": "2026-12-09T13:07:45Z",
       "duration_s": 22.0,
       "privacy": "public",
-      "views_public": 337,
-      "likes_public": 6,
+      "views_public": 349,
+      "likes_public": 7,
       "comments_public": 0,
       "analytics": {},
       "traffic_sources": {}
@@ -32,7 +32,7 @@
       "published_at": "2026-12-08T13:07:47Z",
       "duration_s": 19.0,
       "privacy": "public",
-      "views_public": 1245,
+      "views_public": 1250,
       "likes_public": 19,
       "comments_public": 0,
       "analytics": {
@@ -77,9 +77,9 @@
         "subscribersLost": 0
       },
       "traffic_sources": {
-        "SHORTS": 140,
+        "SHORTS": 138,
         "YT_OTHER_PAGE": 3,
-        "YT_SEARCH": 1,
+        "YT_SEARCH": 2,
         "NO_LINK_OTHER": 0
       }
     },
@@ -122,7 +122,7 @@
       "likes_public": 2,
       "comments_public": 0,
       "analytics": {
-        "views": 508,
+        "views": 506,
         "engagedViews": 196,
         "estimatedMinutesWatched": 38,
         "averageViewDuration": 9,
@@ -148,7 +148,7 @@
       "published_at": "2026-12-05T13:08:01Z",
       "duration_s": 509.0,
       "privacy": "public",
-      "views_public": 42,
+      "views_public": 43,
       "likes_public": 1,
       "comments_public": 0,
       "analytics": {
@@ -225,7 +225,7 @@
       },
       "traffic_sources": {
         "RELATED_VIDEO": 161,
-        "SUBSCRIBER": 11,
+        "SUBSCRIBER": 10,
         "NO_LINK_OTHER": 6,
         "YT_OTHER_PAGE": 3,
         "YT_CHANNEL": 1,

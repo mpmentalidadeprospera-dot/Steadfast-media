@@ -1,16 +1,16 @@
 # Relatório do Steadfast
-_Atualizado em 10/12/2026 23:45 (horário de Brasília). Gerado pelo motor; não edite à mão._
+_Atualizado em 11/12/2026 06:23 (horário de Brasília). Gerado pelo motor; não edite à mão._
 
 ## Seguidores
 - **Instagram:** sem dados ainda
-- **YouTube:** 18 (+6 em 7 dias)
+- **YouTube:** 18 (+5 em 7 dias)
 - **TikTok:** sem dados ainda
 
 ## Últimos 30 dias por rede
 | Rede | Posts | Views | Média de views | Gancho médio | Retenção média | Chegam ao fim | Reveem | Compart. por 100 views |
 |---|---|---|---|---|---|---|---|---|
 | instagram | 0 | — | — | — | — | — | — | — |
-| youtube | 23 | 11.8k | 511 | 47% | 54% | 15% | 14% | 0% |
+| youtube | 23 | 11.8k | 512 | 47% | 54% | 15% | 14% | 0% |
 | tiktok | 0 | — | — | — | — | — | — | — |
 
 ## Top 10 dos últimos 30 dias
@@ -24,7 +24,7 @@ _Atualizado em 10/12/2026 23:45 (horário de Brasília). Gerado pelo motor; não
 | 2026-11-25 | youtube | [You picked it up 96 times today. — Marcus Aurelius](https://youtube.com/shorts/nxXEpbiZuEU) | 1.1k | 52% | 63% | 13% | 13% | 0 | — |
 | 2026-11-26 | youtube | [Day 1 was 400 days ago. — Marcus Aurelius](https://youtube.com/shorts/FpULbgYgpII) | 1k | 53% | 61% | 17% | 16% | 2 | — |
 | 2026-12-08 | youtube | [9 years without crying. He calls it strength.](https://youtube.com/shorts/ojpNSWkxLGk) | 990 | 56% | 69% | 24% | 18% | 0 | — |
-| 2026-12-06 | youtube | [1,440 minutes today. How many were yours? – Marcus Aurelius ](https://youtube.com/shorts/EKjmyspEgTg) | 508 | 39% | 50% | 9% | 9% | 0 | — |
+| 2026-12-06 | youtube | [1,440 minutes today. How many were yours? – Marcus Aurelius ](https://youtube.com/shorts/EKjmyspEgTg) | 506 | 39% | 50% | 9% | 9% | 0 | — |
 | 2026-12-03 | youtube | [2 hours of scrolling. 0 pages read. – Seneca / The Counter, ](https://youtube.com/shorts/nsXiOKFCALk) | 477 | 34% | 68% | 17% | 15% | 0 | — |
 
 ## Vídeos longos (YouTube)
@@ -32,7 +32,7 @@ _Atualizado em 10/12/2026 23:45 (horário de Brasília). Gerado pelo motor; não
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-06 | [You're Not Kind. You're Afraid.](https://www.youtube.com/watch?v=oimcXmqgDlU) | 35 | — | — | 2:39 | 31% | 1 | sugeridos 60%, inscritos 34% |
 | 2026-12-05 | [Epictetus Was a Slave. He Was Freer Than You.](https://www.youtube.com/watch?v=V0k8tBnwAmk) | 42 | — | — | 3:37 | 43% | 0 | sugeridos 48%, inscritos 43% |
-| 2026-12-04 | [The 3 Rules Marcus Aurelius Used to Get Out of Bed](https://www.youtube.com/watch?v=Oz9vCZtSUkQ) | 183 | — | — | 2:05 | 22% | 1 | sugeridos 88%, inscritos 6% |
+| 2026-12-04 | [The 3 Rules Marcus Aurelius Used to Get Out of Bed](https://www.youtube.com/watch?v=Oz9vCZtSUkQ) | 183 | — | — | 2:05 | 22% | 1 | sugeridos 88%, inscritos 5% |
 
 _Impressões e CTR: não consegui ler o relatório de alcance: YouTube (403): YouTube Reporting API has not been used in project 542410879097 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubereporting.googleapis.com/overview?project=542410879097 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.._
 
