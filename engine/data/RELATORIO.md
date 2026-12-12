@@ -1,16 +1,16 @@
 # Relatório do Steadfast
-_Atualizado em 11/12/2026 23:37 (horário de Brasília). Gerado pelo motor; não edite à mão._
+_Atualizado em 12/12/2026 06:23 (horário de Brasília). Gerado pelo motor; não edite à mão._
 
 ## Seguidores
 - **Instagram:** sem dados ainda
-- **YouTube:** 18 (+5 em 7 dias)
+- **YouTube:** 18 (+4 em 7 dias)
 - **TikTok:** sem dados ainda
 
 ## Últimos 30 dias por rede
 | Rede | Posts | Views | Média de views | Gancho médio | Retenção média | Chegam ao fim | Reveem | Compart. por 100 views |
 |---|---|---|---|---|---|---|---|---|
 | instagram | 0 | — | — | — | — | — | — | — |
-| youtube | 25 | 12k | 479 | 47% | 55% | 16% | 14% | 0% |
+| youtube | 24 | 11.9k | 494 | 47% | 55% | 16% | 14% | 0% |
 | tiktok | 0 | — | — | — | — | — | — | — |
 
 ## Top 10 dos últimos 30 dias
@@ -33,7 +33,7 @@ _Atualizado em 11/12/2026 23:37 (horário de Brasília). Gerado pelo motor; não
 | 2026-12-11 | [The Best Revenge Marcus Aurelius Ever Wrote Down](https://www.youtube.com/watch?v=VOuNTT2a5SY) | 7 | — | — | — | — | — | — |
 | 2026-12-06 | [You're Not Kind. You're Afraid.](https://www.youtube.com/watch?v=oimcXmqgDlU) | 40 | — | — | 2:39 | 31% | 1 | sugeridos 52%, inscritos 42% |
 | 2026-12-05 | [Epictetus Was a Slave. He Was Freer Than You.](https://www.youtube.com/watch?v=V0k8tBnwAmk) | 42 | — | — | 3:37 | 43% | 0 | sugeridos 48%, inscritos 43% |
-| 2026-12-04 | [The 3 Rules Marcus Aurelius Used to Get Out of Bed](https://www.youtube.com/watch?v=Oz9vCZtSUkQ) | 184 | — | — | 2:05 | 22% | 1 | sugeridos 88%, inscritos 5% |
+| 2026-12-04 | [The 3 Rules Marcus Aurelius Used to Get Out of Bed](https://www.youtube.com/watch?v=Oz9vCZtSUkQ) | 183 | — | — | 2:05 | 22% | 1 | sugeridos 88%, inscritos 5% |
 
 _Impressões e CTR: não consegui ler o relatório de alcance: YouTube (403): YouTube Reporting API has not been used in project 542410879097 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubereporting.googleapis.com/overview?project=542410879097 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.._
 
