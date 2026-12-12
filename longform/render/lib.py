@@ -837,6 +837,167 @@ def signature_shot(T, name, start, end, line, series="L E T T E R S", theme="nig
     return sh
 
 
+def _dark_mood(sp):
+    """True when the shot's collage paper is a dark mood (night, rust, midnight...): text then goes light."""
+    if sp.get("collage") is None:
+        return None
+    import collage as _cl
+    return bool(_cl.MOODS.get(sp["collage"].get("mood", "classic"), {}).get("dark"))
+
+
+def _hhmm_to_min(v):
+    h, m = str(v).split(":")
+    return int(h) * 60 + int(m)
+
+
+def clock_shot(T, name, start, end, t_from, t_to, run, x=960, y=470, size=170, label=None, count=None, count_label=None,
+               ampm="AM", theme="paper", cam=None, cue=_noop_cue, light_text=None):
+    """Weekly library (12/12/2026): a split-flap bedside clock that runs fast through a sleepless night. The time
+    goes from t_from to t_to ("1:12" → "2:40") between run = (t0, t1), every minute flipping its digits; with
+    `count`, a tally of the same length runs under it ("REPLAYS 40"). For the 2 a.m. mind, a deadline, the hours
+    of a day. The flips and the count land on 'ticks' cues (at most ~24)."""
+    import collage as _cl
+    import skia
+    sh = Shot(T, name, start, end, theme, cam or {"kind": "push", "amount": 0.04})
+    m0, m1 = _hhmm_to_min(t_from), _hhmm_to_min(t_to)
+    r0, r1 = run
+    f = lf.font(lf.newsreader(800, 72), size)
+    fs = lf.font(lf.newsreader(700, 48), int(size * 0.34))
+    cw, gap = size * 0.78, size * 0.08
+    dark_paper = (theme not in ("paper", "light", "lamp", "marble")) if light_text is None else light_text
+
+    def minute(t):
+        k = clamp((t - r0) / max(0.01, r1 - r0))
+        return m0 + (m1 - m0) * ease_in_out(k) if k < 1 else m1
+
+    def digits(mv):
+        mv = int(mv)
+        h, m = (mv // 60 - 1) % 12 + 1, mv % 60
+        return f"{h:>2}{m:02d}"
+
+    def layer(c, t):
+        if t < start:
+            return
+        a = clamp((t - start) / 0.3)
+        mv = minute(t)
+        cur = digits(mv)
+        nxt = digits(mv + 1)
+        ph = mv - int(mv)
+        n_cells = 4
+        lead = 0 if cur[0] == " " and digits(m0)[0] == " " and digits(m1)[0] == " " else 1
+        total = (n_cells - 1 + lead) * cw + (n_cells - 2 + lead) * gap + size * 0.45
+        x0 = x - total / 2 - (0 if lead else cw + gap)
+        top = y - size * 0.61
+        cx_l = x0 + (0 if lead else cw + gap)
+        card = skia.Rect(cx_l - size * 0.35, top - size * 0.3, cx_l + total + size * 0.35, top + size * 1.22 + size * 0.3)
+        c.drawRRect(skia.RRect.MakeRectXY(card.makeOffset(6, 10), 26, 26), lf.fill_paint((0, 0, 0), 0.35 * a, blur=14))
+        c.drawRRect(skia.RRect.MakeRectXY(card, 26, 26), lf.fill_paint((52, 46, 42), 0.97 * a))
+        c.drawRRect(skia.RRect.MakeRectXY(card, 26, 26), lf.stroke_paint((120, 108, 96), 0.6 * a, 2))
+        for i in range(n_cells):
+            cx = x0 + i * (cw + gap) + cw / 2 + (size * 0.45 if i >= 2 else 0)
+            g_cur, g_nxt = cur[i], nxt[i]
+            if g_cur == " ":
+                continue
+            if g_nxt != g_cur and ph > 1 - 0.5 and t < r1:
+                _cl.flap_tile(c, cx, top, size, f, g_cur, g_nxt, (ph - 0.5) * 2, a)
+            else:
+                _cl.flap_tile(c, cx, top, size, f, g_cur, a=a)
+        colon_x = x0 + 2 * (cw + gap) - gap / 2 + size * 0.2
+        blink = 0.35 + 0.65 * (1 if int(t * 2) % 2 == 0 else 0)
+        for dy in (-0.2, 0.2):
+            c.drawCircle(colon_x, top + size * 0.61 + dy * size, size * 0.055, lf.fill_paint((255, 190, 110), blink * a, blur=1))
+        lbl = ampm
+        w = fs.measureText(lbl)
+        c.drawString(lbl, card.right() - w - 18, card.bottom() - 16, fs, lf.fill_paint((255, 190, 110), 0.85 * a))
+        glow = skia.GradientShader.MakeRadial(skia.Point(x, y), size * 3.2,
+                                              [lf.col((255, 170, 90), 0.16 * a), lf.col((255, 170, 90), 0)], [0, 1])
+        c.drawCircle(x, y, size * 3.2, skia.Paint(Shader=glow, BlendMode=skia.BlendMode.kScreen))
+        if count:
+            k = clamp((t - r0) / max(0.01, r1 - r0))
+            n = int(round(count * ease_in_out(k))) if t >= r0 else 0
+            txt = f"{count_label or ''} {n}".strip()
+            fc = lf.font(lf.newsreader(800, 72), int(size * 0.5))
+            wc = fc.measureText(txt)
+            yy = card.bottom() + size * 0.75
+            colr = (246, 236, 214) if dark_paper else (34, 28, 22)
+            c.drawString(txt, x - wc / 2, yy, fc, lf.fill_paint(colr, a))
+    sh.add(layer)
+    if label:
+        sh.label(label, start + 0.2, x, y - size * 1.25, "label", rgb=lf.GOLD, glow=0.2)
+    n_ticks = min(24, max(1, abs(m1 - m0)))
+    for i in range(n_ticks):
+        cue(lerp(r0, r1, i / max(1, n_ticks - 1)), "ticks", 0.22)
+    return sh
+
+
+def ledger_shot(T, name, start, end, heads, items, strike=None, x=960, y=560, w=1180, h=700, rot=-1.5, theme="paper",
+                cam=None, cue=_noop_cue):
+    """Weekly library (12/12/2026): a ledger card with two columns (heads = ("WHAT I KNOW", "WHAT I ADDED")). Each
+    item {"s", "col", "at"} is written into its column in hand-lettered italic with a small ink tick; strike =
+    {"col": 1, "at": t} drives a coral marker line through every item of that column. Sorting thoughts on paper:
+    seen vs. added, mine vs. not mine, needs vs. extras. Ink cue per item, scribble on the strike."""
+    import skia
+    sh = Shot(T, name, start, end, theme, cam or {"kind": "push", "amount": 0.03})
+    fh = lf.font(lf.newsreader(800, 72), 46)
+    fi = lf.font(lf.fell(italic=True), 52)
+    ink, coral = (34, 28, 22), (198, 74, 54)
+    x0, y0 = x - w / 2, y - h / 2
+    rows = {0: [], 1: []}
+    for it in items:
+        rows[it["col"]].append(it)
+
+    def layer(c, t):
+        if t < start:
+            return
+        k = ease_out(clamp((t - start) / 0.45))
+        c.save()
+        c.translate(x, y + (1 - k) * 60)
+        c.rotate(rot)
+        c.translate(-x, -y)
+        card = skia.Rect(x0, y0, x0 + w, y0 + h)
+        c.save()
+        c.translate(8, 14)
+        c.drawRect(card, lf.fill_paint((0, 0, 0), 0.32 * k, blur=16))
+        c.restore()
+        c.drawRect(card, lf.fill_paint((246, 238, 220), k))
+        for i in range(1, 9):
+            yy = y0 + 150 + i * 62
+            if yy < y0 + h - 30:
+                c.drawLine(x0 + 30, yy, x0 + w - 30, yy, lf.stroke_paint((150, 176, 196), 0.35 * k, 1.5))
+        c.drawLine(x0 + 70, y0, x0 + 70, y0 + h, lf.stroke_paint((206, 120, 110), 0.45 * k, 1.5))
+        rule = ease_in_out(clamp((t - start - 0.25) / 0.6))
+        c.drawLine(x, y0 + 40, x, y0 + 40 + (h - 80) * rule, lf.stroke_paint(ink, 0.85 * k, 3))
+        c.drawLine(x0 + 40, y0 + 130, x0 + 40 + (w - 80) * rule, y0 + 130, lf.stroke_paint(ink, 0.85 * k, 3))
+        for col_i, head in enumerate(heads):
+            hw = fh.measureText(head)
+            cx = x0 + w * (0.25 if col_i == 0 else 0.75)
+            c.drawString(head, cx - hw / 2, y0 + 100, fh, lf.fill_paint(ink, k * clamp((t - start - 0.3) / 0.3)))
+        for col_i in (0, 1):
+            cx0 = x0 + (100 if col_i == 0 else w / 2 + 50)
+            for r_i, it in enumerate(rows[col_i]):
+                ta = it["_t"]
+                if t < ta:
+                    continue
+                yy = y0 + 150 + (r_i + 1) * 62 - 12
+                txt = it["s"]
+                n = len(txt)
+                shown = txt[:max(1, int(n * clamp((t - ta) / max(0.25, 0.045 * n))))]
+                c.drawString(shown, cx0 + 40, yy, fi, lf.fill_paint(ink, 0.92))
+                tk = ease_out(clamp((t - ta) / 0.2))
+                c.drawLine(cx0, yy - 14, cx0 + 10 * tk, yy - 4 * tk, lf.stroke_paint(ink, 0.9, 3))
+                if tk >= 1:
+                    c.drawLine(cx0 + 10, yy - 4, cx0 + 26, yy - 30, lf.stroke_paint(ink, 0.9, 3))
+                if strike and strike["col"] == col_i and t >= strike["_t"]:
+                    sk = ease_in_out(clamp((t - strike["_t"] - 0.12 * r_i) / 0.35))
+                    if sk > 0:
+                        wtxt = fi.measureText(txt)
+                        c.drawLine(cx0 + 30, yy - 16, cx0 + 30 + (wtxt + 30) * sk, yy - 20,
+                                   lf.stroke_paint(coral, 0.9, 7))
+        c.restore()
+    sh.add(layer)
+    return sh
+
+
 # ============================================================ shot list (videos/vNN/shots.json → scenes)
 #
 # A video is described as a short list of shots instead of hundreds of lines of hand-written code.
@@ -851,7 +1012,7 @@ TRANSITION_SOUND = {"flash_reveal": "flash", "zoom_through": "whoosh", "iris": "
                     "split": "whoosh", "blur_dissolve": "swell", "ink_spread": "ink", "iris_lock": "riser",
                     "bars": "clang", "curtain": "curtain", "window": "wind", "meteor": "starfall",
                     "crack": "crack", "cut": None, "tear": "paper", "punch_cut": "whoosh",
-                    "sandfall": "sand"}
+                    "sandfall": "sand", "calendar": "flip"}
 _OFF = _re.compile(r"^(?P<base>.*?)(?P<off>[+-]\d*\.?\d+)?$")
 
 
@@ -1081,6 +1242,23 @@ def _shot_from_spec(sp, ctx: _Ctx):
         sh = signature_shot(T, sp["id"], s0, s1, a.get("line"), series=a.get("series", "L E T T E R S"), theme=theme,
                             cam=cam, cue=ctx.cue)
         ctx.onsets += [s0, s0 + 0.9, s0 + 1.5]
+    elif typ == "clock":
+        run = (tm(a["run"][0]), tm(a["run"][1]))
+        sh = clock_shot(T, sp["id"], s0, s1, a["from"], a["to"], run, x=a.get("x", 960), y=a.get("y", 470),
+                        size=a.get("size", 170), label=a.get("label"), count=a.get("count"), count_label=a.get("count_label"),
+                        ampm=a.get("ampm", "AM"), theme=theme, cam=cam, cue=ctx.cue, light_text=a.get("light_text", _dark_mood(sp)))
+        ctx.onsets += [s0] + [lerp(run[0], run[1], i / 6) for i in range(7)]
+    elif typ == "ledger":
+        items = [dict(it, _t=tm(it["at"])) for it in a["items"]]
+        strike = dict(a["strike"], _t=tm(a["strike"]["at"])) if a.get("strike") else None
+        sh = ledger_shot(T, sp["id"], s0, s1, tuple(a.get("heads", ("WHAT I KNOW", "WHAT I ADDED"))), items, strike=strike,
+                         x=a.get("x", 960), y=a.get("y", 560), w=a.get("w", 1180), h=a.get("h", 700), rot=a.get("rot", -1.5),
+                         theme=theme, cam=cam, cue=ctx.cue)
+        ctx.onsets += [s0] + [it["_t"] for it in items] + ([strike["_t"]] if strike else [])
+        for it in items:
+            ctx.cue(it["_t"], "ink", 0.25)
+        if strike:
+            ctx.cue(strike["_t"], "scribble", 0.4)
     elif typ == "endcard":
         sh = endcard_shot(T, sp["id"], s0, s1, a["line"], gold=tuple(a.get("gold", ())), theme=theme, cam=cam, cue=ctx.cue)
         ctx.onsets += [s0, T.line(a["line"])["start"], T.line(a["line"])["end"] + 1.7]
@@ -1231,6 +1409,17 @@ def _shot_from_spec(sp, ctx: _Ctx):
         ctx.onsets.append(t0_)
         if not d.get("quiet"):
             ctx.cue(t0_, "paper", d.get("gain", 0.4))
+    for d in sp.get("flap", []):
+        import collage as _cl
+        t0_ = tm(d["at"])
+        per = d.get("per", 0.07)
+        sh.add(_cl.flap_layer(d["s"], t0_, tm(d.get("out")), d.get("x", 960), d.get("y", 540), d.get("size", 120),
+                              d.get("color", "cream"), per, d.get("spins", 6)))
+        ctx.onsets += [t0_, t0_ + len(d["s"]) * per + 0.4]
+        if not d.get("quiet"):
+            for k_ in range(0, len(d["s"]), 2):
+                if d["s"][k_] != " ":
+                    ctx.cue(t0_ + k_ * per, "ticks", d.get("gain", 0.25))
     for d in sp.get("marker", []):
         import collage as _cl
         t0_ = tm(d["at"])

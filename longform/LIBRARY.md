@@ -2,7 +2,7 @@
 
 Catálogo de tudo que a máquina sabe fazer, e de onde cada peça já foi usada. Serve para que nenhum vídeo repita a combinação do anterior. A rotina de sábado amplia esta biblioteca toda semana (mínimo: 2 tipos de cena, 1 transição, 1 estilo de texto, 3 desenhos, 1 variação de cenário ou paleta) e registra aqui.
 
-Códigos dos vídeos: **06** = "The Best Revenge Marcus Aurelius Ever Wrote Down" (11/12). **05** = "The Stoic Myth That Turns Men Cold" (09/12). **P** = piloto (abertura de 1 min), **01** = "The 3 Rules Marcus Aurelius Used to Get Out of Bed", **02** = "Epictetus Was a Slave. He Was Freer Than You.", **03** = "You're Not Kind. You're Afraid." (06/12), **04** = "Seneca's Warning to Every Man Who Likes Being Alone" (07/12; itens marcados *04* entraram em 06/12).
+Códigos dos vídeos: **lab** = teste da biblioteca em `videos/lab_1212` (12/12, ainda sem uso em vídeo). **06** = "The Best Revenge Marcus Aurelius Ever Wrote Down" (11/12). **05** = "The Stoic Myth That Turns Men Cold" (09/12). **P** = piloto (abertura de 1 min), **01** = "The 3 Rules Marcus Aurelius Used to Get Out of Bed", **02** = "Epictetus Was a Slave. He Was Freer Than You.", **03** = "You're Not Kind. You're Afraid." (06/12), **04** = "Seneca's Warning to Every Man Who Likes Being Alone" (07/12; itens marcados *04* entraram em 06/12).
 
 ## Regras fixas de roteiro e tela (Everson, 03/12/2026; formato v2 desde 06/12/2026)
 
@@ -53,6 +53,7 @@ Formate sempre com `python3 longform/tools/shots_fmt.py videos/vNN/shots.json` (
 - **`to`** (obrigatório, menos na última): `"tipo duração x,y"`. O som da transição entra sozinho.
 - **`cam`**: `push:0.05`, `pull:0.04`, `drift:-18`, `rise:40`.
 - **`type`** + `args` usa um tipo pronto: `quote` (`lines`, `cite`, `gold`, `intro`, `y`, `size`), `rule_card`, `chapter`, `mask`, `strings`, `tally`, `subscribe`, `endcard`. Sem `type`, a cena é só camadas.
+- **Novidades de 12/12:** camada `flap` (texto de abas) e tipos `clock` e `ledger`; transição `calendar`. Exemplo de uso de tudo em `videos/lab_1212/shots.json` (teste, não é vídeo; stills conferidos).
 - **Camadas:** `text` (atalho `"LINHA y=175 mid blur out=… gold=a|b only=0:8 x=… max_w=…"`), `typed`, `label`, `slam`, `chip`, `bubble`, `art` (`draw` = função do `art.py`, `args`, `kw`, `part`/`parts`, `at`, `dur` ou `to`, `stagger`, `each` para listas, `width`, `pen`, `glow`, `color`, `move` = breathe | float | sway | pulse | drift, `anchor`), `glow`, `fx`, `cues`, `punch`, `py`.
 - **Sons automáticos:** slam = boom + tranco de câmera; chip e balão = pop; desenho com caneta ≥ 0,8 s = scribble; `"quiet": true` desliga.
 - **Avisos (`--check`):** mais de 6 s sem nada novo na tela, cena com mais de 24 s (`"long_ok": true` quando a cena se move o tempo todo), texto que sai antes do tempo de leitura (0,5 s + 0,27 s por palavra), a mesma transição duas vezes seguidas, 6 cenas seguidas no mesmo tema, 90 s sem cena clara.
@@ -74,6 +75,8 @@ Formate sempre com `python3 longform/tools/shots_fmt.py videos/vNN/shots.json` (
 | Colagem de papel (a referência do Everson, 07/12): papel creme envelhecido com aquarela, sol mostarda que respira, morros de papel rasgado que derivam; recortes de esculturas (rembg) e impressões rasgadas de gravuras e pinturas entram com mola e balançam como bonecos de papel; carimbos coral de 1 a 3 palavras, tiras datilografadas com fita, colchetes coral com etiqueta mono (que se redigita), círculo de marcador, folhas caindo, legenda em blocos de até 3 palavras | `lf.THEMES["paper"]` + `render/collage.py` (camadas `collage`, `cut`, `stamp`, `strip`, `anno`, `marker`, `leaves`; `"captions": true`). Recortes: `tools/cutouts.py cut ID` (escultura) ou `torn ID` (pintura e gravura) | 05 (refeito, v05b) |
 | Cartões escuros da marca no meio da colagem: citações, assinatura e tela final em `charcoal`; pedido de inscrição em `lamp`. Quebram a sequência de papel a cada 5 ou 6 cenas e deixam a citação legível em dourado | `lf.THEMES["charcoal"]`, `lf.THEMES["lamp"]` | 05 (v05b) |
 | Arena (colagem, 10/12): três paletas novas de papel para o roteiro de cor de um duelo: `sand` (a luta de dia: papel de areia, manchas de siena e ocre, sol branco, arquibancadas de barro), `rust` (o rancor: noite cor de sangue seco, sol vermelho apagado) e `verdigris` (a resposta: bronze esverdeado pelo tempo); estátuas em `bronze` (bronze fundido no sol duro) e `patina` (verde de pátina com borda quente) | `collage.MOODS["sand" / "rust" / "verdigris"]`, `collage.DRAMA["bronze" / "patina"]`, cores de carimbo `bronze` e `sand` | 06 |
+| Meia-noite (colagem, 12/12): papel índigo iluminado por um abajur âmbar (o "sol" vira a poça de luz da lâmpada), manchas violeta e uma de âmbar, dobras escuras de cobertor no lugar dos morros; para a mente das 2 da manhã (overthinking). É paleta escura: texto e desenho em claro | `collage.MOODS["midnight"]` | lab |
+| Maré (colagem, 12/12): papel verde-acinzentado de mar, manchas cor de sal, sol pálido e baixo, ondas cor de ardósia; para o exílio de Sêneca na Córsega e qualquer cena de mar e distância | `collage.MOODS["tide"]` | lab |
 
 ## Tipos de cena (render/lib.py)
 
@@ -118,6 +121,8 @@ Formate sempre com `python3 longform/tools/shots_fmt.py videos/vNN/shots.json` (
 | Camada `crack` | rachaduras que se ramificam a partir de um ponto sobre a imagem, com luz dourada vazando (`gold: false` = fissura fria); som `crack` | 05 |
 | Camada `tear` | uma lágrima dourada se forma e escorre deixando um rastro de luz (motivo da thumbnail do #5) | 05 |
 | `img` com `"invert": true` | gravura ou desenho em papel branco: o traço escuro vira traço claro no fundo do tema (sem o retângulo de papel claro). Não use em retrato com sombreado (vira negativo) | 05 |
+| `clock_shot` (`"type": "clock"`, 12/12) | relógio de abas (split-flap) de cabeceira que corre a noite: `args` = `from` "1:12", `to` "2:40", `run` [início, fim] (tempos do roteiro), `count` + `count_label` ("REPLAYS 40" sobe junto), `label`, `ampm`, `size`, `x`, `y`; os dois pontos piscam, cada minuto vira a aba; texto claro sozinho em paleta escura; som `ticks` | lab |
+| `ledger_shot` (`"type": "ledger"`, 12/12) | ficha pautada com duas colunas (`heads`, padrão "WHAT I KNOW" / "WHAT I ADDED"); cada item `{"s", "col", "at"}` é escrito à mão em Fell itálico com um visto; `strike` `{"col", "at"}` risca a coluna inteira com marcador coral. Separar o que se sabe do que se imaginou, meu × não meu, necessário × supérfluo; sons `ink` e `scribble` | lab |
 
 ## Estilos de texto (lf.kinetic / lf.typewriter)
 
@@ -132,6 +137,7 @@ Formate sempre com `python3 longform/tools/shots_fmt.py videos/vNN/shots.json` (
 | forge (a palavra cai incandescente e esfria, com assentamento de martelo) | 02 |
 | spot (cada palavra é acesa por um pequeno holofote: abre uma poça de luz sobre ela, que se apaga e deixa a palavra) | 03 |
 | frost (cada palavra se condensa do ar frio: chega larga, pálida e desfocada, aperta, esquenta até a cor e deixa um brilho de estrela) | 04 |
+| flap (camada `"flap"`, 12/12): letreiro de estação, uma aba escura por letra que embaralha 6 letras e para na certa, da esquerda para a direita (`s`, `at`, `out`, `x`, `y`, `size`, `color`, `per` = intervalo entre letras, `spins`); para contagens, horas e veredictos de 1 a 3 palavras ("2:40 AM", "NOT YET", "19 DAYS"); som `ticks` a cada 2 letras | lab |
 
 ## Transições (render/render.py → composite)
 
@@ -151,6 +157,7 @@ Formate sempre com `python3 longform/tools/shots_fmt.py videos/vNN/shots.json` (
 | meteor (uma chuva de riscos de luz prateada cai pela tela e, atrás da frente dela, a cena seguinte já está lá; só vertical) | troca de tema no mundo noite | 04 |
 | crack (o quadro racha como pedra golpeada a partir de `pos`, a luz quente vaza pelas fissuras e os cacos caem para baixo com gravidade, revelando a cena seguinte; só vertical) | abertura de capítulo no mundo mármore, virada forte | 05 |
 | sandfall (areia cai pela tela como numa ampulheta que esvazia; acima da frente irregular a cena seguinte já está lá, com faixa de poeira e grãos riscando; só vertical) | troca de parte no mundo arena | 06 |
+| calendar (12/12): a cena que sai é a folha de um calendário de parede: levanta presa na espiral do alto e vira para cima, em direção à câmera (perspectiva: a borda de baixo alarga ao chegar perto), escurecendo e projetando sombra na cena seguinte; só vertical; som `flip` | tempo passando: uma noite, um ano acabando, os dias de um exílio | lab |
 
 Regra fixa: nenhuma transição desliza para o lado.
 
@@ -181,6 +188,9 @@ Regra fixa: nenhuma transição desliza para o lado.
 | filósofo velho de manto, barba e cajado (`cloaked_philosopher`) · janela com cruz e peitoril (`lit_window`) | 04 |
 | prédio com janelas, as duas do meio acendem sozinhas (`apartment_block`) · porta com mesa e chaves (`door_and_keys`) | 04 |
 | ondas de som dos dois lados de um ponto (`sound_waves`, a solidão como amplificador) · folha com canto dobrado e 3 blocos numerados (`paper_sheet`) | 04 |
+| mesa de escrever romana à noite (`writing_desk`): mesa de pernas torneadas, lamparina com chama (parte separada, para brilhar), tinteiro com cálamo, carta pela metade, tabuinha de cera e banco; os objetos da mesa em 1,7x para ler de relance; âncora `flame_c` para o `glow`. O motivo da série Steadfast Letters | lab |
+| ilha rochosa com torre de vigia (`island_watchtower`): falésia com estratos e fendas, trilha talhada, torre com seteira e ameias, gaivotas e ondulação longa; partes `rock`, `path`, `tower`, `sea`, `gulls`, âncora `window` (o exílio de Sêneca) | lab |
+| calendário de parede (`wall_calendar`): espiral, cordão no prego, cabeçalho, grade de 7 colunas, `crossed` dias riscados com X (lista: um desenho por dia, use `each`) e `circle` = o dia circulado à mão; âncoras `cells` e `heading` para números e o mês | lab |
 
 ## Efeitos sonoros (render/sound.py)
 
@@ -189,10 +199,10 @@ boom, whoosh, pop, thud, shimmer, ticks, alarm, paper, scribble, swell, lock, sp
 ## Ideias para as próximas semanas
 
 - Pipeline de imagens: em pausa desde 03/12 (o Everson pediu para manter o formato do #1). Retomar só quando ele pedir.
-- Mundos que a semana de 06/12 pede e ainda não existem (a tarefa diária cria, com stills): ~~noite azul e prata (Sêneca, carta 10)~~ (feito no 04), ~~mármore frio (Epicteto, a estátua)~~ (feito no 05, com a lareira), ~~arena de areia e bronze (duelo)~~ (feito no 06), costa rochosa de ilha (exílio de Sêneca), banquete à luz de velas (Epicteto, Manual 15), céu de crepúsculo (memento mori).
+- Mundos que a semana de 06/12 pede e ainda não existem (a tarefa diária cria, com stills): ~~noite azul e prata (Sêneca, carta 10)~~ (feito no 04), ~~mármore frio (Epicteto, a estátua)~~ (feito no 05, com a lareira), ~~arena de areia e bronze (duelo)~~ (feito no 06), ~~costa rochosa de ilha (exílio de Sêneca)~~ (paleta `tide` e `island_watchtower`, 12/12), banquete à luz de velas (Epicteto, Manual 15), céu de crepúsculo (memento mori).
 - Cenários com profundidade (camadas em paralaxe), mapas que se desenham com a câmera viajando, personagens com gesto depois de desenhados (pedido do Everson para o estilo de caneta de luz).
 - Nova paleta para um capítulo especial (ex.: azul-noite e prata para cenas de madrugada).
-- Transições novas: virar página, recorte em forma de objeto, rasgo de papel.
+- Transições novas: ~~virar página~~ (`calendar`, 12/12), recorte em forma de objeto, ~~rasgo de papel~~ (`tear`, 08/12).
 
 ## Desempenho do render (07/12/2026)
 

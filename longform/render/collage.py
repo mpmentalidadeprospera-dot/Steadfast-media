@@ -70,6 +70,13 @@ MOODS = {
     # the answer (#6): bronze gone green with time, verdigris paper with bronze showing through, a warm sun
     "verdigris": {"paper": (124, 160, 142), "washes": (((52, 104, 92), 3), ((176, 200, 180), 2), ((150, 110, 60), 1)),
                   "sun": (236, 208, 150), "hills": ((70, 110, 96), (44, 78, 70), (22, 44, 40)), "vig": 0.55, "dark": False},
+    # weekly library, 12/12/2026. The 2 a.m. mind (overthinking, Steadfast Letters on Letter 13): indigo paper lit by
+    # one warm bedside lamp; the "sun" is the lamp's amber pool, the hills are the dark folds of a blanket
+    "midnight": {"paper": (34, 32, 64), "washes": (((70, 60, 120), 3), ((18, 16, 36), 2), ((150, 96, 60), 1)),
+                 "sun": (255, 196, 120), "hills": ((52, 44, 86), (34, 28, 60), (16, 14, 30)), "vig": 0.72, "dark": True},
+    # exile at sea (Seneca on Corsica): grey-green sea paper, salt-white stains, a pale low sun, slate-blue swells
+    "tide": {"paper": (150, 168, 160), "washes": (((84, 112, 116), 3), ((214, 222, 210), 2), ((110, 92, 70), 1)),
+             "sun": (246, 236, 212), "hills": ((92, 120, 124), (60, 86, 94), (30, 48, 58)), "vig": 0.5, "dark": False},
 }
 
 
@@ -640,4 +647,110 @@ def captions_layer(words, s0, s1):
         y = cap_y
         c.drawString(text, x + 2, y + 3, f, lf.fill_paint((0, 0, 0), 0.55, blur=5))
         c.drawString(text, x, y, f, skia.Paint(Color4f=skia.Color4f(1, 0.99, 0.96, 1), AntiAlias=True))
+    return layer
+
+
+# ---------------------------------------------------------------- weekly library, 12/12/2026
+
+_FLAP_GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+FLAP_FLIP = 0.06
+
+
+def _flap_glyph(c, f, g, cx, top, ch, size, rgb, a, y0=None, y1=None, cw=0.0):
+    w = f.measureText(g)
+    c.save()
+    if y0 is not None:
+        c.clipRect(skia.Rect(cx - cw, y0, cx + cw, y1))
+    c.drawString(g, cx - w / 2, top + ch / 2 + size * 0.36, f,
+                 skia.Paint(Color4f=skia.Color4f(rgb[0] / 255, rgb[1] / 255, rgb[2] / 255, a), AntiAlias=True))
+    c.restore()
+
+
+def flap_tile(c, cx, top, size, f, cur, nxt=None, ph=0.0, a=1.0, rgb=(246, 236, 214), tile=(28, 24, 22)):
+    """One split-flap cell at (cx, top): a dark rounded tile with the split line and hinge pins, showing `cur`; with
+    `nxt` and a phase 0..1 it shows the flip in progress (the top half of `cur` folds down over the split, then the
+    bottom half of `nxt` unfolds below it). Used by the 'flap' text layer and the 'clock' scene type."""
+    cw, ch = size * 0.78, size * 1.22
+    r = skia.RRect.MakeRectXY(skia.Rect(cx - cw / 2, top, cx + cw / 2, top + ch), size * 0.08, size * 0.08)
+    c.save()
+    c.translate(4, 7)
+    c.drawRRect(r, lf.fill_paint((0, 0, 0), 0.35 * a, blur=6))
+    c.restore()
+    c.drawRRect(r, skia.Paint(Color4f=skia.Color4f(tile[0] / 255, tile[1] / 255, tile[2] / 255, 0.97 * a), AntiAlias=True))
+    sh = skia.GradientShader.MakeLinear([skia.Point(0, top), skia.Point(0, top + ch)],
+                                        [lf.col((255, 255, 255), 0.08 * a), lf.col((0, 0, 0), 0.0), lf.col((0, 0, 0), 0.2 * a)],
+                                        [0.0, 0.5, 1.0])
+    c.drawRRect(r, skia.Paint(Shader=sh, AntiAlias=True))
+    mid = top + ch / 2
+    hw = cw / 2
+    if nxt is None or nxt == cur:
+        _flap_glyph(c, f, cur, cx, top, ch, size, rgb, a)
+    elif ph < 0.5:
+        q = ph * 2                                   # top flap of `cur` falls from the top edge to the split
+        _flap_glyph(c, f, nxt, cx, top, ch, size, rgb, a, top, mid, hw)
+        _flap_glyph(c, f, cur, cx, top, ch, size, rgb, a, mid, top + ch, hw)
+        y_edge = top + (mid - top) * q
+        c.drawRect(skia.Rect(cx - hw, y_edge, cx + hw, mid), skia.Paint(Color4f=skia.Color4f(
+            tile[0] / 255 * 0.8, tile[1] / 255 * 0.8, tile[2] / 255 * 0.8, a)))
+        c.save()
+        c.clipRect(skia.Rect(cx - hw, y_edge, cx + hw, mid))
+        c.translate(0, mid)
+        c.scale(1, 1 - q)
+        c.translate(0, -mid)
+        _flap_glyph(c, f, cur, cx, top, ch, size, rgb, a * (1 - 0.6 * q))
+        c.restore()
+    else:
+        q = (ph - 0.5) * 2                           # bottom flap of `nxt` unfolds from the split down
+        _flap_glyph(c, f, nxt, cx, top, ch, size, rgb, a, top, mid, hw)
+        _flap_glyph(c, f, cur, cx, top, ch, size, rgb, a, mid, top + ch, hw)
+        y_edge = mid + (top + ch - mid) * q
+        c.drawRect(skia.Rect(cx - hw, mid, cx + hw, y_edge), skia.Paint(Color4f=skia.Color4f(
+            tile[0] / 255, tile[1] / 255, tile[2] / 255, a)))
+        c.save()
+        c.clipRect(skia.Rect(cx - hw, mid, cx + hw, y_edge))
+        c.translate(0, mid)
+        c.scale(1, max(q, 0.02))
+        c.translate(0, -mid)
+        _flap_glyph(c, f, nxt, cx, top, ch, size, rgb, a * (0.4 + 0.6 * q))
+        c.restore()
+    c.drawLine(cx - hw, mid, cx + hw, mid, lf.stroke_paint((0, 0, 0), 0.8 * a, max(2.0, size * 0.025)))
+    for sx_ in (-1, 1):
+        x_ = cx + sx_ * hw
+        c.drawRect(skia.Rect(x_ - 4, mid - size * 0.05, x_ + 4, mid + size * 0.05), lf.fill_paint((96, 90, 82), 0.95 * a))
+
+
+def flap_layer(s, t0, out, x, y, size=120, color="cream", per=0.07, spins=6, tile=(28, 24, 22)):
+    """Split-flap text (a station departures board): one dark tile per character; each tile riffles through
+    `spins` random glyphs, the top half folding down over the bottom on every flip, and lands on its letter, left
+    to right `per` seconds apart. Spaces stay empty. For counts, clock times and one-word verdicts ("2:40 AM",
+    "40 TIMES", "NOT YET"). Shot list key "flap"; the parser puts a 'ticks' cue on every second letter."""
+    rgb = COLORS.get(color, MUSTARD) if isinstance(color, str) else tuple(color)
+    f = lf.font(lf.newsreader(800, 72), size)
+    cw, ch, gap = size * 0.78, size * 1.22, size * 0.08
+    total = len(s) * cw + (len(s) - 1) * gap
+    rng = np.random.default_rng(len(s) * 7 + int(size))
+    seq = [[_FLAP_GLYPHS[int(v)] for v in rng.integers(0, len(_FLAP_GLYPHS), spins)] + [c_] for c_ in s]
+
+    def layer(c, t):
+        if t < t0:
+            return
+        a = 1 - prog(t, out, 0.25) if out is not None else 1.0
+        if a <= 0:
+            return
+        x0 = x - total / 2
+        top = y - ch / 2
+        for i, frames in enumerate(seq):
+            if frames[-1] == " ":
+                continue
+            ti = t0 + i * per
+            k_in = clamp((t - (ti - 0.1)) / 0.1)
+            if k_in <= 0:
+                continue
+            cx = x0 + i * (cw + gap) + cw / 2
+            idx_f = max(0.0, (t - ti) / FLAP_FLIP)
+            idx = int(min(idx_f, len(frames) - 1))
+            if idx >= len(frames) - 1:
+                flap_tile(c, cx, top, size, f, frames[-1], a=a * k_in, rgb=rgb, tile=tile)
+            else:
+                flap_tile(c, cx, top, size, f, frames[idx], frames[idx + 1], idx_f - idx, a * k_in, rgb, tile)
     return layer

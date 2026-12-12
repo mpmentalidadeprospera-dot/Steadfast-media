@@ -1,0 +1,31 @@
+{
+ "title": "Lab 12/12 (weekly library test)",
+ "language": "en",
+ "lines": [
+  {
+   "id": "l1",
+   "text": "It is two forty in the morning and you have replayed one sentence forty times.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "l2",
+   "text": "Seneca wrote to his friend by lamplight: not yet, it has not happened yet.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "l3",
+   "text": "Eight years on a rock in the sea, and he still wrote letters home.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "l4",
+   "text": "Write down what you know. Then write down what you added. Cross out the guesses.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "l5",
+   "text": "Nineteen days left in the year. Count what you still have.",
+   "pause_after": 0.5
+  }
+ ]
+}

@@ -620,6 +620,39 @@ class Film:
                     c.drawPoints(skia.Canvas.kLines_PointMode, pts,
                                  skia.Paint(Color=lf.col(colr, 0.85), StrokeWidth=2.2 + k_ * 0.6, AntiAlias=True,
                                             StrokeCap=skia.Paint.kRound_Cap))
+        elif kind == "calendar":
+            # weekly library (12/12/2026): the outgoing scene is a wall-calendar page. It lifts on the ring binding at
+            # the top and flips up towards the camera (perspective: its bottom edge widens as it comes closer and
+            # rises to the hinge), darkening as it turns away from the light, while it casts a shadow on the next
+            # scene below. Vertical motion only. For time passing: a night, a year, the days of an exile.
+            c.drawImage(b, 0, 0)
+            q = ease_in(clamp(p / 0.82))
+            th = q * math.pi / 2
+            if th < math.pi / 2 - 0.01:
+                hy = H * math.cos(th)
+                spread = 1 + 0.24 * math.sin(th)
+                sh_a = 0.5 * math.sin(th * 2) + 0.15 * math.sin(th)
+                shade = skia.GradientShader.MakeLinear([skia.Point(0, hy), skia.Point(0, hy + 220)],
+                                                       [lf.col((0, 0, 0), sh_a), lf.col((0, 0, 0), 0)], [0, 1])
+                c.drawRect(skia.Rect(0, hy, W, min(H, hy + 220)), skia.Paint(Shader=shade))
+                m = skia.Matrix()
+                m.setPolyToPoly([skia.Point(0, 0), skia.Point(W, 0), skia.Point(W, H), skia.Point(0, H)],
+                                [skia.Point(0, 0), skia.Point(W, 0), skia.Point(W / 2 + W / 2 * spread, hy),
+                                 skia.Point(W / 2 - W / 2 * spread, hy)])
+                c.save()
+                c.concat(m)
+                c.drawImage(a, 0, 0)
+                c.drawRect(skia.Rect(0, 0, W, H), lf.fill_paint((10, 8, 6), 0.55 * math.sin(th) ** 1.5))
+                curl = skia.GradientShader.MakeLinear([skia.Point(0, H - 120), skia.Point(0, H)],
+                                                      [lf.col((255, 246, 226), 0), lf.col((255, 246, 226), 0.35 * math.sin(th))], [0, 1])
+                c.drawRect(skia.Rect(0, H - 120, W, H), skia.Paint(Shader=curl))
+                c.restore()
+            ring = bell(clamp(p / 0.95))
+            if ring > 0.02:
+                c.drawRect(skia.Rect(0, 0, W, 34), lf.fill_paint((20, 16, 14), 0.85 * ring))
+                for i in range(24):
+                    rx = (i + 0.5) * W / 24
+                    c.drawOval(skia.Rect(rx - 9, 6, rx + 9, 48), lf.stroke_paint((196, 190, 178), 0.9 * ring, 4))
         elif kind == "cut":
             # a hard cut softened by a few frames of crossfade (the outliers' edit: cuts every 3-6 s)
             c.drawImage(a, 0, 0)

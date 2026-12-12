@@ -1130,3 +1130,148 @@ def philosopher_v2(cx=1200, base_y=900, s=1.0, facing=-1, gesture=0.0, nod=0.0):
     staff = [_capsule(P(-1.4, 1.75), P(-1.4, 7.35), 0.09 * u, 0.09 * u, 3)]
     shapes = staff + [cloak] + [staff_arm] + [head] + free_arm
     return {"shapes": shapes, "lines": folds + [beard], "head_c": hc, "hand": hand}
+
+
+# ---------------------------------------------------------------- weekly library, 12/12/2026
+
+def writing_desk(cx=960, base_y=900, s=1.0):
+    """A Roman writing desk at night, drawn in clean ink line: a heavy table with turned legs, an oil lamp with its
+    flame, an inkpot with a reed pen, a half-written letter (wax tablet beside it) and a stool. The things on the
+    table are drawn larger than life (x1.7) so they read at a glance. The Steadfast Letters motif: Seneca writing to
+    Lucilius. Parts: 'table', 'lamp', 'flame', 'ink', 'letter', 'tablet', 'stool'. Anchors: 'flame_c', 'letter_c'."""
+    f = _sc(cx, base_y, s)
+    k = 1.7
+
+    def O(ax):                  # an object standing on the table top (y = -330), scaled around its own foot
+        return lambda x, y: f(ax + (x - ax) * k, -330 + (y + 330) * k)
+    L, P, I, TB = O(-230), O(40), O(220), O(330)
+    table = Drawing()
+    table.add(_poly(f, [(-430, -330), (430, -330), (450, -300), (-450, -300), (-430, -330)]))       # top with edge
+    for lx in (-400, 380):                                                                          # turned legs
+        leg = [(lx, -300), (lx + 6, -270), (lx - 4, -240), (lx + 8, -200), (lx + 4, -120), (lx + 10, -40), (lx + 2, 0)]
+        table.add(_poly(f, leg))
+        table.add(_poly(f, [(p[0] + 22, p[1]) for p in leg]))
+    table.add(_poly(f, [(-378, -110), (402, -110)]))                                                # stretcher
+    lamp = Drawing()
+    lamp.add(_poly(L, bezier((-320, -330), (-330, -372), (-250, -392), (-210, -372), 16)))          # bowl (side view)
+    lamp.add(_poly(L, bezier((-210, -372), (-180, -360), (-160, -364), (-140, -376), 10)))          # nozzle
+    lamp.add(_poly(L, [(-320, -330), (-210, -330)]))
+    lamp.add(_poly(L, arc(-262, -372, 12, 180, 360, 10)))                                           # filling hole
+    lamp.add(_poly(L, bezier((-322, -352), (-360, -360), (-362, -392), (-330, -392), 10)))          # handle loop
+    flame = Drawing()
+    flame.add(_poly(L, bezier((-140, -378), (-160, -410), (-138, -440), (-128, -470), 12)
+                    + bezier((-128, -470), (-112, -440), (-104, -410), (-140, -378), 12)[1:]))
+    flame.add(_poly(L, bezier((-136, -386), (-144, -404), (-134, -420), (-130, -432), 8)))
+    ink = Drawing()
+    ink.add(_poly(I, rrect_pts(192, -380, 56, 50, 10)))                                             # inkpot
+    ink.add(_poly(I, [(204, -380), (204, -392), (236, -392), (236, -380)]))
+    ink.add(_poly(I, [(218, -392), (290, -500)]))                                                   # reed pen
+    ink.add(_poly(I, [(226, -392), (296, -496)]))
+    letter = Drawing()
+    letter.add(_poly(P, [(-50, -336), (110, -344), (120, -332), (-44, -324), (-50, -336)]))          # sheet, foreshortened
+    letter.add(_poly(P, bezier((110, -344), (132, -350), (140, -340), (128, -331), 8)))             # rolled end
+    for i in range(3):
+        y0 = -338 + i * 3.4
+        x1 = 90 - (i % 2) * 30 - (40 if i == 2 else 0)
+        letter.add(_poly(P, [(-36 + i * 1.5, y0 + 2), (x1, y0 - 3)]))
+    tablet = Drawing()
+    tablet.add(_poly(TB, [(290, -336), (380, -339), (386, -330), (296, -327), (290, -336)]))
+    tablet.add(_poly(TB, [(300, -334), (376, -336)]))
+    stool = Drawing()
+    stool.add(_poly(f, [(500, -170), (640, -170)]))
+    stool.add(_poly(f, [(516, -170), (540, 0)]))
+    stool.add(_poly(f, [(624, -170), (600, 0)]))
+    stool.add(_poly(f, [(520, -60), (620, -60)]))
+    return {"table": table, "lamp": lamp, "flame": flame, "ink": ink, "letter": letter, "tablet": tablet, "stool": stool,
+            "flame_c": L(-132, -425), "letter_c": P(30, -340)}
+
+
+def island_watchtower(cx=960, sea_y=760, s=1.0, seed=5):
+    """A small rocky island far out at sea with a square watchtower on the cliff (Corsica, Seneca's exile), drawn
+    in fine ink line: layered cliff faces with strata, a path cut into the rock, the tower with a slit window and
+    crenellations, gulls, and long low swells. Parts: 'rock', 'tower', 'path', 'sea', 'gulls'. Anchor 'window'."""
+    import random
+    rnd = random.Random(seed)
+    f = _sc(cx, sea_y, s)
+    rock = Drawing()
+    outline = [(-520, 0), (-470, -40), (-420, -60), (-360, -130), (-300, -150), (-250, -230), (-170, -260), (-60, -270),
+               (40, -250), (110, -270), (170, -240), (230, -180), (300, -150), (360, -90), (440, -50), (520, 0)]
+    rock.add(_poly(f, outline))
+    for k in range(6):                                                            # strata on the cliff face
+        y = -230 + k * 36
+        x0 = -260 + k * 30 + rnd.uniform(-10, 10)
+        x1 = 200 - k * 12 + rnd.uniform(-10, 10)
+        rock.add(_poly(f, [(x0, y + rnd.uniform(-6, 6)), ((x0 + x1) / 2, y + 8), (x1, y + rnd.uniform(-6, 6))]))
+    for x_ in (-330, -140, 60, 260):                                              # vertical cracks
+        rock.add(_poly(f, [(x_, -120 + rnd.uniform(-20, 20)), (x_ + 14, -70), (x_ + 4, -20)]))
+    path = Drawing().add(_poly(f, bezier((-420, -60), (-330, -120), (-200, -150), (-120, -262), 24)))
+    tower = Drawing()
+    tx0, tx1, ttop = -40, 60, -470
+    tower.add(_poly(f, [(tx0, -268), (tx0 + 6, ttop), (tx1 - 6, ttop), (tx1, -264)]))
+    cren = [(tx0 + 6, ttop)]
+    w = (tx1 - tx0 - 12) / 5
+    for i in range(5):
+        xa = tx0 + 6 + i * w
+        cren += [(xa, ttop - 22), (xa + w * 0.55, ttop - 22), (xa + w * 0.55, ttop), (xa + w, ttop)]
+    tower.add(_poly(f, cren))
+    tower.add(_poly(f, rect_pts(4, -420, 14, 40)))                                # slit window
+    tower.add(_poly(f, [(tx0 + 4, -330), (tx1 - 3, -332)]))                       # a course of stone
+    sea = Drawing()
+    for row in range(4):
+        y = 26 + row * 34
+        pts = [(-900 + i * 30, y + 6 * math.sin(i * 0.9 + row * 1.7)) for i in range(61)]
+        sea.add(_poly(f, pts))
+    sea.add(_poly(f, [(-560, 4), (-480, 0), (-430, 6)]))                          # foam at the foot
+    sea.add(_poly(f, [(450, 6), (520, 0), (580, 5)]))
+    gulls = Drawing()
+    for gx, gy, gs in ((250, -430, 1.0), (330, -470, 0.7), (190, -500, 0.55)):
+        gulls.add(_poly(f, bezier((gx - 26 * gs, gy), (gx - 14 * gs, gy - 12 * gs), (gx - 4 * gs, gy - 6 * gs), (gx, gy), 6)
+                        + bezier((gx, gy), (gx + 4 * gs, gy - 6 * gs), (gx + 14 * gs, gy - 12 * gs), (gx + 26 * gs, gy), 6)[1:]))
+    return {"rock": rock, "path": path, "tower": tower, "sea": sea, "gulls": gulls, "window": f(11, -400)}
+
+
+def wall_calendar(cx=960, cy=520, s=1.0, month="DECEMBER", days=31, first=2, circle=None, crossed=0):
+    """A paper wall calendar on a nail: ring binding, a month heading, a 7-column grid with the day numbers, the
+    first `crossed` days struck out with an X and `circle` (a day number) ringed by hand. For time running out,
+    an exile counted in days, the last weeks of a year. first = weekday column of day 1 (0 = Sunday).
+    Parts: 'page', 'grid', 'crosses' (a list, one Drawing per crossed day), 'ring'. Day numbers are drawn by the
+    scene's text, not here; 'cells' = list of (x, y) cell centres, day 1 first, for labels."""
+    f = _sc(cx, cy, s)
+    pw, ph = 620, 700
+    x0, y0 = -pw / 2, -ph / 2
+    page = Drawing()
+    page.add(_poly(f, [(x0, y0 + 40), (x0 + pw, y0 + 40), (x0 + pw, y0 + ph), (x0 + 40, y0 + ph), (x0, y0 + ph - 40), (x0, y0 + 40)]))
+    page.add(_poly(f, [(x0, y0 + ph - 40), (x0 + 40, y0 + ph - 46), (x0 + 40, y0 + ph)]))    # curled corner
+    page.add(_poly(f, [(x0 + 40, y0 + 160), (x0 + pw - 40, y0 + 160)]))
+    for i in range(12):                                                                     # rings
+        rx = x0 + 40 + i * (pw - 80) / 11
+        page.add(_poly(f, arc(rx, y0 + 40, 10, 180, 360, 8)))
+    page.add(_poly(f, [(0, y0 - 40), (-60, y0 + 30)]))                                      # hanging cord
+    page.add(_poly(f, [(0, y0 - 40), (60, y0 + 30)]))
+    page.add(_poly(f, arc(0, y0 - 44, 6, 0, 360, 10)))
+    grid = Drawing()
+    gx0, gx1, gy0 = x0 + 40, x0 + pw - 40, y0 + 210
+    rows_n = (first + days + 6) // 7
+    cw = (gx1 - gx0) / 7
+    rh = (y0 + ph - 50 - gy0) / rows_n
+    for r in range(rows_n + 1):
+        grid.add(_poly(f, [(gx0, gy0 + r * rh), (gx1, gy0 + r * rh)]))
+    for k in range(8):
+        grid.add(_poly(f, [(gx0 + k * cw, gy0), (gx0 + k * cw, gy0 + rows_n * rh)]))
+    cells, crosses = [], []
+    for d in range(days):
+        idx = first + d
+        ccx, ccy = gx0 + (idx % 7 + 0.5) * cw, gy0 + (idx // 7 + 0.5) * rh
+        cells.append(f(ccx, ccy))
+        if d < crossed:
+            m = 0.28
+            crosses.append(Drawing().add(_poly(f, [(ccx - cw * m, ccy - rh * m), (ccx + cw * m, ccy + rh * m)]))
+                           .add(_poly(f, [(ccx + cw * m, ccy - rh * m), (ccx - cw * m, ccy + rh * m)])))
+    ring = Drawing()
+    if circle:
+        idx = first + circle - 1
+        ccx, ccy = gx0 + (idx % 7 + 0.5) * cw, gy0 + (idx // 7 + 0.5) * rh
+        ring.add(_poly(f, [(ccx + cw * 0.48 * math.cos(a), ccy + rh * 0.46 * math.sin(a))
+                           for a in [math.radians(-30 + i * 9.5) for i in range(41)]]))
+    return {"page": page, "grid": grid, "crosses": crosses, "ring": ring, "cells": cells,
+            "heading": f(0, y0 + 110), "month": month}
