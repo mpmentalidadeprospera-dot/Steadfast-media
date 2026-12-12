@@ -5,12 +5,12 @@
  "resumo": "Semana de 13 a 19/12: 3 longos no formato v2 (seg 14 Steadfast Letters com o título de busca da semana; qua 16 o #5 já pronto; sex 18 a história do exílio de Sêneca com o fim de ano no gancho) e 7 Shorts, 6 deles Shorts-ponte (2 por longo) e 1 ponte para o #6 que já está no ar.",
  "cadencia": "3 longos por semana, seg, qua e sex às 10:00 (FORMATO.md). A tarefa diária produz cada longo na véspera (domingo, terça e quinta).",
  "metricas_resumo": [
-  "Shorts (YouTube, Reps 08–10 com 3+ dias × Reps 01–07): gancho 49% × 42%, chegam ao fim 20% × 15%, retenção ~61% × ~61%. Melhorou o fim, o gancho subiu pouco e segue longe dos 70%. Views: o teto de ~1,2 mil não caiu (só o Rep 09 passou de mil: 1.187). Compartilhamentos: 0 em todos.",
+  "Shorts (YouTube, Reps 08–10 com 3+ dias × Reps 02–07): gancho 49% × 42%, chegam ao fim 20% × 15%, retenção ~61% × ~61%. Melhorou o fim, o gancho subiu pouco e segue longe dos 70%. Views: o teto de ~1,2 mil não caiu (só o Rep 09 passou de mil: 1.187). Compartilhamentos: 0 em todos.",
   "Instagram (Metricool): taxa de pulo caiu de ~56% para ~42% e o tempo médio subiu de 5,3 para 7,3 s; alcance parado em ~100–120 por reel. O Rep 09 teve só 2 views no Instagram (conferir se saiu).",
   "TikTok (Metricool): 107 a 390 views por vídeo, 0 compartilhamentos; o Rep 09 também foi o melhor (390).",
-  "Temas: raiva e autocontrole passam de mil views sempre (4 de 4); celular, tempo e recomeço ficam abaixo de 600 (5 de 6). O melhor da semana foi emoção masculina ('9 years without crying').",
+  "Temas: nos últimos 30 dias, os 3 Shorts de raiva passaram de mil views (1.217, 1.241, 1.073); celular, tempo e recomeço passaram de mil em só 2 de 8. O melhor da semana foi emoção masculina ('9 years without crying').",
   "Longos: #1 183 views (88% sugeridos), #2 42, #3 40, #6 7 em 1 dia. Retenção média 22%, 43% e 31%. Aos 0:30: 50%, 78%, 57%. A maior perda é nos primeiros 30 s; no #3, 22 pontos entre 0:10 e 0:15 (antes da palavra do título). A regra dos 5 s (07/12) estreou no #6.",
-  "Pedido de inscrição: no #1 a curva cai no mesmo ritmo do resto da introdução (sem queda extra); no #2 a maior queda da introdução (−9 pontos, ~4 pessoas) caiu bem nele. Com ~40 views, é ruído; manter a posição e encurtar para no máximo 6 s.",
+  "Pedido de inscrição: no #1 a curva cai no mesmo ritmo do resto da introdução (sem queda extra); no #2 uma das duas maiores quedas da introdução (−9 pontos, ~4 pessoas) caiu bem nele. Com ~40 views, é ruído; manter a posição e encurtar para no máximo 6 s.",
   "Canibalização: não dá para afirmar. Views por longo caíram de 183 para ~40, mas o motivo provável é falta de impressões (canal de 18 inscritos), não um longo roubando o outro. Sem CTR e impressões: a API de relatórios do YouTube está desligada no Google Cloud (o RELATORIO.md mostra o link).",
   "Inscritos: 18 (+4 em 7 dias, 0 desde 07/12). Os longos deram 2 inscritos em 3 vídeos; os Shorts, 2 a 3 por semana."
  ],
@@ -247,7 +247,7 @@
    "status": "planejado"
   }
  ],
- "regras_shorts": "shorts/REGRAS_RETENCAO.md. Esta semana: 14–17 s (os Reps 08–13 tiveram 18–22 s, acima da regra de 12–18), quadro 0 claro e já em movimento, impacto sonoro no quadro 0, virada perto dos 10 s, final aberto que emenda no quadro 0. Ganchos de cena com contagem, puxando para raiva, autocontrole e emoção (os temas que passam de mil), nada de celular e tempo como tema principal. O 'vídeo relacionado' de cada Short-ponte aponta para o longo dele (o Everson põe no Studio: lista na mensagem).",
+ "regras_shorts": "shorts/REGRAS_RETENCAO.md. Esta semana: 14–17 s (os Reps 08–13 tiveram 18–22 s, acima da regra de 12–18), quadro 0 claro e já em movimento, impacto sonoro no quadro 0, virada perto dos 10 s, final aberto que emenda no quadro 0. Ganchos de cena com contagem, puxando para raiva e emoção (os que mais passaram de mil no mês), menos celular e tempo como tema principal. O 'vídeo relacionado' de cada Short-ponte aponta para o longo dele (o Everson põe no Studio: lista na mensagem).",
  "observacoes": [
   "Auditoria de variedade (VARIEDADE.md): os 3 longos têm formatos diferentes (carta comentada, mito × verdade, história real), estruturas de título diferentes ('ordem | filósofo', 'The Stoic Myth That…', 'X Lost Everything. Then…'), ganchos diferentes (cena com contagem, afirmação contraintuitiva, história no meio da ação) e mundos diferentes (midnight, colagem fria/quente do #5, tide). Filósofos nos últimos 7 (#1, #2, #3, #6, v07, v05c, v08): Marco 3, Sêneca 2, Epicteto 2.",
   "O v04b (solidão, Carta 10) fica para a Steadfast Letters de 21/12: a voz e o visual dele são do estilo recusado em 07/12, então precisa de voz nova e colagem.",
