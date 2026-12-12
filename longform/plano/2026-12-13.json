@@ -1,0 +1,256 @@
+{
+ "semana": "2026-12-13",
+ "aprovado": false,
+ "aprovado_em": null,
+ "resumo": "Semana de 13 a 19/12: 3 longos no formato v2 (seg 14 Steadfast Letters com o título de busca da semana; qua 16 o #5 já pronto; sex 18 a história do exílio de Sêneca com o fim de ano no gancho) e 7 Shorts, 6 deles Shorts-ponte (2 por longo) e 1 ponte para o #6 que já está no ar.",
+ "cadencia": "3 longos por semana, seg, qua e sex às 10:00 (FORMATO.md). A tarefa diária produz cada longo na véspera (domingo, terça e quinta).",
+ "metricas_resumo": [
+  "Shorts (YouTube, Reps 08–10 com 3+ dias × Reps 01–07): gancho 49% × 42%, chegam ao fim 20% × 15%, retenção ~61% × ~61%. Melhorou o fim, o gancho subiu pouco e segue longe dos 70%. Views: o teto de ~1,2 mil não caiu (só o Rep 09 passou de mil: 1.187). Compartilhamentos: 0 em todos.",
+  "Instagram (Metricool): taxa de pulo caiu de ~56% para ~42% e o tempo médio subiu de 5,3 para 7,3 s; alcance parado em ~100–120 por reel. O Rep 09 teve só 2 views no Instagram (conferir se saiu).",
+  "TikTok (Metricool): 107 a 390 views por vídeo, 0 compartilhamentos; o Rep 09 também foi o melhor (390).",
+  "Temas: raiva e autocontrole passam de mil views sempre (4 de 4); celular, tempo e recomeço ficam abaixo de 600 (5 de 6). O melhor da semana foi emoção masculina ('9 years without crying').",
+  "Longos: #1 183 views (88% sugeridos), #2 42, #3 40, #6 7 em 1 dia. Retenção média 22%, 43% e 31%. Aos 0:30: 50%, 78%, 57%. A maior perda é nos primeiros 30 s; no #3, 22 pontos entre 0:10 e 0:15 (antes da palavra do título). A regra dos 5 s (07/12) estreou no #6.",
+  "Pedido de inscrição: no #1 a curva cai no mesmo ritmo do resto da introdução (sem queda extra); no #2 a maior queda da introdução (−9 pontos, ~4 pessoas) caiu bem nele. Com ~40 views, é ruído; manter a posição e encurtar para no máximo 6 s.",
+  "Canibalização: não dá para afirmar. Views por longo caíram de 183 para ~40, mas o motivo provável é falta de impressões (canal de 18 inscritos), não um longo roubando o outro. Sem CTR e impressões: a API de relatórios do YouTube está desligada no Google Cloud (o RELATORIO.md mostra o link).",
+  "Inscritos: 18 (+4 em 7 dias, 0 desde 07/12). Os longos deram 2 inscritos em 3 vídeos; os Shorts, 2 a 3 por semana."
+ ],
+ "decisoes_para_o_everson": [
+  "1. Aprovar a semana (um ok).",
+  "2. Quarta 16/12: publicar o #5 final (v05c, 'The Stoic Myth That Turns Men Cold', que você recebeu em 09/12)? O MP4 não ficou guardado; a tarefa diária de terça regera a narração na voz do canal e renderiza de novo, sem reescrever. Se não, a quarta fica com o reserva (v09, a regra do banquete de Epicteto).",
+  "3. Shorts-ponte: substituem os Reps da The Counter nos dias dos longos (proposta: sim, e a casca da Counter continua nos ganchos de cena com contagem).",
+  "4. Metricool: dezembro chega a 20 de 20 com estes 7 Shorts. De 20 a 31/12 o Instagram e o TikTok ficam sem posts, a não ser que a chave da Meta seja gerada de novo (o motor posta o Instagram de graça) ou os Shorts fiquem só no YouTube.",
+  "5. Ligar a YouTube Reporting API no Google Cloud (um clique) para termos CTR e impressões; e o escopo 'youtube' do token, para as playlists."
+ ],
+ "longos": [
+  {
+   "data": "2026-12-14",
+   "hora": "10:00",
+   "video": "v07",
+   "serie": "Steadfast Letters",
+   "titulo": "How to Stop Overthinking at Night | Seneca",
+   "titulos_top3": [
+    "How to Stop Overthinking at Night | Seneca (22/25)",
+    "How to Stop Overthinking Things That Haven't Happened (21/25)",
+    "You Suffer More in Your Head Than in Real Life (20/25)"
+   ],
+   "busca": "how to stop overthinking",
+   "formato": "Carta comentada (série Steadfast Letters): Carta 13, 'On groundless fears', trecho a trecho",
+   "tema": "Overthinking: sofrer mais do que deve, antes do tempo e pelo que não existe; o teste de Sêneca (as provas são certas?)",
+   "filosofo": "Seneca",
+   "referencia": "Daily Stoic Motives, 'The Stoic Rule That Ends Overthinking (Epictetus)' (38x, canal de 844 inscritos, 10:30, 29/11/2026) + Mindwell Philosophy, 'The Ancient Philosophy That Cures Fear' (62x). Adaptado: o tema e a busca 'how to stop overthinking'. Nosso: outro filósofo e outro texto (Sêneca, Carta 13), a estrutura 'ordem | filósofo' do Einzelgänger (nunca usada por nós), a cena das 2:40 com contagem e o teste em duas colunas.",
+   "gancho_tipo": "cena com contagem (depois da frase do título, regra dos 5 s)",
+   "gancho": "Here's how to stop overthinking at night. Seneca wrote it down two thousand years ago. / It's two forty in the morning. One message from your boss: Can we talk tomorrow? Five words. You've read them forty times.",
+   "promessa": "In Letter thirteen, Seneca names the three ways your mind does this to you: more than it ought, before it ought, and when it ought not to at all. And the third is the one keeping you awake right now; he gives it a test you can run in ten seconds, in bed, in the dark.",
+   "cta": "If your mind runs the worst case every night, subscribe. Every Monday, one letter to quiet it.",
+   "esboco": [
+    "Gancho: a mensagem do chefe às 2:40, lida 40 vezes (cena clock: o relógio corre e o contador de releituras sobe)",
+    "Promessa + abertura fixa da série + inscrição (1:27: começa a parte 1)",
+    "I. More than it ought: o contexto da carta, 13.5, e 'not what you hear but what you yourself feel' (13.6): o tamanho real",
+    "II. Before it ought: 13.4 ('they certainly have not yet come') e 13.11 ('in the meantime it is not'): o tempo que se ganha",
+    "III. When it ought not at all (o loop): 13.4 (imaginação × realidade), 13.12 (a palavra de sentido duvidoso), o teste de 13.8 em duas colunas (cena ledger: o que sei × o que acrescentei, risco coral) e a poeira do gado (13.8)",
+    "Prática da semana: 'not yet real' + as duas colunas",
+    "Recapitulação, envio, chamada da quarta, 'Until the next letter. Stay steadfast.'"
+   ],
+   "citacoes": [
+    "Seneca, Letter 13.4 (Richard M. Gummere, 1917): \"There are more things, Lucilius, likely to frighten us than there are to crush us; we suffer more often in imagination than in reality.\"",
+    "Letter 13.4: \"What I advise you to do is, not to be unhappy before the crisis comes; since it may be that the dangers before which you paled as if they were threatening you, will never come upon you; they certainly have not yet come.\"",
+    "Letter 13.5: \"Accordingly, some things torment us more than they ought; some torment us before they ought; and some torment us when they ought not to torment us at all.\"",
+    "Letter 13.11: \"Perhaps it will come, perhaps not; in the meantime it is not.\"",
+    "Letter 13.12: \"The mind at times fashions for itself false shapes of evil when there are no signs that point to any evil; it twists into the worst construction some word of doubtful meaning…\"",
+    "Na narração: 13.6 \"not what you hear but what you yourself feel\" e 13.8 \"consider whether your proofs of future trouble are sure\". Todas conferidas em 12/12 (Wikisource, Standard Ebooks, The Stoic Library)."
+   ],
+   "roteiro": "longform/videos/v07/script.json (escrito pela rotina de sábado, 896 palavras, ~7:10; parte 1 em ~1:27)",
+   "mundo": "Colagem na paleta midnight (nova, 12/12: índigo com abajur âmbar) para a noite e a mente; lamp/charcoal nas citações; a manhã em dawn no fim (o 'gone by noon'). Cenas novas: clock no gancho, ledger no teste, writing_desk na abertura da carta, texto flap em '2:40 AM', 'NOT YET', 'NOT YET REAL'; transição calendar (a noite passando). Trilha nova a criar: noturno de piano e relógio (diferente de arena, thaw e score de mi menor).",
+   "thumbnail": "teste: pintura antiga (Füssli, 'The Nightmare', 1781, domínio público, recortada no rosto adormecido e na figura sobre ele) · duotom índigo + texto âmbar · figura inteira com texto em cima · nenhum elemento · pergunta de 2 palavras · Anton | texto 'WHAT IF…?' | a mesma imagem na cena 1 com 'WHAT IF' em slam (regra dos 5 s). Reserva B: busto de Sêneca com 'NOT YET.' (só se a A não passar no thumb_check).",
+   "playlist": [
+    "Steadfast Letters",
+    "Seneca | Stoic Philosophy"
+   ],
+   "status": "roteiro"
+  },
+  {
+   "data": "2026-12-16",
+   "hora": "10:00",
+   "video": "v05c",
+   "titulo": "The Stoic Myth That Turns Men Cold",
+   "formato": "Mito × verdade (3 mitos)",
+   "tema": "Estoicismo não é frieza: sentir, chorar, amar, sem ser arrastado",
+   "filosofo": "Epictetus (com Seneca)",
+   "referencia": "Stoic Journal, '7 Stoic Habits to Become Mentally Strong Without Turning Cold' (~3x, 16/11) + confirmação nova: Everlucid, 'When Did Being Heartless Become Admirable?' (36x, 06/12) e o nosso Short mais forte da semana, '9 years without crying'.",
+   "gancho": "The Stoics cried. At funerals, over friends, in letters. And they still called themselves Stoics.",
+   "promessa": "Three things men think Stoicism asks of them, and what Epictetus actually said. The third myth is the one quietly costing you the people you love.",
+   "citacoes": [
+    "Epictetus, Discourses III.2 (George Long, 1877)",
+    "Seneca, Letter 63.1 (Gummere)"
+   ],
+   "thumbnail": "a já feita (A 'NOT A STATUE', reservas B e C em videos/v05/thumbs)",
+   "playlist": [
+    "Epictetus | Stoic Philosophy"
+   ],
+   "status": "roteiro (v05c: script.json e shots.json prontos desde 09/12; o MP4 final não ficou guardado na branch media, então a tarefa diária de terça regera a narração na voz do canal (Qwen3) e renderiza de novo a mesma lista de cenas, sem reescrever; os cortes v05c-s1 e v05c-s2 saem do mesmo render)",
+   "reserva": "Se o Everson não aprovar o v05c: v09, 'Why You Always Feel Behind (Epictetus' Banquet Rule)' (o item v08 do plano de 06/12: Manual XV, um dia aplicado, mundo banquete à luz de velas)."
+  },
+  {
+   "data": "2026-12-18",
+   "hora": "10:00",
+   "video": "v08",
+   "titulo": "Seneca Lost Everything. Then He Wrote This.",
+   "titulos_top3": [
+    "Seneca Lost Everything. Then He Wrote This. (22/25)",
+    "8 Years on a Rock: Seneca's Exile (18/25)",
+    "What Seneca Wrote His Mother From Exile (17/25)"
+   ],
+   "formato": "História real (o exílio na Córsega, 41–49 d.C.)",
+   "tema": "Revés e perda num ano ruim: o que ninguém tira; fim de ano no gancho",
+   "filosofo": "Seneca",
+   "referencia": "Daily Stoic Motives, 'Marcus Aurelius Raised Commodus. What Went Wrong?' (27x, 02/12: história real com pergunta aberta, 16 min) + a onda '2027' (STOIC QYRON 429x e 80x, Thrive with Esther 264x) + Stoic Journal, 'The Stoic Way to Turn a Setback Into Your Greatest Strength' (4,1x). Adaptado: história contada como narrativa e o fim de ano no gancho e na descrição; nosso: a carta à mãe e as três coisas que o exílio não tirou.",
+   "gancho_tipo": "história no meio da ação (depois da frase do título)",
+   "gancho": "Seneca lost everything in a single year, and then he wrote this. Rome, the year 41. A senator is ordered out of the city: his house, his career, his friends. Destination: a rock in the sea.",
+   "promessa": "From that rock, he wrote his mother a letter. In it are three things exile couldn't take from him. The third is the reason he came back stronger than he left.",
+   "cta": "If this year took something from you, subscribe. Every week, one Stoic practice to come back stronger.",
+   "esboco": [
+    "A queda: Cláudio, a acusação, a Córsega (contexto dentro do bloco 1)",
+    "O que ficou 1: a natureza comum e a própria virtude (To Helvia VIII)",
+    "O que ficou 2: o necessário cabe no exílio; o supérfluo não cabe em reinos (XI)",
+    "O que ficou 3 (o loop): a mente que enriquece e vai junto (XI)",
+    "A volta em 49 e o que ele fez com ela; prática de fim de ano: a lista do que ninguém tirou de você em 2026"
+   ],
+   "citacoes": [
+    "Seneca, Of Consolation: To Helvia VIII (Aubrey Stewart, 1889): \"…whithersoever we betake ourselves two most excellent things will accompany us, namely, a common Nature and our own especial virtue.\"",
+    "To Helvia XI: \"Even a place of exile suffices to provide one with necessaries; whole kingdoms do not suffice to provide one with superfluities.\"",
+    "To Helvia XI: \"It is the mind which makes men rich: this it is that accompanies them into exile…\"",
+    "(conferidas em 05/12; a tarefa diária confere de novo na fonte ao escrever o roteiro)"
+   ],
+   "mundo": "Colagem na paleta tide (nova, 12/12: mar do exílio) com island_watchtower, wall_calendar (os 8 anos contados) e a transição calendar; a carta à mãe em lamp; o retorno em dawn. Retrato de Sêneca (herma dupla de Berlim, licença livre). Trilha nova a criar: vento e cordas graves.",
+   "thumbnail": "teste: cena sem rosto grande (mar escuro, ilha pequena com a torre) · dourado + marfim · muito espaço vazio · número grande · serifada da marca | texto '8 YEARS ALONE'",
+   "playlist": [
+    "Seneca | Stoic Philosophy"
+   ],
+   "status": "planejado"
+  }
+ ],
+ "shorts": [
+  {
+   "data": "2026-12-13",
+   "hora": "10:00",
+   "id": "2026-12-13_counter14_grudge",
+   "serie": "The Counter, Rep 14",
+   "longo": "v06",
+   "gancho": "Day 9 of a grudge. He forgot on day 1.",
+   "citacao": "Marcus Aurelius, Meditations XI.18 (Long), oitava: \"…how much more pain is brought on us by the anger and vexation caused by such acts than by the acts themselves…\"",
+   "virada_10s": "ele larga a pedra que carregava desde o dia 1; o contador de dias para no 9",
+   "duracao": "14–17 s, loop no quadro 0",
+   "redes": [
+    "youtube",
+    "instagram",
+    "tiktok"
+   ],
+   "status": "planejado"
+  },
+  {
+   "data": "2026-12-14",
+   "hora": "10:00",
+   "id": "2026-12-14_counter15_replays",
+   "serie": "The Counter, Rep 15 (Short-ponte do v07)",
+   "longo": "v07",
+   "gancho": "Can we talk tomorrow? You've read it 40 times.",
+   "citacao": "Seneca, Letter 13.4 (Gummere): \"…we suffer more often in imagination than in reality.\"",
+   "virada_10s": "o relógio de cabeceira vira para 2:40 e as 40 versões do celular se empilham; o fim não resolve (a tela acende de novo)",
+   "duracao": "14–17 s, loop",
+   "redes": [
+    "youtube",
+    "instagram",
+    "tiktok"
+   ],
+   "status": "planejado"
+  },
+  {
+   "data": "2026-12-15",
+   "hora": "10:00",
+   "id": "2026-12-15_counter16_disasters",
+   "serie": "The Counter, Rep 16 (Short-ponte do v07)",
+   "longo": "v07",
+   "gancho": "2:47 a.m. 6 disasters. 0 have happened.",
+   "citacao": "Seneca, Letter 13.11 (Gummere): \"Perhaps it will come, perhaps not; in the meantime it is not.\"",
+   "virada_10s": "as 6 desgraças imaginadas viram poeira e assentam; o contador fica em 0",
+   "duracao": "14–17 s, loop",
+   "redes": [
+    "youtube",
+    "instagram",
+    "tiktok"
+   ],
+   "status": "planejado"
+  },
+  {
+   "data": "2026-12-16",
+   "hora": "10:00",
+   "id": "2026-12-16_v05c-s1",
+   "serie": "Short-ponte do v05c (corte já feito em 09/12)",
+   "longo": "v05c",
+   "gancho": "a estátua fria que racha e vira a mesma estátua quente (rajada funerals · friends · letters)",
+   "citacao": "Seneca, Letter 63.1 (Gummere): \"We may weep, but we must not wail.\"",
+   "duracao": "15,8 s (videos/v05c-s1), loop",
+   "redes": [
+    "youtube",
+    "instagram",
+    "tiktok"
+   ],
+   "status": "planejado (rerender junto com o v05c)"
+  },
+  {
+   "data": "2026-12-17",
+   "hora": "10:00",
+   "id": "2026-12-17_v05c-s2",
+   "serie": "Short-ponte do v05c ('I'm fine', corte já feito em 09/12)",
+   "longo": "v05c",
+   "gancho": "\"I'm fine.\"",
+   "duracao": "12,2 s (videos/v05c-s2), loop",
+   "redes": [
+    "youtube",
+    "instagram",
+    "tiktok"
+   ],
+   "status": "planejado (rerender junto com o v05c)"
+  },
+  {
+   "data": "2026-12-18",
+   "hora": "10:00",
+   "id": "2026-12-18_counter17_taken",
+   "serie": "The Counter, Rep 17 (Short-ponte do v08)",
+   "longo": "v08",
+   "gancho": "This year took 3 things from you. Count what's left.",
+   "citacao": "Seneca, To Helvia VIII (Stewart): \"…two most excellent things will accompany us…\"",
+   "virada_10s": "as 3 coisas saem da mesa uma a uma; ficam as mãos dele e uma lamparina acesa",
+   "duracao": "14–17 s, loop",
+   "redes": [
+    "youtube",
+    "instagram",
+    "tiktok"
+   ],
+   "status": "planejado"
+  },
+  {
+   "data": "2026-12-19",
+   "hora": "10:00",
+   "id": "2026-12-19_counter18_days",
+   "serie": "The Counter, Rep 18 (Short-ponte do v08)",
+   "longo": "v08",
+   "gancho": "12 days left in this year. You're still counting what you lost.",
+   "citacao": "Seneca, To Helvia XI (Stewart): \"Even a place of exile suffices to provide one with necessaries…\"",
+   "virada_10s": "a folha do calendário vira (transição calendar) e os X param; ele circula um dia que ainda não chegou",
+   "duracao": "14–17 s, loop",
+   "redes": [
+    "youtube",
+    "instagram",
+    "tiktok"
+   ],
+   "status": "planejado"
+  }
+ ],
+ "regras_shorts": "shorts/REGRAS_RETENCAO.md. Esta semana: 14–17 s (os Reps 08–13 tiveram 18–22 s, acima da regra de 12–18), quadro 0 claro e já em movimento, impacto sonoro no quadro 0, virada perto dos 10 s, final aberto que emenda no quadro 0. Ganchos de cena com contagem, puxando para raiva, autocontrole e emoção (os temas que passam de mil), nada de celular e tempo como tema principal. O 'vídeo relacionado' de cada Short-ponte aponta para o longo dele (o Everson põe no Studio: lista na mensagem).",
+ "observacoes": [
+  "Auditoria de variedade (VARIEDADE.md): os 3 longos têm formatos diferentes (carta comentada, mito × verdade, história real), estruturas de título diferentes ('ordem | filósofo', 'The Stoic Myth That…', 'X Lost Everything. Then…'), ganchos diferentes (cena com contagem, afirmação contraintuitiva, história no meio da ação) e mundos diferentes (midnight, colagem fria/quente do #5, tide). Filósofos nos últimos 7 (#1, #2, #3, #6, v07, v05c, v08): Marco 3, Sêneca 2, Epicteto 2.",
+  "O v04b (solidão, Carta 10) fica para a Steadfast Letters de 21/12: a voz e o visual dele são do estilo recusado em 07/12, então precisa de voz nova e colagem.",
+  "vidIQ: o saldo estava em 91 (a tabela dizia 130: 39 créditos gastos sem registro). Esta rotina usou 10 (outliers). Linhas do mês refeitas em REFERENCIAS.md."
+ ]
+}

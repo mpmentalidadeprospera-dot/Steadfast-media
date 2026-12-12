@@ -1,0 +1,213 @@
+{
+ "title": "How to Stop Overthinking at Night | Seneca",
+ "language": "en",
+ "format": "v2 (FORMATO.md): one line = one short paragraph; 'voice': 'quote' lines are slowed and given a little room. First 5 s confirm the click: the first sentence repeats the title keywords (how to stop overthinking at night, Seneca). Voice: Qwen3-TTS channel narrator (qwen_narrator.wav). Series: Steadfast Letters (Monday).",
+ "notes": "Long-form #7 (v07), Steadfast Letters on Letter 13 'On groundless fears' (Monday 14/12/2026). Written by the Saturday routine on 12/12/2026; waiting for Everson's OK. Quotes checked 12/12/2026 word for word against Richard M. Gummere's translation (Loeb 1917; Wikisource 'Moral letters to Lucilius/Letter 13', Standard Ebooks, The Stoic Library): 13.4 (two sentences), 13.5, 13.11, 13.12 (first clause, cut with an ellipsis). Narration quotes 13.6 ('not what you hear but what you yourself feel') and 13.8 ('consider whether your proofs of future trouble are sure') inside the lines; 13.8's dust-cloud image is paraphrased. Search keyword: 'how to stop overthinking' (title, first 2 lines of the description, chapter 'Three: the test', tags).",
+ "lines": [
+  {
+   "id": "h01",
+   "text": "Here's how to stop overthinking at night. Seneca wrote it down two thousand years ago, in a letter to a friend who couldn't stop imagining the worst.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "h02",
+   "text": "It's two forty in the morning. One message from your boss is still open on your phone. Can we talk tomorrow? Five words.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "h03",
+   "text": "You've read them forty times. Somewhere around the twentieth, you got fired. By the thirtieth, you'd lost the apartment and explained it to your father.",
+   "pause_after": 0.9
+  },
+  {
+   "id": "h04",
+   "text": "None of it has happened. And you're exhausted anyway.",
+   "pause_after": 1.2
+  },
+  {
+   "id": "p01",
+   "text": "In Letter thirteen, Seneca names the three ways your mind does this to you: more than it ought, before it ought, and when it ought not to at all. Tonight, one at a time, in his exact words.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "p02",
+   "text": "And the third one is the one keeping you awake right now. He gives it a test you can run in ten seconds, in bed, in the dark.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "s00",
+   "text": "This is Steadfast Letters. One Stoic letter, read for the life you're living now.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "k01",
+   "text": "If your mind runs the worst case every night, subscribe. Every Monday, one letter to quiet it.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "b01",
+   "text": "One. More than it ought.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "a01",
+   "text": "Seneca wrote this letter as an old man, to Lucilius, a younger friend with a big job and bigger worries. And he lays out the whole problem in one sentence.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "a05",
+   "text": "“Accordingly, some things torment us more than they ought; some torment us before they ought; and some torment us when they ought not to torment us at all.”",
+   "pause_after": 1.0,
+   "voice": "quote",
+   "say": "Accordingly, some things torment us more than they ought; some torment us before they ought; and some torment us when they ought not to torment us at all."
+  },
+  {
+   "id": "a06",
+   "text": "More than they ought. Before they ought. When they ought not to at all. Three different mistakes, and each one needs a different answer. Start with the first.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "b02",
+   "text": "Something real did happen. Your boss did send the message. But your mind turned the volume up until five words sounded like a verdict.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "b03",
+   "text": "Seneca admits this is the hard one, because only you can judge how heavy your own trouble is. So he tells Lucilius to consider not what you hear but what you yourself feel.",
+   "pause_after": 0.7
+  },
+  {
+   "id": "b04",
+   "text": "Strip off the stories and ask: what, exactly, is happening to me right now? The honest answer is usually short. A message. A meeting. A Tuesday.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "b05",
+   "text": "Name it at its real size. Five words is five words.",
+   "pause_after": 1.1
+  },
+  {
+   "id": "c01",
+   "text": "Two. Before it ought.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "c02",
+   "text": "This is where most men live. The thing hasn't happened, but you've already paid for it. You've lived the bad news three times before it even arrives.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "c03",
+   "text": "Seneca's advice is almost rude in how simple it is.",
+   "pause_after": 1.1
+  },
+  {
+   "id": "c04",
+   "text": "“What I advise you to do is, not to be unhappy before the crisis comes; since it may be that the dangers before which you paled as if they were threatening you, will never come upon you; they certainly have not yet come.”",
+   "pause_after": 1.0,
+   "voice": "quote",
+   "say": "What I advise you to do is, not to be unhappy before the crisis comes; since it may be that the dangers before which you paled as if they were threatening you, will never come upon you; they certainly have not yet come."
+  },
+  {
+   "id": "c05",
+   "text": "They certainly have not yet come. Then he does something no motivational speaker does. He admits the worst might come anyway. And he still tells you not to run out to meet it.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "c06",
+   "text": "“Perhaps it will come, perhaps not; in the meantime it is not.”",
+   "pause_after": 1.2,
+   "voice": "quote",
+   "say": "Perhaps it will come, perhaps not; in the meantime it is not."
+  },
+  {
+   "id": "c07",
+   "text": "In the meantime, it is not. What you gain, he says, is time. Meetings get moved. Problems pass to someone else. The thing you dreaded at two in the morning is often gone by noon.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "d01",
+   "text": "Three. When it ought not to at all.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "d02",
+   "text": "This is the one keeping you awake. Not something too big. Not something too early. Something that isn't there.",
+   "pause_after": 0.9
+  },
+  {
+   "id": "a02",
+   "text": "“There are more things, Lucilius, likely to frighten us than there are to crush us; we suffer more often in imagination than in reality.”",
+   "pause_after": 1.0,
+   "voice": "quote",
+   "say": "There are more things, Lucilius, likely to frighten us than there are to crush us; we suffer more often in imagination than in reality."
+  },
+  {
+   "id": "a03",
+   "text": "More things frighten you than will ever crush you. Count your own list. The layoff that never came. The test results that came back fine.",
+   "pause_after": 0.9
+  },
+  {
+   "id": "d03",
+   "text": "“The mind at times fashions for itself false shapes of evil when there are no signs that point to any evil; it twists into the worst construction some word of doubtful meaning…”",
+   "pause_after": 1.0,
+   "voice": "quote",
+   "say": "The mind at times fashions for itself false shapes of evil when there are no signs that point to any evil; it twists into the worst construction some word of doubtful meaning"
+  },
+  {
+   "id": "d04",
+   "text": "Can we talk tomorrow. A word of doubtful meaning. And your mind picked the worst construction, forty times in a row.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "d05",
+   "text": "Here's his test, in one line of the letter: first of all, consider whether your proofs of future trouble are sure.",
+   "pause_after": 1.0
+  },
+  {
+   "id": "d06",
+   "text": "So run it now, in the dark. Two columns. On the left, what you actually know. Five words. A meeting tomorrow. That's the whole list.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "d07",
+   "text": "On the right, everything you added. Fired. Broke. The look on your father's face. Every line in that column came from you, not from the message.",
+   "pause_after": 0.9
+  },
+  {
+   "id": "d08",
+   "text": "Now cross out the right column. Not because it can't happen. Because it hasn't. Seneca compares us to soldiers who abandon their camp because of a cloud of dust raised by stampeding cattle. Most of your two a.m. column is dust.",
+   "pause_after": 1.2
+  },
+  {
+   "id": "e01",
+   "text": "Here's the practice for this week. When you catch yourself replaying something at night, say three words: not yet real. Then do the two columns. On paper if you can, in your head if you can't.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "e02",
+   "text": "Keep the left column. It's the only part that needs you, and it can wait until morning.",
+   "pause_after": 1.1
+  },
+  {
+   "id": "z01",
+   "text": "So. More than it ought: name it at its real size. Before it ought: not yet. When it ought not at all: test the proof, and cross out the dust.",
+   "pause_after": 0.9
+  },
+  {
+   "id": "z02",
+   "text": "Send this to the friend who texts you the worst case at two in the morning. He needs the columns more than you do.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "z03",
+   "text": "On Wednesday: the Stoic myth that turns men cold.",
+   "pause_after": 0.8
+  },
+  {
+   "id": "z04",
+   "text": "Until the next letter. Stay steadfast.",
+   "pause_after": 0.5
+  }
+ ]
+}

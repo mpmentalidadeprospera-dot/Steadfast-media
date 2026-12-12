@@ -22,6 +22,50 @@ Regra do Everson (03/12/2026): os vídeos longos se guiam sempre por canais que 
 | Stoic Wisdom Quotes (@stoicwisdomquotes) | 533 mil | ensaio narrado, sem rosto | **~8:42** | o mais perto da nossa duração; público mais velho (40–50+), então adaptamos o endereçamento por idade |
 | Stoic Saga (@stoic-saga101) | 179 mil, mediana ~5 mil | longo, sem rosto, 3,6 vídeos/semana | ~1h06 | volume alto parecido com o nosso: mostra o que estoura e o que flopa no mesmo canal |
 
+## Outliers novos (atualizado em 12/12/2026)
+
+Desta vez as páginas públicas (vidiq.com/youtube-stats e outlierkit.com) não abriram na sessão automática (a leitura de sites pediu uma aprovação que ninguém estava lá para dar). Usei o `vidiq_outliers` dentro do orçamento da semana: 2 consultas, 10 créditos (linha "12–18/12" abaixo). Múltiplo = views ÷ vídeo típico do canal, como o vidIQ mede.
+
+**Canais de referência, últimos 6 meses**
+
+| Canal | Título | Views | Múltiplo | Data | Duração |
+|---|---|---|---|---|---|
+| Stoic Wisdom Quotes | If You're in Your 40s or 50s, Please Don't Make These 5 Mistakes \| Stoicism | 63 mil | 14x | 16/10/2026 | 9:43 |
+| Stoic Saga | How to Stay Unbothered Around People You Can't Avoid \| STOICISM | 35 mil | 11x | 22/08/2026 | 2:03:50 |
+| Stoic Saga | Forgive Them—But Don't Let Them Back Into Your Life \| Stoicism | 13 mil | 4,1x | 20/07/2026 | 58:00 |
+| Stoic Journal | Master Your Mind and Nothing Can Break You \| STOICISM | 34 mil | 3,9x | 24/06/2026 | 49:20 |
+| Stoic Saga | When Someone Tries to Provoke You, Do This \| STOICISM | 11 mil | 3,5x | 23/08/2026 | 2:25:27 |
+| Daily Stoic | Marcus Aurelius' 12 Rules To Live A Better Life | 53 mil | 3,5x | 06/07/2026 | 16:54 |
+| Einzelgänger | Be Good for Nothing \| Taoist Philosophy | 196 mil em 5 dias (359 views/h) | 2,3x e subindo | 06/12/2026 | 17:59 |
+| Stoic Saga | Why Spending Time Alone Makes You Mentally Stronger \| Stoicism | 5,8 mil | 2,1x | 02/12/2026 | 1:30:01 |
+
+(Os de 05/12 continuam valendo: Stoic Wisdom Quotes "After 50…" 53x pela conta do vidIQ, Stoic Saga "How to Stop Missing Someone…" e "Too Nice" 11x, "Walk Away" 8,6x, Stoic Journal "Being Alone…" 5,1x, Einzelgänger "You're Trying Too Hard" 3,3x.)
+
+**Canais pequenos que estouraram no último mês** (até 300 mil inscritos; são os que mais se parecem com a gente agora)
+
+| Canal (inscritos) | Título | Views | Múltiplo | Data | Duração |
+|---|---|---|---|---|---|
+| STOIC QYRON (1,7 mil) | BE STRONGER, BE WISER, BE CALMER IN 2027 — 2027 IS YOUR YEAR \| STOICISM MOTIVATION | 86 mil | 429x | 27/11 | 57:00 |
+| Thrive with Esther (439) | Take Back Your LIFE in 2027 \| 10 Stoic Keys to Self Mastery | 5,8 mil | 264x | 04/12 | 47:24 |
+| Thought Map (5,2 mil) | 7 Things a Wise Man NEVER Tells Anyone \| Marcus Aurelius Stoicism | 64 mil | 254x | 02/12 | 5:56 |
+| STOIC QYRON (1,7 mil) | Don't Enter 2027 With the Same Weak Mind \| … \| Stoicism | 12 mil | 80x | 03/12 | 46:49 |
+| Mindwell Philosophy (206) | The Ancient Philosophy That Cures Fear | 12 mil | 62x | 28/11 | 12:01 |
+| Stoic Secret Power (1,8 mil) | 10 Stoic Secrets to Become EMOTIONALLY BULLETPROOF \| Stoicism | 47 mil | 40x | 22/11 | 36:31 |
+| Daily Stoic Motives (844) | The Stoic Rule That Ends Overthinking (Epictetus) | 3 mil | 38x | 29/11 | 10:30 |
+| Everlucid (25) | When Did Being Heartless Become Admirable? | 3,1 mil | 36x | 06/12 | 12:08 |
+| Daily Stoic Motives (844) | Marcus Aurelius Raised Commodus. What Went Wrong? | 1,6 mil | 27x | 02/12 | 16:42 |
+| Alice Bow (28 mil) | 10 stoic rules every smart woman should know | 272 mil | 9,4x | 22/11 | 12:48 |
+| The Temporal Nomad (103 mil) | The Most Important Skill a Man Can Develop (According to Seneca) | 149 mil | 7,4x | 16/11 | 18:54 |
+| Flumera (3,2 mil) | The Man With Nothing Left to Lose | 13 mil | 5,9x | 16/11 | 8:15 |
+
+**Leitura da semana (12/12):**
+1. **A onda "2027" é a mais forte do nicho agora.** Três canais minúsculos passaram de 80x com "antes de 2027 / 2027 é o seu ano". Até o fim de dezembro, o fim de ano entra no gancho e na descrição dos nossos longos (não no título inteiro, para não ficar datado e porque a nossa marca não é "motivação"): o longo de sexta (o exílio de Sêneca) leva o ângulo "se este ano tirou algo de você".
+2. **Overthinking tem procura e prova pequena:** a Daily Stoic Motives, com 844 inscritos e vídeo de 10:30 (o nosso tamanho), fez 38x com "The Stoic Rule That Ends Overthinking". É o título de busca da semana (o longo de segunda, Carta 13 de Sêneca), com outro filósofo, outro texto e outra estrutura de título.
+3. **"Frio, sem coração" confirmou:** "When Did Being Heartless Become Admirable?" (36x, 06/12) e o nosso Short "9 years without crying" (o melhor da semana) apontam para o mesmo tema do #5 pronto, "The Stoic Myth That Turns Men Cold". Argumento para publicá-lo na quarta.
+4. **História real com pergunta aberta** ("Marcus Aurelius Raised Commodus. What Went Wrong?", 27x; "The Man With Nothing Left to Lose", 5,9x, 8:15) funciona em canal pequeno e com vídeo de 8 a 17 min. Bom sinal para a sexta (exílio).
+5. **Duração:** entre os pequenos que estouraram, 6 de 12 têm de 6 a 17 min. Ter ~8 min não é o que nos segura; o problema é o começo (ver métricas).
+6. **Cuidado:** vários desses canais são marcados pelo YouTube como "AI-labeled" e postam em massa. Copiar o ritmo deles é o risco de conteúdo repetitivo que a VARIEDADE.md evita. Pegamos tema e estrutura, nunca o formato de produção em série.
+
 ## Outliers novos (atualizado em 05/12/2026)
 
 Lidos em vidiq.com/youtube-stats e outlierkit.com (sem créditos) e, para os dois canais novos, em prepublish.ai e nexlev.io.
@@ -64,6 +108,8 @@ O plano tem 150 créditos por ciclo, renovados no dia 5. O Everson pediu que ele
 | **Reserva** | | | | | **20** |
 | **Ciclo** | | | | | **150** |
 
+**Ajuste de 12/12:** com 81 créditos até 04/01 (e não 120), as linhas que faltam ficam em 25 (19–25/12), 25 (26/12–01/01) e 16 (02–04/01), reserva 15. Toda sessão que usar o vidIQ anota aqui, sem exceção.
+
 Regras:
 - Antes de cada uso, rode `vidiq_balance` (não custa nada) e confira se a semana ainda tem saldo na linha certa.
 - Uma linha da semana que sobrar pode ser usada mais adiante no mesmo ciclo. A reserva só é usada em caso urgente, avisando o Everson.
@@ -73,6 +119,8 @@ Regras:
 | Data | Uso | Créditos | Saldo |
 |---|---|---|---|
 | 05/12 | 4 notas de thumbnail do #3 (v3 A 80, v3 B 83, v3 D 82, v2 A 54) | 20 | 130 |
+| até 12/12 | **gastos sem registro** em outras sessões (o `vidiq_balance` mostrou 91 antes da rotina de sábado, e a tabela dizia 130) | 39 | 91 |
+| 12/12 | 2 buscas de outliers de longos (canais de referência, 6 meses; nicho, último mês, canais até 300 mil) | 10 | 81 |
 
 ## Thumbnails dos outliers (05/12/2026)
 
@@ -142,12 +190,14 @@ Baixadas pelo workflow "Imagens" com `yt:VIDEOID` para `refs/` na branch `assets
 
 | Nosso vídeo | Referência | O que adaptamos | Resultado |
 |---|---|---|---|
-| #1 The 3 Rules Marcus Aurelius Used to Get Out of Bed (04/12) | Stoic Journal, "10 THINGS You SHOULD do every MORNING" (1,1 mi) | tema manhã/disciplina, regras numeradas | 05/12, com 1 dia: 131 views, 5 likes; retenção, CTR e inscritos ainda não saíram (atraso de 48–72 h). Conclusão só a partir de 07/12. |
-| #2 Epictetus Was a Slave. He Was Freer Than You. (05/12) | (ver plano de 03/12) | história real, liberdade | sai 05/12 10:00 |
-| #3 You're Not Kind. You're Afraid. (06/12) | Stoic Saga, "Why Being 'Too Nice' Destroys Your Respect" (10,8x) + Stoic Journal, "Why Being 'Too Nice' Costs You Your Self Respect" | tema "nice → perde respeito", confronto em 2ª pessoa; nosso: 4 sinais com cena + Marco XI.18 | (preencher) |
-| #4 Seneca's Warning to Every Man Who Likes Being Alone (07/12) | Stoic Journal, "Being Alone Changes You…" (5,3x) | solidão + curiosidade "muda você"; nosso: a solidão também piora (Crates) | (preencher) |
-| #5 The Stoic Myth That Turns Men Cold (09/12) | Stoic Journal, "7 Stoic Habits… Without Turning Cold" (~3x) | forte sem ser frio; nosso: mito × verdade com a estátua de Epicteto | (preencher) |
-| #6 The Best Revenge Marcus Aurelius Ever Wrote Down (09/12) | Stoic Journal, "The Less You Respond…" (3,2x) + Stoic Saga, "How to Stay Calm…" (3,0x) | não reagir; nosso: "a melhor vingança" em duelo de rounds | (preencher) |
-| #7 Seneca Lost Everything. Then He Wrote This. (10/12) | Stoic Journal, "The Stoic Way to Turn a Setback…" (4,1x) | revés → força; nosso: história real do exílio | (preencher) |
-| #8 Why You Always Feel Behind (Epictetus' Banquet Rule) (11/12) | Stoic Wisdom Quotes, "After 50, Stop Working…" (17,7x) + Einzelgänger, "You're Trying Too Hard" (3,7x) | idade no gancho, diagnóstico em 2ª pessoa; nosso: um dia aplicado | (preencher) |
-| #9 Marcus Aurelius' Strangest Advice: Live As If You Already Died (12/12) | Daily Stoic, "You're Going To Die…" + Stoic Journal, "…Before Another Year Disappears" (2,5x) | memento mori + fim de ano; nosso: um experimento mental | (preencher) |
+| #1 The 3 Rules Marcus Aurelius Used to Get Out of Bed (04/12) | Stoic Journal, "10 THINGS You SHOULD do every MORNING" (1,1 mi) | tema manhã/disciplina, regras numeradas | **8 dias (12/12):** 183 views, 88% de sugeridos, 1 inscrito; duração média 2:05 de 9:39 (22%); 50% aos 0:30, 38% a 1:00. CTR: sem dado (API de relatórios desligada). A referência prometia tema forte; para nós o tema trouxe sugeridos, mas o começo derrubou metade em 30 s. |
+| #2 Epictetus Was a Slave. He Was Freer Than You. (05/12) | (ver plano de 03/12) | história real, liberdade | **7 dias:** 42 views (48% sugeridos, 43% de inscritos), 0 inscritos; média 3:37 de 8:29 (43%, a melhor dos longos); 78% aos 0:30, 61% a 1:00. Poucas views, mas quem chega fica: história contada desde o 1º segundo segura. |
+| #3 You're Not Kind. You're Afraid. (06/12) | Stoic Saga, "Why Being 'Too Nice' Destroys Your Respect" (10,8x) + Stoic Journal, "Why Being 'Too Nice' Costs You Your Self Respect" | tema "nice → perde respeito", confronto em 2ª pessoa; nosso: 4 sinais com cena + Marco XI.18 | **6 dias:** 40 views, 1 inscrito; média 2:39 de 8:39 (31%); queda de 22 pontos entre 0:10 e 0:15 (a contagem "eleven yeses" antes de dizer "afraid", a palavra do título). O tema mais forte do nicho não pegou para nós: sem impressões, o tema não chega a ser testado. |
+| #4 Seneca's Warning to Every Man Who Likes Being Alone (07/12) | Stoic Journal, "Being Alone Changes You…" (5,3x) | solidão + curiosidade "muda você"; nosso: a solidão também piora (Crates) | não publicado (voz e imagens no estilo que o Everson recusou em 07/12); remarcado no plano de 13/12 |
+| #5 The Stoic Myth That Turns Men Cold (09/12) | Stoic Journal, "7 Stoic Habits… Without Turning Cold" (~3x) | forte sem ser frio; nosso: mito × verdade com a estátua de Epicteto | pronto (v05c, 09/12), esperando a revisão do Everson; proposto para 16/12 |
+| #6 The Best Revenge Marcus Aurelius Ever Wrote Down (09/12) | Stoic Journal, "The Less You Respond…" (3,2x) + Stoic Saga, "How to Stay Calm…" (3,0x) | não reagir; nosso: "a melhor vingança" em duelo de rounds | 1 dia (12/12): 7 views. Conclusão a partir de 14/12. Primeiro longo com a regra dos 5 s: comparar 0:30 e 1:00 com o #1 a #3. |
+| #7 Seneca Lost Everything. Then He Wrote This. (10/12) | Stoic Journal, "The Stoic Way to Turn a Setback…" (4,1x) | revés → força; nosso: história real do exílio | pulado (cadência de 3 por semana) |
+| #8 Why You Always Feel Behind (Epictetus' Banquet Rule) (11/12) | Stoic Wisdom Quotes, "After 50, Stop Working…" (17,7x) + Einzelgänger, "You're Trying Too Hard" (3,7x) | idade no gancho, diagnóstico em 2ª pessoa; nosso: um dia aplicado | pulado (cadência de 3 por semana) |
+| #9 Marcus Aurelius' Strangest Advice: Live As If You Already Died (12/12) | Daily Stoic, "You're Going To Die…" + Stoic Journal, "…Before Another Year Disappears" (2,5x) | memento mori + fim de ano; nosso: um experimento mental | pulado (cadência de 3 por semana) |
+| #7 (v07) How to Stop Overthinking at Night \| Seneca (14/12, proposto) | Daily Stoic Motives, "The Stoic Rule That Ends Overthinking (Epictetus)" (38x, 844 inscritos, 10:30) + Mindwell, "The Ancient Philosophy That Cures Fear" (62x) | o tema overthinking e o título de busca; nosso: outro filósofo e outro texto (Sêneca, Carta 13), estrutura "ordem \| filósofo" do Einzelgänger, o teste de Sêneca numa ficha | (preencher) |
+| #8 (v08) exílio de Sêneca (18/12, proposto) | Daily Stoic Motives, "Marcus Aurelius Raised Commodus. What Went Wrong?" (27x) + a onda "2027" (STOIC QYRON 429x e 80x) + Stoic Journal, "The Stoic Way to Turn a Setback…" (4,1x) | história real com pergunta aberta e o fim de ano no gancho; nosso: a carta à mãe e o que o exílio não tirou | (preencher) |
