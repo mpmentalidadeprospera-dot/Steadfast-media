@@ -320,8 +320,8 @@
     "shares": 1
   },
   "2026-12-07": {
-    "views": 160,
-    "engagedViews": 71,
+    "views": 158,
+    "engagedViews": 70,
     "estimatedMinutesWatched": 15,
     "subscribersGained": 0,
     "subscribersLost": 0,
@@ -336,6 +336,16 @@
     "subscribersGained": 0,
     "subscribersLost": 0,
     "likes": 15,
+    "comments": 0,
+    "shares": 0
+  },
+  "2026-12-09": {
+    "views": 527,
+    "engagedViews": 254,
+    "estimatedMinutesWatched": 63,
+    "subscribersGained": 0,
+    "subscribersLost": 0,
+    "likes": 8,
     "comments": 0,
     "shares": 0
   }

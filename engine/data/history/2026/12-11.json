@@ -1,48 +1,62 @@
 {
+  "youtube:VOuNTT2a5SY": {
+    "views": 7.0,
+    "likes": 0.0,
+    "comments": 0.0
+  },
+  "youtube:us4r3aeI9G0": {
+    "views": 15.0,
+    "likes": 0.0,
+    "comments": 0.0
+  },
   "youtube:NU1aDeGH65Y": {
-    "views": 116.0,
-    "likes": 2.0,
+    "views": 126.0,
+    "likes": 3.0,
     "comments": 0.0
   },
   "youtube:UOsD-17HAIk": {
-    "views": 349.0,
-    "likes": 7.0,
-    "comments": 0.0
-  },
-  "youtube:ojpNSWkxLGk": {
-    "views": 990.0,
-    "likes": 15.0,
+    "views": 297.0,
+    "likes": 6.0,
     "comments": 0.0,
     "shares": 0.0,
-    "hook_pct": 55.56,
-    "watch_pct": 68.95,
+    "hook_pct": 50.17,
+    "watch_pct": 55.87,
+    "followers_gained": 0
+  },
+  "youtube:ojpNSWkxLGk": {
+    "views": 1187.0,
+    "likes": 17.0,
+    "comments": 0.0,
+    "shares": 0.0,
+    "hook_pct": 54.76,
+    "watch_pct": 70.02,
     "followers_gained": 0
   },
   "youtube:Q0piGiwYHog": {
-    "views": 144.0,
+    "views": 162.0,
     "likes": 1.0,
     "comments": 0.0,
     "shares": 0.0,
-    "hook_pct": 45.14,
-    "watch_pct": 54.93,
+    "hook_pct": 41.36,
+    "watch_pct": 55.2,
     "followers_gained": 0
   },
   "youtube:oimcXmqgDlU": {
-    "views": 35.0,
+    "views": 40.0,
     "likes": 1.0,
     "comments": 0.0,
     "shares": 1.0,
-    "hook_pct": 65.71,
+    "hook_pct": 57.5,
     "watch_pct": 30.7,
     "followers_gained": 1.0
   },
   "youtube:EKjmyspEgTg": {
-    "views": 506.0,
+    "views": 510.0,
     "likes": 2.0,
     "comments": 0.0,
     "shares": 0.0,
-    "hook_pct": 38.74,
-    "watch_pct": 49.55,
+    "hook_pct": 38.63,
+    "watch_pct": 49.54,
     "followers_gained": 1.0
   },
   "youtube:V0k8tBnwAmk": {
@@ -55,20 +69,20 @@
     "followers_gained": 0
   },
   "youtube:Oj88AdA1pFU": {
-    "views": 1232.0,
+    "views": 1237.0,
     "likes": 20.0,
     "comments": 0.0,
     "shares": 0.0,
-    "hook_pct": 48.05,
-    "watch_pct": 67.43,
+    "hook_pct": 48.02,
+    "watch_pct": 67.56,
     "followers_gained": 2.0
   },
   "youtube:Oz9vCZtSUkQ": {
-    "views": 183.0,
+    "views": 184.0,
     "likes": 6.0,
     "comments": 0.0,
     "shares": 2.0,
-    "hook_pct": 89.62,
+    "hook_pct": 89.13,
     "watch_pct": 21.7,
     "followers_gained": 1.0
   },

@@ -1,5 +1,5 @@
 # Relatório do Steadfast
-_Atualizado em 11/12/2026 06:23 (horário de Brasília). Gerado pelo motor; não edite à mão._
+_Atualizado em 11/12/2026 23:37 (horário de Brasília). Gerado pelo motor; não edite à mão._
 
 ## Seguidores
 - **Instagram:** sem dados ainda
@@ -10,29 +10,30 @@ _Atualizado em 11/12/2026 06:23 (horário de Brasília). Gerado pelo motor; não
 | Rede | Posts | Views | Média de views | Gancho médio | Retenção média | Chegam ao fim | Reveem | Compart. por 100 views |
 |---|---|---|---|---|---|---|---|---|
 | instagram | 0 | — | — | — | — | — | — | — |
-| youtube | 23 | 11.8k | 512 | 47% | 54% | 15% | 14% | 0% |
+| youtube | 25 | 12k | 479 | 47% | 55% | 16% | 14% | 0% |
 | tiktok | 0 | — | — | — | — | — | — | — |
 
 ## Top 10 dos últimos 30 dias
 | Data | Rede | Post | Views | Gancho | Retenção | Fim | Reveem | Compart. | Salv. |
 |---|---|---|---|---|---|---|---|---|---|
 | 2026-11-27 | youtube | [Round 30 of an argument he doesn't know about. — Marcus Aure](https://youtube.com/shorts/2Kn-3g97q-I) | 1.2k | 51% | 58% | 12% | 16% | 0 | — |
-| 2026-12-05 | youtube | [You broke your word to yourself 5 times. – Seneca / The Coun](https://youtube.com/shorts/Oj88AdA1pFU) | 1.2k | 48% | 67% | 22% | 19% | 0 | — |
+| 2026-12-05 | youtube | [You broke your word to yourself 5 times. – Seneca / The Coun](https://youtube.com/shorts/Oj88AdA1pFU) | 1.2k | 48% | 68% | 22% | 19% | 0 | — |
 | 2026-11-24 | youtube | [You have 6 seconds before you say it. — Seneca on anger](https://youtube.com/shorts/I2pPJ1b8IbI) | 1.2k | 54% | 65% | 15% | 14% | 0 | — |
+| 2026-12-08 | youtube | [9 years without crying. He calls it strength.](https://youtube.com/shorts/ojpNSWkxLGk) | 1.2k | 55% | 70% | 25% | 18% | 0 | — |
 | 2026-11-13 | youtube | [You have 10 seconds before you quit tonight. / Marcus Aureli](https://youtube.com/shorts/hJhBVRVLq0Y) | 1.2k | 51% | 61% | 12% | 15% | 0 | — |
 | 2026-12-02 | youtube | [4 times before lunch, you lost it. – Epictetus / The Counter](https://youtube.com/shorts/huSEa9YQVXE) | 1.1k | 51% | 66% | 16% | 14% | 0 | — |
 | 2026-11-25 | youtube | [You picked it up 96 times today. — Marcus Aurelius](https://youtube.com/shorts/nxXEpbiZuEU) | 1.1k | 52% | 63% | 13% | 13% | 0 | — |
 | 2026-11-26 | youtube | [Day 1 was 400 days ago. — Marcus Aurelius](https://youtube.com/shorts/FpULbgYgpII) | 1k | 53% | 61% | 17% | 16% | 2 | — |
-| 2026-12-08 | youtube | [9 years without crying. He calls it strength.](https://youtube.com/shorts/ojpNSWkxLGk) | 990 | 56% | 69% | 24% | 18% | 0 | — |
-| 2026-12-06 | youtube | [1,440 minutes today. How many were yours? – Marcus Aurelius ](https://youtube.com/shorts/EKjmyspEgTg) | 506 | 39% | 50% | 9% | 9% | 0 | — |
+| 2026-12-06 | youtube | [1,440 minutes today. How many were yours? – Marcus Aurelius ](https://youtube.com/shorts/EKjmyspEgTg) | 510 | 39% | 50% | 9% | 9% | 0 | — |
 | 2026-12-03 | youtube | [2 hours of scrolling. 0 pages read. – Seneca / The Counter, ](https://youtube.com/shorts/nsXiOKFCALk) | 477 | 34% | 68% | 17% | 15% | 0 | — |
 
 ## Vídeos longos (YouTube)
 | Data | Vídeo | Views | Impressões | CTR | Duração média | Retenção | Inscritos | De onde vêm |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-06 | [You're Not Kind. You're Afraid.](https://www.youtube.com/watch?v=oimcXmqgDlU) | 35 | — | — | 2:39 | 31% | 1 | sugeridos 60%, inscritos 34% |
+| 2026-12-11 | [The Best Revenge Marcus Aurelius Ever Wrote Down](https://www.youtube.com/watch?v=VOuNTT2a5SY) | 7 | — | — | — | — | — | — |
+| 2026-12-06 | [You're Not Kind. You're Afraid.](https://www.youtube.com/watch?v=oimcXmqgDlU) | 40 | — | — | 2:39 | 31% | 1 | sugeridos 52%, inscritos 42% |
 | 2026-12-05 | [Epictetus Was a Slave. He Was Freer Than You.](https://www.youtube.com/watch?v=V0k8tBnwAmk) | 42 | — | — | 3:37 | 43% | 0 | sugeridos 48%, inscritos 43% |
-| 2026-12-04 | [The 3 Rules Marcus Aurelius Used to Get Out of Bed](https://www.youtube.com/watch?v=Oz9vCZtSUkQ) | 183 | — | — | 2:05 | 22% | 1 | sugeridos 88%, inscritos 5% |
+| 2026-12-04 | [The 3 Rules Marcus Aurelius Used to Get Out of Bed](https://www.youtube.com/watch?v=Oz9vCZtSUkQ) | 184 | — | — | 2:05 | 22% | 1 | sugeridos 88%, inscritos 5% |
 
 _Impressões e CTR: não consegui ler o relatório de alcance: YouTube (403): YouTube Reporting API has not been used in project 542410879097 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubereporting.googleapis.com/overview?project=542410879097 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.._
 
