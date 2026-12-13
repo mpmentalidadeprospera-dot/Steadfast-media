@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-13T01:20:27Z",
+  "collected_at": "2026-12-13T09:23:39Z",
   "channel": "The Steadfast",
   "videos": [
     {
@@ -8,7 +8,7 @@
       "published_at": "2026-12-12T13:07:51Z",
       "duration_s": 19.0,
       "privacy": "public",
-      "views_public": 126,
+      "views_public": 127,
       "likes_public": 2,
       "comments_public": 0,
       "analytics": {},
@@ -20,7 +20,7 @@
       "published_at": "2026-12-11T13:08:18Z",
       "duration_s": 441.0,
       "privacy": "public",
-      "views_public": 14,
+      "views_public": 15,
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {},
@@ -32,8 +32,8 @@
       "published_at": "2026-12-11T13:07:54Z",
       "duration_s": 20.0,
       "privacy": "public",
-      "views_public": 19,
-      "likes_public": 0,
+      "views_public": 22,
+      "likes_public": 1,
       "comments_public": 0,
       "analytics": {},
       "traffic_sources": {}
@@ -89,7 +89,7 @@
         "subscribersLost": 0
       },
       "traffic_sources": {
-        "SHORTS": 334,
+        "SHORTS": 330,
         "YT_OTHER_PAGE": 8,
         "YT_SEARCH": 7,
         "YT_CHANNEL": 6,
@@ -102,13 +102,13 @@
       "published_at": "2026-12-08T13:07:47Z",
       "duration_s": 19.0,
       "privacy": "public",
-      "views_public": 1254,
+      "views_public": 1255,
       "likes_public": 19,
       "comments_public": 0,
       "analytics": {
-        "views": 1259,
-        "engagedViews": 680,
-        "estimatedMinutesWatched": 166,
+        "views": 1251,
+        "engagedViews": 677,
+        "estimatedMinutesWatched": 165,
         "averageViewDuration": 13,
         "averageViewPercentage": 70.11,
         "likes": 19,
@@ -118,7 +118,7 @@
         "subscribersLost": 0
       },
       "traffic_sources": {
-        "SHORTS": 1169,
+        "SHORTS": 1168,
         "YT_OTHER_PAGE": 42,
         "YT_SEARCH": 22,
         "YT_CHANNEL": 17,
@@ -266,10 +266,10 @@
         "subscribersLost": 0
       },
       "traffic_sources": {
-        "SHORTS": 1180,
+        "SHORTS": 1178,
         "YT_OTHER_PAGE": 24,
         "YT_SEARCH": 23,
-        "YT_CHANNEL": 6,
+        "YT_CHANNEL": 8,
         "NOTIFICATION": 4,
         "NO_LINK_OTHER": 0
       }

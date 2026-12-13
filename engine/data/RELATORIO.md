@@ -1,9 +1,9 @@
 # Relatório do Steadfast
-_Atualizado em 12/12/2026 22:20 (horário de Brasília). Gerado pelo motor; não edite à mão._
+_Atualizado em 13/12/2026 06:23 (horário de Brasília). Gerado pelo motor; não edite à mão._
 
 ## Seguidores
 - **Instagram:** sem dados ainda
-- **YouTube:** 18 (+4 em 7 dias)
+- **YouTube:** 18 (+2 em 7 dias)
 - **TikTok:** sem dados ainda
 
 ## Últimos 30 dias por rede
@@ -30,7 +30,7 @@ _Atualizado em 12/12/2026 22:20 (horário de Brasília). Gerado pelo motor; não
 ## Vídeos longos (YouTube)
 | Data | Vídeo | Views | Impressões | CTR | Duração média | Retenção | Inscritos | De onde vêm |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-11 | [The Best Revenge Marcus Aurelius Ever Wrote Down](https://www.youtube.com/watch?v=VOuNTT2a5SY) | 14 | — | — | — | — | — | — |
+| 2026-12-11 | [The Best Revenge Marcus Aurelius Ever Wrote Down](https://www.youtube.com/watch?v=VOuNTT2a5SY) | 15 | — | — | — | — | — | — |
 | 2026-12-06 | [You're Not Kind. You're Afraid.](https://www.youtube.com/watch?v=oimcXmqgDlU) | 40 | — | — | 2:39 | 31% | 1 | sugeridos 52%, inscritos 42% |
 | 2026-12-05 | [Epictetus Was a Slave. He Was Freer Than You.](https://www.youtube.com/watch?v=V0k8tBnwAmk) | 43 | — | — | 3:29 | 41% | 0 | sugeridos 49%, inscritos 42% |
 | 2026-12-04 | [The 3 Rules Marcus Aurelius Used to Get Out of Bed](https://www.youtube.com/watch?v=Oz9vCZtSUkQ) | 184 | — | — | 2:05 | 22% | 1 | sugeridos 88%, inscritos 5% |
