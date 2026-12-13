@@ -1,5 +1,34 @@
 [
   {
+    "post_key": "2026-12-12_counter13_saturdays",
+    "network": "youtube",
+    "id": "j_yKPo1jbTA",
+    "published_local": "2026-12-12 10:07",
+    "title": "3 Saturdays left this year. This is one. – Marcus Aurelius | The Counter, Rep 13",
+    "url": "https://youtube.com/shorts/j_yKPo1jbTA",
+    "duration_s": 19.0,
+    "views": 126.0,
+    "reach": null,
+    "likes": 2.0,
+    "comments": 0.0,
+    "shares": null,
+    "saves": null,
+    "reposts": null,
+    "avg_watch_s": null,
+    "watch_pct": null,
+    "hook_pct": null,
+    "full_watch_pct": null,
+    "rewatch_pct": null,
+    "engagement_pct": 0.0,
+    "share_pct": null,
+    "save_pct": null,
+    "followers_gained": null,
+    "theme": "time",
+    "format": "the-counter-w2",
+    "hook": "3 Saturdays left this year. This is one.",
+    "collected_at": "2026-12-13T01:20:27Z"
+  },
+  {
     "post_key": "2026-12-11_long06_best-revenge",
     "network": "youtube",
     "id": "VOuNTT2a5SY",
@@ -7,7 +36,7 @@
     "title": "The Best Revenge Marcus Aurelius Ever Wrote Down",
     "url": "https://youtube.com/shorts/VOuNTT2a5SY",
     "duration_s": 441.0,
-    "views": 7.0,
+    "views": 14.0,
     "reach": null,
     "likes": 0.0,
     "comments": 0.0,
@@ -26,7 +55,7 @@
     "theme": "revenge",
     "format": "long-form",
     "hook": "Marcus Aurelius wrote down the best revenge there is.",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "2026-12-11_counter12_plates",
@@ -36,7 +65,7 @@
     "title": "14 men ahead of you before breakfast. – Epictetus | The Counter, Rep 12",
     "url": "https://youtube.com/shorts/us4r3aeI9G0",
     "duration_s": 20.0,
-    "views": 16.0,
+    "views": 19.0,
     "reach": null,
     "likes": 0.0,
     "comments": 0.0,
@@ -55,7 +84,7 @@
     "theme": "comparison",
     "format": "the-counter-w2",
     "hook": "14 men ahead of you before breakfast.",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "2026-12-10_counter11_letters",
@@ -65,26 +94,26 @@
     "title": "7 rejections this month. The 8th is open. – Seneca | The Counter, Rep 11",
     "url": "https://youtube.com/shorts/NU1aDeGH65Y",
     "duration_s": 20.0,
-    "views": 129.0,
+    "views": 118.0,
     "reach": null,
-    "likes": 3.0,
+    "likes": 2.0,
     "comments": 0.0,
-    "shares": null,
+    "shares": 0.0,
     "saves": null,
     "reposts": null,
-    "avg_watch_s": null,
-    "watch_pct": null,
-    "hook_pct": null,
-    "full_watch_pct": null,
-    "rewatch_pct": null,
-    "engagement_pct": 0.0,
-    "share_pct": null,
+    "avg_watch_s": 11.0,
+    "watch_pct": 55.74,
+    "hook_pct": 39.83,
+    "full_watch_pct": 17.02,
+    "rewatch_pct": 10.64,
+    "engagement_pct": 1.69,
+    "share_pct": 0.0,
     "save_pct": null,
-    "followers_gained": null,
+    "followers_gained": 0,
     "theme": "rejection",
     "format": "the-counter-w2",
     "hook": "7 rejections this month. The 8th is open.",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "2026-12-09_counter10_drafts",
@@ -94,26 +123,26 @@
     "title": "14 drafts of the text you'll send him. – Marcus Aurelius | The Counter, Rep 10",
     "url": "https://youtube.com/shorts/UOsD-17HAIk",
     "duration_s": 22.0,
-    "views": 297.0,
+    "views": 355.0,
     "reach": null,
-    "likes": 6.0,
+    "likes": 7.0,
     "comments": 0.0,
     "shares": 0.0,
     "saves": null,
     "reposts": null,
     "avg_watch_s": 12.0,
-    "watch_pct": 55.87,
-    "hook_pct": 50.17,
-    "full_watch_pct": 18.12,
-    "rewatch_pct": 15.44,
-    "engagement_pct": 2.02,
+    "watch_pct": 54.71,
+    "hook_pct": 49.86,
+    "full_watch_pct": 15.82,
+    "rewatch_pct": 12.99,
+    "engagement_pct": 1.97,
     "share_pct": 0.0,
     "save_pct": null,
     "followers_gained": 0,
     "theme": "anger",
     "format": "the-counter-w2",
     "hook": "14 drafts of the text you'll send him.",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "2026-12-08_counter09_statue",
@@ -123,26 +152,26 @@
     "title": "9 years without crying. He calls it strength. – Seneca | The Counter, Rep 09",
     "url": "https://youtube.com/shorts/ojpNSWkxLGk",
     "duration_s": 19.0,
-    "views": 1187.0,
+    "views": 1259.0,
     "reach": null,
-    "likes": 17.0,
+    "likes": 19.0,
     "comments": 0.0,
     "shares": 0.0,
     "saves": null,
     "reposts": null,
     "avg_watch_s": 13.0,
-    "watch_pct": 70.02,
-    "hook_pct": 54.76,
-    "full_watch_pct": 24.73,
-    "rewatch_pct": 18.24,
-    "engagement_pct": 1.43,
+    "watch_pct": 70.11,
+    "hook_pct": 54.01,
+    "full_watch_pct": 25.11,
+    "rewatch_pct": 18.46,
+    "engagement_pct": 1.51,
     "share_pct": 0.0,
     "save_pct": null,
     "followers_gained": 0,
     "theme": "emotions",
     "format": "the-counter-w2",
     "hook": "9 years without crying. He calls it strength.",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "2026-12-07_counter08_alone",
@@ -152,7 +181,7 @@
     "title": "Alone for 4 hours. 41 phone checks. – Seneca | The Counter, Rep 08",
     "url": "https://youtube.com/shorts/Q0piGiwYHog",
     "duration_s": 19.0,
-    "views": 161.0,
+    "views": 163.0,
     "reach": null,
     "likes": 1.0,
     "comments": 0.0,
@@ -161,17 +190,17 @@
     "reposts": null,
     "avg_watch_s": 10.0,
     "watch_pct": 55.53,
-    "hook_pct": 40.99,
+    "hook_pct": 40.49,
     "full_watch_pct": 18.18,
     "rewatch_pct": 16.67,
-    "engagement_pct": 0.62,
+    "engagement_pct": 0.61,
     "share_pct": 0.0,
     "save_pct": null,
     "followers_gained": 0,
     "theme": "solitude",
     "format": "the-counter-w2",
     "hook": "Alone for 4 hours. 41 phone checks.",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "2026-12-06_long03_not-kind",
@@ -200,7 +229,7 @@
     "theme": "people-pleasing",
     "format": "long-form",
     "hook": "This week, you said yes eleven times.",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -210,7 +239,7 @@
     "title": "1,440 minutes today. How many were yours? – Marcus Aurelius | The Counter, Rep 07",
     "url": "https://youtube.com/shorts/EKjmyspEgTg",
     "duration_s": 19.0,
-    "views": 510.0,
+    "views": 512.0,
     "reach": null,
     "likes": 2.0,
     "comments": 0.0,
@@ -219,7 +248,7 @@
     "reposts": null,
     "avg_watch_s": 9.0,
     "watch_pct": 49.54,
-    "hook_pct": 38.63,
+    "hook_pct": 38.48,
     "full_watch_pct": 8.63,
     "rewatch_pct": 8.63,
     "engagement_pct": 0.39,
@@ -229,7 +258,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "2026-12-05_long02_epictetus",
@@ -239,26 +268,26 @@
     "title": "Epictetus Was a Slave. He Was Freer Than You.",
     "url": "https://youtube.com/shorts/V0k8tBnwAmk",
     "duration_s": 509.0,
-    "views": 42.0,
+    "views": 43.0,
     "reach": null,
     "likes": 1.0,
     "comments": 0.0,
     "shares": 1.0,
     "saves": null,
     "reposts": null,
-    "avg_watch_s": 217.0,
-    "watch_pct": 42.73,
-    "hook_pct": 54.76,
-    "full_watch_pct": 30.43,
+    "avg_watch_s": 209.0,
+    "watch_pct": 41.13,
+    "hook_pct": 55.81,
+    "full_watch_pct": 29.17,
     "rewatch_pct": null,
-    "engagement_pct": 4.76,
-    "share_pct": 2.38,
+    "engagement_pct": 4.65,
+    "share_pct": 2.33,
     "save_pct": null,
     "followers_gained": 0,
     "theme": "freedom",
     "format": "long-form",
     "hook": "A master is twisting his slave's leg.",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -287,7 +316,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "2026-12-04_long01_3-rules",
@@ -297,7 +326,7 @@
     "title": "The 3 Rules Marcus Aurelius Used to Get Out of Bed",
     "url": "https://youtube.com/shorts/Oz9vCZtSUkQ",
     "duration_s": 579.0,
-    "views": 183.0,
+    "views": 184.0,
     "reach": null,
     "likes": 6.0,
     "comments": 0.0,
@@ -306,17 +335,17 @@
     "reposts": null,
     "avg_watch_s": 125.0,
     "watch_pct": 21.7,
-    "hook_pct": 89.62,
+    "hook_pct": 89.13,
     "full_watch_pct": 8.02,
     "rewatch_pct": null,
-    "engagement_pct": 4.37,
+    "engagement_pct": 4.35,
     "share_pct": 1.09,
     "save_pct": null,
     "followers_gained": 1.0,
     "theme": "discipline",
     "format": "long-form",
     "hook": "You don't lack discipline.",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -345,7 +374,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -374,7 +403,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -403,7 +432,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -432,7 +461,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -461,7 +490,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -490,7 +519,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -519,7 +548,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -548,7 +577,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -577,7 +606,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -606,7 +635,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -635,7 +664,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -664,7 +693,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -693,7 +722,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -722,7 +751,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -751,7 +780,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -780,7 +809,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -809,7 +838,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -838,7 +867,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -867,7 +896,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -896,7 +925,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -925,7 +954,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -954,7 +983,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -983,7 +1012,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -1012,7 +1041,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -1041,7 +1070,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -1070,7 +1099,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -1099,7 +1128,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -1128,7 +1157,7 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   },
   {
     "post_key": "",
@@ -1157,6 +1186,6 @@
     "theme": "",
     "format": "",
     "hook": "",
-    "collected_at": "2026-12-12T09:23:40Z"
+    "collected_at": "2026-12-13T01:20:27Z"
   }
 ]

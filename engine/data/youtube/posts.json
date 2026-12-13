@@ -1,14 +1,26 @@
 {
-  "collected_at": "2026-12-12T09:23:40Z",
+  "collected_at": "2026-12-13T01:20:27Z",
   "channel": "The Steadfast",
   "videos": [
+    {
+      "id": "j_yKPo1jbTA",
+      "title": "3 Saturdays left this year. This is one. – Marcus Aurelius | The Counter, Rep 13",
+      "published_at": "2026-12-12T13:07:51Z",
+      "duration_s": 19.0,
+      "privacy": "public",
+      "views_public": 126,
+      "likes_public": 2,
+      "comments_public": 0,
+      "analytics": {},
+      "traffic_sources": {}
+    },
     {
       "id": "VOuNTT2a5SY",
       "title": "The Best Revenge Marcus Aurelius Ever Wrote Down",
       "published_at": "2026-12-11T13:08:18Z",
       "duration_s": 441.0,
       "privacy": "public",
-      "views_public": 7,
+      "views_public": 14,
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {},
@@ -20,7 +32,7 @@
       "published_at": "2026-12-11T13:07:54Z",
       "duration_s": 20.0,
       "privacy": "public",
-      "views_public": 16,
+      "views_public": 19,
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {},
@@ -32,11 +44,28 @@
       "published_at": "2026-12-10T13:07:49Z",
       "duration_s": 20.0,
       "privacy": "public",
-      "views_public": 129,
+      "views_public": 133,
       "likes_public": 3,
       "comments_public": 0,
-      "analytics": {},
-      "traffic_sources": {}
+      "analytics": {
+        "views": 118,
+        "engagedViews": 47,
+        "estimatedMinutesWatched": 10,
+        "averageViewDuration": 11,
+        "averageViewPercentage": 55.74,
+        "likes": 2,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      },
+      "traffic_sources": {
+        "SHORTS": 116,
+        "YT_CHANNEL": 1,
+        "YT_SEARCH": 1,
+        "NO_LINK_OTHER": 0,
+        "YT_OTHER_PAGE": 0
+      }
     },
     {
       "id": "UOsD-17HAIk",
@@ -44,26 +73,26 @@
       "published_at": "2026-12-09T13:07:45Z",
       "duration_s": 22.0,
       "privacy": "public",
-      "views_public": 358,
+      "views_public": 362,
       "likes_public": 7,
       "comments_public": 0,
       "analytics": {
-        "views": 297,
-        "engagedViews": 149,
-        "estimatedMinutesWatched": 34,
+        "views": 355,
+        "engagedViews": 177,
+        "estimatedMinutesWatched": 41,
         "averageViewDuration": 12,
-        "averageViewPercentage": 55.87,
-        "likes": 6,
+        "averageViewPercentage": 54.71,
+        "likes": 7,
         "comments": 0,
         "shares": 0,
         "subscribersGained": 0,
         "subscribersLost": 0
       },
       "traffic_sources": {
-        "SHORTS": 285,
-        "YT_SEARCH": 5,
-        "YT_OTHER_PAGE": 4,
-        "YT_CHANNEL": 3,
+        "SHORTS": 334,
+        "YT_OTHER_PAGE": 8,
+        "YT_SEARCH": 7,
+        "YT_CHANNEL": 6,
         "NO_LINK_OTHER": 0
       }
     },
@@ -73,26 +102,26 @@
       "published_at": "2026-12-08T13:07:47Z",
       "duration_s": 19.0,
       "privacy": "public",
-      "views_public": 1251,
+      "views_public": 1254,
       "likes_public": 19,
       "comments_public": 0,
       "analytics": {
-        "views": 1187,
-        "engagedViews": 650,
-        "estimatedMinutesWatched": 158,
+        "views": 1259,
+        "engagedViews": 680,
+        "estimatedMinutesWatched": 166,
         "averageViewDuration": 13,
-        "averageViewPercentage": 70.02,
-        "likes": 17,
+        "averageViewPercentage": 70.11,
+        "likes": 19,
         "comments": 0,
         "shares": 0,
         "subscribersGained": 0,
         "subscribersLost": 0
       },
       "traffic_sources": {
-        "SHORTS": 1102,
-        "YT_OTHER_PAGE": 40,
+        "SHORTS": 1169,
+        "YT_OTHER_PAGE": 42,
         "YT_SEARCH": 22,
-        "YT_CHANNEL": 14,
+        "YT_CHANNEL": 17,
         "RELATED_VIDEO": 1,
         "NO_LINK_OTHER": 0
       }
@@ -107,7 +136,7 @@
       "likes_public": 1,
       "comments_public": 0,
       "analytics": {
-        "views": 161,
+        "views": 163,
         "engagedViews": 66,
         "estimatedMinutesWatched": 14,
         "averageViewDuration": 10,
@@ -120,7 +149,7 @@
       },
       "traffic_sources": {
         "SHORTS": 144,
-        "YT_CHANNEL": 12,
+        "YT_CHANNEL": 14,
         "YT_OTHER_PAGE": 3,
         "YT_SEARCH": 2,
         "NO_LINK_OTHER": 0
@@ -165,7 +194,7 @@
       "likes_public": 2,
       "comments_public": 0,
       "analytics": {
-        "views": 510,
+        "views": 512,
         "engagedViews": 197,
         "estimatedMinutesWatched": 38,
         "averageViewDuration": 9,
@@ -179,8 +208,8 @@
       "traffic_sources": {
         "SHORTS": 475,
         "YT_OTHER_PAGE": 14,
+        "YT_CHANNEL": 10,
         "YT_SEARCH": 10,
-        "YT_CHANNEL": 8,
         "NOTIFICATION": 3,
         "NO_LINK_OTHER": 0
       }
@@ -195,11 +224,11 @@
       "likes_public": 1,
       "comments_public": 0,
       "analytics": {
-        "views": 42,
-        "engagedViews": 23,
+        "views": 43,
+        "engagedViews": 24,
         "estimatedMinutesWatched": 85,
-        "averageViewDuration": 217,
-        "averageViewPercentage": 42.73,
+        "averageViewDuration": 209,
+        "averageViewPercentage": 41.13,
         "likes": 1,
         "comments": 0,
         "shares": 1,
@@ -207,7 +236,7 @@
         "subscribersLost": 0
       },
       "traffic_sources": {
-        "RELATED_VIDEO": 20,
+        "RELATED_VIDEO": 21,
         "SUBSCRIBER": 18,
         "YT_CHANNEL": 2,
         "YT_SEARCH": 1,
@@ -251,11 +280,11 @@
       "published_at": "2026-12-04T13:07:56Z",
       "duration_s": 579.0,
       "privacy": "public",
-      "views_public": 185,
+      "views_public": 186,
       "likes_public": 6,
       "comments_public": 0,
       "analytics": {
-        "views": 183,
+        "views": 184,
         "engagedViews": 164,
         "estimatedMinutesWatched": 372,
         "averageViewDuration": 125,
@@ -271,8 +300,8 @@
         "SUBSCRIBER": 10,
         "NO_LINK_OTHER": 6,
         "YT_OTHER_PAGE": 3,
+        "YT_SEARCH": 2,
         "YT_CHANNEL": 1,
-        "YT_SEARCH": 1,
         "PLAYLIST": 1
       }
     },
@@ -400,7 +429,7 @@
       "published_at": "2026-11-27T13:05:51Z",
       "duration_s": 21.0,
       "privacy": "public",
-      "views_public": 1241,
+      "views_public": 1242,
       "likes_public": 9,
       "comments_public": 0,
       "analytics": {
@@ -430,7 +459,7 @@
       "published_at": "2026-11-26T13:03:32Z",
       "duration_s": 21.0,
       "privacy": "public",
-      "views_public": 1030,
+      "views_public": 1033,
       "likes_public": 8,
       "comments_public": 0,
       "analytics": {
@@ -460,7 +489,7 @@
       "published_at": "2026-11-25T13:05:19Z",
       "duration_s": 22.0,
       "privacy": "public",
-      "views_public": 1070,
+      "views_public": 1071,
       "likes_public": 12,
       "comments_public": 0,
       "analytics": {
@@ -532,12 +561,6 @@
         "shares": 0,
         "subscribersGained": 0,
         "subscribersLost": 0
-      },
-      "traffic_sources": {
-        "SHORTS": 58,
-        "YT_CHANNEL": 7,
-        "YT_OTHER_PAGE": 1,
-        "NO_LINK_OTHER": 0
       }
     },
     {

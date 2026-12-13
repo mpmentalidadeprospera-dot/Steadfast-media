@@ -1,43 +1,52 @@
 {
+  "youtube:j_yKPo1jbTA": {
+    "views": 126.0,
+    "likes": 2.0,
+    "comments": 0.0
+  },
   "youtube:VOuNTT2a5SY": {
-    "views": 7.0,
+    "views": 14.0,
     "likes": 0.0,
     "comments": 0.0
   },
   "youtube:us4r3aeI9G0": {
-    "views": 16.0,
+    "views": 19.0,
     "likes": 0.0,
     "comments": 0.0
   },
   "youtube:NU1aDeGH65Y": {
-    "views": 129.0,
-    "likes": 3.0,
-    "comments": 0.0
-  },
-  "youtube:UOsD-17HAIk": {
-    "views": 297.0,
-    "likes": 6.0,
+    "views": 118.0,
+    "likes": 2.0,
     "comments": 0.0,
     "shares": 0.0,
-    "hook_pct": 50.17,
-    "watch_pct": 55.87,
+    "hook_pct": 39.83,
+    "watch_pct": 55.74,
+    "followers_gained": 0
+  },
+  "youtube:UOsD-17HAIk": {
+    "views": 355.0,
+    "likes": 7.0,
+    "comments": 0.0,
+    "shares": 0.0,
+    "hook_pct": 49.86,
+    "watch_pct": 54.71,
     "followers_gained": 0
   },
   "youtube:ojpNSWkxLGk": {
-    "views": 1187.0,
-    "likes": 17.0,
+    "views": 1259.0,
+    "likes": 19.0,
     "comments": 0.0,
     "shares": 0.0,
-    "hook_pct": 54.76,
-    "watch_pct": 70.02,
+    "hook_pct": 54.01,
+    "watch_pct": 70.11,
     "followers_gained": 0
   },
   "youtube:Q0piGiwYHog": {
-    "views": 161.0,
+    "views": 163.0,
     "likes": 1.0,
     "comments": 0.0,
     "shares": 0.0,
-    "hook_pct": 40.99,
+    "hook_pct": 40.49,
     "watch_pct": 55.53,
     "followers_gained": 0
   },
@@ -51,21 +60,21 @@
     "followers_gained": 1.0
   },
   "youtube:EKjmyspEgTg": {
-    "views": 510.0,
+    "views": 512.0,
     "likes": 2.0,
     "comments": 0.0,
     "shares": 0.0,
-    "hook_pct": 38.63,
+    "hook_pct": 38.48,
     "watch_pct": 49.54,
     "followers_gained": 1.0
   },
   "youtube:V0k8tBnwAmk": {
-    "views": 42.0,
+    "views": 43.0,
     "likes": 1.0,
     "comments": 0.0,
     "shares": 1.0,
-    "hook_pct": 54.76,
-    "watch_pct": 42.73,
+    "hook_pct": 55.81,
+    "watch_pct": 41.13,
     "followers_gained": 0
   },
   "youtube:Oj88AdA1pFU": {
@@ -78,11 +87,11 @@
     "followers_gained": 2.0
   },
   "youtube:Oz9vCZtSUkQ": {
-    "views": 183.0,
+    "views": 184.0,
     "likes": 6.0,
     "comments": 0.0,
     "shares": 2.0,
-    "hook_pct": 89.62,
+    "hook_pct": 89.13,
     "watch_pct": 21.7,
     "followers_gained": 1.0
   },
