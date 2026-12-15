@@ -1,5 +1,5 @@
 # Relatório do Steadfast
-_Atualizado em 14/12/2026 06:23 (horário de Brasília). Gerado pelo motor; não edite à mão._
+_Atualizado em 15/12/2026 03:50 (horário de Brasília). Gerado pelo motor; não edite à mão._
 
 ## Seguidores
 - **Instagram:** sem dados ainda
@@ -10,7 +10,7 @@ _Atualizado em 14/12/2026 06:23 (horário de Brasília). Gerado pelo motor; não
 | Rede | Posts | Views | Média de views | Gancho médio | Retenção média | Chegam ao fim | Reveem | Compart. por 100 views |
 |---|---|---|---|---|---|---|---|---|
 | instagram | 0 | — | — | — | — | — | — | — |
-| youtube | 24 | 11k | 458 | 49% | 56% | 15% | 14% | 0% |
+| youtube | 24 | 11k | 459 | 47% | 55% | 17% | 15% | 0% |
 | tiktok | 0 | — | — | — | — | — | — | — |
 
 ## Top 10 dos últimos 30 dias
@@ -25,15 +25,15 @@ _Atualizado em 14/12/2026 06:23 (horário de Brasília). Gerado pelo motor; não
 | 2026-11-26 | youtube | [Day 1 was 400 days ago. — Marcus Aurelius](https://youtube.com/shorts/FpULbgYgpII) | 1k | 53% | 61% | 17% | 16% | 2 | — |
 | 2026-12-06 | youtube | [1,440 minutes today. How many were yours? – Marcus Aurelius ](https://youtube.com/shorts/EKjmyspEgTg) | 512 | 38% | 50% | 9% | 9% | 0 | — |
 | 2026-12-03 | youtube | [2 hours of scrolling. 0 pages read. – Seneca / The Counter, ](https://youtube.com/shorts/nsXiOKFCALk) | 477 | 34% | 68% | 17% | 15% | 0 | — |
-| 2026-12-09 | youtube | [14 drafts of the text you'll send him.](https://youtube.com/shorts/UOsD-17HAIk) | 358 | 50% | 55% | 16% | 13% | 0 | — |
+| 2026-12-09 | youtube | [14 drafts of the text you'll send him.](https://youtube.com/shorts/UOsD-17HAIk) | 362 | 50% | 55% | 16% | 13% | 0 | — |
 
 ## Vídeos longos (YouTube)
 | Data | Vídeo | Views | Impressões | CTR | Duração média | Retenção | Inscritos | De onde vêm |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-11 | [The Best Revenge Marcus Aurelius Ever Wrote Down](https://www.youtube.com/watch?v=VOuNTT2a5SY) | 7 | — | — | 1:36 | 22% | 0 | sugeridos 100%, direto/outros 0% |
+| 2026-12-11 | [The Best Revenge Marcus Aurelius Ever Wrote Down](https://www.youtube.com/watch?v=VOuNTT2a5SY) | 18 | — | — | 2:02 | 28% | 0 | inscritos 56%, sugeridos 39% |
 | 2026-12-06 | [You're Not Kind. You're Afraid.](https://www.youtube.com/watch?v=oimcXmqgDlU) | 41 | — | — | 2:32 | 29% | 1 | sugeridos 51%, inscritos 41% |
 | 2026-12-05 | [Epictetus Was a Slave. He Was Freer Than You.](https://www.youtube.com/watch?v=V0k8tBnwAmk) | 45 | — | — | 3:13 | 38% | 0 | sugeridos 47%, inscritos 40% |
-| 2026-12-04 | [The 3 Rules Marcus Aurelius Used to Get Out of Bed](https://www.youtube.com/watch?v=Oz9vCZtSUkQ) | 185 | — | — | 2:04 | 22% | 1 | sugeridos 87%, inscritos 5% |
+| 2026-12-04 | [The 3 Rules Marcus Aurelius Used to Get Out of Bed](https://www.youtube.com/watch?v=Oz9vCZtSUkQ) | 186 | — | — | 2:04 | 22% | 1 | sugeridos 87%, inscritos 6% |
 
 _Impressões e CTR: não consegui ler o relatório de alcance: YouTube (403): YouTube Reporting API has not been used in project 542410879097 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubereporting.googleapis.com/overview?project=542410879097 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.._
 
