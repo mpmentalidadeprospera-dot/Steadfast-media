@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-15T09:23:30Z",
+  "collected_at": "2026-12-16T04:26:50Z",
   "channel": "The Steadfast",
   "videos": [
     {
@@ -12,20 +12,20 @@
       "likes_public": 3,
       "comments_public": 0,
       "analytics": {
-        "views": 129,
-        "engagedViews": 58,
-        "estimatedMinutesWatched": 13,
+        "views": 144,
+        "engagedViews": 61,
+        "estimatedMinutesWatched": 15,
         "averageViewDuration": 12,
-        "averageViewPercentage": 63.25999999999999,
-        "likes": 2,
+        "averageViewPercentage": 67.3,
+        "likes": 3,
         "comments": 0,
         "shares": 0,
         "subscribersGained": 0,
         "subscribersLost": 0
       },
       "traffic_sources": {
-        "SHORTS": 121,
-        "YT_SEARCH": 7,
+        "SHORTS": 135,
+        "YT_SEARCH": 8,
         "YT_OTHER_PAGE": 1,
         "NO_LINK_OTHER": 0
       }
@@ -40,11 +40,11 @@
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {
-        "views": 18,
-        "engagedViews": 9,
-        "estimatedMinutesWatched": 18,
-        "averageViewDuration": 122,
-        "averageViewPercentage": 27.779999999999998,
+        "views": 34,
+        "engagedViews": 13,
+        "estimatedMinutesWatched": 28,
+        "averageViewDuration": 127,
+        "averageViewPercentage": 28.850000000000005,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -52,8 +52,9 @@
         "subscribersLost": 0
       },
       "traffic_sources": {
-        "SUBSCRIBER": 10,
-        "RELATED_VIDEO": 7,
+        "SUBSCRIBER": 23,
+        "RELATED_VIDEO": 8,
+        "PLAYLIST": 2,
         "YT_SEARCH": 1,
         "NO_LINK_OTHER": 0
       }
@@ -127,7 +128,7 @@
         "engagedViews": 180,
         "estimatedMinutesWatched": 41,
         "averageViewDuration": 11,
-        "averageViewPercentage": 54.54,
+        "averageViewPercentage": 54.42,
         "likes": 7,
         "comments": 0,
         "shares": 0,
@@ -156,7 +157,7 @@
         "engagedViews": 677,
         "estimatedMinutesWatched": 165,
         "averageViewDuration": 13,
-        "averageViewPercentage": 70.11,
+        "averageViewPercentage": 69.98,
         "likes": 19,
         "comments": 0,
         "shares": 0,
@@ -207,7 +208,7 @@
       "published_at": "2026-12-06T13:07:58Z",
       "duration_s": 519.0,
       "privacy": "public",
-      "views_public": 41,
+      "views_public": 42,
       "likes_public": 1,
       "comments_public": 0,
       "analytics": {
@@ -266,7 +267,7 @@
       "published_at": "2026-12-05T13:08:01Z",
       "duration_s": 509.0,
       "privacy": "public",
-      "views_public": 45,
+      "views_public": 46,
       "likes_public": 1,
       "comments_public": 0,
       "analytics": {
@@ -330,11 +331,11 @@
       "likes_public": 6,
       "comments_public": 0,
       "analytics": {
-        "views": 186,
-        "engagedViews": 165,
-        "estimatedMinutesWatched": 373,
-        "averageViewDuration": 124,
-        "averageViewPercentage": 21.58,
+        "views": 188,
+        "engagedViews": 167,
+        "estimatedMinutesWatched": 374,
+        "averageViewDuration": 123,
+        "averageViewPercentage": 21.41,
         "likes": 6,
         "comments": 0,
         "shares": 2,
@@ -345,8 +346,8 @@
         "RELATED_VIDEO": 161,
         "SUBSCRIBER": 11,
         "NO_LINK_OTHER": 7,
+        "YT_SEARCH": 4,
         "YT_OTHER_PAGE": 3,
-        "YT_SEARCH": 2,
         "YT_CHANNEL": 1,
         "PLAYLIST": 1
       }
@@ -578,13 +579,6 @@
         "shares": 0,
         "subscribersGained": 0,
         "subscribersLost": 0
-      },
-      "traffic_sources": {
-        "SHORTS": 1143,
-        "YT_OTHER_PAGE": 32,
-        "YT_SEARCH": 29,
-        "YT_CHANNEL": 13,
-        "NO_LINK_OTHER": 0
       }
     },
     {

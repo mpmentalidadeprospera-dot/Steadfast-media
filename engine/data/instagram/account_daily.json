@@ -1,0 +1,91 @@
+{
+  "2026-12-09": {
+    "reach": 120,
+    "views": 135,
+    "accounts_engaged": 0,
+    "total_interactions": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "reposts": 0,
+    "profile_links_taps": 0,
+    "reach__non_follower": 120
+  },
+  "2026-12-10": {
+    "reach": 120,
+    "views": 135,
+    "accounts_engaged": 2,
+    "total_interactions": 3,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saves": 1,
+    "reposts": 0,
+    "profile_links_taps": 0,
+    "reach__non_follower": 120
+  },
+  "2026-12-11": {
+    "reach": 108,
+    "views": 124,
+    "accounts_engaged": 1,
+    "total_interactions": 1,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "reposts": 0,
+    "profile_links_taps": 0,
+    "reach__non_follower": 108
+  },
+  "2026-12-12": {
+    "reach": 112,
+    "views": 123,
+    "accounts_engaged": 2,
+    "total_interactions": 2,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "reposts": 0,
+    "profile_links_taps": 0,
+    "reach__non_follower": 112
+  },
+  "2026-12-13": {
+    "reach": 0,
+    "views": 0,
+    "accounts_engaged": 0,
+    "total_interactions": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "reposts": 0,
+    "profile_links_taps": 0
+  },
+  "2026-12-14": {
+    "reach": 1,
+    "views": 2,
+    "accounts_engaged": 0,
+    "total_interactions": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "reposts": 0,
+    "profile_links_taps": 0,
+    "reach__non_follower": 1
+  },
+  "2026-12-15": {
+    "reach": 0,
+    "views": 0,
+    "accounts_engaged": 0,
+    "total_interactions": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "reposts": 0,
+    "profile_links_taps": 0
+  }
+}
