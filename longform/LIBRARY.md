@@ -8,7 +8,7 @@ Códigos dos vídeos: **lab** = teste da biblioteca em `videos/lab_1212` (12/12,
 
 ## Regras fixas de roteiro e tela (Everson, 03/12/2026; formato v2 desde 06/12/2026)
 
-> **Desde 06/12/2026 vale o formato v2: [FORMATO.md](FORMATO.md).** Ele substitui a regra "Formato: manter o formato do #1" abaixo e reativa a regra de imersão. As outras regras desta seção continuam valendo.
+> **Desde 06/12/2026 valeu o formato v2: [historico/FORMATO_v2.md](historico/FORMATO_v2.md).** Ele substitui a regra "Formato: manter o formato do #1" abaixo e reativa a regra de imersão. As outras regras desta seção continuam valendo.
 
 - **Título e thumbnail (obrigatório, desde 04/12):** siga [TITULOS_E_THUMBS.md](TITULOS_E_THUMBS.md). Título impactante desde as primeiras palavras, com 10 candidatos e notas; thumbnail impossível de não clicar, com um rosto real, um elemento de tensão e 1 a 3 palavras que complementam o título. Faça 3 variações e teste no tamanho do celular com `tools/thumb_check.py`.
 - **Variedade (obrigatório, desde 04/12):** antes de escrever cada roteiro, confira e cumpra [VARIEDADE.md](VARIEDADE.md), que tem as regras anti-repetição para os últimos 7 vídeos, o catálogo de formatos e o registro. Depois de agendar, acrescente a linha do vídeo no registro. Com vídeo todo dia, é isso que protege a monetização.
@@ -16,7 +16,7 @@ Códigos dos vídeos: **lab** = teste da biblioteca em `videos/lab_1212` (12/12,
 - **CTA de inscrição logo depois da promessa:** o pedido entra logo depois da introdução, quando ela promete as regras e diz que a última é a mais importante. A curiosidade está no auge e ninguém sai num pedido curto. No #1: "If you lose that war most mornings, subscribe. Every week, one Stoic practice to win it." (~7 s), com o loop aberto na tela (a carta III trancada) e um botão de inscrição desenhado no traço da marca, que "aperta" na palavra *subscribe*. No fim fica só o pedido de envio e a chamada para o próximo vídeo.
 - **Citações:** a referência (autor, obra, tradução) aparece junto com a primeira palavra da citação e fica até a cena sair, para dar tempo de ler (`lib.quote_shot` já faz isso).
 
-## Regra de imersão (REATIVADA em 06/12/2026, parte do formato v2: [FORMATO.md](FORMATO.md))
+## Regra de imersão (REATIVADA em 06/12/2026, parte do formato v2: [historico/FORMATO_v2.md](historico/FORMATO_v2.md))
 
 Num vídeo longo, narração com texto cansa e imagem retém:
 
