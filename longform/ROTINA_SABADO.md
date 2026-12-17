@@ -31,3 +31,8 @@ Um ok por semana (pedido dele, 17/12/2026: "Eu aprovo o plano no sábado, e aí 
 3. **Baixar as imagens** dos 3 filmes pelo workflow "Imagens" (branch `assets`).
 4. **Produzir e agendar os 7 Shorts** ([../shorts/vox/README.md](../shorts/vox/README.md)): Instagram e YouTube pela fila do motor, TikTok pelo Metricool (até 20 por mês).
 5. `python3 vox/tools/plan.py check` tem que mostrar os 3 filmes como PRODUZIR. Mande a ele a lista do que ficou agendado e do que a madrugada vai fazer.
+
+## Pedidos do Everson para o próximo plano (19/12/2026)
+
+- **Segunda 21/12, 10:00 (Steadfast Letters): "Seneca's Warning to Every Man Who Likes Being Alone"**, no padrão Vox definitivo (decisão do Everson em 17/12). O plano de sábado traz o roteiro completo. A produção é na madrugada de segunda (03:17), não antes. Não regravar nem produzir adiantado.
+- O The Exile (18/12) termina chamando esse vídeo. Na tela final dele fica o último vídeo enviado; na segunda, depois que o Seneca's entrar no ar, trocar o elemento de vídeo para ele, com o ok do Everson para mexer no YouTube Studio.
