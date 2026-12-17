@@ -1,14 +1,26 @@
 {
-  "collected_at": "2026-12-17T09:24:00Z",
+  "collected_at": "2026-12-17T15:54:15Z",
   "channel": "The Steadfast",
   "videos": [
+    {
+      "id": "jTlyHV7xs0Q",
+      "title": "This year took 3 things from you. | Seneca, AD 41",
+      "published_at": "2026-12-17T13:08:48Z",
+      "duration_s": 19.0,
+      "privacy": "public",
+      "views_public": 196,
+      "likes_public": 2,
+      "comments_public": 0,
+      "analytics": {},
+      "traffic_sources": {}
+    },
     {
       "id": "j_yKPo1jbTA",
       "title": "3 Saturdays left this year. This is one. – Marcus Aurelius | The Counter, Rep 13",
       "published_at": "2026-12-12T13:07:51Z",
       "duration_s": 19.0,
       "privacy": "public",
-      "views_public": 146,
+      "views_public": 147,
       "likes_public": 3,
       "comments_public": 0,
       "analytics": {
@@ -520,14 +532,6 @@
         "shares": 2,
         "subscribersGained": 3,
         "subscribersLost": 0
-      },
-      "traffic_sources": {
-        "SHORTS": 952,
-        "YT_OTHER_PAGE": 49,
-        "YT_SEARCH": 19,
-        "YT_CHANNEL": 12,
-        "PLAYLIST": 1,
-        "NO_LINK_OTHER": 0
       }
     },
     {

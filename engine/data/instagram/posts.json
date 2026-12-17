@@ -1,7 +1,27 @@
 {
-  "collected_at": "2026-12-17T09:23:51Z",
+  "collected_at": "2026-12-17T15:54:08Z",
   "account": "thesteadfast.co",
   "posts": [
+    {
+      "id": "17998034175072387",
+      "published_at": "2026-12-17T13:08:10+0000",
+      "type": "REELS",
+      "caption": "This year took 3 things from you.\n\nIn AD 41, Rome exiled Seneca to the island of Corsica. Wealth, high office, influence: gone. From there he wrote a letter to comfort his own mother.\n\n“…two most excellent things will accompany us…” (To Helvia 8, tr. Aubrey Stewart)\n\nHe meant nature, which is the same everywhere, and your own character. No one can exile those.\n\nWhat did this year take from you? One word is enough. Tell me below.\n\nIf a man you love is ending the year with less than he started, send him this.\n\nFollow. One Stoic rep a day.",
+      "permalink": "https://www.instagram.com/reel/DhDP7hWJwON/",
+      "insights": {
+        "views": 0,
+        "reach": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "saved": 0,
+        "reposts": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 1096,
+        "ig_reels_video_view_total_time": 1096,
+        "reels_skip_rate": 0
+      }
+    },
     {
       "id": "17916431190666728",
       "published_at": "2026-12-12T13:02:52+0000",
@@ -17,8 +37,8 @@
         "saved": 0,
         "reposts": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 6484,
-        "ig_reels_video_view_total_time": 732725,
+        "ig_reels_avg_watch_time": 6476,
+        "ig_reels_video_view_total_time": 738371,
         "reels_skip_rate": 40.2
       }
     },
@@ -37,8 +57,8 @@
         "saved": 0,
         "reposts": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 7813,
-        "ig_reels_video_view_total_time": 867304,
+        "ig_reels_avg_watch_time": 8087,
+        "ig_reels_video_view_total_time": 905825,
         "reels_skip_rate": 38.7
       }
     },
@@ -237,8 +257,8 @@
         "saved": 0,
         "reposts": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 5452,
-        "ig_reels_video_view_total_time": 261706,
+        "ig_reels_avg_watch_time": 5357,
+        "ig_reels_video_view_total_time": 262524,
         "reels_skip_rate": 63.8
       }
     },
