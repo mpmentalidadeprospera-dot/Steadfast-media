@@ -51,7 +51,7 @@ def p1b(t):
 
 def p1c(t):
     sf, c = sheet_bg(2); td = w(1, 'drop'); q = t - td; fy = 900; floor_ink(c, fy); y0 = 470; fall = clamp((t - td + .34) / .34) ** 2; y = lerp(y0, fy, fall) if q < 0 else fy; jit = 5 * prog(t, td - 1.0, .7) * (q < -.34); k = spring(t - 53.45, 9, .75); rot = 3 * math.sin(t * 2.4) * (1 - fall)
-    if fall <= 0: c.drawLine(1330, -20, 1330, y - 262, stroke(INK, .9, 7)); c.drawLine(1330, -20, 1330, y - 262, stroke(GOLD2, .9, 3))
+    if fall <= 0: yl = max(-20, y - 262 - (1 - k) * 800); c.drawLine(1330, -20, 1330, yl, stroke(INK, .9, 7)); c.drawLine(1330, -20, 1330, yl, stroke(GOLD2, .9, 3))
     else: c.save(); c.translate(0, -900 * clamp((t - td + .34) * 1.6)); c.drawLine(1330, -20, 1330, 210, stroke(INK, .9, 7)); c.restore()
     weight(c, 1330 + jit * math.sin(t * 90), y - (1 - k) * 800, 1.25, rot if q < 0 else -5, 1 if q < 0 else .35 + .65 * math.exp(-q * 3)); impact(c, 1330, fy, q, 1.25); em(c, 'The second', 170, 130, 330, t, w(1, 'second'), w_=760, anchor='l')
     if q > -.05: a = eo(prog(t, td - .04, .10)); z = 1.6 - .6 * a; c.save(); c.translate(590, 610); c.scale(z, z); line(c, 'dropped', N(800, 215), 0, 70, INK, a); c.restore()
@@ -443,7 +443,7 @@ def p5d(t):
 
 LIFT = lambda t: max((math.sin(math.pi * clamp((t - t1 + .25) / .95)) ** .8) * a for t1, a in ((w(5, 'every'), .7), (w(5, 'single'), .85), (w(5, 'day'), 1.)))
 def p5e(t):
-    sf, c = sheet_bg(1); fy = 900; floor_ink(c, fy); y = fy - 360 * LIFT(t); k = spring(t - 238.25, 9, .8); weight(c, 1330, y - 900 * (1 - k), 1.5, 2 * math.sin(t * 3) * LIFT(t), 1); (c.drawLine(1330, -20, 1330, y - 395, stroke(INK, .9, 8)), c.drawLine(1330, -20, 1330, y - 395, stroke(GOLD2, .9, 3)))
+    sf, c = sheet_bg(1); fy = 900; floor_ink(c, fy); y = fy - 360 * LIFT(t); k = spring(t - 238.25, 9, .8); weight(c, 1330, y - 900 * (1 - k), 1.5, 2 * math.sin(t * 3) * LIFT(t), 1); yl = max(-20, y - 395 - 900 * (1 - k)); (c.drawLine(1330, -20, 1330, yl, stroke(INK, .9, 8)), c.drawLine(1330, -20, 1330, yl, stroke(GOLD2, .9, 3)))
     if t > w(5, 'weight') - .1: pass
     for t1 in (w(5, 'every') + .70, w(5, 'single') + .70, w(5, 'day') + .70): impact(c, 1330, fy, t - t1, .7) if t1 < t < t1 + .7 else None
     em(c, 'a weight', 170, 150, 300, t, w(5, 'weight'), w_=790, anchor='l')
