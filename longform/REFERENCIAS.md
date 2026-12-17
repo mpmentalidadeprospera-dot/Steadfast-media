@@ -121,6 +121,7 @@ Regras:
 | 05/12 | 4 notas de thumbnail do #3 (v3 A 80, v3 B 83, v3 D 82, v2 A 54) | 20 | 130 |
 | até 12/12 | **gastos sem registro** em outras sessões (o `vidiq_balance` mostrou 91 antes da rotina de sábado, e a tabela dizia 130) | 39 | 91 |
 | 12/12 | 2 buscas de outliers de longos (canais de referência, 6 meses; nicho, último mês, canais até 300 mil) | 10 | 81 |
+| 17/12 | amostra de narrador em diálogo (Brian + George, ElevenLabs), 682 caracteres, aprovada pelo Everson; sai da reserva (15 → 8) | 7 | 74 |
 
 ## Thumbnails dos outliers (05/12/2026)
 
