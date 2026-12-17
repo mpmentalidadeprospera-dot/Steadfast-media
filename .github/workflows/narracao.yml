@@ -76,13 +76,25 @@ jobs:
         with:
           python-version: "3.11"
 
+      # The channel's narrator since 17/12/2026: Jett, Gemini 3.8 Flash TTS, one file per block of longform/vox/scripts/<film>.md.
+      # Request: {"variants": [{"name": "<film>", "engine": "gemini", "blocks": ""}]}. Free quota only: the key has no billing.
+      - name: Narrar com o Jett (Gemini)
+        if: matrix.engine == 'gemini'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FILM: ${{ matrix.name }}
+          BLOCKS: ${{ matrix.blocks }}
+        run: python longform/vox/tools/narrate_gemini.py "$FILM" "out/$FILM" "$BLOCKS"
+
       - name: Guardar modelos entre execuções
+        if: matrix.engine != 'gemini'
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
           key: hf-chatterbox-0.1.7-whisper-small-en
 
       - name: Instalar Chatterbox (CPU) e faster-whisper
+        if: matrix.engine != 'gemini'
         run: |
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q chatterbox-tts==0.1.7 faster-whisper soundfile librosa
@@ -104,6 +116,7 @@ jobs:
         run: sudo apt-get update -qq > /dev/null || true; sudo apt-get install -y -qq ffmpeg > /dev/null
 
       - name: Narrar
+        if: matrix.engine != 'gemini'
         env:
           SCRIPT: ${{ matrix.script || needs.plan.outputs.script }}
           NAME: ${{ matrix.name }}
@@ -131,6 +144,7 @@ jobs:
             ${URLS:+--urls "$URLS"} ${REF_TEXT:+--ref-text "$REF_TEXT"} ${QWEN_SIZE:+--qwen-size "$QWEN_SIZE"}
 
       - name: Conferir o que foi falado
+        if: matrix.engine != 'gemini'
         env:
           NAME: ${{ matrix.name }}
         run: |
