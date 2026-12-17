@@ -6,6 +6,7 @@
 | aic-100050 | Bacchus Consoling Ariadne | c. 1892 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/100050 |
 | aic-100051 | Bacchus Consoling Ariadne | Modeled c. 1892, cast 1903–7 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/100051 |
 | aic-10024 | Denarius (Coin) Portraying Emperor Antoninus Pius | 176-180, struck by Marcus Aurelius | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/10024 |
+| aic-100350 | Chariot Race | 1876 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/100350 |
 | aic-100664 | Bowl with Pseudo Inscription | 10th century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/100664 |
 | aic-102591 | Bust of Paris | 1809 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/102591 |
 | aic-103304 | Hand Mirror | 470-450 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/103304 |
@@ -19,10 +20,12 @@
 | aic-11056 | Calvary | c. 1503–04 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/11056 |
 | aic-110667 | Console Table | c. 1740 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/110667 |
 | aic-110760 | The Adventures of Ulysses | 1435–45 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/110760 |
+| aic-110782 | Diana and Actaeon | 1585–92 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/110782 |
 | aic-111 | Martin Vanden Bogaert Desjardins | n.d. | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/111 |
 | aic-111044 | Lekythos (Oil Jar) | 445-440 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/111044 |
 | aic-111183 | Flounce (Used as Quilling) | 1760s | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/111183 |
 | aic-111428 | Heraclitus, the Weeping Philosopher | c. 1630 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/111428 |
+| aic-11143 | The Fear of Love | 1742 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/11143 |
 | aic-111620 | The Abduction of the Sabine Women | c. 1675 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/111620 |
 | aic-111649 | Abraham's Sacrifice of Isaac | 1654–56 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/111649 |
 | aic-112337 | Polyphemus Throwing Boulders at the Fleeing Aeis and Galatea | n.d. | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/112337 |
@@ -81,10 +84,12 @@
 | aic-154235 | The Girl by the Window | 1893 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/154235 |
 | aic-154496 | Rack Picture for Dr. Nones | 1879 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/154496 |
 | aic-155947 | Interior view of the Colosseum, from Views of Rome | 1766, published 1807–35 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/155947 |
+| aic-156615 | Roman Oil Lamp Found in Sri Lanka | c. 1st/2nd century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/156615 |
 | aic-157221 | Mademoiselle Jubin | 1829 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/157221 |
 | aic-159136 | Portrait Bust of a Woman | Mid–2nd century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/159136 |
 | aic-159661 | Jephtha's Daughter | 1874 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/159661 |
 | aic-16 | The Fall of the Giants | 1663 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/16 |
+| aic-161 | Skyphos (Drinking Cup) | 410-400 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/161 |
 | aic-16137 | The Descent from the Cross | c. 1485 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/16137 |
 | aic-16156 | Saint John the Baptist Entering the Wilderness | 1455–60 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/16156 |
 | aic-16159 | Ecce Agnus Dei | 1455–60 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/16159 |
@@ -103,8 +108,10 @@
 | aic-177 | Stamnos (Mixing Jar) | about 450 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/177 |
 | aic-180206 | Statue of Horus | Ptolemaic Period (332–30 BCE) | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/180206 |
 | aic-180298 | Ceremonial Hanging (Palepai) | 19th century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/180298 |
+| aic-181 | Amphora (Storage Jar) | 340-330 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/181 |
 | aic-181616 | Self-Portrait Etching at a Window | 1648 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/181616 |
 | aic-183083 | War Shirt | 1830–40 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/183083 |
+| aic-185 | Kylix (Drinking Cup) | about 460 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/185 |
 | aic-186398 | At the Window, rue des Trois Frères | 1878–79 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/186398 |
 | aic-18661 | An Olive Oil Press | c. 1759 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/18661 |
 | aic-18751 | Bust of Saïd Abdullah of the Darfour People | 1848 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/18751 |
@@ -112,6 +119,7 @@
 | aic-188974 | Virgin and Child with the Young Saint John the Baptist, Sain | c. 1505 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/188974 |
 | aic-189597 | Equestrian and Four Figures | Probably late 12th-15th century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/189597 |
 | aic-19023 | Reading a Letter | c. 1688 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/19023 |
+| aic-191 | Mug | about 460 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/191 |
 | aic-19118 | Door Boss: Bust of a Satyress | c. 1580 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/19118 |
 | aic-191184 | Bust from the Adams Memorial | Modeled 1892–93, cast 1912 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/191184 |
 | aic-191185 | The Puritan | Modeled 1883–86, cast after 1899 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/191185 |
@@ -123,6 +131,7 @@
 | aic-20 | It Rocks but is Not Sunk | 1854 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/20 |
 | aic-200696 | Wrestler | 5th–6th century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/200696 |
 | aic-202413 | Woman Sealing a Letter | 1738 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/202413 |
+| aic-20684 | Paris Street; Rainy Day | 1877 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/20684 |
 | aic-20915 | Lovers Dressing Beside a Window | 1765 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/20915 |
 | aic-2111 | Frontispiece, to Mr. Constable's English Landscape, East Ber | 1830 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/2111 |
 | aic-217215 | Amphion and Zethus Delivering their Mother Antiope from the  | 1789 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/217215 |
@@ -146,6 +155,7 @@
 | aic-25093 | Bullfinch and Weeping Cherry (Uso, shidarezakura), from an u | c. 1834 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/25093 |
 | aic-25221 | Deposition | c. 1800-1805 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/25221 |
 | aic-253 | Hydria (Water Jar) | about 300 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/253 |
+| aic-256 | Lekanis (Covered Dish) | 450-430 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/256 |
 | aic-25740 | Scenes from the Life of Saint John the Baptist | 1490/95 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/25740 |
 | aic-25857 | Console Table | c. 1735 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/25857 |
 | aic-262 | Portrait Head of a Youth | 14-68, reworked by the late 4th-early 5th century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/262 |
@@ -154,6 +164,7 @@
 | aic-27 | Remembrance of Italy | c. 1866 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/27 |
 | aic-27150 | Upper Part of a Tabernacle for the Holy Sacrament | 1461/63 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/27150 |
 | aic-27764 | Approaching Storm | 1864 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/27764 |
+| aic-27954 | Terrace and Observation Deck at the Moulin de Blute-Fin, Mon | Early 1887 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/27954 |
 | aic-27975 | Job Conversing with His Friends | 1547 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/27975 |
 | aic-27992 | A Sunday on La Grande Jatte — 1884 | 1884–86, border added 1888–89 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/27992 |
 | aic-28 | Souvenir of Tuscany | c. 1845 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/28 |
@@ -168,6 +179,7 @@
 | aic-30 | The Battle around the Shield and Lance | c. 1527 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/30 |
 | aic-30212 | La Consolation de l'Absence (The consolation of absence) | 1785 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/30212 |
 | aic-30354 | Hercules and Antaeus | 1600–1625 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/30354 |
+| aic-30656 | Oil Lamp (Cheragh) | Ilkhanid dynasty (1256–1353), Early 13th century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/30656 |
 | aic-34 | Joseph Sold by his Brothers | 1533 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/34 |
 | aic-35184 | The Fall of Man with Scenes of the Creation | 1544 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/35184 |
 | aic-36076 | Mourning Sampler | About 1810 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/36076 |
@@ -190,6 +202,7 @@
 | aic-4796 | Fishing Boats with Hucksters Bargaining for Fish | 1837–38 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/4796 |
 | aic-487 | Ushabti (Funerary Figurine) of Horudja | Late Period, Dynasty 30 (380–343 BCE) | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/487 |
 | aic-49080 | Student at a Table by Candlelight | 1642/65 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/49080 |
+| aic-50221 | Oil Lamp in the Form of a Sphinx | Cast c. 1525 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/50221 |
 | aic-50397 | The Departure of Marcus Attilius Regulus for Carthage | 1785/86 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/50397 |
 | aic-512 | The Music Lesson | c. 1670 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/512 |
 | aic-51498 | Adam and Eve | 1504 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/51498 |
@@ -218,6 +231,7 @@
 | aic-5932 | Stamp Depicting a Plant-like Motf | Possibly 1000–1500 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/5932 |
 | aic-59541 | The Bride, cover for The Prima Donna Waltz sheet music | 1850 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/59541 |
 | aic-59774 | Weeping Woman | 1883 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/59774 |
+| aic-59847 | Cupid Chastised | 1613 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/59847 |
 | aic-60482 | Olivier, Nice (Olive Tree, Nice) | c. 1900 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/60482 |
 | aic-60755 | Landscape with the Ruins of the Castle of Egmond | 1650–55 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/60755 |
 | aic-61184 | Mr. Prudhomme: “- Obnoxious waves.... don't you know whom yo | 1859 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/61184 |
@@ -225,12 +239,14 @@
 | aic-616 | Pyxis (Container for Personal Objects) | 430-420 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/616 |
 | aic-61600 | Statue of the Aphrodite of Knidos | 2nd century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/61600 |
 | aic-6176 | Frontispiece, from Varie Figure Gobbi | 1616 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/6176 |
+| aic-62589 | Oil Lamp with Christian Crosses | 16th/17th century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/62589 |
 | aic-63533 | Borghese Vase | 1850/1900 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/63533 |
 | aic-64312 | Funerary Mask | Late Ptolemaic Period-early Roman Period, 1st century BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/64312 |
 | aic-64511 | The Column of Marcus Aurelius, from Views of Rome | 1750/59 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/64511 |
 | aic-64603 | An Artist Seated in the Ruins of the Colosseum | c. 1759 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/64603 |
 | aic-64745 | The Moon at Night | 1890 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/64745 |
 | aic-64754 | Moonrise | 1891 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/64754 |
+| aic-64920 | Tarquin and Lucretia | 1578–80 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/64920 |
 | aic-65 | Fishing Craft near the Cliffs at Collioure | 1878 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/65 |
 | aic-65244 | Statue of a Seated Woman | 2nd century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/65244 |
 | aic-65825 | Women and Children Mourning a Dead Man | 1778 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/65825 |
@@ -282,6 +298,7 @@
 | aic-86102 | Ruins of Roman Forum, with Figures | c. 1550 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/86102 |
 | aic-863 | Pastoral Landscape with Ruins | 1664 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/863 |
 | aic-8641 | Landing of British Army under Abercrombie | n.d. | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/8641 |
+| aic-86599 | Folding Oil Lamp | Han dynasty, 206 BCE–220 CE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/86599 |
 | aic-867 | The Guardhouse | c. 1645 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/867 |
 | aic-87106 | Equestrian Figure | 16th/19th century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/87106 |
 | aic-87272 | Angel Holding Scroll | c. 1400 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/87272 |
@@ -478,6 +495,7 @@
 | wc-74684054 | Epictetus - from Voltaire's Romances translated from the Fre | 1889-01-01 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Epictetus_-_from_Voltaire%27s_Romances_translated_from_the_French_-_1889_edition.jpg |
 | wc-74784217 | Epictetus - Henri Bonnart engraving c. 1700.png | circa 1700<div style="display: none;">da | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Epictetus_-_Henri_Bonnart_engraving_c._1700.png |
 | wc-7490475 | Rembrandt Harmensz. van Rijn - The Return of the Prodigal So | circa 1668<div style="display: none;">da | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_-_The_Return_of_the_Prodigal_Son.jpg |
+| wc-75705675 | Andromeda and the Sea Monster, and Leda and the Swan, 113645 |  | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Andromeda_and_the_Sea_Monster,_and_Leda_and_the_Swan,_11364501.jpg |
 | wc-76263253 | Federico Barocci - Aeneas Saving Anchises at the Fall of Tro | 1587<div style="display: none;">date QS: | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Federico_Barocci_-_Aeneas_Saving_Anchises_at_the_Fall_of_Troy_-_1960.26_-_Cleveland_Museum_of_Art.tif |
 | wc-77189679 | Théodule Ribot - Study of Hands (recto) - 2009.120.a - Cleve | 1800s<div style="display: none;">date QS | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Th%C3%A9odule_Ribot_-_Study_of_Hands_(recto)_-_2009.120.a_-_Cleveland_Museum_of_Art.tif |
 | wc-77917694 | Hans Sebald Beham - Job and His Friends - 1922.112 - Clevela |  | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Hans_Sebald_Beham_-_Job_and_His_Friends_-_1922.112_-_Cleveland_Museum_of_Art.tif |
