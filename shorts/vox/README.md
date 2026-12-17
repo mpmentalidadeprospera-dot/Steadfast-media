@@ -52,3 +52,7 @@ python3 ../check_start.py final.mp4                            # tem que dar ok
 ## Como medir
 
 `format: "vox-history"` na fila. Comparar com os Reps 08–13 da The Counter: gancho (mediana 42%), chegam ao fim (~20%) e compartilhamentos (~0). Só concluir com 3+ dias no ar.
+
+## Publicação (desde 17/12/2026)
+
+Instagram e YouTube pelo motor (`engine/queue/`, com `instagram.enabled: true`); TikTok pelo Metricool, **só a rede `tiktok`** (se o Instagram ficar nos dois, sai duplicado). Se a Meta voltar a responder "API access blocked", ponha `"enabled": false` no Instagram da fila e só então agende o reel pelo Metricool.

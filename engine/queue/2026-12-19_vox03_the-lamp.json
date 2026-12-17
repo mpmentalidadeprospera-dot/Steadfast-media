@@ -11,9 +11,7 @@
     "share_to_feed": true,
     "thumb_offset_ms": 0,
     "trial": null,
-    "enabled": false,
-    "via": "metricool",
-    "nota": "Motor sem acesso ao Instagram (issue #1): o reel sai pelo Metricool, no mesmo post do TikTok."
+    "enabled": true
   },
   "youtube": {
     "title": "$534 on a new you. 0 reps. | The lamp of Epictetus",
@@ -33,7 +31,7 @@
     "via": "metricool",
     "scheduled_at": "2026-12-19T10:00:00-03:00",
     "caption": "$534 on a new you. 0 reps. #stoicism #epictetus #discipline #history #gymtok",
-    "metricool_id": 472184776,
+    "metricool_id": 472191105,
     "metricool_uuid": "-6830078726889847452"
   }
 }

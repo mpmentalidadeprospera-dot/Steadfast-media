@@ -11,9 +11,7 @@
     "share_to_feed": true,
     "thumb_offset_ms": 0,
     "trial": null,
-    "enabled": false,
-    "via": "metricool",
-    "nota": "Motor sem acesso ao Instagram (issue #1): o reel sai pelo Metricool, no mesmo post do TikTok."
+    "enabled": true
   },
   "youtube": {
     "title": "This year took 3 things from you. | Seneca, AD 41",
@@ -33,7 +31,7 @@
     "via": "metricool",
     "scheduled_at": "2026-12-17T10:00:00-03:00",
     "caption": "This year took 3 things from you. Count what’s left. #stoicism #seneca #history #newyear #mindset",
-    "metricool_id": 472184738,
+    "metricool_id": 472191082,
     "metricool_uuid": "-5565064378474475637"
   }
 }
