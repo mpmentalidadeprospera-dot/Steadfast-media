@@ -145,7 +145,7 @@
     "instagram",
     "tiktok"
    ],
-   "status": "planejado"
+   "status": "não produzido (plano sem ok até 16/12)"
   },
   {
    "data": "2026-12-14",
@@ -162,7 +162,7 @@
     "instagram",
     "tiktok"
    ],
-   "status": "planejado"
+   "status": "não produzido (plano sem ok até 16/12)"
   },
   {
    "data": "2026-12-15",
@@ -179,7 +179,7 @@
     "instagram",
     "tiktok"
    ],
-   "status": "planejado"
+   "status": "não produzido (plano sem ok até 16/12)"
   },
   {
    "data": "2026-12-16",
@@ -195,30 +195,32 @@
     "instagram",
     "tiktok"
    ],
-   "status": "planejado (rerender junto com o v05c)"
+   "status": "não produzido (plano sem ok até 16/12)"
   },
   {
    "data": "2026-12-17",
    "hora": "10:00",
-   "id": "2026-12-17_v05c-s2",
-   "serie": "Short-ponte do v05c ('I'm fine', corte já feito em 09/12)",
-   "longo": "v05c",
-   "gancho": "\"I'm fine.\"",
+   "id": "2026-12-17_vox01_three-things",
+   "serie": "Vox × The Steadfast",
+   "gancho": "This year took 3 things from you.",
    "duracao": "12,2 s (videos/v05c-s2), loop",
    "redes": [
     "youtube",
     "instagram",
     "tiktok"
    ],
-   "status": "planejado (rerender junto com o v05c)"
+   "status": "agendado",
+   "substituido": {
+    "id": "2026-12-17_v05c-s2",
+    "gancho": "\"I'm fine.\""
+   }
   },
   {
    "data": "2026-12-18",
    "hora": "10:00",
-   "id": "2026-12-18_counter17_taken",
-   "serie": "The Counter, Rep 17 (Short-ponte do v08)",
-   "longo": "v08",
-   "gancho": "This year took 3 things from you. Count what's left.",
+   "id": "2026-12-18_vox02_day-nine",
+   "serie": "Vox × The Steadfast",
+   "gancho": "Day 9 of a grudge. He forgot on day 1.",
    "citacao": "Seneca, To Helvia VIII (Stewart): \"…two most excellent things will accompany us…\"",
    "virada_10s": "as 3 coisas saem da mesa uma a uma; ficam as mãos dele e uma lamparina acesa",
    "duracao": "14–17 s, loop",
@@ -227,15 +229,18 @@
     "instagram",
     "tiktok"
    ],
-   "status": "planejado"
+   "status": "agendado",
+   "substituido": {
+    "id": "2026-12-18_counter17_taken",
+    "gancho": "This year took 3 things from you. Count what's left."
+   }
   },
   {
    "data": "2026-12-19",
    "hora": "10:00",
-   "id": "2026-12-19_counter18_days",
-   "serie": "The Counter, Rep 18 (Short-ponte do v08)",
-   "longo": "v08",
-   "gancho": "12 days left in this year. You're still counting what you lost.",
+   "id": "2026-12-19_vox03_the-lamp",
+   "serie": "Vox × The Steadfast",
+   "gancho": "$534 on a new you. 0 reps.",
    "citacao": "Seneca, To Helvia XI (Stewart): \"Even a place of exile suffices to provide one with necessaries…\"",
    "virada_10s": "a folha do calendário vira (transição calendar) e os X param; ele circula um dia que ainda não chegou",
    "duracao": "14–17 s, loop",
@@ -244,7 +249,11 @@
     "instagram",
     "tiktok"
    ],
-   "status": "planejado"
+   "status": "agendado",
+   "substituido": {
+    "id": "2026-12-19_counter18_days",
+    "gancho": "12 days left in this year. You're still counting what you lost."
+   }
   }
  ],
  "regras_shorts": "shorts/REGRAS_RETENCAO.md. Esta semana: 14–17 s (os Reps 08–13 tiveram 19–22 s, acima da regra de 12–18), quadro 0 claro e já em movimento, impacto sonoro no quadro 0, virada perto dos 10 s, final aberto que emenda no quadro 0. Ganchos de cena com contagem, puxando para raiva e emoção (os que mais passaram de mil no mês), menos celular e tempo como tema principal. O 'vídeo relacionado' de cada Short-ponte aponta para o longo dele (o Everson põe no Studio: lista na mensagem).",
@@ -252,5 +261,6 @@
   "Auditoria de variedade (VARIEDADE.md): os 3 longos têm formatos diferentes (carta comentada, mito × verdade, história real), estruturas de título diferentes ('ordem | filósofo', 'The Stoic Myth That…', 'X Lost Everything. Then…'), ganchos diferentes (cena com contagem, afirmação contraintuitiva, história no meio da ação) e mundos diferentes (midnight, colagem fria/quente do #5, tide). Filósofos nos últimos 7 (#1, #2, #3, #6, v07, v05c, v08): Marco 3, Sêneca 2, Epicteto 2.",
   "O v04b (solidão, Carta 10) fica para a Steadfast Letters de 21/12: a voz e o visual dele são do estilo recusado em 07/12, então precisa de voz nova e colagem.",
   "vidIQ: o saldo estava em 91 (a tabela dizia 130: 39 créditos gastos sem registro). Esta rotina usou 10 (outliers). Linhas do mês refeitas em REFERENCIAS.md."
- ]
+ ],
+ "nota_16_12": "Everson (16/12): Shorts e Reels primeiro, no formato shorts/vox; longos parados até ele retomar. \"aprovado\" continua false de propósito."
 }

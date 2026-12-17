@@ -1,0 +1,54 @@
+# Vox × The Steadfast: o formato padrão dos Shorts e Reels (desde 16/12/2026)
+
+Decisão do Everson (16/12/2026): motion graphics no estilo "história Vox" com as cores e fontes da marca. Ele aprovou o teste da fonte dourada explodindo e o storyboard do Sêneca ("ficou super bacana"). Substitui a caneta de luz como padrão. **Os longos só voltam depois dos Shorts, já nesta identidade** (o #6, em vermelho, verde e laranja, foi recusado por não ter a ver com a marca).
+
+## O que é fixo (a identidade)
+
+- **Só três cores:** papel creme, preto-tinta e dourado (`CREAM`, `INK`, `GOLD`/`NEON`). Nada de vermelho, verde, azul ou laranja; fogo e brasa saem em dourado-âmbar.
+- **Fontes:** Newsreader em tudo, IM Fell só nas citações e legendas de gravura. Nada de monoespaçada.
+- **Dois mundos:** papel claro (a história) e o preto da marca com neon dourado (a virada e a citação).
+- **Uma palavra em ouro por virada.** A Quebra de Ouro (a palavra explode, o papel queima, os cacos voltam em neon) é usada no máximo uma vez por vídeo, e não em todo vídeo.
+- **Assinaturas:** estrela de 4 pontas, caneta de luz que traça rotas e desenha figuras, marca-texto dourado, riscos a tinta.
+- **Imagens reais** (domínio público ou CC0) em preto e branco com trama de gravura (`cut(..., hatch=.55)`), borda de papel branco e sombra. Nunca imagem gerada por IA.
+- **Sem narração.**
+
+## A estrutura (17 a 19 s)
+
+1. **Gancho no quadro 0** (inteiro): a dor do homem de hoje, com um número. Algo muda até 0,2 s.
+2. **A mesma dor há 2 mil anos:** data, personagem e um objeto real (mapa, cartas, lâmpada).
+3. **O detalhe que ninguém conta**, com a fonte antiga conferida.
+4. **Virada no escuro:** uma palavra em ouro.
+5. **Citação curta**, exata, com crédito na tela.
+6. **Pergunta ou ordem curta que emenda no quadro 0** (o último quadro é igual ao primeiro).
+
+Tempo de leitura: 0,5 s + 0,27 s por palavra, contado do fim da entrada de cada bloco.
+
+## O que muda de um vídeo para outro (Regra Zero)
+
+| Vídeo | Objeto | Transições | Efeito de fonte | Som |
+|---|---|---|---|---|
+| 01 Três coisas (17/12) | mapa do exílio | quebra de ouro, folha jogada na mesa, mergulho no mapa, tinta que se espalha, luz que abre | tinta vira ouro e explode; pó de ouro que escreve | cacos, sino grave, ré menor |
+| 02 Dia 9 (18/12) | cartas lacradas | carta dobrada, chuva de cartas, pilha queimando, folha jogada | número que rola; "Unread." em brasa | contagem, papel, fogo, mi menor |
+| 03 A lâmpada (19/12) | recibo, catálogo de museu, lâmpada | papel rasgado ao meio, página virada, escuro que fecha na chama, luz que abre | contador de preço; "It didn't." quando a chama apaga | impressora, moeda, sopro, dó menor |
+
+Próximos objetos: moeda romana, calendário, jornal, tabuinha de cera, planta de casa, balança, dados, ampulheta, selo postal.
+
+## Como produzir
+
+```
+pip install --break-system-packages skia-python opencv-python-headless scipy soundfile
+cd shorts/vox
+python3 sheet.py s02_day_nine folha.png 0,1.2,3.5,5.5 8      # folha de quadros para revisar
+python3 s02_day_nine.py 0 2 & python3 s02_day_nine.py 1 2 ; wait   # render em 2 núcleos (~2 min)
+python3 mixer.py s02_day_nine                                  # som
+./final.sh s02_day_nine final.mp4                              # junta, -15 LUFS, pico abaixo de -2 dBFS
+python3 ../check_start.py final.mp4                            # tem que dar ok
+```
+
+- `vox.py`: biblioteca (papel, mapa, gravura, fontes, ouro, transições). Cada vídeo é um módulo com `frame(t)`, `DUR`, `CUES`, `BED` e `PULSE`.
+- `mixer.py`: efeitos **gravados** (CC0, skill sound-effects) com o ataque no quadro certo e volume percebido igualado; por baixo, a nossa trilha de cordas e pulsos que sempre caem nos cortes. O Everson pediu para continuar melhorando os barulhos.
+- Recorte de estátua: `rembg` (`isnet-general-use`), salvar em `assets/`.
+
+## Como medir
+
+`format: "vox-history"` na fila. Comparar com os Reps 08–13 da The Counter: gancho (mediana 42%), chegam ao fim (~20%) e compartilhamentos (~0). Só concluir com 3+ dias no ar.
