@@ -1,5 +1,7 @@
 # Biblioteca dos vídeos longos
 
+> **Histórico (até 16/12/2026).** Os filmes novos usam `vox/kit.py` e `vox/film.py` ([FORMATO.md](FORMATO.md), [vox/README.md](vox/README.md)).
+
 Catálogo de tudo que a máquina sabe fazer, e de onde cada peça já foi usada. Serve para que nenhum vídeo repita a combinação do anterior. A rotina de sábado amplia esta biblioteca toda semana (mínimo: 2 tipos de cena, 1 transição, 1 estilo de texto, 3 desenhos, 1 variação de cenário ou paleta) e registra aqui.
 
 Códigos dos vídeos: **lab** = teste da biblioteca em `videos/lab_1212` (12/12, ainda sem uso em vídeo). **06** = "The Best Revenge Marcus Aurelius Ever Wrote Down" (11/12). **05** = "The Stoic Myth That Turns Men Cold" (09/12). **P** = piloto (abertura de 1 min), **01** = "The 3 Rules Marcus Aurelius Used to Get Out of Bed", **02** = "Epictetus Was a Slave. He Was Freer Than You.", **03** = "You're Not Kind. You're Afraid." (06/12), **04** = "Seneca's Warning to Every Man Who Likes Being Alone" (07/12; itens marcados *04* entraram em 06/12).

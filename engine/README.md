@@ -51,6 +51,8 @@ entre o horário marcado e ~40 min depois.
 
 ## Rotina semanal do Claude
 
+Shorts e Reels: sábado, depois do ok do Everson no plano ([../longform/ROTINA_SABADO.md](../longform/ROTINA_SABADO.md)). Vídeos longos: de madrugada, no próprio dia (segunda, quarta e sexta), sem nova confirmação ([../longform/ROTINA_MADRUGADA.md](../longform/ROTINA_MADRUGADA.md)). Os passos abaixo valem para os dois.
+
 1. **Clonar** (raso):
    ```bash
    git clone --depth 1 https://github.com/mpmentalidadeprospera-dot/steadfast-media steadfast-main

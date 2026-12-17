@@ -16,8 +16,22 @@ commanding and energetic, rich vocal modulation, strong emphasis, dramatic pause
 - **A emoção vem do texto:** frases curtas, `...` antes da virada, MAIÚSCULA na palavra que leva o peso, `<short pause>`, `<long pause>` e `<breath>`. Pergunta direta a quem assiste.
 - **Não use** "intimate", "hushed", "tender" ou "unhurried" para o trecho inteiro: saiu melancólico e monótono.
 - **Nada de voz mais grave que o Jett:** ele não gosta de voz muito grave para a narração do nicho. Reservas não testadas: Daro e Ludo ("confident and clear", tom low).
-- Criar voz própria (Voice Design) pede chave de API paga. Não vincule chave sem o Everson pedir.
+- Nunca vincule uma chave com cobrança. A única chave permitida é a gratuita, de um projeto **sem faturamento**, criada e guardada pelo Everson (abaixo).
 - Todo áudio leva a marca d'água inaudível SynthID.
+
+## Gravar pela nuvem (não depende do computador)
+
+`vox/tools/narrate_gemini.py` roda no workflow Narração com o secret `GEMINI_API_KEY` e grava `p1.wav`, `p2.wav`... na branch `narracao`. Pedido: `requests/<filme>.json` com `{"variants": [{"name": "<filme>", "engine": "gemini", "blocks": ""}]}` (`"blocks": "2,5"` regrava só esses).
+
+**Situação em 17/12/2026: pronto e testado até a chave; falta o Everson criar a chave gratuita.** Na primeira rodada, confira se a voz da API é a mesma do AI Studio (o log mostra o id do Jett) comparando o tom com `voice_in.py` (110 a 135 Hz). Cota grátis esgotada responde 429 e não cobra.
+
+## Gravar pelo AI Studio (reserva, precisa do computador dele ligado)
+
+1. Chrome do computador dele, aba nova em `aistudio.google.com/generate-speech` (a conta Google dele já está conectada; ~10 s para carregar).
+2. "Create new dialog" → botão **Style**: cole a direção aprovada, Escape → cartão do locutor (Speaker settings): busque **Jett** e escolha → feche o painel.
+3. Para cada bloco: clique no texto, selecione tudo, cole o bloco, **Run**, espere 20 a 30 s, confira o texto e a duração do player, **Download**. O botão Run sobe quando aparece a barra de download do Chrome: tire um retrato da tela antes de clicar de novo.
+4. Os arquivos caem em Downloads como `Generated Audio <mês> <dia>, <ano> - <hh>_<mm>AM.wav` (um segundo no mesmo minuto leva ` (1)`). **Pegue só esses arquivos, pelo nome.** A pasta Downloads tem documentos particulares dele: não liste nem abra mais nada.
+5. `python3 vox/tools/voice_in.py <filme> <pasta com p1.wav, p2.wav...>`.
 
 ## Roteiro de referência (versão escolhida pelo Everson: a mesma direção, com `<breath>` marcado)
 

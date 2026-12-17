@@ -10,17 +10,23 @@
 
 `mix.py` mede tudo: porcentagem da música sob a fala e nas pausas, LUFS e pico. Meta: -14,5 LUFS, pico abaixo de -2 dBFS, cada palavra uns 7 dB acima de música + efeitos.
 
-## Como produzir
+## Como produzir um filme novo
+
+`exile.py` e `exile_full.py` são a referência; filme novo nasce de `_modelo.py` e usa `film.py` (relógio das palavras, montagem, câmera, efeitos). Nomes: `fNN_<nome>` para roteiro, módulo e áudio.
 
 ```
-pip install --break-system-packages skia-python opencv-python-headless scipy soundfile pocketsphinx
-cd longform/vox
-python3 align_words.py                              # tempo de cada palavra (voz em n16.wav, 16 kHz; troque o texto T)
-VSCO=/caminho/VSCO-2-CE python3 score.py exile_score music.wav
-python3 sheet.py exile folha.png 0,1.2,3.5 3 .33    # folha de quadros para revisar
-python3 exile.py 0 2 & python3 exile.py 1 2 ; wait  # render em 2 núcleos (~3 min para 47 s)
-python3 mix.py exile voz.wav music.wav mix.wav 32   # 32 de entrada dá ~22% medidos sob a fala e ~32% nas pausas
+tools/setup.sh                                          # bibliotecas e instrumentos (VSCO 2 CE, CC0); uma vez por sessão
+python3 tools/script.py <filme>                         # palavras e duração prevista de cada bloco
+python3 tools/voice_in.py <filme> <pasta dos p1.wav…>    # alinha cada palavra, confere a leitura, guarda em audio/
+python3 tools/cutout.py foto.jpg <nome> x0,y0,x1,y1      # recorte de objeto de museu (--coin para moedas)
+cp _modelo.py <filme>.py                                # cenas, montagem, efeitos e trilha
+python3 sheet.py <filme> folha.png 1,3,5,7 4 .25         # folha de quadros, bloco a bloco
+python3 tools/audit.py <filme>                          # palavra na cena errada, cena que quebra, cena longa
+VSCO=... tools/finish.sh <filme> <pasta> &              # voz → render → trilha → mixagem → encode → porteira (~45 min para 7 min)
+python3 tools/gate.py <filme> final.mp4 mix.json         # a porteira sozinha
 ```
+
+Pronúncia de nome próprio que falte: `tools/pron.json`. Plano da semana: `tools/plan.py`. Narração pela nuvem: `tools/narrate_gemini.py`.
 
 ## Regras que funcionaram
 

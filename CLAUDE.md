@@ -11,20 +11,22 @@ Este projeto usa o Graphify para economizar tokens: em vez de ler os arquivos um
 
 ## Shorts
 
-- **Formato padrão desde 16/12/2026 (decisão do Everson): Vox × The Steadfast**, em [shorts/vox/README.md](shorts/vox/README.md). História real contada com papel, tinta e dourado, gravuras recortadas, fonte em ouro e os efeitos gravados do `mixer.py`. Todo Short e Reel novo sai nele, com objeto, transições e som diferentes a cada vídeo. Os longos só voltam depois, na mesma identidade (só creme, preto e dourado; Newsreader e IM Fell).
+- **Formato padrão desde 16/12/2026 (decisão do Everson): Vox × The Steadfast**, em [shorts/vox/README.md](shorts/vox/README.md). História real contada com papel, tinta e dourado, gravuras recortadas, fonte em ouro e os efeitos gravados do `mixer.py`. Todo Short e Reel novo sai nele, com objeto, transições e som diferentes a cada vídeo. Os longos seguem a mesma identidade (só creme, preto e dourado; Newsreader e IM Fell).
 - O código dos Shorts da série The Counter a partir da semana 2 está em `shorts/the_counter_w2/` (README explica as dependências, que ficam no planner `studio/`).
 - **Base de toda produção de vídeo curto (Shorts, Reels, TikTok), desde 05/12/2026:** [shorts/REGRAS_RETENCAO.md](shorts/REGRAS_RETENCAO.md). São 7 regras de retenção (frase impossível de ignorar, visual chocante em 0,2 s, texto rápido sem explicação, final aberto, não concluir tudo, ritmo acelerado, padrões visuais), com metas medidas toda semana e checklist antes de renderizar. Nos longos, vale a adaptação no fim do arquivo.
 
 ## Skills e ferramentas de vídeo (07/12/2026)
 
 - Skills de vídeo do projeto em `.claude/skills/` (ffmpeg-skill, shorts-from-long, sound-effects, hyperframes, three.js). O que entrou, o que ficou de fora e as edições estão em [.claude/skills/README.md](.claude/skills/README.md).
-- Estilo visual dos longos em teste: colagem de papel (`longform/render/collage.py`), a partir da referência que o Everson mandou em 07/12.
 
 ## Vídeos longos
 
-- **Narrador desde 17/12/2026 (aprovado pelo Everson): Jett, do Gemini 3.8 Flash TTS**, com a direção e as regras em [longform/voices/NARRADOR.md](longform/voices/NARRADOR.md). Um bloco e um locutor só por trecho.
-- **Formato Vox em 16:9 com narrador e música de fundo:** [longform/vox/README.md](longform/vox/README.md). Todo longo leva música própria a 20–30% do volume da voz (pedido do Everson, 17/12/2026). **Padrão definitivo dos longos desde 17/12/2026 (decisão do Everson: "Esse é nosso novo padrão definitivo").** Primeiro filme completo: `exile_full.py` (6:54). Objetos, transições e mundos prontos em `kit.py`; cada filme novo muda a história, os objetos e a ordem das transições. Publicar continua dependendo do OK dele.
-- **Formato v2 desde 06/12/2026:** [longform/FORMATO.md](longform/FORMATO.md) (decisão do Everson depois da revisão crítica do #4). Substitui "manter o formato do #1". 3 longos por semana: segunda (série Steadfast Letters), quarta e sexta, às 10:00.
+- **Padrão definitivo desde 17/12/2026 (decisão do Everson: "Esse é nosso novo padrão definitivo"; e depois do filme completo: "Altere nossa máquina e nossos arquivos para esses padrões"): Vox × The Steadfast em 16:9, com narrador, música de fundo e efeitos gravados.** Regras em [longform/FORMATO.md](longform/FORMATO.md); técnica e ferramentas em [longform/vox/README.md](longform/vox/README.md). Filme de referência: `longform/vox/exile_full.py` (6:54).
+- **Narrador:** Jett, do Gemini 3.8 Flash TTS, sempre com a direção de [longform/voices/NARRADOR.md](longform/voices/NARRADOR.md). Um bloco e um locutor só por trecho.
+- **Música:** trilha própria a 20–30% do volume da voz, em todo longo.
+- **Dias e hora:** segunda (série Steadfast Letters), quarta e sexta, às 10:00 de Brasília.
+- **Quem faz o quê (pedido do Everson, 17/12/2026):** no sábado o Claude manda o plano e ele dá **um** ok; com esse ok, a madrugada de cada dia de postagem (03:17, com repescagem às 07:17) produz o filme, confere e põe na fila das 10:00 **sem pedir outra confirmação**. Passo a passo: [longform/ROTINA_SABADO.md](longform/ROTINA_SABADO.md) e [longform/ROTINA_MADRUGADA.md](longform/ROTINA_MADRUGADA.md). Sem o ok no arquivo do plano, nada é produzido nem publicado.
+- Tudo que é anterior a 17/12 (traço, colagem, Chatterbox, Qwen3, `longform/render/`, `LIBRARY.md`) fica só como histórico. Não use em filme novo.
 
 ## Autonomia e melhoria contínua (pedido do Everson, 05/12/2026)
 

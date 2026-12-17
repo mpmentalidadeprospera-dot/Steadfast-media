@@ -66,7 +66,7 @@
     "Steadfast Letters",
     "Seneca | Stoic Philosophy"
    ],
-   "status": "roteiro"
+   "status": "pulado (17/12): o formato mudou; o tema volta no padrão novo. Antes: roteiro"
   },
   {
    "data": "2026-12-16",
@@ -87,14 +87,14 @@
    "playlist": [
     "Epictetus | Stoic Philosophy"
    ],
-   "status": "roteiro (v05c: script.json e shots.json prontos desde 09/12; o MP4 final não ficou guardado na branch media, então a tarefa diária de terça regera a narração na voz do canal (Qwen3) e renderiza de novo a mesma lista de cenas, sem reescrever; os cortes v05c-s1 e v05c-s2 saem do mesmo render)",
+   "status": "pulado (17/12): o formato mudou; o tema volta no padrão novo. Antes: roteiro (v05c: script.json e shots.json prontos desde 09/12; o MP4 final não ficou guardado na branch media, então a tarefa diária de terça regera a narração na",
    "reserva": "Se o Everson não aprovar o v05c: v09, 'Why You Always Feel Behind (Epictetus' Banquet Rule)' (o item v08 do plano de 06/12: Manual XV, um dia aplicado, mundo banquete à luz de velas)."
   },
   {
    "data": "2026-12-18",
    "hora": "10:00",
-   "video": "v08",
-   "titulo": "Seneca Lost Everything. Then He Wrote This.",
+   "video": "long07",
+   "titulo": "Rome Took Everything From Seneca. Except Two Things.",
    "titulos_top3": [
     "Seneca Lost Everything. Then He Wrote This. (22/25)",
     "8 Years on a Rock: Seneca's Exile (18/25)",
@@ -126,7 +126,12 @@
    "playlist": [
     "Seneca | Stoic Philosophy"
    ],
-   "status": "planejado"
+   "status": "agendado (17/12): YouTube pelo motor, 18/12 10:00; 6:54, thumbnail A \"TAKE IT ALL.\"",
+   "titulo_do_plano": "Seneca Lost Everything. Then He Wrote This.",
+   "filme": "exile_full",
+   "fila": "2026-12-18_long07_the-exile",
+   "aprovado": true,
+   "aprovado_em": "2026-12-17T14:46:00-03:00"
   }
  ],
  "shorts": [
@@ -262,5 +267,6 @@
   "O v04b (solidão, Carta 10) fica para a Steadfast Letters de 21/12: a voz e o visual dele são do estilo recusado em 07/12, então precisa de voz nova e colagem.",
   "vidIQ: o saldo estava em 91 (a tabela dizia 130: 39 créditos gastos sem registro). Esta rotina usou 10 (outliers). Linhas do mês refeitas em REFERENCIAS.md."
  ],
- "nota_16_12": "Everson (16/12): Shorts e Reels primeiro, no formato shorts/vox; longos parados até ele retomar. \"aprovado\" continua false de propósito."
+ "nota_16_12": "Everson (16/12): Shorts e Reels primeiro, no formato shorts/vox; longos parados até ele retomar. \"aprovado\" continua false de propósito.",
+ "nota_17_12": "Everson (17/12): aprovou o padrão Vox com narrador e música, o filme The Exile e a rotina nova (um ok no sábado, produção de madrugada). O \"aprovado\" da semana continua false porque o plano antigo não foi aprovado; só o item de 18/12 tem o ok dele."
 }

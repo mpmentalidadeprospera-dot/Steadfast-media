@@ -1,54 +1,58 @@
-# Formato v2 dos vídeos longos (desde 06/12/2026)
+# Formato dos vídeos longos: Vox × The Steadfast (padrão definitivo desde 17/12/2026)
 
-Decisão do Everson em 06/12/2026, depois da revisão crítica do #4 ("se você fosse o público, assistiria até o fim? se inscreveria?"). Ele pediu para aplicar os 6 pontos da revisão, exatamente como propostos. **Este arquivo substitui a regra "manter o formato do #1" (03/12) e reativa a regra de imersão do LIBRARY.md.** O piloto do formato é o #4 refeito (`videos/v04b`).
+O Everson aprovou o teste ("Esse é nosso novo padrão definitivo") e depois o filme inteiro ("Ficou tudo excelente", "Os elementos, efeitos, TUDO FICOU INSANO"), e mandou passar a máquina e os arquivos para ele. Filme de referência: **"Rome Took Everything From Seneca. Except Two Things."** (`vox/exile_full.py`, 6:54). O formato anterior está em [historico/FORMATO_v2.md](historico/FORMATO_v2.md).
 
-O que a revisão mediu no formato antigo (o #4 original, `videos/v04`): 89 de 89 frases da narração escritas na tela; em média só 5% da tela com desenho; voz a 166 palavras/min com o tom das frases quase igual do começo ao fim (variação de 0,8 semitom entre frases); 74 "pops" em 8:35; a primeira das 3 perguntas prometidas só em 3:45; clarão a cada 20–40 s na troca azul-noite → pergaminho.
+Como se faz: [vox/README.md](vox/README.md). Quando se faz: [ROTINA_SABADO.md](ROTINA_SABADO.md) e [ROTINA_MADRUGADA.md](ROTINA_MADRUGADA.md).
 
-## 1. Texto na tela: só o essencial
+## 1. Identidade (não muda)
 
-- Entra na tela: palavra-chave (1 a 3 palavras), número ou nome do capítulo ("QUESTION II"), citações (com a referência junto da primeira palavra) e o pedido de inscrição.
-- Nunca a frase da narração inteira. Em `shots.json`, não use `"text"` com linhas da narração; use `label`, `slam` ou `chip` com a palavra-chave, e o tipo `quote` para as citações.
+- **Três cores:** papel creme, preto-tinta e dourado. Nada de vermelho, verde, azul ou laranja.
+- **Duas fontes:** Newsreader em tudo; IM Fell nas citações, legendas e viradas em itálico.
+- **Dois mundos:** papel claro para a história; o preto da marca com ouro em neon para a virada.
+- **Imagem real de museu** (domínio público ou CC0) em trama de gravura ou em ouro. Nunca imagem gerada por IA.
+- **Estrela de 4 pontas**, caneta de luz, marca-texto dourado, risco a tinta.
 
-## 2. Imagem protagonista
+## 2. História
 
-- Toda cena ocupa a tela. Duas fontes, misturadas:
-  - **Pinturas, gravuras e esculturas reais** de acervo aberto (CC0 ou domínio público: Art Institute of Chicago, Met, Wikimedia Commons), baixadas pelo workflow "Imagens" para a branch `assets` e copiadas para `longform/assets/<id>/` (fora do git). Entram em duotom do tema com Ken Burns lento: camada `"img"` (`src`, `from`/`kb` = x, y, escala, `alpha`, `mask`, `flip`, `tone`). Créditos de cada imagem na descrição.
-  - **O mundo desenhado com profundidade**, com personagens que se mexem: camada `"fig"` com `walker` (homem andando de perfil: `from`, `dest`, `to`, `steps`) e `philosopher` (filósofo de manto: `gesture` levanta a mão, `nod` acena com a cabeça). As formas são preenchidas com a cor do fundo e contornadas, então o que está na frente esconde o que está atrás.
-- Menos cenas e mais ricas: 10 a 20 s cada, sempre com algo se movendo (Ken Burns, figura andando, câmera). Nada de ícone pequeno num fundo vazio.
-- Brilho: sem pergaminho branco em vídeo noturno. As cenas claras são o tema `lamp` (âmbar de lamparina, meio-tom). Imagem gerada por IA nunca entra.
+- **6 a 8 minutos**, uma história real com começo, queda e volta, e um homem de hoje dentro dela. 850 a 1.050 palavras, em 8 a 10 blocos de 60 a 130 palavras.
+- **Um símbolo atravessa o filme.** Em "The Exile" é o peso de pedra com a estrela: cai, fica no chão, volta para a mão. Quem perde uma frase entende pela imagem.
+- **Os primeiros 5 s confirmam o clique:** a primeira frase entrega a promessa do título, e a imagem da thumbnail aparece logo no começo.
+- **Promessa com loop aberto** até 0:50, o pedido de inscrição logo depois (retomando a palavra da promessa) e a primeira parte prometida antes de 1:30.
+- **A virada que ninguém conta** no meio (a carta em que Sêneca implora). É ela que separa o nosso vídeo de um resumo.
+- **"You":** perto do fim, a história vira um gesto que ele faz hoje, com papel e caneta.
+- **Fim:** pedido de envio pessoal, chamada do próximo vídeo e a despedida fixa "Stay steadfast."
+- **Nada inventado.** Todo fato conferido em fonte (Tácito, Cássio Dio, as cartas), citação exata de tradução em domínio público, e a dúvida dos historiadores aparece quando existe.
 
-## 3. Voz
+## 3. Voz, música e efeitos
 
-> **Desde 17/12/2026 o narrador é o Jett (Gemini 3.8 Flash TTS)**, com a direção em [voices/NARRADOR.md](voices/NARRADOR.md). As instruções de Chatterbox abaixo ficam só como histórico.
+- **Narrador Jett**, com a direção de [voices/NARRADOR.md](voices/NARRADOR.md). A emoção vem do texto: frase curta, `...` antes da virada, MAIÚSCULA na palavra que pesa, `<short pause>`, `<long pause>`, `<breath>`, pergunta direta.
+- **A voz é o relógio:** cada gesto da tela nasce na palavra que ele diz.
+- **Música própria a 20–30% da voz** em todo longo (pedido do Everson), tocada por instrumentos gravados. Ela acompanha a história, some antes da frase principal e guarda o primeiro acorde maior para a virada boa.
+- **Efeitos gravados**, com o golpe 0,1 s depois da palavra que leva o peso.
 
-- Roteiro em parágrafos curtos: 1 linha = 1 parágrafo de até ~35 palavras, para a voz ter contexto (antes era uma frase por vez, e cada frase terminava caindo do mesmo jeito).
-- Narração: Chatterbox com `exaggeration` 0,6 e `cfg` 0,3. Citações (`"voice": "quote"` na linha) num trecho próprio do pedido, com `exaggeration` 0,4 e `cfg` 0,25.
-- Montagem com `tools/voice_v2.py`: 140 palavras/min na narração, 122 nas citações, 1,5 semitom mais grave, graves +2,5 dB e um pouco de sala nas citações. Pausa maior (1,0 a 1,3 s) antes da frase forte.
+## 4. Tela
 
-## 4. Roteiro
+- Só a **palavra-chave**, nunca a frase da narração.
+- **Uma cena a cada 6 a 7 s**, em média; nenhuma parada por 3 s; a câmera sempre avança ou recua um pouco.
+- **Objetos que agem:** balança que pende, carta que é riscada, moeda que gira, sombra que fica no papel quando ele vai embora.
+- **Regra Zero:** cada filme traz objetos, transições, símbolo e tom musical diferentes dos 3 anteriores ([VARIEDADE.md](VARIEDADE.md)). `vox/kit.py` é ponto de partida, não molde.
 
-- **Os primeiros 5 s confirmam o clique (desde 07/12/2026).** A primeira frase falada repete a promessa do título com as mesmas palavras-chave (título "Seneca's Warning to Every Man Who Likes Being Alone" → a primeira frase já diz "Seneca had a warning for every man who likes being alone"), e a primeira cena usa a mesma imagem de acervo da thumbnail, com a palavra da thumbnail em `slam`. A história ou a cena fria vem logo depois, não antes. Por quê: no #1, 22% saíram nos primeiros 11 s e metade até 0:30, e quem clicou numa promessa precisa reconhecê-la de cara. Como a thumbnail é feita no fim, a imagem dela é escolhida no plano (`"thumbnail"`) e usada na cena 1.
-- A promessa é paga até 1:30: a primeira parte prometida (pergunta, regra, sinal) começa até aí.
-- O contexto (quem, quando, a carta, o livro) entra dentro dos blocos, onde é usado, nunca antes deles.
-- Mantém: gancho no primeiro segundo, promessa com loop aberto, pedido de inscrição logo depois da promessa retomando a palavra dela, pedido de envio e chamada do próximo vídeo no fim, citações exatas de domínio público.
+## 5. Séries, playlists e agenda
 
-## 5. Som
+- **Segunda: Steadfast Letters**, uma carta estoica lida para a vida de hoje. Playlists `["Steadfast Letters", "Seneca | Stoic Philosophy"]`. A assinatura da abertura leva o nome da série, e a despedida é "Until the next letter. Stay steadfast."
+- **Quarta e sexta:** os outros formatos do catálogo em [VARIEDADE.md](VARIEDADE.md). Playlist `"<Filósofo> | Stoic Philosophy"`.
+- **10:00 de Brasília**, só no YouTube. Os 2 Shorts-ponte de cada longo saem no dia e no dia seguinte.
+- Título e thumbnail: [TITULOS_E_THUMBS.md](TITULOS_E_THUMBS.md).
 
-- `"sfx": "cinema"` na lista de cenas: sem pop automático em ficha e balão, sem rabisco de caneta, transições mais baixas. Efeitos só onde a cena pede (impacto numa revelação, vento numa janela).
-- `"bed": "score"`: uma trilha só para o vídeo inteiro (cordas em mi menor, i–VI–III–VII, com piano esparso), automatizada por cena com `"music"`: `["linha>", "drop", 1.2]` corta para o silêncio antes da frase principal; `["linha", "lift", 6]` sobe nas viradas.
+## 6. Porteira de qualidade (sem ninguém olhando)
 
-## 6. Identidade e cadência
+Como a madrugada publica sem confirmação, o filme só entra na fila se passar nas duas:
 
-- **Abertura fixa** em todo longo, logo depois do gancho e da promessa: cena `"type": "signature"` (estrela de 4 pontas desenhada pela luz, THE STEADFAST e o nome da série) com o som `signature`, sempre o mesmo.
-- **Despedida fixa:** a última fala é "Stay steadfast.", com o som `signature` de novo, mais baixo.
-- **Séries:**
-  - Segunda: **Steadfast Letters**, uma carta estoica (Sêneca, Gummere) lida para a vida de hoje. Abertura falada: "This is Steadfast Letters. One Stoic letter, read for the life you're living now." Despedida: "Until the next letter. Stay steadfast."
-  - Quarta e sexta: os outros formatos do catálogo em `VARIEDADE.md`, com a mesma assinatura; a abertura falada diz o nome do formato e a despedida é "Stay steadfast."
-- **Playlists (desde 07/12/2026):** todo longo entra na fila com `youtube.playlist`, e o motor põe o vídeo nelas na publicação (cria a playlist pública se ainda não existir). Segunda: `["Steadfast Letters", "Seneca | Stoic Philosophy"]`. Quarta e sexta: `"<Filósofo> | Stoic Philosophy"` (Marcus Aurelius, Seneca ou Epictetus). Playlist com nome de filósofo também aparece na busca e faz quem gostou de um vídeo assistir o próximo.
-- **Cadência:** 3 longos por semana, segunda, quarta e sexta, às 10:00 de Brasília. A tarefa diária produz o longo na véspera; a rotina de sábado planeja só esses 3.
+1. **`vox/tools/gate.py`:** 1080p, menos de 100 MB, -16 a -13 LUFS, pico abaixo de -1 dBFS, música entre 15 e 32% da voz, nenhuma tela preta nem 3 s parados, nenhuma cor fora da marca.
+2. **Olho crítico na folha de quadros** (um quadro a cada 2 s): texto sobre texto, palavra na cena errada, objeto cortado, rosto tapado, figura sem sentido.
+
+Não passou e não deu para corrigir até 09:30? O dia fica sem longo (`pulado`, com o motivo) e o Everson é avisado. Melhor pular do que publicar um vídeo fraco.
 
 ## Como medir
 
-Revisão crítica antes de entregar, na folha de contato do vídeo final e nas medidas do som: tela com conteúdo (meta: pelo menos 30% da tela na mediana), nenhum trecho de 3 s parado, nenhuma frase da narração inteira na tela, ritmo entre 135 e 145 palavras/min, a primeira parte prometida antes de 1:30, a primeira frase com as palavras-chave do título e a cena 1 com a imagem da thumbnail. Depois de publicar, impressões e CTR da thumbnail (relatório de alcance do motor, a partir de 07/12), retenção aos 30 s, 1 min e no meio, de onde vêm as views (sugeridos, busca, Shorts, playlist) e inscritos por vídeo, comparados com o #1 ao #3.
-
-Referência medida do #1 (04/12, 3 dias): 52% ainda assistindo aos 0:30, 41% em 1:00, média de 2:17 de 9:39 (24%), retenção relativa do YouTube ~0,25 (abaixo de ~75% dos vídeos de duração parecida), 93% das views vindas de sugeridos e nenhuma da busca.
+Retenção aos 0:30, 1:00 e no meio, CTR, de onde vêm as views e inscritos por vídeo, contra os longos #1 a #6. Referência do #1: 52% aos 0:30, 41% em 1:00, média de 24% do vídeo. Só concluir com 3+ dias no ar.

@@ -1,6 +1,6 @@
 # Vox × The Steadfast: o formato padrão dos Shorts e Reels (desde 16/12/2026)
 
-Decisão do Everson (16/12/2026): motion graphics no estilo "história Vox" com as cores e fontes da marca. Ele aprovou o teste da fonte dourada explodindo e o storyboard do Sêneca ("ficou super bacana"). Substitui a caneta de luz como padrão. **Os longos só voltam depois dos Shorts, já nesta identidade** (o #6, em vermelho, verde e laranja, foi recusado por não ter a ver com a marca).
+Decisão do Everson (16/12/2026): motion graphics no estilo "história Vox" com as cores e fontes da marca. Ele aprovou o teste da fonte dourada explodindo e o storyboard do Sêneca ("ficou super bacana"). Substitui a caneta de luz como padrão. Os longos usam a mesma identidade desde 17/12/2026, com narrador e música ([../../longform/FORMATO.md](../../longform/FORMATO.md)); o #6, em vermelho, verde e laranja, foi recusado por não ter a ver com a marca.
 
 ## O que é fixo (a identidade)
 
