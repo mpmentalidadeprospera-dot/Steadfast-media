@@ -19,6 +19,8 @@ O que a revisão mediu no formato antigo (o #4 original, `videos/v04`): 89 de 89
 
 ## 3. Voz
 
+> **Desde 17/12/2026 o narrador é o Jett (Gemini 3.8 Flash TTS)**, com a direção em [voices/NARRADOR.md](voices/NARRADOR.md). As instruções de Chatterbox abaixo ficam só como histórico.
+
 - Roteiro em parágrafos curtos: 1 linha = 1 parágrafo de até ~35 palavras, para a voz ter contexto (antes era uma frase por vez, e cada frase terminava caindo do mesmo jeito).
 - Narração: Chatterbox com `exaggeration` 0,6 e `cfg` 0,3. Citações (`"voice": "quote"` na linha) num trecho próprio do pedido, com `exaggeration` 0,4 e `cfg` 0,25.
 - Montagem com `tools/voice_v2.py`: 140 palavras/min na narração, 122 nas citações, 1,5 semitom mais grave, graves +2,5 dB e um pouco de sala nas citações. Pausa maior (1,0 a 1,3 s) antes da frase forte.
