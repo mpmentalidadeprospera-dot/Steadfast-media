@@ -19,8 +19,10 @@ commanding and energetic, rich vocal modulation, strong emphasis, dramatic pause
 - Criar voz própria (Voice Design) pede chave de API paga. Não vincule chave sem o Everson pedir.
 - Todo áudio leva a marca d'água inaudível SynthID.
 
-## Roteiro de referência (amostra aprovada, 47 s)
+## Roteiro de referência (versão escolhida pelo Everson: a mesma direção, com `<breath>` marcado)
+
+Ele escolheu esta porque ficou equilibrada: narra bem as perguntas e respeita as pausas. Áudio guardado em `longform/vox/audio/exile_jett.flac`.
 
 ```
-Rome. The year is forty-one. <short pause> A man walks down to the harbor... and he is NOT coming back. They took his money. They took his power. And now... they take his HOME. <short pause> His crime? Nobody can really say. His sentence? Eight years... on a barren rock called Corsica. <short pause> So let me ask you something. What does a man do... when there is NOTHING left to take? <long pause> He picks up a pen. And he writes to the one person who is hurting MORE than he is. <short pause> His mother. <short pause> He tells her that two things will go with him, wherever he goes. Not the house. Not the title. Two things that NO emperor... <short pause> has ever managed to exile.
+Rome. The year is forty-one. <short pause> A man walks down to the harbor... <breath> and he is NOT coming back. They took his money. They took his POWER. And now... they take his HOME. <breath> His crime? Nobody can really say. His sentence? <short pause> Eight years... on a barren rock called Corsica. <breath> So let me ask you something. What does a man do... when there is NOTHING left to take? <long pause> He picks up a pen. <breath> And he writes to the one person who is hurting MORE than he is. <short pause> His mother. <breath> He tells her that two things will go with him, wherever he goes. Not the house. Not the title. <breath> Two things that NO emperor... <short pause> has ever managed to exile.
 ```
