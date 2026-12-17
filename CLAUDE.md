@@ -23,7 +23,7 @@ Este projeto usa o Graphify para economizar tokens: em vez de ler os arquivos um
 ## Vídeos longos
 
 - **Narrador desde 17/12/2026 (aprovado pelo Everson): Jett, do Gemini 3.8 Flash TTS**, com a direção e as regras em [longform/voices/NARRADOR.md](longform/voices/NARRADOR.md). Um bloco e um locutor só por trecho.
-- **Formato Vox em 16:9 com narrador e música de fundo:** [longform/vox/README.md](longform/vox/README.md). Todo longo leva música própria a 20–30% do volume da voz (pedido do Everson, 17/12/2026). Teste "The Exile" entregue em 17/12; a produção em série só começa depois do OK dele.
+- **Formato Vox em 16:9 com narrador e música de fundo:** [longform/vox/README.md](longform/vox/README.md). Todo longo leva música própria a 20–30% do volume da voz (pedido do Everson, 17/12/2026). **Padrão definitivo dos longos desde 17/12/2026 (decisão do Everson: "Esse é nosso novo padrão definitivo").** Primeiro filme completo: `exile_full.py` (6:54). Objetos, transições e mundos prontos em `kit.py`; cada filme novo muda a história, os objetos e a ordem das transições. Publicar continua dependendo do OK dele.
 - **Formato v2 desde 06/12/2026:** [longform/FORMATO.md](longform/FORMATO.md) (decisão do Everson depois da revisão crítica do #4). Substitui "manter o formato do #1". 3 longos por semana: segunda (série Steadfast Letters), quarta e sexta, às 10:00.
 
 ## Autonomia e melhoria contínua (pedido do Everson, 05/12/2026)

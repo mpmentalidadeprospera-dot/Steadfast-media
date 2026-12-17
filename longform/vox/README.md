@@ -1,6 +1,6 @@
 # Vox × The Steadfast nos vídeos longos (16:9, com narrador e música)
 
-Teste aprovável feito em 17/12/2026: **"The Exile"**, 47 s, `exile.py`. Mesma identidade dos Shorts (`shorts/vox/README.md`): só creme, preto-tinta e dourado, Newsreader e IM Fell, gravuras reais de domínio público. O que muda é que **a voz é o relógio**: cada gesto está preso à palavra que o narrador diz.
+**Padrão definitivo dos longos desde 17/12/2026 (decisão do Everson).** Primeiro trecho aprovado: "The Exile", 47 s, `exile.py`. Mesma identidade dos Shorts (`shorts/vox/README.md`): só creme, preto-tinta e dourado, Newsreader e IM Fell, gravuras reais de domínio público. O que muda é que **a voz é o relógio**: cada gesto está preso à palavra que o narrador diz.
 
 ## Camadas de som (pedido do Everson, 17/12)
 
@@ -28,3 +28,27 @@ python3 mix.py exile voz.wav music.wav mix.wav 32   # 32 de entrada dá ~22% med
 - Música em silêncio antes da pergunta ("nothing") e o primeiro acorde maior guardado para a última palavra.
 - Objeto real por cena: mapa, água-forte de Roma (1636), moedas romanas, manuscrito dos Diálogos (Milão, C 90 inf.), Augusto de Prima Porta. A legenda do manuscrito diz "Dialogues" porque a página fotografada é do *De vita beata*, não da carta a Hélvia.
 - A Quebra de Ouro vira a estátua estilhaçando, uma vez por vídeo.
+
+## Filme completo (referência de produção): `exile_full.py`, 6:54
+
+"Rome Took Everything From Seneca. Except Two Things.": a abertura aprovada (`exile.py`) sem mudanças, mais 9 blocos de narração, 59 cenas e 12 tipos de transição. Cada arquivo tem um papel:
+
+| Arquivo | O que faz |
+|---|---|
+| `scripts/exile_full.md` | roteiro com as marcas de voz, fontes conferidas, título, descrição e capítulos |
+| `kit.py` | objetos reutilizáveis (peso com a estrela, roda da Fortuna, balança, lápide, envelope, etiqueta, celular, cera, traços de contagem), recortes de museu em papel ou em ouro, transições (página, tiras, câmera, íris de estrela, folha puxada, quadro que cai, queima) |
+| `exile_full.py` | as cenas e a tabela de montagem `edit()`: início, cena, papel ou escuro, transição |
+| `exile_full_cues.py` | som: cada transição traz o seu, cada objeto pousa com o seu |
+| `exile_full_score.py` | trilha própria em um tom só: ré menor no exílio, fá para a mãe, ré maior só quando algo é dele de verdade |
+| `voice_join.py` | junta os blocos da voz no relógio do filme, com o mesmo corpo e volume (até 3 dB por faixa) |
+| `exile_thumbs.py` | as 3 thumbnails |
+
+Ordem: roteiro → Jett por blocos de 60 a 130 palavras → alinhamento palavra a palavra → cenas → folhas de quadros a cada 1,9 s → trilha → mixagem → render em 8 partes, 2 por vez (a mixagem de 7 min usa ~4 GB: rode depois do render, nunca junto).
+
+O que aprendemos neste filme:
+
+- **Um símbolo que atravessa o filme.** "A segunda coisa" é um peso de pedra com a nossa estrela: ele cai, fica no chão, e volta para a mão. Quem perde uma frase entende pela imagem.
+- **A câmera nunca para:** cada cena tem um avanço ou recuo lento de 3,4%, menos a assinatura e a tela final.
+- **Impacto não cai em cima da palavra que leva o peso.** O golpe entra 0,1 s depois, senão cobre "life", "refuses", "back".
+- **Voz:** os blocos saem com altura diferente (110 a 135 Hz). O bloco colado na abertura foi regravado até ficar perto dela.
+- No AI Studio, o botão Run muda de altura quando a barra de download aparece. Confira o texto e a duração do player antes de baixar.
