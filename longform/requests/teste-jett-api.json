@@ -1,0 +1,6 @@
+{
+ "script": "",
+ "variants": [
+  {"name": "exile_full", "engine": "gemini", "blocks": "1"}
+ ]
+}
