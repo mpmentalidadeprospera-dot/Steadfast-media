@@ -1,5 +1,5 @@
 # Relatório do Steadfast
-_Atualizado em 16/12/2026 16:32 (horário de Brasília). Gerado pelo motor; não edite à mão._
+_Atualizado em 17/12/2026 06:24 (horário de Brasília). Gerado pelo motor; não edite à mão._
 
 ## Seguidores
 - **Instagram:** 14
@@ -9,8 +9,8 @@ _Atualizado em 16/12/2026 16:32 (horário de Brasília). Gerado pelo motor; não
 ## Últimos 30 dias por rede
 | Rede | Posts | Views | Média de views | Gancho médio | Retenção média | Chegam ao fim | Reveem | Compart. por 100 views |
 |---|---|---|---|---|---|---|---|---|
-| instagram | 21 | 2.2k | 103 | 49% | — | — | — | 0% |
-| youtube | 24 | 11k | 460 | 46% | 55% | 16% | 16% | 0% |
+| instagram | 20 | 2k | 98 | 49% | — | — | — | 0% |
+| youtube | 23 | 11k | 477 | 46% | 56% | 17% | 16% | 0% |
 | tiktok | 0 | — | — | — | — | — | — | — |
 
 ## Top 10 dos últimos 30 dias
@@ -30,7 +30,7 @@ _Atualizado em 16/12/2026 16:32 (horário de Brasília). Gerado pelo motor; não
 ## Vídeos longos (YouTube)
 | Data | Vídeo | Views | Impressões | CTR | Duração média | Retenção | Inscritos | De onde vêm |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-11 | [The Best Revenge Marcus Aurelius Ever Wrote Down](https://www.youtube.com/watch?v=VOuNTT2a5SY) | 34 | — | — | 2:07 | 29% | 0 | inscritos 68%, sugeridos 24% |
+| 2026-12-11 | [The Best Revenge Marcus Aurelius Ever Wrote Down](https://www.youtube.com/watch?v=VOuNTT2a5SY) | 34 | — | — | 2:07 | 29% | 0 | inscritos 67%, sugeridos 24% |
 | 2026-12-06 | [You're Not Kind. You're Afraid.](https://www.youtube.com/watch?v=oimcXmqgDlU) | 41 | — | — | 2:32 | 29% | 1 | sugeridos 51%, inscritos 41% |
 | 2026-12-05 | [Epictetus Was a Slave. He Was Freer Than You.](https://www.youtube.com/watch?v=V0k8tBnwAmk) | 45 | — | — | 3:13 | 38% | 0 | sugeridos 47%, inscritos 40% |
 | 2026-12-04 | [The 3 Rules Marcus Aurelius Used to Get Out of Bed](https://www.youtube.com/watch?v=Oz9vCZtSUkQ) | 188 | — | — | 2:03 | 21% | 1 | sugeridos 86%, inscritos 6% |
