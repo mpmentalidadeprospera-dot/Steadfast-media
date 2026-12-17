@@ -25,7 +25,7 @@ Um ok por semana (pedido dele, 17/12/2026: "Eu aprovo o plano no sábado, e aí 
 1. `"aprovado": true` e `"aprovado_em"` no plano. Commit. **Só o "sim" do Everson muda esse campo.**
 2. **Gravar as 3 narrações** (é o que depende de mais coisa, então vem primeiro):
    - **Nuvem:** commit de `requests/<filme>.json` com `{"variants": [{"name": "<filme>", "engine": "gemini", "blocks": ""}]}`. O workflow Narração grava na branch `narracao` (pasta `<filme>/`). Precisa do secret `GEMINI_API_KEY`. Um pedido por push, e espere um terminar antes do outro (a branch é reescrita a cada rodada).
-   - **Reserva, se o secret não existir:** AI Studio pelo Chrome do computador dele ([voices/NARRADOR.md](voices/NARRADOR.md), "Gravar pelo AI Studio"). Precisa do computador ligado.
+   - **Reserva, se o secret falhar ou a cota acabar:** AI Studio pelo Chrome do computador dele ([voices/NARRADOR.md](voices/NARRADOR.md), "Gravar pelo AI Studio"). Precisa do computador ligado.
    - **Se nenhum dos dois der:** diga a ele na hora, em uma frase, o que falta. A madrugada não grava voz pelo computador.
    - Traga os blocos com `python3 vox/tools/voice_in.py <filme> <pasta>` (exit 1 = regravar o bloco) e faça commit de `vox/audio/<filme>_p*`.
 3. **Baixar as imagens** dos 3 filmes pelo workflow "Imagens" (branch `assets`).

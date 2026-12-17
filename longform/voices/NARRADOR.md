@@ -23,7 +23,7 @@ commanding and energetic, rich vocal modulation, strong emphasis, dramatic pause
 
 `vox/tools/narrate_gemini.py` roda no workflow Narração com o secret `GEMINI_API_KEY` e grava `p1.wav`, `p2.wav`... na branch `narracao`. Pedido: `requests/<filme>.json` com `{"variants": [{"name": "<filme>", "engine": "gemini", "blocks": ""}]}` (`"blocks": "2,5"` regrava só esses).
 
-**Situação em 17/12/2026: pronto e testado até a chave; falta o Everson criar a chave gratuita.** Na primeira rodada, confira se a voz da API é a mesma do AI Studio (o log mostra o id do Jett) comparando o tom com `voice_in.py` (110 a 135 Hz). Cota grátis esgotada responde 429 e não cobra.
+**Situação em 17/12/2026 (16:59): chave criada e secret `GEMINI_API_KEY` no GitHub; teste do bloco 1 do The Exile passou (voz `en-us-jett`, 22 s, sem cobrança).** A voz da API sai um pouco mais aguda e rápida que a do AI Studio (147 Hz e 175 palavras/min, contra 126 Hz e 162), fora da faixa de 110 a 135 Hz. O Everson ouviu e aprovou: "está diferente, mas ainda está bom". A API passa a ser o caminho padrão. **Regra: nunca misture blocos da API com blocos do AI Studio no mesmo filme.** Cota grátis esgotada responde 429 e não cobra.
 
 ## Gravar pelo AI Studio (reserva, precisa do computador dele ligado)
 
