@@ -1,5 +1,5 @@
 # Relatório do Steadfast
-_Atualizado em 17/12/2026 12:54 (horário de Brasília). Gerado pelo motor; não edite à mão._
+_Atualizado em 18/12/2026 06:23 (horário de Brasília). Gerado pelo motor; não edite à mão._
 
 ## Seguidores
 - **Instagram:** 14
@@ -9,8 +9,8 @@ _Atualizado em 17/12/2026 12:54 (horário de Brasília). Gerado pelo motor; não
 ## Últimos 30 dias por rede
 | Rede | Posts | Views | Média de views | Gancho médio | Retenção média | Chegam ao fim | Reveem | Compart. por 100 views |
 |---|---|---|---|---|---|---|---|---|
-| instagram | 21 | 2k | 93 | 52% | 6% | — | — | 0% |
-| youtube | 24 | 11.2k | 465 | 46% | 56% | 17% | 16% | 0% |
+| instagram | 21 | 2k | 93 | 52% | 12% | — | — | 0% |
+| youtube | 24 | 11.3k | 469 | 46% | 56% | 17% | 16% | 0% |
 | tiktok | 0 | — | — | — | — | — | — | — |
 
 ## Top 10 dos últimos 30 dias
@@ -30,12 +30,12 @@ _Atualizado em 17/12/2026 12:54 (horário de Brasília). Gerado pelo motor; não
 ## Vídeos longos (YouTube)
 | Data | Vídeo | Views | Impressões | CTR | Duração média | Retenção | Inscritos | De onde vêm |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-11 | [The Best Revenge Marcus Aurelius Ever Wrote Down](https://www.youtube.com/watch?v=VOuNTT2a5SY) | 34 | — | — | 2:07 | 29% | 0 | inscritos 67%, sugeridos 24% |
-| 2026-12-06 | [You're Not Kind. You're Afraid.](https://www.youtube.com/watch?v=oimcXmqgDlU) | 41 | — | — | 2:32 | 29% | 1 | sugeridos 51%, inscritos 41% |
-| 2026-12-05 | [Epictetus Was a Slave. He Was Freer Than You.](https://www.youtube.com/watch?v=V0k8tBnwAmk) | 45 | — | — | 3:13 | 38% | 0 | sugeridos 47%, inscritos 40% |
+| 2026-12-11 | [The Best Revenge Marcus Aurelius Ever Wrote Down](https://www.youtube.com/watch?v=VOuNTT2a5SY) | 33 | — | — | 2:07 | 29% | 0 | inscritos 67%, sugeridos 24% |
+| 2026-12-06 | [You're Not Kind. You're Afraid.](https://www.youtube.com/watch?v=oimcXmqgDlU) | 42 | — | — | 2:32 | 29% | 1 | sugeridos 50%, inscritos 43% |
+| 2026-12-05 | [Epictetus Was a Slave. He Was Freer Than You.](https://www.youtube.com/watch?v=V0k8tBnwAmk) | 46 | — | — | 3:13 | 38% | 0 | sugeridos 46%, inscritos 41% |
 | 2026-12-04 | [The 3 Rules Marcus Aurelius Used to Get Out of Bed](https://www.youtube.com/watch?v=Oz9vCZtSUkQ) | 188 | — | — | 2:03 | 21% | 1 | sugeridos 86%, inscritos 6% |
 
-_Impressões e CTR: não consegui ler o relatório de alcance: YouTube (403): YouTube Reporting API has not been used in project 542410879097 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubereporting.googleapis.com/overview?project=542410879097 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.._
+_Impressões e CTR: job criado hoje; o YouTube entrega os primeiros arquivos em até 48 h._
 
 _Views, retenção e inscritos do YouTube chegam com 2 a 3 dias de atraso; CTR é o das thumbnails (relatório de alcance). Referência de CTR para canal pequeno: 2–10%._
 
