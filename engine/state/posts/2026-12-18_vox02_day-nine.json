@@ -1,0 +1,19 @@
+{
+  "instagram": {
+    "status": "published",
+    "attempts": 0,
+    "last_try_at": "2026-12-18T13:07:34Z",
+    "media_id": "18082860503725179",
+    "permalink": "https://www.instagram.com/reel/DhF0vQpqrMo/",
+    "published_at": "2026-12-18T13:08:13Z"
+  },
+  "id": "2026-12-18_vox02_day-nine",
+  "youtube": {
+    "status": "published",
+    "attempts": 0,
+    "last_try_at": "2026-12-18T13:08:19Z",
+    "video_id": "9EbZZ9oUVeU",
+    "url": "https://youtube.com/shorts/9EbZZ9oUVeU",
+    "published_at": "2026-12-18T13:08:22Z"
+  }
+}

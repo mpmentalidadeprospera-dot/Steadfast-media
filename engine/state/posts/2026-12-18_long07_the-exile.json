@@ -1,0 +1,12 @@
+{
+  "youtube": {
+    "status": "published",
+    "attempts": 0,
+    "last_try_at": "2026-12-18T13:07:25Z",
+    "video_id": "1txP18KbTr4",
+    "url": "https://www.youtube.com/watch?v=1txP18KbTr4",
+    "published_at": "2026-12-18T13:07:31Z",
+    "playlist_warning": "o token do YouTube não tem permissão de playlists (falta o escopo https://www.googleapis.com/auth/youtube); o vídeo subiu, ponha na playlist pelo Studio"
+  },
+  "id": "2026-12-18_long07_the-exile"
+}
