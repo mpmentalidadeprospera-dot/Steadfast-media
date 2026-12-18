@@ -1,7 +1,31 @@
 {
-  "collected_at": "2026-12-18T09:23:59Z",
+  "collected_at": "2026-12-18T15:52:00Z",
   "channel": "The Steadfast",
   "videos": [
+    {
+      "id": "9EbZZ9oUVeU",
+      "title": "Day 9 of a grudge. He forgot on day 1. | Marcus Aurelius, AD 175",
+      "published_at": "2026-12-18T13:08:41Z",
+      "duration_s": 19.0,
+      "privacy": "public",
+      "views_public": 32,
+      "likes_public": 0,
+      "comments_public": 0,
+      "analytics": {},
+      "traffic_sources": {}
+    },
+    {
+      "id": "1txP18KbTr4",
+      "title": "Rome Took Everything From Seneca. Except Two Things.",
+      "published_at": "2026-12-18T13:08:04Z",
+      "duration_s": 415.0,
+      "privacy": "public",
+      "views_public": 1,
+      "likes_public": 0,
+      "comments_public": 0,
+      "analytics": {},
+      "traffic_sources": {}
+    },
     {
       "id": "jTlyHV7xs0Q",
       "title": "This year took 3 things from you. | Seneca, AD 41",
@@ -502,14 +526,6 @@
         "shares": 0,
         "subscribersGained": 0,
         "subscribersLost": 0
-      },
-      "traffic_sources": {
-        "SHORTS": 1156,
-        "YT_OTHER_PAGE": 56,
-        "YT_SEARCH": 19,
-        "YT_CHANNEL": 10,
-        "NOTIFICATION": 1,
-        "NO_LINK_OTHER": 0
       }
     },
     {
