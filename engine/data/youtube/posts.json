@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-18T15:52:00Z",
+  "collected_at": "2026-12-19T09:24:07Z",
   "channel": "The Steadfast",
   "videos": [
     {
@@ -8,7 +8,7 @@
       "published_at": "2026-12-18T13:08:41Z",
       "duration_s": 19.0,
       "privacy": "public",
-      "views_public": 32,
+      "views_public": 42,
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {},
@@ -20,7 +20,7 @@
       "published_at": "2026-12-18T13:08:04Z",
       "duration_s": 415.0,
       "privacy": "public",
-      "views_public": 1,
+      "views_public": 5,
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {},
@@ -32,7 +32,7 @@
       "published_at": "2026-12-17T13:08:48Z",
       "duration_s": 19.0,
       "privacy": "public",
-      "views_public": 292,
+      "views_public": 294,
       "likes_public": 2,
       "comments_public": 0,
       "analytics": {},
@@ -48,11 +48,11 @@
       "likes_public": 3,
       "comments_public": 0,
       "analytics": {
-        "views": 144,
-        "engagedViews": 61,
+        "views": 146,
+        "engagedViews": 62,
         "estimatedMinutesWatched": 15,
         "averageViewDuration": 12,
-        "averageViewPercentage": 67.3,
+        "averageViewPercentage": 66.57,
         "likes": 3,
         "comments": 0,
         "shares": 0,
@@ -62,6 +62,7 @@
       "traffic_sources": {
         "SHORTS": 136,
         "YT_SEARCH": 8,
+        "YT_CHANNEL": 2,
         "NO_LINK_OTHER": 0,
         "YT_OTHER_PAGE": 0
       }
@@ -72,15 +73,15 @@
       "published_at": "2026-12-11T13:08:18Z",
       "duration_s": 441.0,
       "privacy": "public",
-      "views_public": 34,
+      "views_public": 35,
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {
-        "views": 33,
-        "engagedViews": 13,
+        "views": 34,
+        "engagedViews": 14,
         "estimatedMinutesWatched": 28,
-        "averageViewDuration": 127,
-        "averageViewPercentage": 28.850000000000005,
+        "averageViewDuration": 119,
+        "averageViewPercentage": 27.05,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -91,6 +92,7 @@
         "SUBSCRIBER": 22,
         "RELATED_VIDEO": 8,
         "PLAYLIST": 2,
+        "YT_CHANNEL": 1,
         "YT_SEARCH": 1,
         "NO_LINK_OTHER": 0
       }
@@ -248,11 +250,11 @@
       "likes_public": 1,
       "comments_public": 0,
       "analytics": {
-        "views": 42,
-        "engagedViews": 24,
+        "views": 44,
+        "engagedViews": 25,
         "estimatedMinutesWatched": 66,
-        "averageViewDuration": 152,
-        "averageViewPercentage": 29.469999999999995,
+        "averageViewDuration": 147,
+        "averageViewPercentage": 28.449999999999996,
         "likes": 1,
         "comments": 0,
         "shares": 1,
@@ -261,7 +263,7 @@
       },
       "traffic_sources": {
         "RELATED_VIDEO": 21,
-        "SUBSCRIBER": 18,
+        "SUBSCRIBER": 20,
         "NO_LINK_OTHER": 1,
         "YT_CHANNEL": 1,
         "YT_SEARCH": 1
@@ -363,15 +365,15 @@
       "published_at": "2026-12-04T13:07:56Z",
       "duration_s": 579.0,
       "privacy": "public",
-      "views_public": 193,
+      "views_public": 194,
       "likes_public": 6,
       "comments_public": 0,
       "analytics": {
-        "views": 188,
-        "engagedViews": 167,
+        "views": 193,
+        "engagedViews": 170,
         "estimatedMinutesWatched": 374,
-        "averageViewDuration": 123,
-        "averageViewPercentage": 21.41,
+        "averageViewDuration": 121,
+        "averageViewPercentage": 21.04,
         "likes": 6,
         "comments": 0,
         "shares": 2,
@@ -379,12 +381,12 @@
         "subscribersLost": 0
       },
       "traffic_sources": {
-        "RELATED_VIDEO": 161,
-        "SUBSCRIBER": 11,
+        "RELATED_VIDEO": 162,
+        "SUBSCRIBER": 13,
         "NO_LINK_OTHER": 7,
-        "YT_SEARCH": 4,
+        "YT_SEARCH": 5,
         "YT_OTHER_PAGE": 3,
-        "YT_CHANNEL": 1,
+        "YT_CHANNEL": 2,
         "PLAYLIST": 1
       }
     },
@@ -688,7 +690,7 @@
       "published_at": "2026-11-13T13:04:20Z",
       "duration_s": 23.0,
       "privacy": "public",
-      "views_public": 1154,
+      "views_public": 1155,
       "likes_public": 18,
       "comments_public": 1,
       "analytics": {

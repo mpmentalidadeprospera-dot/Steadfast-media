@@ -1,5 +1,5 @@
 # Relatório do Steadfast
-_Atualizado em 18/12/2026 12:52 (horário de Brasília). Gerado pelo motor; não edite à mão._
+_Atualizado em 19/12/2026 06:24 (horário de Brasília). Gerado pelo motor; não edite à mão._
 
 ## Seguidores
 - **Instagram:** 14
@@ -9,8 +9,8 @@ _Atualizado em 18/12/2026 12:52 (horário de Brasília). Gerado pelo motor; não
 ## Últimos 30 dias por rede
 | Rede | Posts | Views | Média de views | Gancho médio | Retenção média | Chegam ao fim | Reveem | Compart. por 100 views |
 |---|---|---|---|---|---|---|---|---|
-| instagram | 22 | 2k | 89 | 51% | 29% | — | — | 0% |
-| youtube | 26 | 11.3k | 435 | 46% | 56% | 17% | 16% | 0% |
+| instagram | 21 | 1.8k | 87 | 51% | 37% | — | — | 0% |
+| youtube | 25 | 11.3k | 452 | 47% | 57% | 17% | 16% | 0% |
 | tiktok | 0 | — | — | — | — | — | — | — |
 
 ## Top 10 dos últimos 30 dias
@@ -30,13 +30,11 @@ _Atualizado em 18/12/2026 12:52 (horário de Brasília). Gerado pelo motor; não
 ## Vídeos longos (YouTube)
 | Data | Vídeo | Views | Impressões | CTR | Duração média | Retenção | Inscritos | De onde vêm |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-18 | [Rome Took Everything From Seneca. Except Two Thing](https://www.youtube.com/watch?v=1txP18KbTr4) | 1 | — | — | — | — | — | — |
-| 2026-12-11 | [The Best Revenge Marcus Aurelius Ever Wrote Down](https://www.youtube.com/watch?v=VOuNTT2a5SY) | 33 | — | — | 2:07 | 29% | 0 | inscritos 67%, sugeridos 24% |
-| 2026-12-06 | [You're Not Kind. You're Afraid.](https://www.youtube.com/watch?v=oimcXmqgDlU) | 42 | — | — | 2:32 | 29% | 1 | sugeridos 50%, inscritos 43% |
-| 2026-12-05 | [Epictetus Was a Slave. He Was Freer Than You.](https://www.youtube.com/watch?v=V0k8tBnwAmk) | 46 | — | — | 3:13 | 38% | 0 | sugeridos 46%, inscritos 41% |
-| 2026-12-04 | [The 3 Rules Marcus Aurelius Used to Get Out of Bed](https://www.youtube.com/watch?v=Oz9vCZtSUkQ) | 188 | — | — | 2:03 | 21% | 1 | sugeridos 86%, inscritos 6% |
-
-_Impressões e CTR: job ativo; o YouTube ainda não entregou nenhum arquivo._
+| 2026-12-18 | [Rome Took Everything From Seneca. Except Two Thing](https://www.youtube.com/watch?v=1txP18KbTr4) | 5 | — | — | — | — | — | — |
+| 2026-12-11 | [The Best Revenge Marcus Aurelius Ever Wrote Down](https://www.youtube.com/watch?v=VOuNTT2a5SY) | 34 | 13 | 0.0% | 1:59 | 27% | 0 | inscritos 65%, sugeridos 24% |
+| 2026-12-06 | [You're Not Kind. You're Afraid.](https://www.youtube.com/watch?v=oimcXmqgDlU) | 44 | 19 | 5.3% | 2:27 | 28% | 1 | sugeridos 48%, inscritos 45% |
+| 2026-12-05 | [Epictetus Was a Slave. He Was Freer Than You.](https://www.youtube.com/watch?v=V0k8tBnwAmk) | 46 | 3 | 33.3% | 3:13 | 38% | 0 | sugeridos 46%, inscritos 41% |
+| 2026-12-04 | [The 3 Rules Marcus Aurelius Used to Get Out of Bed](https://www.youtube.com/watch?v=Oz9vCZtSUkQ) | 193 | 102 | 0.0% | 2:01 | 21% | 1 | sugeridos 84%, inscritos 7% |
 
 _Views, retenção e inscritos do YouTube chegam com 2 a 3 dias de atraso; CTR é o das thumbnails (relatório de alcance). Referência de CTR para canal pequeno: 2–10%._
 
