@@ -1,0 +1,19 @@
+{
+  "instagram": {
+    "status": "published",
+    "attempts": 0,
+    "last_try_at": "2026-12-19T13:07:26Z",
+    "media_id": "18131362097514266",
+    "permalink": "https://www.instagram.com/reel/DhIZnceSmmp/",
+    "published_at": "2026-12-19T13:09:03Z"
+  },
+  "id": "2026-12-19_vox03_the-lamp",
+  "youtube": {
+    "status": "published",
+    "attempts": 0,
+    "last_try_at": "2026-12-19T13:09:10Z",
+    "video_id": "tbQSpIsxiNo",
+    "url": "https://youtube.com/shorts/tbQSpIsxiNo",
+    "published_at": "2026-12-19T13:09:13Z"
+  }
+}
