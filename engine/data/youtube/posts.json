@@ -1,14 +1,26 @@
 {
-  "collected_at": "2026-12-19T09:24:07Z",
+  "collected_at": "2026-12-19T15:05:12Z",
   "channel": "The Steadfast",
   "videos": [
+    {
+      "id": "tbQSpIsxiNo",
+      "title": "$534 on a new you. 0 reps. | The lamp of Epictetus",
+      "published_at": "2026-12-19T13:09:36Z",
+      "duration_s": 20.0,
+      "privacy": "public",
+      "views_public": 118,
+      "likes_public": 0,
+      "comments_public": 0,
+      "analytics": {},
+      "traffic_sources": {}
+    },
     {
       "id": "9EbZZ9oUVeU",
       "title": "Day 9 of a grudge. He forgot on day 1. | Marcus Aurelius, AD 175",
       "published_at": "2026-12-18T13:08:41Z",
       "duration_s": 19.0,
       "privacy": "public",
-      "views_public": 42,
+      "views_public": 40,
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {},
@@ -20,7 +32,7 @@
       "published_at": "2026-12-18T13:08:04Z",
       "duration_s": 415.0,
       "privacy": "public",
-      "views_public": 5,
+      "views_public": 6,
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {},
