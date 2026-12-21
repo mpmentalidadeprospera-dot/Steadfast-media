@@ -12,17 +12,17 @@ SR = 48000; db = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9)
 def main(name, voice, music, out, pct=25.):
     m = importlib.import_module(name); D = m.DUR; N = int(D * SR)
     v, sr = sf.read(voice); v = v if v.ndim == 1 else v.mean(1); v = resample_poly(v, SR // 8000, sr // 8000); v = sosfiltfilt(butter(2, 72, 'high', fs=SR, output='sos'), v)
-    e = np.sqrt(uniform_filter1d(v ** 2, int(.05 * SR))); on = e > .06 * e.max(); g = np.sqrt(uniform_filter1d(v ** 2, int(.35 * SR))) + 1e-5; ref = np.sqrt((v[on] ** 2).mean()); lev = np.clip((ref / np.maximum(g, ref * .35)) ** .28, .8, 1.3); v = v * uniform_filter1d(lev, int(.2 * SR))      # a light hand: the read keeps its own dynamics
+    e = np.sqrt(np.maximum(uniform_filter1d(v ** 2, int(.05 * SR)), 0)); on = e > .06 * e.max(); g = np.sqrt(np.maximum(uniform_filter1d(v ** 2, int(.35 * SR)), 0)) + 1e-5; ref = np.sqrt((v[on] ** 2).mean()); lev = np.clip((ref / np.maximum(g, ref * .35)) ** .28, .8, 1.3); v = v * uniform_filter1d(lev, int(.2 * SR))      # a light hand: the read keeps its own dynamics
     V = np.zeros(N); i = int(m.OFF * SR); n = min(len(v), N - i); V[i:i + n] = v[:n]; a = np.zeros(N, bool); a[i:i + n] = on[:n]; V *= .125 / np.sqrt((V[a] ** 2).mean()); spk = uniform_filter1d(a.astype(float), int(.12 * SR)) > .02
     M, _ = sf.read(music); M = np.pad(M, ((0, max(0, N - len(M))), (0, 0)))[:N]; M -= .38 * sosfiltfilt(butter(1, (900, 3600), 'band', fs=SR, output='sos'), M, axis=0)                       # leave the words' band to the words
-    slow = np.sqrt(uniform_filter1d((M ** 2).mean(1), int(1.6 * SR))) + 1e-6; M = M * ((np.median(slow) / slow) ** .45)[:, None]; env = uniform_filter1d(np.where(spk, 1., 0.), int(.45 * SR)); M = M * (1.22 - .22 * env)[:, None]; M *= (pct / 100) * .125 / np.sqrt((M[a] ** 2).mean())
+    slow = np.sqrt(np.maximum(uniform_filter1d((M ** 2).mean(1), int(1.6 * SR)), 0)) + 1e-6; M = M * ((np.median(slow) / slow) ** .45)[:, None]; env = uniform_filter1d(np.where(spk, 1., 0.), int(.45 * SR)); M = M * (1.22 - .22 * env)[:, None]; M *= (pct / 100) * .125 / np.sqrt((M[a] ** 2).mean())
     fx = np.zeros((N + 8 * SR, 2))
     for q in m.CUES:
         t, s, gain = q[:3]; p = q[3] if len(q) > 3 else 1.; x = X.level(X.pitch(X.BANK[s](), p)); k = 0 if s in ('shimmer', 'bell') else (len(x) - 1 if s in ('suck', 'riser') else X.peak(x) if s in X.RISING else X.onset(x)); x = X.room(x, X.WET.get(s, .1)); j = int(t * SR) - k
         if j < 0: x = x[-j:]; j = 0
         c = min(len(x), len(fx) - j); fx[j:j + c] += x[:c] * gain
     fx = fx[:N] * .46; d = uniform_filter1d(np.where(spk, 1., 0.), int(.12 * SR)); fx *= (1 - .22 * d)[:, None]; en = uniform_filter1d(np.abs(fx).max(1), int(.16 * SR)); M *= (1 / (1 + 1.6 * en))[:, None]
-    sos = butter(2, (400, 4500), 'band', fs=SR, output='sos'); bl = lambda z: np.sqrt(uniform_filter1d(sosfiltfilt(sos, z) ** 2, int(.14 * SR))) + 1e-6; R = bl(V) / bl((M + fx).mean(1)); need = np.where(spk, np.clip(R / 10 ** (7 / 20), .34, 1), 1.); need = uniform_filter1d(minimum_filter1d(need, int(.10 * SR)), int(.12 * SR)); M *= need[:, None]; fx *= (need ** .8)[:, None]      # every word keeps ~7 dB of air, even the soft ones
+    sos = butter(2, (400, 4500), 'band', fs=SR, output='sos'); bl = lambda z: np.sqrt(np.maximum(uniform_filter1d(sosfiltfilt(sos, z) ** 2, int(.14 * SR)), 0)) + 1e-6; R = bl(V) / bl((M + fx).mean(1)); need = np.where(spk, np.clip(R / 10 ** (7 / 20), .34, 1), 1.); need = uniform_filter1d(minimum_filter1d(need, int(.10 * SR)), int(.12 * SR)); M *= need[:, None]; fx *= (need ** .8)[:, None]      # every word keeps ~7 dB of air, even the soft ones
     V2 = np.repeat(V[:, None], 2, 1); y = V2 + M + fx; f = int(.5 * SR); y[-f:] *= np.linspace(1, 0, f)[:, None] ** .7
     import subprocess, re
     def lufs(z):

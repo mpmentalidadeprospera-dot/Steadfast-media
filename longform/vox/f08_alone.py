@@ -371,8 +371,8 @@ def s5e(t):
 
 
 def s5f(t):
-    sf, c = sheet_bg(3); c.save(); cam(c, 1.06 - .03 * (t - 193.8), CX, 560); two_windows(c, t, .55, 0); c.restore()
-    em(c, 'from the outside', 70, CX, 110, t, w(5, 'outside') - .3, w_='fell', it=True); em(c, "you can't tell them apart", 84, CX, 230, t, w(5, "can't") - .1, w_=640); return out(sf)
+    sf, c = sheet_bg(3); c.save(); cam(c, 1.0 - .02 * (t - 193.8), CX, 440); two_windows(c, t, .55, 0); c.restore()
+    em(c, 'from the outside', 64, CX, 86, t, w(5, 'outside') - .3, w_='fell', it=True); em(c, "you can't tell them apart", 80, CX, 186, t, w(5, "can't") - .1, w_=640); return out(sf)
 
 
 def rcard(c, x, y, s, rot=0., a=1., dark=False):
@@ -476,14 +476,14 @@ def s6i(t):
 def s7a(t):
     sf, c = sheet_bg(5); tb, tn = w(7, 'both'), w(7, 'nero'); kb = eio(prog(t, tb - .05, .5))
     for g, s in ((-1, 'REST'), (1, 'HIDING')): x = CX + g * 330; sheet(c, x, 520, 540, 290, g * 1.5, 1, (250, 245, 232)); marker(c, -180, -180 + 360 * kb * .5, -20, 120, 1 if kb > 0 else 0, 4 + g, NEON, .85); line(c, s, N(800, 110), 0, 40, INK, 1); c.restore()
-    em(c, 'honestly?', 90, CX, 170, t, w(7, 'honestly'), w_='fell', it=True, out_=tb - .3); em(c, 'a little of both', 100, CX, 170, t, w(7, 'little') - .1, w_=760)
+    em(c, 'honestly?', 90, CX, 170, t, w(7, 'honestly'), w_='fell', it=True, out_=w(7, 'little') - .4); em(c, 'a little of both', 100, CX, 170, t, w(7, 'little') - .1, w_=760)
     k = eo(prog(t, tn - .7, .6))
     if k > 0: c.drawOval(skia.Rect(-200, 640, 1500 * k, 1300), P((40, 26, 10), .35 * k, MaskFilter=blur(80))); disc(c, 1690, 960 - 180 * k, 190); put_cut(c, sticker('nero_sest', hatch=.1, border=15), 1690, 960 - 180 * k, 350, 0)
     em(c, 'every reason to be afraid', 76, 620, 900, t, w(7, 'every') - .1, w_='fell', it=True); return out(sf)
 
 
 def s7b(t):
-    sf, c = sheet_bg(6); t1, t2, to = w(7, 'more') - .2, w(7, 'letters') + .2, w(7, 'one'); n = int(round(124 * eio(prog(t, t1, t2 - t1)))); r = np.random.default_rng(9); em(c, 'behind that door', 76, 1400, 180, t, w(7, 'behind') - .1, w_='fell', it=True)
+    sf, c = sheet_bg(6); t1, t2, to = w(7, 'more') - .2, w(7, 'letters') + .2, w(7, 'one'); n = int(round(124 * eio(prog(t, t1, t2 - t1)))); r = np.random.default_rng(9); door(c, 620, 1000, 420, 800, .8); em(c, 'behind that door', 76, 1400, 180, t, w(7, 'behind') - .1, w_='fell', it=True)
     for i in range(min(40, n // 3 + (n > 0))): x = 620 + r.uniform(-40, 40); y = 960 - i * 17; sheet(c, x, y, 560, 70, r.uniform(-3, 3), 1, (250, 244, 228)); c.drawLine(-200, 0, r.uniform(0, 200), 0, stroke(INK, .3, 3)); c.restore(); (seal(c, x + 190, y - 2, 22, 1) if i % 5 == 2 else None)
     f = N(800, 220); a = eo(prog(t, t1, .3)); (line(c, f'{n}', f, 1400, 560, INK, a) if a > 0 else None); em(c, 'letters', 100, 1400, 700, t, w(7, 'letters') - .1, w_='fell', it=True)
     drop_note(c, 'to one friend: Lucilius', 1400, 880, 2, N(760, 60), t, to - .15, pad=36, h=110, seed=71); return out(sf)
