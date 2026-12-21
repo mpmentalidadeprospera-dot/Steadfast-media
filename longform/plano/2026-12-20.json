@@ -1,7 +1,7 @@
 {
  "semana": "2026-12-20",
- "aprovado": false,
- "aprovado_em": null,
+ "aprovado": true,
+ "aprovado_em": "2026-12-21T07:21:00-03:00",
  "resumo": "Semana de 20 a 26/12 (o plano saiu na segunda 21, 07:00: a rotina de sábado travou antes de mandar). 3 longos no padrão Vox definitivo: Steadfast Letters com a Carta 10 (pedido do Everson), o título de busca da semana com Epicteto na quarta e a Carta 18 de Sêneca (escrita no meio das Saturnais) no dia 25. 6 Shorts-ponte (2 por longo); o domingo 20 ficou sem post.",
  "cadencia": "Longos às 10:00 (YouTube). O de segunda não fica pronto às 10:00 de hoje: proposta é produzir hoje nesta conversa e publicar terça 22 às 10:00 (alternativa: hoje às 18:00, com terça 10:00 de reserva se a porteira não aprovar até 17:30). Quarta e sexta: madrugada (03:17, repescagem 07:17), sem nova confirmação. Shorts às 10:00; o de hoje às 18:00, exceção por causa do atraso.",
  "metricas_resumo": [
@@ -258,5 +258,6 @@
   }
  ],
  "regras_dos_shorts_da_semana": "Gancho caiu para 24–31% nos Vox 01 e 02: o quadro 0 traz o número e a pessoa com a cena já aberta, e algo grande muda até 0,2 s (nada de mapa ou papel vazio entrando). Medir o gancho destes 6 contra os Vox 01–03.",
- "auditoria_variedade": "Últimos 7 longos publicados + esta semana: v02 história real, v03 diagnóstico, v06 duelo, long07 história real, f08 carta comentada, f09 conceito a fundo, f10 um dia aplicado (nenhum formato mais de 2 vezes; nada repetido em dias seguidos). Sêneca 3 vezes em 7 (long07, f08, f10), no limite e nunca em dias seguidos. Títulos com estruturas novas ('How to X Without Y'; '[Lugar] Went Wild… [Pessoa] Wrote This.'). Segunda usa 'três perguntas'; a quarta foi reescrita para não repetir essa estrutura (dois movimentos e uma frase)."
+ "auditoria_variedade": "Últimos 7 longos publicados + esta semana: v02 história real, v03 diagnóstico, v06 duelo, long07 história real, f08 carta comentada, f09 conceito a fundo, f10 um dia aplicado (nenhum formato mais de 2 vezes; nada repetido em dias seguidos). Sêneca 3 vezes em 7 (long07, f08, f10), no limite e nunca em dias seguidos. Títulos com estruturas novas ('How to X Without Y'; '[Lugar] Went Wild… [Pessoa] Wrote This.'). Segunda usa 'três perguntas'; a quarta foi reescrita para não repetir essa estrutura (dois movimentos e uma frase).",
+ "aprovado_nota": "Everson, 21/12 07:2x: \"Roteiro ok\" (resposta ao pedido de ok do plano). Sem escolha de horário: vale a opção recomendada, longo de Sêneca na terça 22 às 10:00; Short s04 hoje às 18:00."
 }
