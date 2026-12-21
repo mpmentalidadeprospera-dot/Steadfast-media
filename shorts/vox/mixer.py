@@ -35,7 +35,7 @@ def fade(x, a=.004, b=.06):
 
 def seg(f, a, b): x = load(f); return fade(x[int(a * SR):int(b * SR)])
 def onset(x): e = np.convolve(np.abs(x).max(1), np.ones(240) / 240, 'same'); return int(np.argmax(e > .4 * e.max()))
-RISING = {'riser', 'riser2', 'whoosh', 'whoosh_low', 'dive', 'route', 'marker', 'ink', 'flame', 'snuff', 'tear', 'paper'}
+RISING = {'riser', 'riser2', 'whoosh', 'whoosh_low', 'dive', 'route', 'marker', 'ink', 'flame', 'snuff', 'tear', 'paper', 'swing', 'slide', 'sweep'}
 def peak(x): e = np.convolve(np.abs(x).max(1), np.ones(480) / 480, 'same'); return int(np.argmax(e))
 
 
@@ -72,7 +72,18 @@ BANK = {
     'tick': lambda: load('kit/tick.ogg'), 'tick2': lambda: load('tick/fs528561.ogg'), 'click': lambda: load('kit/click.ogg'), 'toggle': lambda: load('click/kenney-interface-toggle-001.ogg'), 'pop': lambda: load('kit/pop.ogg'),
     'tear': lambda: mixn((filt(load('transition/kenney-interface-scroll-001.ogg'), 900, 9000), 1., 0), (load('transition/fs-702773-swipe-wav.ogg'), .6, .1), (filt(load('transition/kenney-interface-scroll-001.ogg')[::-1], 600, 7000), .5, .05)),
     'coin': lambda: pitch(load('ding/kenney-interface-glass-001.ogg'), 1.9), 'drop': lambda: load('pop/kenney-interface-drop-003.ogg'), 'flame': lambda: pitch(load('transition/fs-683096-woosh.ogg'), .62), 'snuff': lambda: pitch(load('kit/whoosh.ogg'), .8),
-    'punch': lambda: load('impact/kenney-impact-impactpunch-heavy-000.ogg')}
+    'punch': lambda: load('impact/kenney-impact-impactpunch-heavy-000.ogg'),
+    # 21/12 (s05-s07): a door, footsteps, a heartbeat, stone. All made from the recordings above.
+    'slam': lambda: mixn((load('impact/fs-177242-cinematic-impact.ogg'), .8, 0), (filt(load('impact/kenney-impact-impactpunch-heavy-001.ogg'), None, 1800), 1., 0)),
+    'bolt': lambda: mixn((filt(load('transition/kenney-interface-scroll-001.ogg'), 400, 6000), .7, 0), (load('click/kenney-interface-toggle-002.ogg'), 1., .1)),
+    'knock': lambda: filt(pitch(load('impact/kenney-impact-impactpunch-heavy-000.ogg'), .8), 140, 3000), 'swing': lambda: filt(pitch(load('whoosh/fs-683101-quick-woosh.ogg'), .6), 120, 2500),
+    'roll': lambda: mixn(*[(pitch(load('tick/fs384187.ogg'), 1.3 + .08 * j), .7 * (1 - j / 16), j * .04) for j in range(16)]), 'slide': lambda: mixn((filt(load('transition/fs-816262-broomstick-whoosh-3-quiet-okm1.ogg'), 700, 8000), .8, 0), (filt(load('transition/kenney-interface-scroll-002.ogg'), 600, 7000), .6, .05)),
+    'stamp': lambda: mixn((load('impact/kenney-impact-impactpunch-heavy-001.ogg'), 1., 0), (load('impact/kenney-impact-impactsoft-heavy-000.ogg'), .8, 0), (filt(load('transition/kenney-interface-scroll-002.ogg'), 500, 6000), .35, 0)),
+    'step': lambda: filt(pitch(load('kit/impact.ogg'), .62), 60, 1400), 'heart': lambda: mixn((filt(pitch(load('impact/kenney-impact-impactsoft-heavy-000.ogg'), .5), None, 300), 1., 0), (filt(pitch(load('impact/kenney-impact-impactsoft-heavy-000.ogg'), .56), None, 300), .65, .2)),
+    'lamp': lambda: mixn((pitch(load('click/kenney-interface-toggle-001.ogg'), .7), .7, 0), (filt(pitch(load('transition/fs-683096-woosh.ogg'), .9), 300, 4000), .5, 0)),
+    'stone': lambda: mixn((filt(load('impact/kenney-impact-impactpunch-heavy-001.ogg'), 250), 1., 0), (filt(pitch(load('tick/fs721514.ogg'), .7), 800), .8, .01), (filt(pitch(load('tick/fs528561.ogg'), .6), 600), .6, .05), (filt(pitch(load('tick/fs721514.ogg'), .9), 900), .5, .09)),
+    'chisel': lambda: mixn((filt(pitch(load('tick/fs528561.ogg'), 1.4), 1500), 1., 0), (pitch(load('ding/kenney-interface-glass-002.ogg'), 2.2), .25, 0)),
+    'sweep': lambda: filt(pitch(load('whoosh/fs-264777-swoosh.ogg'), .8), 200, 6000), 'buzz': lambda: fade(filt(pitch(seg('glitch/kenney-sci-computernoise-001.ogg', .2, 1.0), .35), 60, 500), .02, .1)}
 
 
 def mixn(*p):

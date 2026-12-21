@@ -30,6 +30,8 @@ Tempo de leitura: 0,5 s + 0,27 s por palavra, contado do fim da entrada de cada 
 | 01 Três coisas (17/12) | mapa do exílio | quebra de ouro, folha jogada na mesa, mergulho no mapa, tinta que se espalha, luz que abre | tinta vira ouro e explode; pó de ouro que escreve | cacos, sino grave, ré menor |
 | 02 Dia 9 (18/12) | cartas lacradas | carta dobrada, chuva de cartas, pilha queimando, folha jogada | número que rola; "Unread." em brasa | contagem, papel, fogo, mi menor |
 | 03 A lâmpada (19/12) | recibo, catálogo de museu, lâmpada | papel rasgado ao meio, página virada, escuro que fecha na chama, luz que abre | contador de preço; "It didn't." quando a chama apaga | impressora, moeda, sopro, dó menor |
+| 04 Dez minutos (21/12) | celular a tinta, espelho de mão de bronze | tela do celular que vira a cena, íris no disco do espelho, página puxada para baixo, clarão dourado | relógio "0:00 alone" e notificações que empilham; "bad man!" em neon | notificações, vidro, fá menor |
+| 05 A porta fechada (22/12) | porta de Sêneca a tinta (folhas com cravos e argolas), Sêneca em ouro lá dentro, áureo de Nero | o quadro abre como porta dupla, áureo gigante que rola por cima, duas folhas escuras fecham numa linha de luz, fresta de luz que abre o escuro | tiras de Tácito empurradas por baixo da porta; o "124" montado com 124 cartas | porta batendo, três batidas sem resposta, moedas, carimbo, sol menor |
 
 Próximos objetos: moeda romana, calendário, jornal, tabuinha de cera, planta de casa, balança, dados, ampulheta, selo postal.
 
