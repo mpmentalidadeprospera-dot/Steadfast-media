@@ -580,7 +580,7 @@ def lamp_out(a, b, k, cx=CX, cy=CY):
 TRS = {'door_swing': lambda t, d: [(t + d * .1, 'whoosh_low', .45, .7), (t + d * .44, 'hit_soft', .9, .62), (t + d * .45, 'punch', .3, .7), (t + d * .7, 'creak', .5)],
        'keyhole': lambda t, d: [(t + .02, 'latch', .7), (t + d * .55, 'whoosh', .4, .8)], 'mirror_wipe': lambda t, d: [(t + d * .2, 'whoosh', .5, 1.05), (t + d * .45, 'glass', .22, .8), (t + d * .55, 'shimmer', .22)],
        'hourglass_drain': lambda t, d: [(t, 'sand', .7), (t + d * .7, 'whoosh_low', .35, .8)], 'window_split': lambda t, d: [(t + d * i / 8, 'tap', .22, 1. + .06 * i) for i in range(8)] + [(t + d * .5, 'shimmer', .18)],
-       'lamp_out': lambda t, d: [(t + d * .3, 'snuff', .6), (t + d * .62, 'flame', .45)]}
+       'lamp_out': lambda t, d: [(t + d * .3, 'snuff', .45), (t + d * .62, 'flame', .25)]}
 
 
 def more_sounds(X):

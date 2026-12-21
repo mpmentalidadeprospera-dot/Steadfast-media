@@ -683,7 +683,7 @@ q = X.cues()
 A = q.add
 # 1 · the road
 q.big(.20, .8, 14, .55); A(.25, 'glass', .3, .8); q.land(w(1, 'warning') + .05, .6); q.mark(w(1, 'alone')); A(w(1, 'never'), 'shimmer', .25); q.land(w(1, 'crates') + .08, .8); A(w(1, 'outside'), 'route', .25, .7)
-q.tick(w(1, 'young') + .2, 6, .45, 'tap', .14, .7); A(w(1, 'what') - .05, 'pop', .4, .8); q.land(seq(1, 'i', 1)[0] - .1, .6, 1.1); A(w(1, 'long'), 'sub', .3); q.land(27.75, .6); q.ink(w(1, 'careful') + .05, .5); q.ink(w(1, 'heed') + .05, .5)
+q.tick(w(1, 'young') + .2, 6, .45, 'tap', .14, .7); A(w(1, 'what') - .3, 'pop', .25, .8); q.land(seq(1, 'i', 1)[0] - .1, .6, 1.1); A(w(1, 'long'), 'sub', .3); q.land(27.75, .6); q.ink(w(1, 'careful') + .05, .3); q.ink(w(1, 'heed') + .05, .5)
 q.big(w(1, 'bad') + .1, 1.1, 22, 1.); A(w(1, 'bad') + .12, 'glass', .45, .7)
 # 2 · the promise
 q.ink(w(2, 'insulting') + .55, .9); q.mark(w(2, 'warning')); q.ink(w(2, 'company') + .45, .8); A(w(2, 'locks') + .05, 'latch', .9); q.hit(w(2, 'locks') + .05, 6); q.mark(w(2, 'already'), .5); q.land(45.75, .7)
@@ -700,14 +700,14 @@ q.land(w(4, 'two') + .05, .8, .9); A(w(4, 'two') + .05, 'coin', .5, .85); A(w(4,
 for i, q_ in enumerate(('argument', 'grudge', 'story')): A(w(4, q_) - .1, 'pop', .4 + .15 * i, .8 - .08 * i)
 A(w(4, 'replay'), 'whoosh', .3, 1.2); q.land(seq(4, 'no', 1)[0] - .3, .6); q.ink(w(4, 'thoughtless') + .05, .4); A(w(4, 'repress'), 'shimmer', .35); A(w(4, 'fear'), 'glass', .2, .8)
 q.tick(w(4, 'people') - .2, 6, .08, 'tap', .2, 1.); A(w(4, 'guardrails') + .2, 'crack', .6); q.tick(w(4, 'guardrails') + .1, 12, .08, 'paper_land', .3, 1., .02); q.hit(w(4, 'guardrails') + .3, 8); A(w(4, 'driving'), 'whoosh_low', .35)
-q.land(w(4, 'rule') + .05, .7); A(w(4, 'god'), 'shimmer', .3); A(w(4, 'listening'), 'shimmer', .35, 1.1)
+q.land(w(4, 'rule') + .05, .7); A(w(4, 'god') + .4, 'shimmer', .25); A(w(4, 'listening') + .55, 'shimmer', .35, 1.1)
 # 5 · the third question
 q.land(w(5, 'third') + .05, .8, .85); A(w(5, 'third') + .05, 'coin', .5, .8); A(w(5, 'question') + .3, 'glass', .3, 1.); A(w(5, 'breaks') + .25, 'crack', .6); q.hit(w(5, 'breaks') + .25, 7)
 A(w(5, 'resting'), 'shimmer', .25); A(w(5, 'hiding'), 'latch', .8); [q.land(w(5, q_) - .05, .6, 1. + .05 * i) for i, q_ in enumerate(('apartment', 'friday', 'closed'))]
 for i, q_ in enumerate(('reads', 'trains', 'thinks')): q.land(w(5, q_) - .05, .7, 1. + .06 * i)
 q.mark(w(5, 'more')); [A(w(5, q_), 'latch', .9, 1. - .06 * i) for i, q_ in enumerate(('conversation', 'risk', 'told'))]; [q.hit(w(5, q_), 6) for q_ in ('conversation', 'risk', 'told')]
 q.land(w(5, 'rest') - .05, .7); A(w(5, 'end'), 'sand', .4); q.land(w(5, 'hiding', 3) - .05, .7); A(w(5, 'excuse') - .05, 'punch', .7); A(w(5, 'exactly') - .2, 'whoosh', .5, .8); A(w(5, 'rest', 2), 'glass', .25, .7)
-A(w(5, 'door', 2) + .2, 'creak', .5); q.tick(w(5, 'door', 2) + .1, 3, .3, 'hit_soft', .4, .7); q.big(w(5, 'heavier') + .1, .9, 18, .9)
+A(w(5, 'door', 2) + .2, 'creak', .5); q.tick(w(5, 'door', 2) + .1, 3, .3, 'hit_soft', .4, .7); q.big(w(5, 'heavier') + .1, .5, 18, .4)
 # 6 · who wrote the letter
 q.land(w(6, 'rome') + .05, .8); A(w(6, 'sixty') - .05, 'punch', .6); q.mark(w(6, 'sixty') + .25, .5); q.land(213.9, .5); q.mark(w(6, 'richest'), .6); A(w(6, 'teacher'), 'ink', .3)
 A(w(6, 'nero') - .5, 'whoosh_low', .5); q.big(w(6, 'nero'), 1., 18, .9); A(w(6, 'nero') - .1, 'coin', .5, .7); A(w(6, 'take') - .1, 'whoosh', .45, .8); q.big(w(6, 'no'), 1.1, 22, .9); A(w(6, 'no'), 'punch', .8)
@@ -717,7 +717,7 @@ A(247.8, 'glass', .25, .8); q.big(w(6, 'hiding'), .7, 10, .5)
 # 7 · behind the door
 q.mark(w(7, 'both'), .5); A(w(7, 'nero') - .5, 'sub', .5); A(w(7, 'nero') - .3, 'whoosh_low', .4, .7); q.tick(w(7, 'more') - .2, 24, .055, 'tap', .2, 1., .01); q.land(w(7, 'one') + .05, .7)
 A(w(7, 'smaller'), 'whoosh_low', .4, .7); q.star(w(7, 'useful'), .4); q.mark(w(7, 'useful'), .5); A(w(7, 'stop') - .05, 'punch', .4); q.ink(w(7, 'things') + .3, .9)
-tb = w(7, 'sound') + .1; A(tb - .8, 'riser', .5); q.tick(tb - .7, 6, .11, 'crack', .18, 1.3, .03); q.big(tb, 1.2, 30, 1.1); A(tb + .02, 'glass', .9); A(tb + .06, 'glass2', .85); A(tb + .2, 'shimmer', .8); A(tb + .12, 'glass', .6, 1.3); A(tb + 1.2, 'bell', .35)
+tb = w(7, 'sound') + .1; A(tb - .8, 'riser', .5); q.tick(tb - .7, 6, .11, 'crack', .18, 1.3, .03); q.big(tb, 1.2, 30, 1.1); A(tb + .02, 'glass', .9); A(tb + .06, 'glass2', .85); A(tb + .2, 'shimmer', .8); A(tb + .12, 'glass', .6, 1.3); A(tb + 2.3, 'bell', .3)
 q.ink(w(7, 'soul'), .35); A(w(7, 'for', 4) - .05, 'punch', .8); q.hit(w(7, 'for', 4), 9); q.mark(w(7, 'for', 4)); q.ink(w(7, 'people') + .3, .6); A(w(7, 'only') - .3, 'shimmer', .4); q.star(w(7, 'you'), .4)
 # 8 · your letter
 q.land(w(8, 'letter') + .02, .6); A(w(8, 'screen') - .2, 'tap', .6, .8); A(w(8, 'screen') - .05, 'paper_land', .7, .7); A(w(8, 'sheet') - .3, 'paper', .7)
@@ -812,7 +812,7 @@ def score(s):
     pad(s, 186.1, 193.7, ('Bbm', 'Gdim', 'C5'), .22, True, .3); [s.timp(w(5, q_), .35, 'C2') for q_ in ('conversation', 'risk', 'told')]; [s.play('harp', n_, w(5, q_), 2.5, .45, rel=1.5) for n_, q_ in (('A#1', 'conversation'), ('G1', 'risk'), ('C2', 'told'))]
     harp(s, 193.8, 196.3, ('Fm',), .24, .7); pad(s, 193.8, 196.3, ('Fm',), .18, False); roll(s, w(5, 'rest'), 'Ab2', .3); roll(s, w(5, 'hiding', 3), 'Bbm', .3); pad(s, 196.5, 200.8, ('Ab2', 'Bbm'), .2)
     pad(s, 201.0, 205.6, ('Db2', 'C5'), .22, True, .26); roll(s, w(5, 'rest', 2), 'Db2', .3); s.play('harp', 'C2', w(5, 'never'), 3., .4, rel=2.)
-    s.timp(w(5, 'door', 2) - .2, .45, 'F2', roll=1.1); s.timp(w(5, 'heavier') + .1, .9, 'F2'); s.play('bass', 'F1', w(5, 'heavier') + .1, 2.5, .6, .02, 1.4); s.play('harp', 'F1', w(5, 'heavier') + .1, 3.5, .8, rel=2.); pad(s, w(5, 'heavier') + .1, 208.6, ('Fm',), .32)
+    s.timp(w(5, 'door', 2) - .2, .45, 'F2', roll=1.1); s.timp(w(5, 'heavier') + .1, .5, 'F2'); s.play('bass', 'F1', w(5, 'heavier') + .1, 2.5, .4, .02, 1.4); s.play('harp', 'F1', w(5, 'heavier') + .1, 3.5, .5, rel=2.); pad(s, w(5, 'heavier') + .1, 208.6, ('Fm',), .32)
     # 6 · who wrote it: Rome, Nero, the closed door
     roll(s, w(6, 'rome'), 'Cm', .34); harp(s, 208.8, 213.7, ('Cm', 'Ab2'), .28, .62); pad(s, 208.8, 213.7, ('Cm', 'Ab2'), .2); harp(s, 213.8, 219.0, ('Fm', 'Db2'), .28, .6); pad(s, 213.8, 219.0, ('Fm', 'Db2'), .2, False)
     tn = w(6, 'nero'); s.timp(tn - .9, .5, 'F2', roll=.85); s.timp(tn, .9, 'F2'); s.play('bass', 'F1', tn, 2.4, .5, .02, 1.); s.play('harp', 'F1', tn, 3., .75, rel=2.); roll(s, tn + .05, 'Gdim', .4)
@@ -838,7 +838,7 @@ def score(s):
     s.timp(w(8, 'open') - .6, .5, 'C2', roll=.6); s.timp(w(8, 'open'), .8, 'F2'); roll(s, w(8, 'open'), 'F', .55, .05); for_ = w(8, 'door'); [s.play('viola', q, w(8, 'open'), 2.4, .4, .2, 1.) for q in ('C3', 'A3')]; s.play('bass', 'F1', w(8, 'open'), 2.4, .5, .05, 1.2)
     # 9 · send it, and goodbye
     harp(s, 336.2, 342.0, ('Dm', 'Bb', 'Gm'), .26, .66); pad(s, 336.2, 342.0, ('Dm', 'Bb', 'Gm'), .18, False); roll(s, w(9, 'send'), 'C', .36); harp(s, 342.4, 346.8, ('C', 'F'), .3, .58); pad(s, 342.4, 346.8, ('C', 'F'), .22)
-    harp(s, 347.0, 358.0, ('F', 'Dm', 'Bb', 'C'), .26, .62, .32); pad(s, 347.0, 358.0, ('F', 'Dm', 'Bb', 'C'), .2, True, .24); solo(s, 351.0, (('A4', 3), ('G4', 2), ('F4', 2), ('E4', 2), ('F4', 4)), .2)
+    harp(s, 347.0, 358.0, ('F', 'Dm', 'Bb', 'C'), .26, .62, .32); pad(s, 347.0, 358.0, ('F', 'Dm', 'Bb', 'C'), .2, True, .24); solo(s, 349.2, (('A4', 3), ('G4', 2), ('F4', 2), ('E4', 2), ('F4', 4)), .13)
     for i, q in enumerate(('C4', 'F4', 'A4', 'C5')): s.play('harp', q, w(9, 'stay') + .45 + .32 * i, 3., .5 * (.85 + .06 * i), rel=1.6)
     s.play('harp', 'F1', w(9, 'stay') + .45, 5., .55, rel=2.5); pad(s, w(9, 'stay') + .45, DUR, ('F',), .26); roll(s, DUR - 3.4, 'F', .3, .1)
 
