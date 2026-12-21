@@ -90,17 +90,17 @@ def floor_dark(c, y=860): c.drawLine(120, y, W - 120, y, stroke((226, 178, 70), 
 
 def thumb_a(c, a=1.):
     """Thumbnail A, also the first frame: the dull mirror and BAD COMPANY."""
-    mirror(c, 1475, 520, 385, 0.); f = N(800, 250); marker(c, 110, 140 + f.measureText('BAD') + 30, 480 - 80, 190, a, 4, NEON, .9); left(c, 'BAD', f, 130, 480, INK, a); left(c, 'COMPANY.', N(800, 128), 136, 690, INK, a)
+    mirror(c, 1530, 540, 400, 0., ring=GOLD2); f = N(800, 330); marker(c, 40, 70 + f.measureText('BAD') + 30, 470 - 105, 250, a, 4, (244, 186, 36), .95); left(c, 'BAD', f, 60, 470, INK, a); left(c, 'COMPANY.', N(800, 138), 66, 700, INK, a)
 
 
 # =============================================================== 1 · the young man on the road
 def s1a(t):
     sf, c = sheet_bg(1); hit = .20
     if t < hit: thumb_a(c); return out(sf)
-    gl = prog(t, hit, 1.6); mirror(c, 1475, 520, 385, 0., glint=gl if gl < 1 else -1); k = eo(prog(t, hit, .1)); z = 1.3 - .3 * k; f = N(800, 212); c.save(); c.translate(130, 660); c.scale(z, z); ta = w(1, 'alone')
+    gl = prog(t, hit, 1.6); mirror(c, 1530, 540, 400, 0., glint=gl if gl < 1 else -1, ring=GOLD2 if t < 1.2 else None); k = eo(prog(t, hit - .034, .1)); z = 1.3 - .3 * k; f = N(800, 212); c.save(); c.translate(130, 660); c.scale(z, z); ta = w(1, 'alone')
     marker(c, -20, f.measureText('ALONE') + 20, -68, 146, eio(prog(t, ta, .3)), 6, NEON, .9); left(c, 'ALONE', f, 0, 0, INK, k); c.restore()
     em(c, 'who likes being', 92, 140, 430, t, w(1, 'likes') - .1, w_='fell', it=True, anchor='l'); drop_note(c, "Seneca's warning", 470, 190, -2.5, N(760, 72), t, w(1, 'warning') - .15, pad=40, h=118, seed=11)
-    cite(c, 'BRONZE HAND MIRROR, 470–450 BC · ART INSTITUTE OF CHICAGO', t, 1.0, 1475, 1012, size=19); return out(sf)
+    cite(c, 'BRONZE HAND MIRROR, 470–450 BC · ART INSTITUTE OF CHICAGO', t, 1.0, 1380, 1030, size=19); return out(sf)
 
 
 def s1b(t):
@@ -111,7 +111,7 @@ def s1b(t):
 
 def s1c(t):
     sf, c = sheet_bg(2); u = t - 9.4; print_on(c, 'ponte_lugano.jpg', 690, 520, 1080 + 12 * u, -1.4, gamma=.85, clahe=1.8, size=1.6)
-    em(c, 'a philosopher', 84, 1530, 330, t, w(1, 'philosopher'), w_='fell', it=True); drop_note(c, 'Crates', 1530, 520, 2.5, N(800, 140), t, w(1, 'crates') - .12, pad=56, h=210, seed=13); em(c, 'outside the city', 86, 1530, 760, t, w(1, 'outside'), w_=640)
+    em(c, 'a philosopher', 84, 1570, 330, t, w(1, 'philosopher'), w_='fell', it=True); drop_note(c, 'Crates', 1570, 520, 2.5, N(800, 140), t, w(1, 'crates') - .12, pad=56, h=210, seed=13); em(c, 'outside the city', 80, 1570, 760, t, w(1, 'outside'), w_=640)
     cite(c, 'PIRANESI, PONTE LUCANO ON THE ANIO, 1763 · ART INSTITUTE OF CHICAGO', t, 10.2, 690, 1030, size=19); return out(sf)
 
 
@@ -162,7 +162,7 @@ def s2b(t):
 def s2c(t):
     sf, c = dark_bg(CX, 520, .8); tl, ta = w(2, 'locks'), w(2, 'already'); floor_dark(c, 900)
     door(c, 1730, 900, 300, 620, 0., True); bolt(c, 1730, 560, .6, prog(t, tl + .05, .2), True); mirror(c, 480, 420, 220, 0., True); figure(c, 780, 900, 1.05, 0, 0, 1, True, flip=True)
-    em(c, 'locked in a room', 96, 1150, 200, t, tl - .05, rgb=LIGHT, w_=640); em(c, 'with the man you', 76, 1150, 600, t, w(2, 'man') - .1, rgb=LIGHT, w_='fell', it=True); em(c, 'already are', 112, 1150, 780, t, ta - .05, gold=True, w_=780); dust(c, t, 40, 3, .6); return out(sf)
+    em(c, 'locked in a room', 96, 1200, 200, t, tl - .05, rgb=LIGHT, w_=640); em(c, 'with the man you', 76, 1200, 600, t, w(2, 'man') - .1, rgb=LIGHT, w_='fell', it=True); em(c, 'already are', 104, 1200, 780, t, ta - .05, gold=True, w_=780); dust(c, t, 40, 3, .6); return out(sf)
 
 
 def s2d(t):
@@ -242,7 +242,7 @@ def s3d(t):
 
 
 def s3e(t):
-    sf, c = sheet_bg(6); tk, tp, tj = w(3, 'keys'), w(3, 'phone'), w(3, 'jacket'); u = clamp((t - tk + .3) / .3); y = lerp(-300, 400, u ** 2); keys(c, 520, y, 1.15, -18 + 30 * (1 - u) + (4 * math.exp(-max(0, t - tk) * 4) * math.sin(t * 20) if t > tk else 0), 1, swing=math.exp(-max(0, t - tk) * 3) * math.sin((t - tk) * 12) if t > tk else 0)
+    sf, c = sheet_bg(6); tk, tp, tj = w(3, 'keys'), w(3, 'phone'), w(3, 'jacket'); u = clamp((t - tk + .3) / .3); y = lerp(-700, 400, u ** 2); keys(c, 520, y, 1.15, -18 + 30 * (1 - u) + (4 * math.exp(-max(0, t - tk) * 4) * math.sin(t * 20) if t > tk else 0), 1, swing=math.exp(-max(0, t - tk) * 3) * math.sin((t - tk) * 12) if t > tk else 0)
     em(c, 'keys on the table', 76, 560, 170, t, tk - .1, w_='fell', it=True); kp = eo(prog(t, tp - .5, .4)); on = eio(prog(t, tp, .25))
     if kp > 0:
         phone(c, 1350 + 600 * (1 - kp), 560, 800, 6 - 4 * kp, on); f = F(nr(560, 14), 40); c.drawString('9:47', 34, 50, F(nr(650, 12), 30), P(INK, on)); [c.drawRoundRect(skia.Rect(30, 110 + i * 120, 370, 210 + i * 120), 20, 20, P(INK, .12 * on)) for i in range(5)]; [c.drawRoundRect(skia.Rect(30, 110 + i * 120, 30 + 340 * eo(prog(t, tp + .3 + i * .12, .2)), 210 + i * 120), 20, 20, P(GOLD2, .5 * on)) for i in range(5)]; c.restore()
@@ -344,7 +344,7 @@ def two_windows(c, t, lit=1., hl=1., shut=0.):
 
 def s5c(t):
     sf, c = sheet_bg(1); c.save(); cam(c, 1.0 + .02 * (t - 172.5), CX, 560); two_windows(c, t, eio(prog(t, w(5, 'night') - .3, .6)), eio(prog(t, w(5, 'two') - .1, .4))); c.restore()
-    em(c, 'two men', 100, CX, 170, t, w(5, 'two') - .1, w_=640); drop_note(c, 'same apartment', 230, 420, -3, N(760, 52), t, w(5, 'apartment') - .2, pad=30, h=96, seed=51); drop_note(c, 'same Friday night', 1690, 420, 3, N(760, 52), t, w(5, 'friday') - .2, pad=30, h=96, seed=52); drop_note(c, 'same closed door', 1690, 680, -2, N(760, 52), t, w(5, 'closed') - .2, pad=30, h=96, seed=53)
+    em(c, 'two men', 100, CX, 170, t, w(5, 'two') - .1, w_=640); drop_note(c, 'same apartment', 240, 420, -3, N(760, 46), t, w(5, 'apartment') - .2, pad=26, h=88, seed=51); drop_note(c, 'same Friday night', 1690, 420, 3, N(760, 44), t, w(5, 'friday') - .2, pad=24, h=84, seed=52); drop_note(c, 'same closed door', 1690, 680, -2, N(760, 44), t, w(5, 'closed') - .2, pad=24, h=84, seed=53)
     return out(sf)
 
 
@@ -666,7 +666,7 @@ def s9c(t):
 
 # =============================================================== the edit
 def edit():
-    return [(0, s1a, 1, None, 0, {}), (5.55, s1b, 0, mirror_wipe, .6, dict(cx=1475, cy=520)), (9.40, s1c, 1, lamp_out, .7, dict(cx=880, cy=560)), (13.20, s1d, 1, hourglass_drain, .7, {}), (18.40, s1e, 1, None, 0, {}), (23.30, s1f, 0, keyhole, .7, dict(cx=640, cy=500)), (27.60, s1g, 1, window_split, .6, {}), (31.15, s1h, 0, None, 0, {}),
+    return [(0, s1a, 1, None, 0, {}), (5.55, s1b, 0, mirror_wipe, .6, dict(cx=1530, cy=540)), (9.40, s1c, 1, lamp_out, .7, dict(cx=880, cy=560)), (13.20, s1d, 1, hourglass_drain, .7, {}), (18.40, s1e, 1, None, 0, {}), (23.30, s1f, 0, keyhole, .7, dict(cx=640, cy=500)), (27.60, s1g, 1, window_split, .6, {}), (31.15, s1h, 0, None, 0, {}),
             (34.90, s2a, 1, mirror_wipe, .55, dict(cx=CX, cy=520)), (38.30, s2b, 1, None, 0, {}), (41.25, s2c, 0, door_swing, .9, {}), (45.55, s2d, 1, lamp_out, .7, dict(cx=1150, cy=560)), (51.55, s2e, 1, window_split, .6, dict(seed=5)), (57.70, s2f, 1, mirror_wipe, .55, dict(cx=560, cy=540)), (61.90, s2g, 0, keyhole, .7, dict(cx=640, cy=520)), (68.55, s2h, 0, None, 0, {}),
             (75.90, s3a, 1, hourglass_drain, .7, {}), (79.25, s3b, 1, None, 0, {}), (84.70, s3c, 1, window_split, .6, dict(cols=3, seed=8)), (91.05, s3d, 1, mirror_wipe, .55, dict(cx=1500, cy=560)), (97.10, s3e, 1, door_swing, .9, {}), (103.70, s3f, 1, lamp_out, .7, dict(cx=560, cy=560)), (109.70, s3g, 1, None, 0, {}), (112.90, s3h, 0, keyhole, .6, dict(cx=620, cy=560)),
             (115.40, s4a, 1, window_split, .6, dict(cols=4, rows=1, seed=2)), (120.70, s4b, 1, mirror_wipe, .55, dict(cx=1430, cy=520)), (130.75, s4c, 1, hourglass_drain, .7, {}), (137.50, s4d, 0, lamp_out, .7, dict(cx=1500, cy=560)), (142.30, s4e, 1, ink_mix, .5, dict(cx=1300, cy=520)), (149.90, s4f, 0, door_swing, .9, dict(dark=True)),

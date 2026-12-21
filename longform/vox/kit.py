@@ -554,7 +554,7 @@ def hourglass_drain(a, b, k, seed=4):
     yy = np.arange(H, dtype=np.float32)[:, None]; m = (yy < surf_[None, :]).astype(np.float32); edge = np.exp(-((yy - surf_[None, :]) / 6) ** 2)
     o = a.astype(np.float32) * (1 - m[..., None]) + b.astype(np.float32) * m[..., None]; o = o * (1 - .6 * edge[..., None]) + np.array((236, 186, 80), np.float32) * .6 * edge[..., None]
     sf = S(); c = sf.getCanvas(); c.drawImage(to_img(o), 0, 0); top = float(surf_[int(CX)])
-    if 0 < k < .95: c.drawRect(skia.Rect(CX - 7, -10, CX + 7, top), P((236, 186, 80), .8)); [c.drawCircle(CX + r.normal(0, 9), r.uniform(0, top), r.uniform(2, 4), P((255, 236, 170), .9)) for _ in range(60)]
+    if 0 < k < .95 and top > 6: c.drawRect(skia.Rect(CX - 7, -10, CX + 7, top), P((236, 186, 80), .8)); [c.drawCircle(CX + r.normal(0, 9), r.uniform(0, top), r.uniform(2, 4), P((255, 236, 170), .9)) for _ in range(60)]
     return out(sf)
 
 
