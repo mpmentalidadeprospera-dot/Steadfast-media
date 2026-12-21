@@ -8,6 +8,7 @@ Este projeto usa o Graphify para economizar tokens: em vez de ler os arquivos um
 - **Antes de procurar ou abrir arquivos** para entender o código, rode `graphify query "<pergunta>"`. A resposta mostra `src=<arquivo> loc=L<linha>`: leia só esses arquivos e trechos. Para a ligação entre duas partes use `graphify path "<A>" "<B>"`; para uma função ou conceito, `graphify explain "<nome>"`.
 - `graphify-out/GRAPH_REPORT.md` é a visão geral (funções mais conectadas e grupos de arquivos). Leia só quando precisar de uma visão ampla do projeto.
 - **Depois de mudar código**, rode `graphify update .` para o mapa acompanhar as mudanças.
+- **Qualidade vem antes da economia:** o mapa só serve para localizar. Antes de mudar algo, leia o trecho real por inteiro e quem o chama; se o mapa não achar ou parecer desatualizado, procure nos arquivos normalmente. Testes e revisões nunca são cortados para economizar.
 
 ## Shorts
 
