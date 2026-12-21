@@ -62,6 +62,7 @@ class Cues:
     """Sound cues (time, sound, gain, pitch) and camera hits. Every transition brings its own sound."""
     def __init__(s, film):
         from exile_full_cues import TR
+        TR = {**TR, **TRS}                                                                # every transition in kit.py brings its own sound
         s.film, s.c, s.h = film, [], []
         for t, fn, pap, tr, d, kw in film.ED:
             if tr: s.c += TR[tr.__name__](t, d)

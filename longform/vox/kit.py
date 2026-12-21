@@ -292,3 +292,302 @@ def slices(a, b, k, n=7):
         u = ei(clamp(k * 1.9 - .9 * i / (n - 1))); x0, x1 = W * i // n, W * (i + 1) // n; d = int(H * u * 1.02) * (1 if i % 2 else -1)
         if abs(d) < H: s = a[:, x0:x1]; (o.__setitem__((slice(d, H), slice(x0, x1)), s[:H - d]) if d >= 0 else o.__setitem__((slice(0, H + d), slice(x0, x1)), s[-d:]))
     return o
+
+
+# ================================================================ f08 · Alone (21/12/2026): the mirror, the door, keys, the hourglass,
+# windows of an insula, bolts, thought bubbles, a guardrail, a chair, bronze tokens; transitions door_swing, keyhole, mirror_wipe,
+# hourglass_drain, window_split, lamp_out
+WOOD, WOODK = (228, 214, 184), (30, 22, 13)
+
+
+def _mg():
+    """Where the disc sits inside assets/mirror.webp (Art Institute of Chicago 103304, a bronze hand mirror, 470-450 BC)."""
+    def mk():
+        from PIL import Image
+        al = np.asarray(Image.open(A2 / 'mirror.webp').convert('RGBA'))[..., 3]; ys, xs = np.nonzero(al > 110); return xs.min(), ys.min(), al.shape[1], al.shape[0]
+    return cached('mg', mk)
+
+
+def _patina():
+    def mk():
+        r = np.random.default_rng(11); n = 600; g = noise(n, n, 70, r) * .55 + noise(n, n, 16, r) * .3 + noise(n, n, 4, r) * .15; yy, xx = np.mgrid[0:n, 0:n].astype(np.float32) / n - .5; d = np.sqrt(xx ** 2 + yy ** 2) * 2
+        v = np.clip(.07 + .22 * g + .05 * (1 - d) + .05 * (r.random((n, n)) > .985), 0, 1); return to_img(golden(v)).withDefaultMipmaps()
+    return cached('patina', mk)
+
+
+def mirror(c, x, y, r, clear=0., dark=False, a=1., rot=0., show=None, glint=-1., ring=None):
+    """Our symbol in f08: the bronze hand mirror, disc centred at (x, y), radius r. clear 0 = dull patina that shows nothing;
+    0.2-0.7 = the patina thins from the middle out, question by question; 1 = polished bronze that reflects.
+    show(c, r) draws what the mirror shows, centred on (0, 0). glint 0..1 sweeps a highlight across."""
+    if a <= 0: return
+    x0, y0, iw, ih = _mg(); s = r / 338.
+    c.save(); c.translate(x, y); c.rotate(rot)
+    if a < 1: c.saveLayer(None, skia.Paint(Alphaf=a))
+    if dark: G = goldcut('mirror', hatch=.3, clahe=2.4); light(c, 0, 0, r * 2.2, .22); lay(c, G, (iw / 2 - 343) * s, (ih / 2 - 341) * s, ih * s)
+    else:
+        K = sticker('mirror', hatch=.24, border=21); b, sh_, w_, h_ = K[:4]; cx_, cy_ = 343 - x0 + 60, 341 - y0 + 60; c.save(); c.scale(s, s); c.translate(-cx_, -cy_); put(c, sh_, 18 / s, 26 / s, w_, h_); put(c, b, 0, 0, w_, h_); c.restore()
+    R = r * .93; p = skia.Path(); p.addCircle(0, 0, R); c.save(); c.clipPath(p, skia.ClipOp.kIntersect, True)
+    g = skia.GradientShader.MakeRadial(skia.Point(-R * .25, -R * .3), R * 1.5, [C((255, 240, 196)).toColor(), C((236, 186, 80)).toColor(), C((168, 110, 30)).toColor()], [0, .45, 1]); c.drawCircle(0, 0, R, skia.Paint(Shader=g, AntiAlias=True))
+    ref = clamp((clear - .72) / .28)
+    if show and ref > 0: c.saveLayer(None, skia.Paint(Alphaf=ref)); show(c, R); c.restore()
+    if clear < 1:
+        c.saveLayer(); c.drawImageRect(_patina(), skia.Rect(-R, -R, R, R), LIN, skia.Paint()); rr = R * 1.25 * clear
+        if rr > 1: gm = skia.GradientShader.MakeRadial(skia.Point(0, 0), rr, [C((0, 0, 0), .92).toColor(), C((0, 0, 0), .8).toColor(), C((0, 0, 0), 0).toColor()], [0, .7, 1]); c.drawCircle(0, 0, rr, skia.Paint(Shader=gm, BlendMode=skia.BlendMode.kDstOut))
+        c.restore(); c.saveLayer(None, skia.Paint(Alphaf=1 - clear)); c.drawImageRect(_patina(), skia.Rect(-R, -R, R, R), LIN, skia.Paint(Alphaf=.35 * (1 - clear))); c.restore()
+        if .05 < clear < .98: [c.drawCircle(0, 0, R * 1.25 * clear * q, stroke((255, 226, 150), .35 * (1 - clear) * (1.2 - q), 3)) for q in (.72, .86, 1.)]
+    if glint >= 0: gx = lerp(-R * 1.6, R * 1.6, glint); gl = skia.GradientShader.MakeLinear([skia.Point(gx - 120, 0), skia.Point(gx + 120, 0)], [C((255, 250, 230), 0).toColor(), C((255, 250, 230), .55 * (.25 + .75 * clear)).toColor(), C((255, 250, 230), 0).toColor()]); c.save(); c.rotate(-28); c.drawRect(skia.Rect(-R * 2, -R * 2, R * 2, R * 2), skia.Paint(Shader=gl, BlendMode=skia.BlendMode.kPlus)); c.restore()
+    c.restore(); c.drawCircle(0, 0, R, stroke((92, 58, 8) if not dark else (255, 214, 120), .9, 5))
+    if ring: c.drawCircle(0, 0, R + 18, stroke(ring, .8, 4))
+    if a < 1: c.restore()
+    c.restore()
+
+
+def door_panel(c, w, h, dark=False, heavy=0., studs=True):
+    """The face of a plank door in its own coordinates (0,0)-(w,h): planks, battens, iron studs, a ring and a lock plate."""
+    ln = (232, 184, 84) if dark else INK; c.drawRect(skia.Rect(0, 0, w, h), P(mix(WOODK, (14, 10, 6), heavy) if dark else mix(WOOD, (196, 176, 140), heavy)))
+    n = max(4, int(w / 120))
+    for i in range(1, n): c.drawLine(w * i / n, 0, w * i / n, h, stroke(ln, .75, 3.2))
+    r = np.random.default_rng(3)
+    for i in range(n):
+        for j in range(7): yy = r.uniform(0, h); xx = w * (i + r.uniform(.2, .8)) / n; c.drawLine(xx, yy, xx + r.uniform(-4, 4), yy + r.uniform(60, 220), stroke(ln, .16, 1.6))
+    for yy in (h * .16, h * .5, h * .84):
+        c.drawRect(skia.Rect(0, yy - h * .035, w, yy + h * .035), P(mix(WOODK, (40, 30, 16), .5) if dark else (214, 198, 164))); c.drawRect(skia.Rect(0, yy - h * .035, w, yy + h * .035), stroke(ln, .85, 3))
+        if studs: [c.drawCircle(w * (i + .5) / n, yy, 7, P(GOLD2 if dark else INK)) for i in range(n)]
+    if heavy > 0:
+        for yy in (h * .3, h * .66):
+            hk = clamp(heavy * 2 - (0 if yy < h * .5 else .5)); bw = w * hk
+            if hk > 0: c.drawRect(skia.Rect(0, yy - 18, bw, yy + 18), P((24, 18, 11) if not dark else (60, 44, 20))); c.drawRect(skia.Rect(0, yy - 18, bw, yy + 18), stroke((226, 178, 70) if dark else INK, 1, 3)); [c.drawCircle(xx, yy, 6, P(GOLD2)) for xx in np.arange(30, bw - 10, 70)]
+        hk = clamp(heavy * 2 - 1)
+        if hk > 0: c.save(); c.translate(w / 2, h / 2); c.rotate(-math.degrees(math.atan2(h * .62, w)) * hk); c.drawRect(skia.Rect(-w * .62, -16, w * .62, 16), P((24, 18, 11) if not dark else (60, 44, 20), hk)); c.drawRect(skia.Rect(-w * .62, -16, w * .62, 16), stroke((226, 178, 70) if dark else INK, hk, 3)); c.restore()
+    c.drawRoundRect(skia.Rect(w * .78, h * .52, w * .9, h * .66), 8, 8, P(GOLD2)); c.drawRoundRect(skia.Rect(w * .78, h * .52, w * .9, h * .66), 8, 8, stroke(ln if dark else INK, 1, 3)); kx, ky = w * .84, h * .575
+    c.drawCircle(kx, ky, 9, P(INK)); c.drawRect(skia.Rect(kx - 4, ky, kx + 4, ky + 22), P(INK)); c.drawCircle(w * .84, h * .47, 26, stroke(ln if dark else INK, 1, 7)); c.drawCircle(w * .84, h * .47, 26, stroke(GOLD2, 1, 3)); c.drawRect(skia.Rect(0, 0, w, h), stroke(ln, 1, 5))
+
+
+def door(c, x, y, w, h, open_=0., dark=False, a=1., heavy=0., glow=1., frame=True, inside=None):
+    """A plank door in its frame, (x, y) = middle of the threshold. open_ 0..1 swings it toward us on its left hinge;
+    behind it the light (gold), or inside(c, rect) if given."""
+    c.save()
+    if a < 1: c.saveLayer(None, skia.Paint(Alphaf=a))
+    L, T = x - w / 2, y - h; R_ = skia.Rect(L, T, L + w, y); ln = (232, 184, 84) if dark else INK
+    if frame:
+        c.drawRect(skia.Rect(L - 54 + 10, T - 60 + 20, L + w + 64, y + 20), P((40, 26, 10), .4 if not dark else .7, MaskFilter=blur(22))); c.drawRect(skia.Rect(L - 54, T - 60, L + w + 54, y), P((236, 226, 202) if not dark else (36, 28, 18)))
+        for i in range(9): yy = T - 60 + (h + 60) * i / 9; c.drawLine(L - 54, yy, L, yy, stroke(ln, .4, 2)); c.drawLine(L + w, yy, L + w + 54, yy, stroke(ln, .4, 2))
+        c.drawRect(skia.Rect(L - 54, T - 60, L + w + 54, y), stroke(ln, 1, 5)); c.drawRect(R_, stroke(ln, 1, 5))
+    if open_ > 0:
+        if inside: c.save(); c.clipRect(R_); inside(c, R_); c.restore()
+        else:
+            g = skia.GradientShader.MakeLinear([skia.Point(L, 0), skia.Point(L + w, 0)], [C((255, 244, 206)).toColor(), C((240, 190, 80)).toColor()]); c.drawRect(R_, skia.Paint(Shader=g, Alphaf=glow))
+            if dark: light(c, x, y - h * .5, h * 1.1, .55 * glow * open_)
+            else: light(c, x, y - h * .5, h * .9, .30 * glow * open_)
+    an = eio(clamp(open_)) * math.radians(78); fw = w * math.cos(an); z = 1 + .22 * math.sin(an)
+    if fw > 2:
+        m = skia.Matrix(); m.setPolyToPoly([skia.Point(0, 0), skia.Point(w, 0), skia.Point(w, h), skia.Point(0, h)], [skia.Point(L, T), skia.Point(L + fw, T - h * (z - 1) * .5), skia.Point(L + fw, y + h * (z - 1) * .5), skia.Point(L, y)])
+        c.save(); c.concat(m); door_panel(c, w, h, dark, heavy); (c.drawRect(skia.Rect(0, 0, w, h), P((10, 6, 2), .55 * math.sin(an))) if open_ > 0 else None); c.restore()
+        if open_ > 0: c.drawLine(L + fw, T - h * (z - 1) * .5, L + fw, y + h * (z - 1) * .5, stroke(ln, 1, 10 + 30 * math.sin(an)))
+    if a < 1: c.restore()
+    c.restore()
+
+
+def keys(c, x, y, s=1., rot=0., a=1., dark=False, swing=0.):
+    """A ring of three Roman keys (drawn from the bronze ones in the museums): ring bows, square bits with wards."""
+    ln = (250, 214, 130) if dark else INK; c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    if a < 1: c.saveLayer(None, skia.Paint(Alphaf=a))
+    c.drawCircle(6, 12, 70, P((40, 26, 10), .0 if dark else .3, Style=skia.Paint.kStroke_Style, StrokeWidth=14, MaskFilter=blur(8))); c.drawCircle(0, 0, 70, stroke(ln, 1, 15)); c.drawCircle(0, 0, 70, stroke(GOLD2, 1, 7))
+    for i, (an, L) in enumerate(((-30, 230), (4, 280), (36, 200))):
+        c.save(); c.rotate(an + swing * (8 - 6 * i)); c.translate(0, 70)
+        c.drawCircle(0, 34, 34, P(GOLD2)); c.drawCircle(0, 34, 34, stroke(ln, 1, 7)); c.drawCircle(0, 34, 15, P((250, 245, 232) if not dark else (14, 10, 6))); c.drawCircle(0, 34, 15, stroke(ln, 1, 5))
+        r_ = skia.Rect(-12, 64, 12, 64 + L); c.drawRect(r_, P(GOLD2)); c.drawRect(r_, stroke(ln, 1, 5)); [c.drawLine(-12, 64 + q, 12, 64 + q, stroke(ln, .5, 3)) for q in (20, 32)]
+        b = skia.Path(); b.moveTo(10, 64 + L - 64); b.lineTo(64, 64 + L - 64); b.lineTo(64, 64 + L); b.lineTo(10, 64 + L); b.close(); c.drawPath(b, P(GOLD2)); c.drawPath(b, stroke(ln, 1, 5))
+        for j in range(3): c.drawRect(skia.Rect(22 + j * 14, 64 + L - 52, 28 + j * 14, 64 + L - 12), P((250, 245, 232) if not dark else (14, 10, 6)))
+        c.restore()
+    if a < 1: c.restore()
+    c.restore()
+
+
+def hourglass(c, x, y, h, k, rot=0., a=1., dark=False, t=0.):
+    """An hourglass centred on (x, y), h tall; k 0..1 = how much sand has run."""
+    ln = (250, 214, 130) if dark else INK; c.save(); c.translate(x, y); c.rotate(rot); s = h / 1000; c.scale(s, s)
+    if a < 1: c.saveLayer(None, skia.Paint(Alphaf=a))
+    if not dark: c.drawOval(skia.Rect(-300, 470, 330, 540), P((40, 26, 10), .4, MaskFilter=blur(20)))
+    gl = skia.Path(); gl.moveTo(-200, -430); gl.cubicTo(-220, -170, -40, -90, -22, 0); gl.cubicTo(-40, 90, -220, 170, -200, 430); gl.lineTo(200, 430); gl.cubicTo(220, 170, 40, 90, 22, 0); gl.cubicTo(40, -90, 220, -170, 200, -430); gl.close()
+    c.drawPath(gl, P((255, 250, 236) if not dark else (40, 30, 18), .55)); c.save(); c.clipPath(gl, skia.ClipOp.kIntersect, True); top = 1 - clamp(k); sand = GOLD2
+    if top > 0: lv = -24 - 380 * top ** .8; dip = 60 * clamp(k * 6) * top; q = skia.Path(); q.moveTo(-260, lv); q.quadTo(0, lv + dip * 2, 260, lv); q.lineTo(260, 0); q.lineTo(-260, 0); q.close(); c.drawPath(q, P(sand)); c.drawPath(q, stroke(ln, .5, 3))
+    hb = 380 * clamp(k) ** .85
+    if hb > 2: q = skia.Path(); q.moveTo(-260, 432); q.lineTo(-260, 432 - hb * .45); q.quadTo(0, 432 - hb * 1.5, 260, 432 - hb * .45); q.lineTo(260, 432); q.close(); c.drawPath(q, P(sand)); c.drawPath(q, stroke(ln, .5, 3))
+    if 0 < k < 1: c.drawLine(0, 0, 0, 432 - hb * .95, stroke(sand, 1, 7)); [c.drawCircle(3 * math.sin(t * 40 + i), (t * 900 + i * 47) % max(1, 432 - hb) , 3, P((255, 236, 170))) for i in range(9)]
+    c.restore(); c.drawPath(gl, stroke(ln, 1, 7)); c.drawLine(-150, -380, -60, -140, stroke((255, 255, 255), .5 if not dark else .25, 6))
+    for yy in (-470, 470):
+        r_ = skia.RRect.MakeRectXY(skia.Rect(-290, yy - 40, 290, yy + 40), 16, 16); c.drawRRect(r_, P(GOLD2 if not dark else (120, 84, 30))); c.drawRRect(r_, stroke(ln, 1, 6)); c.drawLine(-270, yy, 270, yy, stroke(ln, .4, 3))
+    for xx in (-260, 260):
+        c.drawRect(skia.Rect(xx - 13, -430, xx + 13, 430), P(GOLD2 if not dark else (120, 84, 30))); c.drawRect(skia.Rect(xx - 13, -430, xx + 13, 430), stroke(ln, 1, 5)); [c.drawOval(skia.Rect(xx - 22, q - 12, xx + 22, q + 12), stroke(ln, 1, 5)) for q in (-300, 0, 300)]
+    if a < 1: c.restore()
+    c.restore()
+
+
+def window(c, x, y, w, h, lit=0., dark=False, a=1., shutters=0., arch=False):
+    """One window of an apartment block, centred on (x, y): the frame, the dark room or a warm lamp inside, a cross bar, a sill."""
+    ln = (250, 214, 130) if dark else INK; r_ = skia.Rect(x - w / 2, y - h / 2, x + w / 2, y + h / 2); c.save()
+    if a < 1: c.saveLayer(None, skia.Paint(Alphaf=a))
+    c.drawRect(r_, P(mix((26, 19, 12), (250, 214, 120), lit * .85)))
+    if lit > 0: g = skia.GradientShader.MakeRadial(skia.Point(x, y + h * .15), h * .8, [C((255, 246, 214), lit).toColor(), C((240, 180, 60), lit * .7).toColor(), C((120, 70, 10), lit * .2).toColor()], [0, .5, 1]); c.drawRect(r_, skia.Paint(Shader=g)); light(c, x, y, w * 1.6, (.30 if dark else .16) * lit)
+    c.drawLine(x, y - h / 2, x, y + h / 2, stroke(ln, 1, 6)); c.drawLine(x - w / 2, y - h * .1, x + w / 2, y - h * .1, stroke(ln, 1, 6)); c.drawRect(r_, stroke(ln, 1, 7))
+    c.drawRect(skia.Rect(x - w / 2 - 18, y + h / 2, x + w / 2 + 18, y + h / 2 + 18), P(GOLD2 if dark else (236, 226, 202))); c.drawRect(skia.Rect(x - w / 2 - 18, y + h / 2, x + w / 2 + 18, y + h / 2 + 18), stroke(ln, 1, 4))
+    if shutters > 0:
+        for g_ in (-1, 1):
+            sw = w / 2 * shutters
+            rr =skia.Rect(x - w / 2, y - h / 2, x - w / 2 + sw, y + h / 2) if g_ < 0 else skia.Rect(x + w / 2 - sw, y - h / 2, x + w / 2, y + h / 2); c.drawRect(rr, P(WOOD if not dark else WOODK)); [c.drawLine(rr.left(), rr.top() + q, rr.right(), rr.top() + q, stroke(ln, .6, 3)) for q in np.arange(18, h, 26)]; c.drawRect(rr, stroke(ln, 1, 5))
+    if a < 1: c.restore()
+    c.restore()
+
+
+def insula(c, x, y, w, h, cols, rows, lit, dark=False, a=1., win=(.42, .5)):
+    """The face of a Roman apartment block, (x, y) = middle of its foot. lit(i, j) -> 0..1 for each window."""
+    ln = (250, 214, 130) if dark else INK; L, T = x - w / 2, y - h; c.save()
+    if a < 1: c.saveLayer(None, skia.Paint(Alphaf=a))
+    if not dark: c.drawRect(skia.Rect(L + 14, T + 22, L + w + 24, y + 12), P((40, 26, 10), .4, MaskFilter=blur(20)))
+    c.drawRect(skia.Rect(L, T, L + w, y), P((240, 230, 206) if not dark else (22, 16, 10)))
+    for i in range(int(h / 34)): yy = T + 20 + i * 34; c.drawLine(L, yy, L + w, yy, stroke(ln, .14, 2))
+    c.drawRect(skia.Rect(L - 24, T - 30, L + w + 24, T), P(GOLD2 if not dark else (80, 58, 24))); c.drawRect(skia.Rect(L - 24, T - 30, L + w + 24, T), stroke(ln, 1, 5)); fh = h * .2
+    for i in range(cols):
+        cx_ = L + w * (i + .5) / cols; p = skia.Path(); aw = w / cols * .6; p.moveTo(cx_ - aw / 2, y); p.lineTo(cx_ - aw / 2, y - fh * .6); p.arcTo(skia.Rect(cx_ - aw / 2, y - fh * .6 - aw / 2, cx_ + aw / 2, y - fh * .6 + aw / 2), 180, 180, False); p.lineTo(cx_ + aw / 2, y); c.drawPath(p, P((26, 19, 12) if not dark else (8, 6, 4))); c.drawPath(p, stroke(ln, 1, 5))
+        for j in range(rows):
+            cy_ = T + (h - fh) * (j + .5) / rows; window(c, cx_, cy_, w / cols * win[0], (h - fh) / rows * win[1], lit(i, j), dark)
+    c.drawLine(L, y - fh, L + w, y - fh, stroke(ln, 1, 5)); c.drawRect(skia.Rect(L, T, L + w, y), stroke(ln, 1, 6))
+    if a < 1: c.restore()
+    c.restore()
+
+
+def bolt(c, x, y, s, k, dark=False, a=1.):
+    """An iron bolt on a plate; k 0..1 shoots the bar home."""
+    ln = (250, 214, 130) if dark else INK; c.save(); c.translate(x, y); c.scale(s, s)
+    if a < 1: c.saveLayer(None, skia.Paint(Alphaf=a))
+    c.drawRoundRect(skia.Rect(-120, -44, 40, 44), 10, 10, P((24, 18, 11))); c.drawRoundRect(skia.Rect(-120, -44, 40, 44), 10, 10, stroke((226, 178, 70), 1, 3)); [c.drawCircle(xx, yy, 6, P(GOLD2)) for xx in (-100, 20) for yy in (-26, 26)]
+    c.drawRoundRect(skia.Rect(80, -40, 140, 40), 8, 8, P((24, 18, 11))); c.drawRoundRect(skia.Rect(80, -40, 140, 40), 8, 8, stroke((226, 178, 70), 1, 3)); bx = lerp(-70, 120, eo(clamp(k)))
+    c.drawRect(skia.Rect(-110, -13, bx, 13), P(GOLD2)); c.drawRect(skia.Rect(-110, -13, bx, 13), stroke(ln, 1, 4)); c.drawCircle(lerp(-60, 10, eo(clamp(k))), -26, 13, P(GOLD2)); c.drawCircle(lerp(-60, 10, eo(clamp(k))), -26, 13, stroke(ln, 1, 4))
+    if a < 1: c.restore()
+    c.restore()
+
+
+def thought(c, x, y, w, h, s, f, k, tail=None, rgb=INK, dark=False, seed=1):
+    """A thought bubble with a word in it, scaled in by k; tail = (x, y) of the head that thinks it."""
+    if k <= 0: return
+    r = np.random.default_rng(seed); c.save(); c.translate(x, y); z = .3 + .7 * eo(clamp(k)) + .04 * math.sin(math.pi * clamp(k * 1.4)); c.scale(z, z); p = skia.Path(); n = 11
+    for i in range(n): an = i * 2 * math.pi / n; rr = r.uniform(.16, .24) * min(w, h) * 1.3; p.addCircle(w / 2 * .82 * math.cos(an), h / 2 * .78 * math.sin(an), rr)
+    p.addOval(skia.Rect(-w / 2 * .9, -h / 2 * .85, w / 2 * .9, h / 2 * .85)); q = skia.Op(p, skia.Path(), skia.PathOp.kUnion_PathOp) or p; sh = skia.Path(q); sh.offset(8, 14)
+    bg, ln = ((24, 18, 11), (250, 214, 130)) if dark else ((252, 248, 238), rgb); c.drawPath(sh, P((40, 26, 10), .0 if dark else .35, MaskFilter=blur(14))); c.drawPath(q, P(bg)); c.drawPath(q, stroke(ln, 1, 5)); line(c, s, f, 0, f.getSize() * .32, ln, 1); c.restore()
+    if tail:
+        for i, u in enumerate((.55, .75, .9)):
+            if k > .3 + .2 * i: tx, ty = lerp(x, tail[0], u), lerp(y + h * .4, tail[1], u); rr = 26 - 7 * i; c.drawCircle(tx, ty, rr, P(bg)); c.drawCircle(tx, ty, rr, stroke(ln, 1, 4))
+
+
+def rail(c, x0, x1, y, h, fall=0., dark=False, a=1., gap=120):
+    """A guardrail: posts and a top bar; fall 0..1 knocks it flat, post after post."""
+    ln = (250, 214, 130) if dark else INK; xs = np.arange(x0, x1 + 1, gap); n = len(xs)
+    for i, x in enumerate(xs):
+        an = 88 * ei(clamp(fall * 1.6 - .6 * i / n)); c.save(); c.translate(x, y); c.rotate(an); c.drawRect(skia.Rect(-12, -h, 12, 0), P(GOLD2, a)); c.drawRect(skia.Rect(-12, -h, 12, 0), stroke(ln, a, 5)); c.drawRect(skia.Rect(-16, -h * .78, gap - 16, -h * .78 + 26), P(mix(WOOD, GOLD2, .3) if not dark else (60, 44, 20), a)) if i < n - 1 else None; (c.drawRect(skia.Rect(-16, -h * .78, gap - 16, -h * .78 + 26), stroke(ln, a, 4)) if i < n - 1 else None); c.restore()
+
+
+def chair(c, x, y, s=1., a=1., dark=False, flip=False):
+    """A plain chair seen from the side, (x, y) = where its back leg stands."""
+    ln = (250, 214, 130) if dark else INK; c.save(); c.translate(x, y); c.scale(-s if flip else s, s)
+    if not dark: c.drawOval(skia.Rect(-40, -14, 300, 22), P((40, 26, 10), .35 * a, MaskFilter=blur(12)))
+    p = skia.Path(); p.moveTo(0, 0); p.cubicTo(-6, -200, -30, -380, -50, -560); c.drawPath(p, stroke(ln, a, 22)); c.drawPath(p, stroke(GOLD2, a, 10)); c.drawLine(250, 0, 245, -270, stroke(ln, a, 22)); c.drawLine(250, 0, 245, -270, stroke(GOLD2, a, 10)); c.drawLine(40, -6, 30, -270, stroke(ln, a, 16))
+    c.drawRoundRect(skia.Rect(-14, -300, 290, -262), 10, 10, P(GOLD2, a)); c.drawRoundRect(skia.Rect(-14, -300, 290, -262), 10, 10, stroke(ln, a, 6)); [c.drawLine(-12 - 4 * i, -340 - 60 * i, -34 - 3 * i, -330 - 60 * i, stroke(ln, a, 8)) for i in range(3)]; c.restore()
+
+
+def token(c, x, y, r, s, a=1., spin=1., dark=False, glow=0.):
+    """A bronze token with a numeral, for the three questions. spin = cos of its turn (1 = facing us)."""
+    if a <= 0: return
+    c.save(); c.translate(x, y); c.scale(max(.04, abs(spin)), 1)
+    if not dark: c.drawCircle(10, 18, r, P((40, 26, 10), .42 * a, MaskFilter=blur(14)))
+    if glow: light(c, 0, 0, r * 3, .5 * glow)
+    gr = skia.GradientShader.MakeRadial(skia.Point(-r * .3, -r * .4), r * 1.6, [C((252, 222, 130)).toColor(), C((214, 158, 40)).toColor(), C((130, 84, 14)).toColor()], [0, .5, 1]); c.drawCircle(0, 0, r, skia.Paint(Shader=gr, AntiAlias=True, Alphaf=a)); c.drawCircle(0, 0, r, stroke((70, 44, 6), a, 5)); c.drawCircle(0, 0, r * .82, stroke((110, 70, 10), .8 * a, 3))
+    for i in range(48): z = i * 2 * math.pi / 48; c.drawLine(r * .86 * math.cos(z), r * .86 * math.sin(z), r * .95 * math.cos(z), r * .95 * math.sin(z), stroke((110, 70, 10), .6 * a, 2))
+    if spin > 0: f = F(nr(800, 72), r * .9); line(c, s, f, 2, r * .32 + 3, (90, 56, 6), a); line(c, s, f, 0, r * .32, (255, 240, 190), a * .9)
+    c.restore()
+
+
+# ---------------------------------------------------------------- f08 transitions
+def _door_img(dark=False):
+    def mk():
+        sf = skia.Surface(W // 2, H); c = sf.getCanvas(); door_panel(c, W / 2, H, dark, 0., True); return sf.makeImageSnapshot()
+    return cached(('doorimg', dark), mk)
+
+
+def door_swing(a, b, k, dark=False):
+    """Two door leaves swing shut over a (a thud where they meet), then open away from us onto b, light in the gap."""
+    sf = S(); c = sf.getCanvas(); D = _door_img(dark); w = W / 2; src = [skia.Point(0, 0), skia.Point(w, 0), skia.Point(w, H), skia.Point(0, H)]
+    closing = k < .46; u = eio(k / .46) if closing else (1. if k < .56 else eio((k - .56) / .44)); an = math.radians(82) * ((1 - u) if closing else (u if k >= .56 else 0)); z = (1 + .55 * math.sin(an)) if closing else (1 - .3 * math.sin(an)); fw = w * math.cos(an)
+    c.drawImage(to_img(a if closing else b), 0, 0)
+    if closing: c.drawRect(skia.Rect(0, 0, W, H), P((10, 6, 2), .5 * u))
+    else: c.drawRect(skia.Rect(fw, 0, W - fw, H), P((255, 214, 130), .4 * (1 - u) * (k >= .56), BlendMode=skia.BlendMode.kPlus))
+    for g in (-1, 1):
+        x0 = 0 if g < 0 else W; xe = x0 - g * fw; m = skia.Matrix(); m.setPolyToPoly(src, [skia.Point(x0, 0), skia.Point(xe, CY - CY * z), skia.Point(xe, CY + CY * z), skia.Point(x0, H)] if g < 0 else [skia.Point(xe, CY - CY * z), skia.Point(x0, 0), skia.Point(x0, H), skia.Point(xe, CY + CY * z)])
+        c.drawRect(skia.Rect(xe - 50, 0, xe + 50, H), P((10, 6, 2), .45 * math.sin(an), MaskFilter=blur(36))); c.save(); c.concat(m)
+        if g > 0: c.translate(w, 0); c.scale(-1, 1)
+        c.drawImage(D, 0, 0, LIN, skia.Paint()); c.drawRect(skia.Rect(0, 0, w, H), P((10, 6, 2), .55 * math.sin(an))); c.restore()
+    if not closing and k < .56 or abs(k - .46) < .1: c.drawLine(CX, 0, CX, H, stroke((10, 6, 2), .8, 8))
+    return out(sf)
+
+
+def _keyhole_path(cx, cy, r):
+    p = skia.Path(); p.addCircle(cx, cy - r * .35, r * .62); q = skia.Path(); q.moveTo(cx - r * .26, cy - r * .1); q.lineTo(cx + r * .26, cy - r * .1); q.lineTo(cx + r * .46, cy + r * 1.15); q.lineTo(cx - r * .46, cy + r * 1.15); q.close(); return skia.Op(p, q, skia.PathOp.kUnion_PathOp)
+
+
+def keyhole(a, b, k, cx=CX, cy=CY):
+    """The frame goes dark around a keyhole, and b is what we see through it."""
+    sf = S(); c = sf.getCanvas(); c.drawImage(to_img(a), 0, 0); d = clamp(k * 3); c.drawRect(skia.Rect(0, 0, W, H), P((8, 5, 2), .82 * d * (1 - clamp((k - .7) / .3))))
+    r = lerp(90, 120, clamp(k * 2.5)) + 4200 * ei(clamp((k - .28) / .72)); p = _keyhole_path(cx, cy, r); c.drawPath(p, P((255, 190, 70), .6, Style=skia.Paint.kStroke_Style, StrokeWidth=40, MaskFilter=blur(24)))
+    c.save(); c.clipPath(p, skia.ClipOp.kIntersect, True); z = 1.25 - .25 * eo(k); c.translate(cx, cy); c.scale(z, z); c.translate(-cx, -cy); c.drawImage(to_img(b), 0, 0, LIN, skia.Paint()); c.restore(); c.drawPath(p, stroke((255, 226, 150), 1 - .7 * k, 7)); return out(sf)
+
+
+def mirror_wipe(a, b, k, cx=CX, cy=CY, fx=-1):
+    """A bronze mirror is carried across the frame: inside it, b; it grows until b is all there is."""
+    sf = S(); c = sf.getCanvas(); c.drawImage(to_img(a), 0, 0); e = eio(k); x = lerp(cx + fx * 900, cx, eo(clamp(k * 1.6))); r = 260 + 2100 * ei(clamp((k - .2) / .8))
+    c.drawCircle(x + 18, cy + 30, r, P((10, 6, 2), .45 * (1 - e), MaskFilter=blur(30))); p = skia.Path(); p.addCircle(x, cy, r); c.save(); c.clipPath(p, skia.ClipOp.kIntersect, True); c.drawImage(to_img(b), 0, 0); gx = lerp(x - r, x + r, k); gl = skia.GradientShader.MakeLinear([skia.Point(gx - 160, 0), skia.Point(gx + 160, 0)], [C((255, 246, 214), 0).toColor(), C((255, 246, 214), .5 * (1 - e)).toColor(), C((255, 246, 214), 0).toColor()]); c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=gl, BlendMode=skia.BlendMode.kPlus)); c.restore()
+    c.drawCircle(x, cy, r + 14, stroke((150, 98, 18), 1 - e * .6, 30)); c.drawCircle(x, cy, r + 14, stroke((255, 226, 150), 1 - e * .6, 6)); c.drawCircle(x, cy, r + 30, stroke((40, 26, 10), (1 - e) * .8, 4)); return out(sf)
+
+
+def hourglass_drain(a, b, k, seed=4):
+    """a runs out like the sand of an hourglass: it sinks through a funnel in the middle and b is above it."""
+    r = np.random.default_rng(seed); xs = np.arange(W, dtype=np.float32); e = eio(k); lv = lerp(-260, H + 420, e); dip = 420 * math.sin(math.pi * clamp(k * 1.1)); surf_ = lv + dip * np.exp(-((xs - CX) / 260) ** 2) + 6 * np.sin(xs / 37 + k * 9)
+    yy = np.arange(H, dtype=np.float32)[:, None]; m = (yy < surf_[None, :]).astype(np.float32); edge = np.exp(-((yy - surf_[None, :]) / 6) ** 2)
+    o = a.astype(np.float32) * (1 - m[..., None]) + b.astype(np.float32) * m[..., None]; o = o * (1 - .6 * edge[..., None]) + np.array((236, 186, 80), np.float32) * .6 * edge[..., None]
+    sf = S(); c = sf.getCanvas(); c.drawImage(to_img(o), 0, 0); top = float(surf_[int(CX)])
+    if 0 < k < .95: c.drawRect(skia.Rect(CX - 7, -10, CX + 7, top), P((236, 186, 80), .8)); [c.drawCircle(CX + r.normal(0, 9), r.uniform(0, top), r.uniform(2, 4), P((255, 236, 170), .9)) for _ in range(60)]
+    return out(sf)
+
+
+def window_split(a, b, k, cols=4, rows=2, seed=3, dark=None):
+    """The frame becomes a window of panes; pane after pane lights up and shows b."""
+    r = np.random.default_rng(seed); order = r.permutation(cols * rows); sf = S(); c = sf.getCanvas(); c.drawImage(to_img(a), 0, 0); B = to_img(b); pw, ph = W / cols, H / rows
+    for n, i in enumerate(order):
+        x, y = (i % cols) * pw, (i // cols) * ph; u = clamp(k * 1.7 - .7 * n / (cols * rows)); rr = skia.Rect(x, y, x + pw, y + ph)
+        if u > 0: c.save(); c.clipRect(rr); c.drawImage(B, 0, 0, LIN, skia.Paint(Alphaf=eo(u))); c.drawRect(rr, P((255, 220, 140), .55 * math.sin(math.pi * u), BlendMode=skia.BlendMode.kPlus)); c.restore()
+    fa = 1 - clamp((k - .8) / .2); ln = (40, 26, 10)
+    for i in range(1, cols): c.drawLine(i * pw, 0, i * pw, H, stroke(ln, fa, 22)); c.drawLine(i * pw, 0, i * pw, H, stroke((226, 178, 70), fa, 6))
+    for j in range(1, rows): c.drawLine(0, j * ph, W, j * ph, stroke(ln, fa, 22)); c.drawLine(0, j * ph, W, j * ph, stroke((226, 178, 70), fa, 6))
+    c.drawRect(skia.Rect(0, 0, W, H), stroke(ln, fa, 40)); return out(sf)
+
+
+def lamp_out(a, b, k, cx=CX, cy=CY):
+    """The lamp goes out on a (the dark closes in on one flame), and b comes up from that flame."""
+    sf = S(); c = sf.getCanvas(); h = k < .5; u = eio(k / .5) if h else eio((k - .5) / .5); c.drawImage(to_img(a if h else b), 0, 0); R_ = lerp(1700, 40, u) if h else lerp(40, 1900, u)
+    g = skia.GradientShader.MakeRadial(skia.Point(cx, cy), max(1., R_), [C((8, 5, 2), 0).toColor(), C((8, 5, 2), .3).toColor(), C((8, 5, 2), 1).toColor()], [0, .55, 1]); c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=g)); fl = math.sin(math.pi * k)
+    light(c, cx, cy, 260 * fl + 40, .7 * fl); c.drawOval(skia.Rect(cx - 12 * fl, cy - 34 * fl, cx + 12 * fl, cy + 8 * fl), P((255, 240, 190), fl)); return out(sf)
+
+
+TRS = {'door_swing': lambda t, d: [(t + d * .1, 'whoosh_low', .45, .7), (t + d * .44, 'hit_soft', .9, .62), (t + d * .45, 'punch', .3, .7), (t + d * .7, 'creak', .5)],
+       'keyhole': lambda t, d: [(t + .02, 'latch', .7), (t + d * .55, 'whoosh', .4, .8)], 'mirror_wipe': lambda t, d: [(t + d * .2, 'whoosh', .5, 1.05), (t + d * .45, 'glass', .22, .8), (t + d * .55, 'shimmer', .22)],
+       'hourglass_drain': lambda t, d: [(t, 'sand', .7), (t + d * .7, 'whoosh_low', .35, .8)], 'window_split': lambda t, d: [(t + d * i / 8, 'tap', .22, 1. + .06 * i) for i in range(8)] + [(t + d * .5, 'shimmer', .18)],
+       'lamp_out': lambda t, d: [(t + d * .3, 'snuff', .6), (t + d * .62, 'flame', .45)]}
+
+
+def more_sounds(X):
+    """Recorded effects made from the CC0 library for f08: a creaking door, a latch, a ring of keys, running sand."""
+    if 'creak' in X.BANK: return
+    def creak(): y = X.pitch(X.filt(X.load('transition/kenney-interface-scroll-001.ogg'), 200, 3000), .42); return X.fade(y, .05, .2)
+    def latch(): return X.mixn((X.pitch(X.load('kit/click.ogg'), .55), 1., 0), (X.filt(X.load('impact/kenney-impact-impactpunch-heavy-000.ogg'), 300), .35, .04))
+    def jingle(): g = X.load('ding/kenney-interface-glass-001.ogg'); return X.mixn(*[(X.pitch(g, p), .5, d) for p, d in ((2.3, 0), (2.7, .05), (2.1, .11), (2.9, .16), (2.4, .24), (2.6, .33))], (X.load('kit/impact.ogg'), .6, 0))
+    def sand(): y = X.load('transition/fs-702773-swipe-wav.ogg'); y = X.filt(np.concatenate([X.pitch(y, .55), X.pitch(y, .6)[::-1]]), 1800, 9000); return X.fade(y, .2, .4)
+    X.BANK.update(creak=creak, latch=latch, jingle=jingle, sand=sand)
