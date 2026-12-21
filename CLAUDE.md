@@ -19,6 +19,8 @@ Este projeto usa o Graphify para economizar tokens: em vez de ler os arquivos um
 
 - Skills de vídeo do projeto em `.claude/skills/` (ffmpeg-skill, shorts-from-long, sound-effects, hyperframes, three.js). O que entrou, o que ficou de fora e as edições estão em [.claude/skills/README.md](.claude/skills/README.md).
 
+**Skill viral-instagram-reels (21/12/2026):** usar só no plano de sábado, para revisar ganchos, legendas e chamadas de compartilhamento dos Reels e diagnosticar os que foram mal. Não usar no filme do dia. Onde a skill divergir do padrão do Steadfast (visual, voz, formato Vox), vale o padrão. Se a skill não estiver disponível, seguir sem ela.
+
 ## Vídeos longos
 
 - **Padrão definitivo desde 17/12/2026 (decisão do Everson: "Esse é nosso novo padrão definitivo"; e depois do filme completo: "Altere nossa máquina e nossos arquivos para esses padrões"): Vox × The Steadfast em 16:9, com narrador, música de fundo e efeitos gravados.** Regras em [longform/FORMATO.md](longform/FORMATO.md); técnica e ferramentas em [longform/vox/README.md](longform/vox/README.md). Filme de referência: `longform/vox/exile_full.py` (6:54).
