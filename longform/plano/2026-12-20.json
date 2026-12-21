@@ -1,0 +1,262 @@
+{
+ "semana": "2026-12-20",
+ "aprovado": false,
+ "aprovado_em": null,
+ "resumo": "Semana de 20 a 26/12 (o plano saiu na segunda 21, 07:00: a rotina de sábado travou antes de mandar). 3 longos no padrão Vox definitivo: Steadfast Letters com a Carta 10 (pedido do Everson), o título de busca da semana com Epicteto na quarta e a Carta 18 de Sêneca (escrita no meio das Saturnais) no dia 25. 6 Shorts-ponte (2 por longo); o domingo 20 ficou sem post.",
+ "cadencia": "Longos às 10:00 (YouTube). O de segunda não fica pronto às 10:00 de hoje: proposta é produzir hoje nesta conversa e publicar terça 22 às 10:00 (alternativa: hoje às 18:00, com terça 10:00 de reserva se a porteira não aprovar até 17:30). Quarta e sexta: madrugada (03:17, repescagem 07:17), sem nova confirmação. Shorts às 10:00; o de hoje às 18:00, exceção por causa do atraso.",
+ "metricas_resumo": [
+  "Shorts Vox (só os com 3+ dias): Vox 01 (17/12) 295 views no YouTube, gancho 31%, chegam ao fim 29%, reveem 28%, 1 compartilhamento; Vox 02 (18/12) 42 views, gancho 24%, fim 50% (amostra pequena). Quem fica vai até o fim bem mais que na The Counter (15–25%), mas o gancho caiu de ~50% para 24–31%. O quadro 0 é o problema da semana.",
+  "Instagram: o Vox 01 aparece com 0 views (conferir se foi distribuído; os outros tiveram 38 e 121); alcance segue em ~100 por reel. TikTok (Metricool, Reps 08–13): 128 a 455 views, 0 compartilhamentos; Vox ainda sem dado no Metricool.",
+  "Longos: The Exile (18/12) tem 6 views em 3 dias e ainda não tem impressões medidas; o #6 (11/12) fechou 10 dias com 34 views, 13 impressões e retenção de 27% (43% aos 0:30, 29% em 1:00). O canal continua em 18 inscritos: o gargalo dos longos é alcance, e é por isso que esta semana tem um título de busca e 2 Shorts-ponte por longo.",
+  "Concorrência (páginas grátis, sem créditos): Stoic Journal com 'Being Alone Changes You…' (4,9x, tema da segunda), '7 Stoic Habits… Without Turning Cold' (2,7x, tema da quarta) e 'Before You React, Ask Yourself These 3 Stoic Questions' (2,4x, 3 semanas). Einzelgänger sem vídeo novo desde 20/11.",
+  "vidIQ: saldo 9 créditos até 05/01 (a tabela dizia 74 em 17/12). 65 créditos sumiram sem registro de novo. Não gastei nada; a pesquisa foi toda nas páginas grátis."
+ ],
+ "decisoes_para_o_everson": [
+  "1. Aprovar a semana (um ok), com o longo de segunda indo para terça 22 às 10:00 (recomendado) ou hoje às 18:00.",
+  "2. Depois que o longo de Sêneca entrar no ar: trocar o elemento de vídeo da tela final do The Exile para ele (YouTube Studio, ~30 s) e pôr o 'vídeo relacionado' nos 6 Shorts (lista no doc)."
+ ],
+ "longos": [
+  {
+   "data": "2026-12-22",
+   "data_original": "2026-12-21",
+   "hora": "10:00",
+   "filme": "f08_alone",
+   "serie": "Steadfast Letters",
+   "titulo": "Seneca's Warning to Every Man Who Likes Being Alone",
+   "titulos_top3": [
+    "Seneca's Warning to Every Man Who Likes Being Alone (pedido do Everson)",
+    "Being Alone Is Making You Worse (Seneca's Test) (21/25)",
+    "Seneca's 3 Questions for Men Who Live Alone (20/25)"
+   ],
+   "formato": "carta comentada (Carta 10, 'On living to oneself')",
+   "filosofo": "Seneca",
+   "tema": "Solidão: ficar sozinho te tranca com o homem que você já é; três perguntas dizem se você descansa ou se esconde. A virada: a carta foi escrita pelo próprio Sêneca recolhido depois de Nero (Tácito, Anais 14.56).",
+   "referencia": "Stoic Journal, 'Being Alone Changes You in Ways Most People Never Discover' (4,9x). Adaptado: o tema e a curiosidade 'muda você'. Nosso: a virada contrária (a solidão também piora) e quem escreveu a carta. Base: roteiro do v04b (nunca publicado), refeito.",
+   "gancho_tipo": "história no meio da ação (Crates e o rapaz na estrada), depois da frase do título",
+   "simbolo": "espelho romano de bronze, opaco no começo, que clareia a cada pergunta e no fim mostra a silhueta com a porta aberta atrás",
+   "cenas": [
+    "bloco 1: quadro 0 = thumbnail; estrada romana vazia (Piranesi, Via Ápia), duas figuras em gravura; 'BAD MAN.' em ouro no escuro",
+    "bloco 2: porta de madeira que fecha (door_swing, nova); três fichas de bronze; selo de cera 'Steadfast Letters'; 'company' a marca-texto",
+    "bloco 3: manuscrito riscado em 'avoid'; chaves romanas de bronze (Met Open Access) caem na mesa; celular a tinta; ampulheta de 10 min; 'SKIPPING THE MEETING'",
+    "bloco 4: busto do Pseudo-Sêneca; balões de pensamento que se repetem e crescem; grade que cai; citação 10.5 em IM Fell",
+    "bloco 5: duas janelas iguais (insula), luz que acende numa só; REST / HIDING trocam de lugar; keyhole (nova)",
+    "bloco 6 (virada): Roma em 62 (água-forte), áureo de Nero (Gallica), Tácito em tiras de papel, janelas da casa apagando; 'RESTING? / HIDING?' sobre o espelho opaco",
+    "bloco 7: pilha de cartas com contador até 124; 'A SOUND MIND' na única Quebra de Ouro; o espelho clareia",
+    "bloco 8: folha creme com as 3 linhas; luz da manhã; 'OPEN THE DOOR.' e a porta abre",
+    "bloco 9: espelho com a silhueta e a porta aberta; tela final de 12 s com o vídeo de quarta"
+   ],
+   "transicoes": [
+    "door_swing",
+    "keyhole",
+    "mirror_wipe",
+    "hourglass_drain",
+    "window_split",
+    "ink_mix (uma vez)"
+   ],
+   "musica": "fá menor, harpa e viola solo, quase sem pulso; silêncio antes de 'BAD man'; primeiro acorde maior (fá maior) só em 'a sound mind'",
+   "citacoes": [
+    "Seneca, Letter 10.1 (Gummere, 1917): “I am communing with myself,” replied the youth. “Pray be careful, then,” said Crates, “and take good heed; you are communing with a bad man!”",
+    "Letter 10.1: “avoid the many, avoid the few, avoid even the individual” · “for I dare to trust you with your own self”",
+    "Letter 10.2: “No thoughtless person ought to be left alone” · “the mind displays what fear or shame used to repress”",
+    "Letter 10.4: “pray for a sound mind and for good health, first of soul and then of body.”",
+    "Letter 10.5: “Live among men as if God beheld you; speak with God as if men were listening”",
+    "Tacitus, Annals 14.56 (Church e Brodribb): “he kept the crowds of his visitors at a distance, avoided trains of followers, seldom appeared in Rome, as though weak health or philosophical studies detained him at home.” Todas conferidas em 21/12 no Wikisource."
+   ],
+   "thumbnails": [
+    "A 'BAD COMPANY.' espelho de bronze opaco sobre creme, texto preto, 'BAD' a marca-texto dourado",
+    "B 'WHO'S IN HERE?' porta entreaberta no escuro com fresta dourada",
+    "C 'ALONE?' Pseudo-Sêneca em gravura, metade na sombra"
+   ],
+   "roteiro": "longform/vox/scripts/f08_alone.md (866 palavras, ~6:30; 1ª pergunta em ~1:22)",
+   "playlist": [
+    "Steadfast Letters",
+    "Seneca | Stoic Philosophy"
+   ],
+   "producao": "nesta conversa, depois do ok (a madrugada não roda na terça)",
+   "status": "roteiro"
+  },
+  {
+   "data": "2026-12-23",
+   "hora": "10:00",
+   "filme": "f09_the-father",
+   "titulo": "How to Control Your Emotions Without Going Cold",
+   "titulos_top3": [
+    "How to Control Your Emotions Without Going Cold (23/25)",
+    "A Father Ran From His Sick Daughter. Epictetus Stopped Him. (22/25)",
+    "Stoicism Doesn't Mean Feeling Nothing (Epictetus) (19/25)"
+   ],
+   "busca": "how to control your emotions",
+   "formato": "um conceito a fundo (controle emocional × frieza): o caso do pai de Discursos 1.11, os dois movimentos de Epicteto, a frase sobre as opiniões, 'não como uma estátua' (3.2) e a prática do Manual 16",
+   "filosofo": "Epictetus",
+   "tema": "O homem frio e o homem que foge são o mesmo homem; controlar a emoção não é sentir menos, é ficar.",
+   "referencia": "Stoic Journal, '7 Stoic Habits to Become Mentally Strong Without Turning Cold' (2,7x) + 'The Stoic Secret to Never Letting Anyone Control Your Emotions' (3x). Adaptado: a objeção 'sem ficar frio' e a busca 'control your emotions'. Nosso: uma história real (o pai e a filha doente) no lugar de lista. Tema do v05c, que nunca saiu.",
+   "gancho_tipo": "afirmação com a promessa do título + história no meio da ação",
+   "simbolo": "duas mãos: a de mármore, fria e aberta, e uma mãozinha em traço dourado; no fim a mão viva segura a pequena",
+   "cenas": [
+    "bloco 1: quadro 0 = thumbnail; 'CONTROL' bate em 0,2 s; planta da casa a tinta com um quarto aceso; silhueta sai pela porta; 'HE LEFT.'",
+    "bloco 2: retrato de Epicteto (frontispício de 1715); 'NATURALLY.' carimbado que racha; duas fichas e uma tira em branco",
+    "bloco 3: prancha antiga (só a moldura), régua natural × right que se separa, porta batida / celular à meia-noite / cadeira vazia; 'SO FAR.'",
+    "bloco 4: a planta da casa: mãe, ama e pedagogo acendem em ouro e saem um a um (contador 4 → 0); a frase de 1.11 em IM Fell",
+    "bloco 5 (virada): mão de mármore em close; balão 'I can't handle this' vira corda que puxa a silhueta porta afora; 'ABOUT HIM.' é a única Quebra de Ouro",
+    "bloco 6: estátua romana (Met Open Access) racha e as rachaduras viram as linhas filho / pai / cidadão em ouro; cadeira ao lado da cama com a lua; 'STAY.'",
+    "bloco 7: tempestade em gravura que cabe numa janela pequena; três cartões de cera NAME / FEEL / ACT",
+    "bloco 8: folha creme com a frase e a pergunta; celular que toca e é atendido; as duas mãos se encontram",
+    "bloco 9: calendário romano com dezembro aceso; tela final com o vídeo de sexta"
+   ],
+   "transicoes": [
+    "crack_open",
+    "floorplan_zoom",
+    "rope_pull",
+    "candle_out",
+    "page_turn (uma vez)"
+   ],
+   "musica": "lá menor, quarteto de cordas com tímpano bem baixo (batida de coração); some antes de 'about HIM'; primeiro acorde maior (lá maior) só em 'To STAY'",
+   "citacoes": [
+    "Epictetus, Discourses 1.11 (George Long, 1877): “when my little daughter was sick and was supposed to be in danger, I could not endure to stay with her, but I left home till a person sent me news that she had recovered.” · “I acted naturally” · “your behaviour was not at all an affectionate act.”",
+    "Discourses 1.11: “neither death nor exile nor pain nor anything of the kind is the cause of our doing anything or not doing; but our own opinions and our wills.”",
+    "Discourses 3.2: “I ought not to be free from affects (ἀπαθῆ) like a statue, but I ought to maintain the relations (σχέσεις) natural and acquired, as a pious man, as a son, as a father, as a citizen.”",
+    "Enchiridion 16 (Long): “So far as words then do not be unwilling to show him sympathy, and even if it happens so, to lament with him. But take care that you do not lament internally also.” Todas conferidas em 21/12 (Wikisource e Standard Ebooks)."
+   ],
+   "thumbnails": [
+    "A 'NOT COLD.' mão de mármore aberta no preto, mãozinha dourada chegando pela direita, Anton branco + dourado",
+    "B 'HE RAN.' porta aberta com luz dourada, figura pequena saindo, texto preto em creme",
+    "C 'FEEL IT. STAY.' estátua rachada com luz dourada, fundo ouro escuro"
+   ],
+   "roteiro": "longform/vox/scripts/f09_the-father.md (874 palavras, ~6:35; 1ª parte em ~1:19)",
+   "playlist": [
+    "Epictetus | Stoic Philosophy"
+   ],
+   "status": "roteiro"
+  },
+  {
+   "data": "2026-12-25",
+   "hora": "10:00",
+   "filme": "f10_december",
+   "titulo": "Rome Went Wild Every December. Seneca Wrote This.",
+   "titulos_top3": [
+    "Rome Went Wild Every December. Seneca Wrote This. (22/25)",
+    "Seneca's Strange Advice for the Holidays (21/25)",
+    "Why the Richest Stoic Practiced Being Poor (20/25)"
+   ],
+   "formato": "um dia aplicado: o 25 de dezembro de um homem de hoje, hora a hora (10:00 a mesa, 15:00 o copo, 23:00 o medo), com a Carta 18",
+   "filosofo": "Seneca",
+   "tema": "Ficar na festa do seu jeito, e treinar o pouco enquanto se tem muito ('Is this the condition that I feared?'). A virada: Sêneca tirou a prática de Epicuro, 'o mestre do prazer', e chama o prazer dela de 'steadfast and sure'.",
+   "referencia": "A onda de fim de ano (Stoic Journal, 'The Stoic Wake-Up Call You Need Before Another Year Disappears', 2,7x; STOIC QYRON '2027' 80–429x em canais pequenos). Adaptado: o fim de ano no gancho. Nosso: um texto escrito de fato em dezembro, no meio de uma festa romana, sem 'motivação de ano novo'.",
+   "gancho_tipo": "citação que choca ('the city is at this very moment in a sweat') com a promessa do título",
+   "simbolo": "o pão carbonizado de Pompeia: no meio da mesa cheia, sozinho na mesa vazia às 23:00, e no fim se parte em ouro em 3 dias marcados de janeiro",
+   "cenas": [
+    "bloco 1: quadro 0 = thumbnail; 'DECEMBER' bate em 0,2 s; afresco de banquete em gravura; velas de cera acendendo; sigillaria caindo; pilleus pousando num busto; 'A YEAR.'",
+    "bloco 2: a mesa de hoje a tinta com a conta de janeiro sob o prato; fichas TABLE / GLASS / FEAR",
+    "bloco 3: relógio de sol romano marcando 10:00 (volta às 15:00 e 23:00, padrão visual); a multidão × o homem do canto × o terceiro sentado do seu jeito; 'DIFFERENT.'",
+    "bloco 4: taça de vidro romana (Met Open Access) que enche 4 vezes; a mão cobre a taça; balança COURAGE / SELF-CONTROL",
+    "bloco 5: casa no escuro, o pão sozinho; 18.5 em IM Fell; 'IS THIS IT?' se escreve devagar (o respiro do filme)",
+    "bloco 6: relevo da Coluna de Trajano (soldados cavando) montado peça por peça; 'BEFORE IT COMES.'; calendar_flip para janeiro",
+    "bloco 7 (virada): busto de Epicuro (Met Open Access); água, farinha e casca de pão; STEADFAST é a única Quebra de Ouro",
+    "bloco 8: calendário de janeiro com 3 dias marcados pela estrela de 4 pontas; folha 'what I'm afraid of losing'; o pão se parte em ouro",
+    "bloco 9: a mesa de hoje com uma cadeira reservada; tela final com o Steadfast Letters de 28/12"
+   ],
+   "transicoes": [
+    "calendar_flip",
+    "tablecloth_pull",
+    "candle_light",
+    "bread_break",
+    "glass_fill"
+   ],
+   "musica": "si bemol maior festivo (glockenspiel, pandeiro, pizzicato) que se desmancha às 23:00 num oboé sozinho em sol menor; volta em si bemol maior pleno só em 'steadfast and sure'",
+   "citacoes": [
+    "Seneca, Letter 18.1 (Gummere, 1917): “It is the month of December, and yet the city is at this very moment in a sweat.” · “Once December was a month; now it is a year.”",
+    "Letter 18.4: “It shows much more courage to remain dry and sober when the mob is drunk and vomiting; but it shows greater self-control to refuse to withdraw oneself and to do what the crowd does, but in a different way” · “For one may keep holiday without extravagance.”",
+    "Letter 18.5: “Set aside a certain number of days, during which you shall be content with the scantiest and cheapest fare, with coarse and rough dress, saying to yourself the while: “Is this the condition that I feared?””",
+    "Letter 18.6: “If you would not have a man flinch when the crisis comes, train him before it comes.”",
+    "Letter 18.9–10: “Even Epicurus, the teacher of pleasure, used to observe stated intervals…” · “a pleasure that is steadfast and sure.” Saturnais conferidas em Macróbio 1.10 / Smith's Dictionary (LacusCurtius) e Encyclopaedia Romana. Tudo conferido em 21/12."
+   ],
+   "thumbnails": [
+    "A 'IS THIS IT?' o pão de Pompeia sozinho num prato de barro, fundo creme, 'IT?' a marca-texto dourado",
+    "B 'DEC = A YEAR.' afresco de banquete em gravura com faixa preta e texto dourado",
+    "C 'PRACTICE POOR.' busto de Sêneca em ouro no escuro com uma vela"
+   ],
+   "roteiro": "longform/vox/scripts/f10_december.md (853 palavras, ~6:25; 1ª parte em ~1:20)",
+   "playlist": [
+    "Seneca | Stoic Philosophy"
+   ],
+   "status": "roteiro"
+  }
+ ],
+ "shorts": [
+  {
+   "data": "2026-12-21",
+   "hora": "18:00",
+   "id": "s04_ten-minutes",
+   "longo": "f08_alone",
+   "gancho": "Alone for 10 minutes. Phone out by minute 1.",
+   "historia": "Crates e o rapaz na estrada (Carta 10.1)",
+   "citacao": "“…you are communing with a bad man!” Seneca, Letter 10",
+   "objeto": "ampulheta de 10 minutos",
+   "final": "Who's in the room with you?",
+   "redes": "YouTube e Instagram pelo motor (sem TikTok: o mês fica nos 20 do Metricool)",
+   "nota": "18:00 só hoje, por causa do atraso"
+  },
+  {
+   "data": "2026-12-22",
+   "hora": "10:00",
+   "id": "s05_closed-door",
+   "longo": "f08_alone",
+   "gancho": "Rome's richest teacher. 3 years, almost never seen.",
+   "historia": "Sêneca recolhido depois de Nero (Tácito, Anais 14.56) e as cartas que escreveu",
+   "citacao": "“…pray for a sound mind…” Seneca, Letter 10",
+   "objeto": "porta romana com tranca de bronze",
+   "final": "Resting, or hiding?",
+   "redes": "YouTube, Instagram, TikTok"
+  },
+  {
+   "data": "2026-12-23",
+   "hora": "10:00",
+   "id": "s06_he-left",
+   "longo": "f09_the-father",
+   "gancho": "His daughter was sick. He left the house.",
+   "historia": "o pai de Discursos 1.11 e a pergunta de Epicteto",
+   "citacao": "“…your behaviour was not at all an affectionate act.” Epictetus, Discourses 1.11",
+   "objeto": "planta de casa romana com um quarto aceso",
+   "final": "Was it love?",
+   "redes": "YouTube, Instagram, TikTok"
+  },
+  {
+   "data": "2026-12-24",
+   "hora": "10:00",
+   "id": "s07_statue",
+   "longo": "f09_the-father",
+   "gancho": "Christmas Eve. 1 call you keep not making.",
+   "historia": "Epicteto: 'not like a statue' (Discursos 3.2)",
+   "citacao": "“I ought not to be free from affects like a statue…” Epictetus, Discourses 3.2",
+   "objeto": "mão de mármore",
+   "final": "Call him?",
+   "redes": "YouTube, Instagram, TikTok"
+  },
+  {
+   "data": "2026-12-25",
+   "hora": "10:00",
+   "id": "s08_hard-bread",
+   "longo": "f10_december",
+   "gancho": "Rome took days off for December. Seneca: eat hard bread.",
+   "historia": "as Saturnais e a ordem da Carta 18.5–7",
+   "citacao": "“Is this the condition that I feared?” Seneca, Letter 18",
+   "objeto": "pão de Pompeia",
+   "final": "Is this what you feared?",
+   "redes": "YouTube, Instagram, TikTok"
+  },
+  {
+   "data": "2026-12-26",
+   "hora": "10:00",
+   "id": "s09_fourth-glass",
+   "longo": "f10_december",
+   "gancho": "4th glass. 3 p.m. Everyone's watching.",
+   "historia": "Carta 18.4: ficar na festa do seu jeito",
+   "citacao": "“…to do what the crowd does, but in a different way.” Seneca, Letter 18",
+   "objeto": "taça de vidro romana",
+   "final": "Stay. Your way.",
+   "redes": "YouTube, Instagram, TikTok"
+  }
+ ],
+ "regras_dos_shorts_da_semana": "Gancho caiu para 24–31% nos Vox 01 e 02: o quadro 0 traz o número e a pessoa com a cena já aberta, e algo grande muda até 0,2 s (nada de mapa ou papel vazio entrando). Medir o gancho destes 6 contra os Vox 01–03.",
+ "auditoria_variedade": "Últimos 7 longos publicados + esta semana: v02 história real, v03 diagnóstico, v06 duelo, long07 história real, f08 carta comentada, f09 conceito a fundo, f10 um dia aplicado (nenhum formato mais de 2 vezes; nada repetido em dias seguidos). Sêneca 3 vezes em 7 (long07, f08, f10), no limite e nunca em dias seguidos. Títulos com estruturas novas ('How to X Without Y'; '[Lugar] Went Wild… [Pessoa] Wrote This.'). Segunda usa 'três perguntas'; a quarta foi reescrita para não repetir essa estrutura (dois movimentos e uma frase)."
+}

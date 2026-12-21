@@ -22,6 +22,22 @@ Regra do Everson (03/12/2026): os vídeos longos se guiam sempre por canais que 
 | Stoic Wisdom Quotes (@stoicwisdomquotes) | 533 mil | ensaio narrado, sem rosto | **~8:42** | o mais perto da nossa duração; público mais velho (40–50+), então adaptamos o endereçamento por idade |
 | Stoic Saga (@stoic-saga101) | 179 mil, mediana ~5 mil | longo, sem rosto, 3,6 vídeos/semana | ~1h06 | volume alto parecido com o nosso: mostra o que estoura e o que flopa no mesmo canal |
 
+## Outliers novos (atualizado em 21/12/2026)
+
+Lidos de graça no outlierkit.com (Stoic Journal, atualizado em 07/12) e no vidiq.com/youtube-stats (Einzelgänger, 05/12). A página da Stoic Saga no outlierkit deu 404. Nenhum crédito do vidIQ gasto.
+
+| Canal | Título | Views | Múltiplo | Quando | Uso no plano de 20/12 |
+|---|---|---|---|---|---|
+| Stoic Journal | Being Alone Changes You in Ways Most People Never Discover | 44 mil | 4,9x | ~3 meses | tema da segunda (Carta 10), com a virada contrária |
+| Stoic Journal | Give Me 37 Minutes to Help You Take Back Control of Your Life | 27 mil | 3x | ~2 semanas | — (promessa de tempo; anotar para um longo de janeiro) |
+| Stoic Journal | The Stoic Secret to Never Letting Anyone Control Your Emotions | 27 mil | 3x | ~3 meses | busca "control your emotions" da quarta |
+| Stoic Journal | 7 Stoic Habits to Become Mentally Strong Without Turning Cold | 24 mil | 2,7x | ~2 semanas | "without going cold" da quarta |
+| Stoic Journal | The Stoic Wake-Up Call You Need Before Another Year Disappears | 24 mil | 2,7x | ~4 semanas | fim de ano na sexta |
+| Stoic Journal | Before You React, Ask Yourself These 3 Stoic Questions | 21 mil | 2,4x | ~3 semanas | confirma a estrutura de "3 perguntas" da segunda |
+| Einzelgänger | You're Making Happiness Too Difficult — Arthur Schopenhauer | 122 mil | 1,1x | 20/11 | último vídeo dele; nada novo desde então |
+
+**Leitura (21/12):** a Stoic Journal está com momento de 0,8x e 14 dias sem postar; o que ainda rende nela é solidão, controle emocional sem frieza e reset de fim de ano, os três temas da nossa semana. O padrão de título que funciona lá ("The Stoic Secret to…", "| STOICISM") é de lista e caça-busca; pegamos a palavra-chave ("control your emotions"), não a fórmula.
+
 ## Outliers novos (atualizado em 12/12/2026)
 
 Desta vez as páginas públicas (vidiq.com/youtube-stats e outlierkit.com) não abriram na sessão automática (a leitura de sites pediu uma aprovação que ninguém estava lá para dar). Usei o `vidiq_outliers` dentro do orçamento da semana: 2 consultas, 10 créditos (linha "12–18/12" abaixo). Múltiplo = views ÷ vídeo típico do canal, como o vidIQ mede.
@@ -122,6 +138,7 @@ Regras:
 | até 12/12 | **gastos sem registro** em outras sessões (o `vidiq_balance` mostrou 91 antes da rotina de sábado, e a tabela dizia 130) | 39 | 91 |
 | 12/12 | 2 buscas de outliers de longos (canais de referência, 6 meses; nicho, último mês, canais até 300 mil) | 10 | 81 |
 | 17/12 | amostra de narrador em diálogo (Brian + George, ElevenLabs), 682 caracteres, aprovada pelo Everson; sai da reserva (15 → 8) | 7 | 74 |
+| até 19/12 | **gastos sem registro** de novo: o `vidiq_balance` de 19/12 mostrou 9 créditos (a tabela dizia 74). Ninguém anotou o uso. A semana 19–25/12 não tem saldo para outliers nem notas de thumbnail; só páginas grátis até 05/01 | 65 | 9 |
 
 ## Thumbnails dos outliers (05/12/2026)
 
