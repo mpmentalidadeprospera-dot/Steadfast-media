@@ -31,7 +31,7 @@ Why would a rich man practice being poor? <breath> Because, he says, it is while
 
 ## 7 · Até o mestre do prazer (a virada)
 
-And here's the part nobody tells you. <breath> Seneca didn't invent this. He took it from the man he himself calls the teacher of PLEASURE. <short pause> Epicurus. <breath> He even boasted he could live on less than a penny. <short pause> Every so often, Epicurus ate as little as he could... to see if he was any less happy. <short pause> Water. Barley meal. Crusts of barley bread. <breath> And there is pleasure in it, Seneca says. Not the shifty, fleeting kind... that needs a fillip now and then. <breath> A pleasure... that is steadfast and sure. <long pause> STEADFAST. <short pause> His word... two thousand years before it was ours. <breath> The pleasure of knowing... you'll be fine with less.
+And here's the part nobody tells you. <breath> Seneca didn't invent this. He says he took it from great teachers. <short pause> And one of them is the last man you'd expect. <breath> The man he himself calls the teacher of PLEASURE. <short pause> Epicurus. <breath> He even boasted he could live on less than a penny. <short pause> Every so often, Epicurus ate as little as he could... to see if he was any less happy. <short pause> Water. Barley meal. Crusts of barley bread. <breath> And there is pleasure in it, Seneca says. Not the shifty, fleeting kind... that needs a fillip now and then. <breath> A pleasure... that is steadfast and sure. <long pause> STEADFAST. <short pause> His word... two thousand years before it was ours. <breath> The pleasure of knowing... you'll be fine with less.
 
 ## 8 · Você
 

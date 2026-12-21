@@ -28,7 +28,7 @@ And now the third question. The one that decides whether a lonely year MAKES you
 
 ## 6 · Quem escreveu a carta (a virada)
 
-Now look at the man who wrote this. <breath> Rome. The year sixty-two. Seneca is one of the richest men in the empire... and the teacher of the emperor. NERO. <short pause> He has just asked Nero to take everything back. And Nero said no. <breath> So Seneca disappears in plain sight. <short pause> The historian Tacitus says he kept the crowds of visitors at a distance... avoided trains of followers... and seldom appeared in Rome. <breath> As though weak health... or his books... kept him at home. <long pause> That's where these letters come from. A closed door. <breath> So was Seneca resting? Or was he HIDING?
+Now look at the man who wrote this. <breath> Rome. The year sixty-two. Seneca is one of the richest men in the empire... and the emperor's old teacher. <short pause> The emperor is NERO. <short pause> He has just asked Nero to take everything back. And Nero said no. <breath> So Seneca disappears in plain sight. <short pause> The historian Tacitus says he kept the crowds of visitors at a distance... avoided trains of followers... and seldom appeared in Rome. <breath> As though weak health... or his books... kept him at home. <long pause> That's where these letters come from. A closed door. <breath> So was Seneca resting? Or was he HIDING?
 
 ## 7 · O que ele fez com a porta fechada
 
