@@ -196,7 +196,7 @@
    "final": "Who's in the room with you?",
    "redes": "YouTube e Instagram pelo motor (sem TikTok: o mês fica nos 20 do Metricool)",
    "nota": "18:00 só hoje, por causa do atraso",
-   "status": "agendado (fila 2026-12-21_vox04_ten-minutes, 18:00, Instagram e YouTube)"
+   "status": "agendado (2026-12-21_vox04_ten-minutes); Instagram e YouTube"
   },
   {
    "data": "2026-12-22",
@@ -208,7 +208,8 @@
    "citacao": "“…pray for a sound mind…” Seneca, Letter 10",
    "objeto": "porta romana com tranca de bronze",
    "final": "Resting, or hiding?",
-   "redes": "YouTube, Instagram, TikTok"
+   "redes": "YouTube, Instagram, TikTok",
+   "status": "agendado (2026-12-22_vox05_closed-door); Instagram, YouTube e TikTok"
   },
   {
    "data": "2026-12-23",
@@ -220,7 +221,8 @@
    "citacao": "“…your behaviour was not at all an affectionate act.” Epictetus, Discourses 1.11",
    "objeto": "planta de casa romana com um quarto aceso",
    "final": "Was it love?",
-   "redes": "YouTube, Instagram, TikTok"
+   "redes": "YouTube, Instagram, TikTok",
+   "status": "agendado (2026-12-23_vox06_he-left); Instagram, YouTube e TikTok"
   },
   {
    "data": "2026-12-24",
@@ -232,7 +234,8 @@
    "citacao": "“I ought not to be free from affects like a statue…” Epictetus, Discourses 3.2",
    "objeto": "mão de mármore",
    "final": "Call him?",
-   "redes": "YouTube, Instagram, TikTok"
+   "redes": "YouTube, Instagram, TikTok",
+   "status": "agendado (2026-12-24_vox07_statue); Instagram, YouTube e TikTok"
   },
   {
    "data": "2026-12-25",
@@ -244,7 +247,8 @@
    "citacao": "“Is this the condition that I feared?” Seneca, Letter 18",
    "objeto": "pão de Pompeia",
    "final": "Is this what you feared?",
-   "redes": "YouTube, Instagram, TikTok"
+   "redes": "YouTube, Instagram, TikTok",
+   "status": "agendado (2026-12-25_vox08_hard-bread); Instagram, YouTube e TikTok"
   },
   {
    "data": "2026-12-26",
@@ -256,7 +260,8 @@
    "citacao": "“…to do what the crowd does, but in a different way.” Seneca, Letter 18",
    "objeto": "taça de vidro romana",
    "final": "Stay. Your way.",
-   "redes": "YouTube, Instagram, TikTok"
+   "redes": "YouTube, Instagram, TikTok",
+   "status": "agendado (2026-12-26_vox09_fourth-glass); Instagram, YouTube e TikTok"
   }
  ],
  "regras_dos_shorts_da_semana": "Gancho caiu para 24–31% nos Vox 01 e 02: o quadro 0 traz o número e a pessoa com a cena já aberta, e algo grande muda até 0,2 s (nada de mapa ou papel vazio entrando). Medir o gancho destes 6 contra os Vox 01–03.",
