@@ -1,5 +1,5 @@
 # Relatório do Steadfast
-_Atualizado em 21/12/2026 06:23 (horário de Brasília). Gerado pelo motor; não edite à mão._
+_Atualizado em 21/12/2026 07:12 (horário de Brasília). Gerado pelo motor; não edite à mão._
 
 ## Seguidores
 - **Instagram:** 14
@@ -11,7 +11,7 @@ _Atualizado em 21/12/2026 06:23 (horário de Brasília). Gerado pelo motor; não
 |---|---|---|---|---|---|---|---|---|
 | instagram | 20 | 1.9k | 98 | 53% | 36% | — | — | 0% |
 | youtube | 25 | 11.3k | 452 | 47% | 57% | 19% | 19% | 0% |
-| tiktok | 0 | — | — | — | — | — | — | — |
+| tiktok | 16 | 4.1k | 259 | — | — | — | — | 0% |
 
 ## Top 10 dos últimos 30 dias
 | Data | Rede | Post | Views | Gancho | Retenção | Fim | Reveem | Compart. | Salv. |
@@ -25,7 +25,7 @@ _Atualizado em 21/12/2026 06:23 (horário de Brasília). Gerado pelo motor; não
 | 2026-11-26 | youtube | [Day 1 was 400 days ago. — Marcus Aurelius](https://youtube.com/shorts/FpULbgYgpII) | 1k | 53% | 61% | 17% | 16% | 2 | — |
 | 2026-12-06 | youtube | [1,440 minutes today. How many were yours? – Marcus Aurelius ](https://youtube.com/shorts/EKjmyspEgTg) | 512 | 38% | 50% | 9% | 9% | 0 | — |
 | 2026-12-03 | youtube | [2 hours of scrolling. 0 pages read. – Seneca / The Counter, ](https://youtube.com/shorts/nsXiOKFCALk) | 477 | 34% | 68% | 17% | 15% | 0 | — |
-| 2026-12-09 | youtube | [14 drafts of the text you'll send him.](https://youtube.com/shorts/UOsD-17HAIk) | 362 | 50% | 54% | 16% | 13% | 0 | — |
+| 2026-12-10 | tiktok | [7 rejections this month. The 8th is open. Seneca wrote to hi](https://www.tiktok.com/@thesteadfast.co/video/7717660296415923462) | 455 | — | — | — | — | 0 | — |
 
 ## Vídeos longos (YouTube)
 | Data | Vídeo | Views | Impressões | CTR | Duração média | Retenção | Inscritos | De onde vêm |
