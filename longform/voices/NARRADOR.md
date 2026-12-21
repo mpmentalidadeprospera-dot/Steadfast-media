@@ -25,6 +25,8 @@ commanding and energetic, rich vocal modulation, strong emphasis, dramatic pause
 
 **Situação em 17/12/2026 (16:59): chave criada e secret `GEMINI_API_KEY` no GitHub; teste do bloco 1 do The Exile passou (voz `en-us-jett`, 22 s, sem cobrança).** A voz da API sai um pouco mais aguda e rápida que a do AI Studio (147 Hz e 175 palavras/min, contra 126 Hz e 162), fora da faixa de 110 a 135 Hz. O Everson ouviu e aprovou: "está diferente, mas ainda está bom". A API passa a ser o caminho padrão. **Regra: nunca misture blocos da API com blocos do AI Studio no mesmo filme.** Cota grátis esgotada responde 429 e não cobra.
 
+**Cota grátis (medida em 21/12/2026): 10 pedidos por dia** no `gemini-3.8-flash-tts` (o erro 429 diz "limit: 10 requests per day on Free Tier"). Um filme tem 9 blocos, então **dá um filme por dia**. A cota zera às 05:00 de Brasília (meia-noite do Pacífico). Regravar um bloco gasta um pedido do dia. Por isso o sábado grava o filme de segunda, e as narrações de quarta e sexta saem na segunda e na terça (ou no dia anterior de cada filme), sempre depois das 05:00.
+
 ## Gravar pelo AI Studio (reserva, precisa do computador dele ligado)
 
 1. Chrome do computador dele, aba nova em `aistudio.google.com/generate-speech` (a conta Google dele já está conectada; ~10 s para carregar).

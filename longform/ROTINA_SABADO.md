@@ -23,7 +23,7 @@ Um ok por semana (pedido dele, 17/12/2026: "Eu aprovo o plano no sábado, e aí 
 ## 4. Com o ok, na mesma conversa
 
 1. `"aprovado": true` e `"aprovado_em"` no plano. Commit. **Só o "sim" do Everson muda esse campo.**
-2. **Gravar as 3 narrações** (é o que depende de mais coisa, então vem primeiro):
+2. **Gravar as narrações** (é o que depende de mais coisa, então vem primeiro). A cota grátis do Gemini é de 10 pedidos por dia, ou seja, um filme de 9 blocos por dia ([voices/NARRADOR.md](voices/NARRADOR.md)): no sábado, grave o filme de segunda; agende (send_later para esta conversa) a de quarta para domingo depois das 05:00 e a de sexta para segunda depois das 05:00:
    - **Nuvem:** commit de `requests/<filme>.json` com `{"variants": [{"name": "<filme>", "engine": "gemini", "blocks": ""}]}`. O workflow Narração grava na branch `narracao` (pasta `<filme>/`). Precisa do secret `GEMINI_API_KEY`. Um pedido por push, e espere um terminar antes do outro (a branch é reescrita a cada rodada).
    - **Reserva, se o secret falhar ou a cota acabar:** AI Studio pelo Chrome do computador dele ([voices/NARRADOR.md](voices/NARRADOR.md), "Gravar pelo AI Studio"). Precisa do computador ligado.
    - **Se nenhum dos dois der:** diga a ele na hora, em uma frase, o que falta. A madrugada não grava voz pelo computador.
