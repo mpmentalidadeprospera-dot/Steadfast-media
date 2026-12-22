@@ -1,7 +1,19 @@
 {
-  "collected_at": "2026-12-21T19:15:18Z",
+  "collected_at": "2026-12-22T09:24:17Z",
   "channel": "The Steadfast",
   "videos": [
+    {
+      "id": "AfSKkO_yXcE",
+      "title": "Alone for 10 minutes. Phone out by minute 1. | Seneca, Letter 10",
+      "published_at": "2026-12-21T21:08:31Z",
+      "duration_s": 19.0,
+      "privacy": "public",
+      "views_public": 54,
+      "likes_public": 0,
+      "comments_public": 0,
+      "analytics": {},
+      "traffic_sources": {}
+    },
     {
       "id": "tbQSpIsxiNo",
       "title": "$534 on a new you. 0 reps. | The lamp of Epictetus",
@@ -11,8 +23,25 @@
       "views_public": 215,
       "likes_public": 1,
       "comments_public": 0,
-      "analytics": {},
-      "traffic_sources": {}
+      "analytics": {
+        "views": 212,
+        "engagedViews": 53,
+        "estimatedMinutesWatched": 12,
+        "averageViewDuration": 11,
+        "averageViewPercentage": 57.86,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      },
+      "traffic_sources": {
+        "SHORTS": 205,
+        "YT_OTHER_PAGE": 5,
+        "SUBSCRIBER": 1,
+        "YT_SEARCH": 1,
+        "NO_LINK_OTHER": 0
+      }
     },
     {
       "id": "9EbZZ9oUVeU",
@@ -20,15 +49,15 @@
       "published_at": "2026-12-18T13:08:41Z",
       "duration_s": 19.0,
       "privacy": "public",
-      "views_public": 45,
+      "views_public": 46,
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {
-        "views": 42,
-        "engagedViews": 10,
+        "views": 49,
+        "engagedViews": 11,
         "estimatedMinutesWatched": 3,
-        "averageViewDuration": 16,
-        "averageViewPercentage": 86.24,
+        "averageViewDuration": 17,
+        "averageViewPercentage": 91.18,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -36,7 +65,7 @@
         "subscribersLost": 0
       },
       "traffic_sources": {
-        "SHORTS": 37,
+        "SHORTS": 42,
         "YT_SEARCH": 3,
         "YT_CHANNEL": 1,
         "YT_OTHER_PAGE": 1,
@@ -53,11 +82,11 @@
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {
-        "views": 6,
-        "engagedViews": 4,
-        "estimatedMinutesWatched": 13,
-        "averageViewDuration": 103,
-        "averageViewPercentage": 24.95,
+        "views": 9,
+        "engagedViews": 7,
+        "estimatedMinutesWatched": 23,
+        "averageViewDuration": 141,
+        "averageViewPercentage": 34.19,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -65,8 +94,8 @@
         "subscribersLost": 0
       },
       "traffic_sources": {
+        "RELATED_VIDEO": 5,
         "YT_CHANNEL": 3,
-        "RELATED_VIDEO": 2,
         "SUBSCRIBER": 1
       }
     },
@@ -76,7 +105,7 @@
       "published_at": "2026-12-17T13:08:48Z",
       "duration_s": 19.0,
       "privacy": "public",
-      "views_public": 295,
+      "views_public": 296,
       "likes_public": 2,
       "comments_public": 0,
       "analytics": {
@@ -249,7 +278,7 @@
       "published_at": "2026-12-08T13:07:47Z",
       "duration_s": 19.0,
       "privacy": "public",
-      "views_public": 1257,
+      "views_public": 1258,
       "likes_public": 19,
       "comments_public": 0,
       "analytics": {
@@ -312,7 +341,7 @@
       "likes_public": 1,
       "comments_public": 0,
       "analytics": {
-        "views": 48,
+        "views": 47,
         "engagedViews": 27,
         "estimatedMinutesWatched": 74,
         "averageViewDuration": 153,
@@ -431,11 +460,11 @@
       "likes_public": 6,
       "comments_public": 0,
       "analytics": {
-        "views": 194,
-        "engagedViews": 171,
-        "estimatedMinutesWatched": 374,
-        "averageViewDuration": 121,
-        "averageViewPercentage": 20.93,
+        "views": 195,
+        "engagedViews": 172,
+        "estimatedMinutesWatched": 375,
+        "averageViewDuration": 120,
+        "averageViewPercentage": 20.86,
         "likes": 6,
         "comments": 0,
         "shares": 2,
@@ -443,7 +472,7 @@
         "subscribersLost": 0
       },
       "traffic_sources": {
-        "RELATED_VIDEO": 162,
+        "RELATED_VIDEO": 163,
         "SUBSCRIBER": 13,
         "NO_LINK_OTHER": 7,
         "YT_SEARCH": 5,
