@@ -1,5 +1,5 @@
 # Relatório do Steadfast
-_Atualizado em 22/12/2026 06:24 (horário de Brasília). Gerado pelo motor; não edite à mão._
+_Atualizado em 22/12/2026 13:59 (horário de Brasília). Gerado pelo motor; não edite à mão._
 
 ## Seguidores
 - **Instagram:** 14
@@ -9,8 +9,8 @@ _Atualizado em 22/12/2026 06:24 (horário de Brasília). Gerado pelo motor; não
 ## Últimos 30 dias por rede
 | Rede | Posts | Views | Média de views | Gancho médio | Retenção média | Chegam ao fim | Reveem | Compart. por 100 views |
 |---|---|---|---|---|---|---|---|---|
-| instagram | 20 | 1.8k | 90 | 55% | 27% | — | — | 0% |
-| youtube | 25 | 11.3k | 452 | 47% | 57% | 19% | 19% | 0% |
+| instagram | 21 | 1.9k | 88 | 55% | 27% | — | — | 0% |
+| youtube | 27 | 11.3k | 419 | 47% | 57% | 19% | 19% | 0% |
 | tiktok | 15 | 4k | 267 | — | — | — | — | 0% |
 
 ## Top 10 dos últimos 30 dias
@@ -30,7 +30,8 @@ _Atualizado em 22/12/2026 06:24 (horário de Brasília). Gerado pelo motor; não
 ## Vídeos longos (YouTube)
 | Data | Vídeo | Views | Impressões | CTR | Duração média | Retenção | Inscritos | De onde vêm |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-18 | [Rome Took Everything From Seneca. Except Two Thing](https://www.youtube.com/watch?v=1txP18KbTr4) | 9 | 261 | 1.5% | 2:21 | 34% | 0 | sugeridos 56%, canal 33% |
+| 2026-12-22 | [Seneca's Warning to Every Man Who Likes Being Alon](https://www.youtube.com/watch?v=KF2sSetwvFQ) | 4 | — | — | — | — | — | — |
+| 2026-12-18 | [Rome Took Everything From Seneca. Except Two Thing](https://www.youtube.com/watch?v=1txP18KbTr4) | 9 | 260 | 1.5% | 2:21 | 34% | 0 | sugeridos 56%, canal 33% |
 | 2026-12-11 | [The Best Revenge Marcus Aurelius Ever Wrote Down](https://www.youtube.com/watch?v=VOuNTT2a5SY) | 35 | 656 | 1.4% | 1:52 | 26% | 0 | inscritos 63%, sugeridos 23% |
 | 2026-12-06 | [You're Not Kind. You're Afraid.](https://www.youtube.com/watch?v=oimcXmqgDlU) | 47 | 951 | 2.3% | 2:33 | 30% | 1 | inscritos 47%, sugeridos 45% |
 | 2026-12-05 | [Epictetus Was a Slave. He Was Freer Than You.](https://www.youtube.com/watch?v=V0k8tBnwAmk) | 46 | 877 | 2.1% | 3:13 | 38% | 0 | sugeridos 46%, inscritos 41% |
