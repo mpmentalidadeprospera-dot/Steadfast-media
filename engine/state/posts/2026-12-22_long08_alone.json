@@ -1,0 +1,12 @@
+{
+  "youtube": {
+    "status": "published",
+    "attempts": 0,
+    "last_try_at": "2026-12-22T13:07:25Z",
+    "video_id": "KF2sSetwvFQ",
+    "url": "https://www.youtube.com/watch?v=KF2sSetwvFQ",
+    "published_at": "2026-12-22T13:07:30Z",
+    "playlist_warning": "o token do YouTube não tem permissão de playlists (falta o escopo https://www.googleapis.com/auth/youtube); o vídeo subiu, ponha na playlist pelo Studio"
+  },
+  "id": "2026-12-22_long08_alone"
+}

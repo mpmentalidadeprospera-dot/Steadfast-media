@@ -1,0 +1,19 @@
+{
+  "instagram": {
+    "status": "published",
+    "attempts": 0,
+    "last_try_at": "2026-12-22T13:07:32Z",
+    "media_id": "18095267081250446",
+    "permalink": "https://www.instagram.com/reel/DhQH8ALhfGB/",
+    "published_at": "2026-12-22T13:08:40Z"
+  },
+  "id": "2026-12-22_vox05_closed-door",
+  "youtube": {
+    "status": "published",
+    "attempts": 0,
+    "last_try_at": "2026-12-22T13:08:46Z",
+    "video_id": "tzc_r98xOVM",
+    "url": "https://youtube.com/shorts/tzc_r98xOVM",
+    "published_at": "2026-12-22T13:08:48Z"
+  }
+}
