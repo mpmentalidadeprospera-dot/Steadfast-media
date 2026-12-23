@@ -591,3 +591,276 @@ def more_sounds(X):
     def jingle(): g = X.load('ding/kenney-interface-glass-001.ogg'); return X.mixn(*[(X.pitch(g, p), .5, d) for p, d in ((2.3, 0), (2.7, .05), (2.1, .11), (2.9, .16), (2.4, .24), (2.6, .33))], (X.load('kit/impact.ogg'), .6, 0))
     def sand(): y = X.load('transition/fs-702773-swipe-wav.ogg'); y = X.filt(np.concatenate([X.pitch(y, .55), X.pitch(y, .6)[::-1]]), 1800, 9000); return X.fade(y, .2, .4)
     X.BANK.update(creak=creak, latch=latch, jingle=jingle, sand=sand)
+
+
+# ================================================================ f09 · The Father: new objects and transitions (23/12/2026)
+GOLDLN = (226, 178, 70)
+PLAN_WALLS = [(.02, .02, .98, .02), (.02, .02, .02, .92), (.98, .02, .98, .92), (.02, .92, .44, .92), (.56, .92, .98, .92), (.44, .92, .44, 1.), (.56, .92, .56, 1.),
+              (.02, .19, .38, .19), (.62, .19, .98, .19), (.38, .19, .38, .38), (.62, .19, .62, .38), (.38, .38, .46, .38), (.54, .38, .62, .38),
+              (.02, .38, .30, .38), (.70, .38, .98, .38), (.30, .38, .38, .38), (.62, .38, .70, .38), (.02, .56, .30, .56), (.70, .56, .98, .56), (.02, .74, .30, .74), (.70, .74, .98, .74),
+              (.30, .38, .30, .44), (.30, .50, .30, .62), (.30, .68, .30, .80), (.30, .86, .30, .92), (.70, .38, .70, .44), (.70, .50, .70, .62), (.70, .68, .70, .80), (.70, .86, .70, .92)]
+PLAN_ROOMS = {'garden': (.02, .02, .98, .19), 'tablinum': (.38, .19, .62, .38), 'atrium': (.30, .38, .70, .92), 'L1': (.02, .38, .30, .56), 'L2': (.02, .56, .30, .74), 'L3': (.02, .74, .30, .92),
+              'R1': (.70, .38, .98, .56), 'R2': (.70, .56, .98, .74), 'R3': (.70, .74, .98, .92)}
+
+
+def floorplan(c, x, y, w, h, k=1., lit=None, a=1., dark=False, door=0., seed=2):
+    """A Roman house in plan, centred on (x, y): garden, tablinum, atrium with its basin, six small rooms. It draws itself wall by wall (k 0..1);
+    lit = {room: 0..1} fills a room with gold. Returns the function that maps plan coordinates (0..1) to the canvas."""
+    ln = GOLDLN if dark else INK; X_ = lambda u: x - w / 2 + u * w; Y_ = lambda v: y - h / 2 + v * h; n = len(PLAN_WALLS); r = np.random.default_rng(seed)
+    for name, q in (lit or {}).items():
+        if q <= 0: continue
+        x0, y0, x1, y1 = PLAN_ROOMS[name]; rr = skia.Rect(X_(x0), Y_(y0), X_(x1), Y_(y1)); cx_, cy_ = (rr.left() + rr.right()) / 2, (rr.top() + rr.bottom()) / 2
+        light(c, cx_, cy_, max(rr.width(), rr.height()) * .95, .55 * q * a); g = skia.GradientShader.MakeRadial(skia.Point(cx_, cy_), max(rr.width(), rr.height()) * .72, [C((255, 240, 190), .95 * q * a).toColor(), C((240, 176, 52), .85 * q * a).toColor(), C((176, 112, 24), .6 * q * a).toColor()], [0, .55, 1]); c.drawRect(rr, skia.Paint(Shader=g))
+    imp = skia.Rect(X_(.42), Y_(.58), X_(.58), Y_(.72))
+    if k > .3: c.drawRect(imp, stroke(ln, a * clamp((k - .3) * 3) * .8, 3.6)); c.drawRect(skia.Rect(imp.left() + 12, imp.top() + 12, imp.right() - 12, imp.bottom() - 12), stroke(ln, a * clamp((k - .3) * 3) * .45, 2.4))
+    for i, (x0, y0, x1, y1) in enumerate(PLAN_WALLS):
+        u = clamp(k * (n + 4) / 4 - i / 4 * 1.0) if k < 1 else 1.
+        if u <= 0: continue
+        xa, ya, xb, yb = X_(x0), Y_(y0), X_(x1), Y_(y1); c.drawLine(xa, ya, lerp(xa, xb, u), lerp(ya, yb, u), stroke(ln, a, 8 if i < 7 else 5.6))
+    for j in range(11):                                                                               # columns of the garden
+        if k > .6: c.drawCircle(X_(.10 + j * .078), Y_(.105), 7, stroke(ln, a * clamp((k - .6) * 4) * .8, 3))
+    if door > 0:
+        xh, yh = X_(.44), Y_(.92); ln_ = (X_(.56) - X_(.44)) * .5; an = math.radians(door * 95)
+        c.drawLine(xh, yh, xh - ln_ * math.sin(an) * .9, yh + ln_ * math.cos(an) * .9 * -1 + ln_ * .9 * (1 - 1), stroke(GOLD2 if dark else INK, a, 7))
+    return lambda u, v: (X_(u), Y_(v))
+
+
+def person_top(c, x, y, s=1., a=1., life=0., dark=False, rot=0.):
+    """Somebody seen from above (head and shoulders): ink on paper, gold when they are the one being talked about."""
+    if a <= 0: return
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    if life > .02: light(c, 0, 0, 88, .6 * life * a)
+    body = mix((34, 26, 18), (255, 214, 96), life) if not dark else mix((70, 56, 34), (255, 220, 110), life); edge = mix(INK, (120, 70, 8), life) if not dark else (255, 236, 170)
+    sh = skia.Rect(-30, -13, 30, 13); c.drawOval(sh, P(body, a)); c.drawOval(sh, stroke(edge, a, 3.4)); c.drawCircle(0, 2, 13, P(mix((236, 226, 204), (255, 246, 214), life), a)); c.drawCircle(0, 2, 13, stroke(edge, a, 3.4)); c.restore()
+
+
+_COLD = {}
+
+
+def coldcut(name, clahe=2.2, gamma=1.0):
+    """The museum object as cold white stone on black (no warm colour): the hand that holds nothing."""
+    def mk():
+        from PIL import Image
+        im = np.asarray(Image.open(A2 / f'{name}.webp').convert('RGBA')).astype(np.float32); g = im[..., :3] @ np.array((.3, .59, .11), np.float32); al = im[..., 3] / 255
+        g8 = cv2.createCLAHE(clahe, (6, 6)).apply(np.clip(g, 0, 255).astype(np.uint8)).astype(np.float32); lo, hi = np.percentile(g8[al > .5], (3, 99.5)); v = np.clip((g8 - lo) / (hi - lo), 0, 1) ** gamma
+        col = np.dstack([14 + v * 232, 14 + v * 230, 13 + v * 220]); h, w = v.shape; return to_img(np.dstack([col, al * 255])).withDefaultMipmaps(), w, h
+    return cached(('cold', name, clahe, gamma), mk)
+
+
+def hand_cold(c, x, y, hh, rot=0., a=1., flip=False, name='hand_cold', glow=0.):
+    """The cold hand on a dark ground: white plaster, open, holding nothing."""
+    G = coldcut(name); w_ = hh * G[1] / G[2]
+    if glow > 0: light(c, x, y, hh * 1.1, .30 * glow * a, (230, 226, 214))
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(-1 if flip else 1, 1); c.drawOval(skia.Rect(-w_ * .46, hh * .34, w_ * .5, hh * .5), P((0, 0, 0), .5 * a, MaskFilter=blur(24))); lay(c, G, 0, 0, hh, 0, a); c.restore()
+
+
+def hand_small(c, x, y, hh, rot=0., a=1., life=1., flip=False, name='hand_cold'):
+    """The small hand: the same shape as a thread of gold light."""
+    G = goldcut(name, 1.0, .62, 0., 1., 2.); w_ = hh * G[1] / G[2]; light(c, x, y, hh * 1.6, .55 * life * a)
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(-1 if flip else 1, 1); lay(c, G, 0, 0, hh, 0, a); c.restore()
+
+
+def hand_live(c, x, y, hh, rot=0., a=1., flip=False, name='hand_reach', k=1.):
+    """The living hand: an ink engraving on paper (warm), opening towards the small one."""
+    K = sticker(name, .9, .5, 1.1, 18); b, s, w0, h0 = K[:4]; ww = hh * w0 / h0; c.save(); c.translate(x, y); c.rotate(rot); c.scale(-1 if flip else 1, 1)
+    if a < 1: c.saveLayer(None, skia.Paint(Alphaf=a))
+    put(c, s, -ww / 2 + 14, -hh / 2 + 22, ww, hh, 1.); put(c, b, -ww / 2, -hh / 2, ww, hh)
+    if a < 1: c.restore()
+    c.restore()
+
+
+def rope(c, q, k=1., w=24, a=1., dark=False, k0=0., tw=17.):
+    """A twisted rope laid along the curve q (see along()), drawn from k0 to k."""
+    o, L = q; k = clamp(k)
+    if k <= k0 + .001: return
+    ln = (232, 188, 96) if dark else INK; fill = (92, 66, 26) if dark else (216, 196, 156); p = skia.Path(); n = 90; p.moveTo(*at(q, k0))
+    for i in range(1, n + 1): p.lineTo(*at(q, lerp(k0, k, i / n)))
+    if not dark: c.drawPath(p, P((40, 26, 10), .30 * a, Style=skia.Paint.kStroke_Style, StrokeWidth=w * 1.2, MaskFilter=blur(10)))
+    c.drawPath(p, stroke(ln, a, w + 8)); c.drawPath(p, stroke(fill, a, w))
+    d0, d1 = k0 * L[-1], k * L[-1]; m = int((d1 - d0) / tw)
+    for j in range(m):
+        s0 = (d0 + (j + .5) * tw) / L[-1]; x0, y0 = at(q, s0); x1, y1 = at(q, min(1, s0 + .002)); tx, ty = x1 - x0, y1 - y0; nn = math.hypot(tx, ty) or 1; tx, ty = tx / nn, ty / nn; nx, ny = -ty, tx
+        c.drawLine(x0 + nx * w * .5 - tx * w * .30, y0 + ny * w * .5 - ty * w * .30, x0 - nx * w * .5 + tx * w * .30, y0 - ny * w * .5 + ty * w * .30, stroke(ln, .85 * a, 3.4))
+    c.drawPath(p, stroke((255, 236, 170) if dark else (250, 244, 228), .35 * a, 3, ))
+
+
+def wax_card(c, x, y, w, h, label, f, rot=0., a=1., k=1.):
+    """A card of gold wax with the word pressed into it. k 0..1 = how far it has landed."""
+    if k <= 0 or a <= 0: return
+    c.save(); c.translate(x, y + (1 - eo(k)) * -260); c.rotate(rot + (1 - eo(k)) * 8); z = 1 + .35 * (1 - eo(k)); c.scale(z, z)
+    r = skia.RRect.MakeRectXY(skia.Rect(-w / 2, -h / 2, w / 2, h / 2), 22, 22); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-w / 2 + 8, -h / 2 + 18, w / 2 + 16, h / 2 + 30), 22, 22), P((40, 26, 10), .5 * a, MaskFilter=blur(18)))
+    g = skia.GradientShader.MakeLinear([skia.Point(-w / 2, -h / 2), skia.Point(w / 2, h / 2)], [C((252, 222, 130)).toColor(), C((214, 158, 40)).toColor(), C((150, 98, 18)).toColor()], [0, .55, 1]); c.drawRRect(r, skia.Paint(Shader=g, AntiAlias=True, Alphaf=a)); c.drawRRect(r, stroke((92, 58, 8), .9 * a, 4)); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-w / 2 + 14, -h / 2 + 14, w / 2 - 14, h / 2 - 14), 14, 14), stroke((120, 76, 12), .7 * a, 3))
+    line(c, label, f, 3, f.getSize() * .34 + 4, (100, 62, 8), a * .9, 6); line(c, label, f, 0, f.getSize() * .34, (255, 238, 176), a, 6); c.restore()
+
+
+def crack_lines(c, cx, cy, k, seed=4, n=14, size=1., rgb=(255, 244, 205), glow=True, ang0=0., spread=6.283, a=1.):
+    """Cracks that run out of a point, lit from inside. k 0..1."""
+    if k <= 0: return
+    r = np.random.default_rng(seed)
+    for i in range(n):
+        an = ang0 + r.uniform(0, spread); x0, y0 = cx, cy; p = skia.Path(); p.moveTo(x0, y0); m = int(10 * clamp(k * 1.5 - i * .02 / max(.1, k)))
+        for j in range(10):
+            an += r.normal(0, .5); x0 += 34 * size * math.cos(an) * r.uniform(.6, 1.4); y0 += 34 * size * math.sin(an) * r.uniform(.6, 1.4)
+            if j < m: p.lineTo(x0, y0)
+        if glow: c.drawPath(p, P((255, 190, 70), .6 * clamp(k * 2) * a, Style=skia.Paint.kStroke_Style, StrokeWidth=12 * size, MaskFilter=blur(9), BlendMode=skia.BlendMode.kPlus))
+        c.drawPath(p, stroke(rgb, clamp(k * 3) * a, 3.4 * size))
+
+
+def candle(c, x, y, hh, fl=1., a=1., t=0., dark=True):
+    """A wax candle, (x, y) = its foot; the flame breathes."""
+    ln = (232, 188, 96) if dark else INK; wd = hh * .17; c.drawRect(skia.Rect(x - wd / 2, y - hh, x + wd / 2, y), P((236, 226, 200), a)); c.drawRect(skia.Rect(x - wd / 2, y - hh, x + wd / 2, y), stroke(ln, a, 4)); c.drawLine(x, y - hh, x, y - hh - hh * .09, stroke(ln, a, 4))
+    if fl > .02:
+        fy = y - hh - hh * .09; br = 1 + .06 * math.sin(t * 13) + .04 * math.sin(t * 23 + 1); light(c, x, fy - hh * .14, hh * 1.4 * fl * br, .8 * a * fl); p = skia.Path(); fh = hh * .26 * fl * br; p.moveTo(x, fy - fh); p.cubicTo(x + wd * .75, fy - fh * .35, x + wd * .5, fy, x, fy); p.cubicTo(x - wd * .5, fy, x - wd * .75, fy - fh * .35, x, fy - fh); p.close()
+        c.drawPath(p, P((255, 214, 110), a)); c.drawOval(skia.Rect(x - wd * .22, fy - fh * .5, x + wd * .22, fy), P((255, 250, 228), a))
+
+
+def fasti(c, x, y, w, h, lit=11, k=1., a=1., t=0., mark=None):
+    """A Roman calendar cut in stone: twelve month columns of day letters (A to H) with the K, N and I of the Roman month; the lit one glows gold."""
+    c.save(); c.translate(x, y); sh = skia.Rect(-w / 2, -h / 2, w / 2, h / 2); c.drawRect(skia.Rect(-w / 2 + 10, -h / 2 + 24, w / 2 + 22, h / 2 + 40), P((40, 26, 10), .5 * a, MaskFilter=blur(22))); c.drawRect(sh, P((232, 222, 198), a)); c.drawRect(sh, stroke(INK, a, 6)); c.drawRect(skia.Rect(-w / 2 + 14, -h / 2 + 14, w / 2 - 14, h / 2 - 14), stroke(INK, .6 * a, 2.4))
+    months = ('IAN', 'FEB', 'MAR', 'APR', 'MAI', 'IVN', 'IVL', 'AVG', 'SEP', 'OCT', 'NOV', 'DEC'); cw = (w - 60) / 12; f = F(nr(700, 14), h * .05); fs = F(nr(600, 12), h * .029); rows = 29; rh = (h - 150) / rows; r = np.random.default_rng(2)
+    for i, m_ in enumerate(months):
+        cx_ = -w / 2 + 30 + cw * (i + .5); on = (i == lit); kk = clamp(k * 14 - i * .6)
+        if on and kk > 0: light(c, cx_, 0, h * .62, .55 * kk * a); c.drawRect(skia.Rect(cx_ - cw * .46, -h / 2 + 28, cx_ + cw * .46, h / 2 - 28), P((248, 196, 70), .8 * kk * a)); c.drawRect(skia.Rect(cx_ - cw * .46, -h / 2 + 28, cx_ + cw * .46, h / 2 - 28), stroke((120, 76, 12), kk * a, 3))
+        line(c, m_, f, cx_, -h / 2 + 84, (60, 36, 6) if on else INK, a * kk)
+        for j in range(rows):
+            y_ = -h / 2 + 120 + j * rh; s_ = 'ABCDEFGH'[j % 8] + ('' if j % 9 else '·'); (line(c, s_, fs, cx_ - cw * .16, y_, (70, 44, 8) if on else INK, a * kk * (.85 if on else .55)), None)
+            c.drawLine(cx_ + cw * .06, y_ - fs.getSize() * .3, cx_ + cw * (.06 + .22 * r.uniform(.3, 1)), y_ - fs.getSize() * .3, stroke((70, 44, 8) if on else INK, .4 * a * kk, 2))
+    if mark is not None and k > .9: mx, my = -w / 2 + 30 + cw * (lit + .5), -h / 2 + 120 + mark * rh; c.drawOval(skia.Rect(mx - cw * .5, my - rh * 1.2, mx + cw * .5, my + rh * .8), stroke((120, 40, 6) if False else INK, a, 5))
+    c.restore()
+
+
+def stamp(c, s, f, cx, y, t, t0, rgb=INK, a=1., rot=-4., crack=0., out_=None, seed=3):
+    """A word stamped on the page: it slams down from a larger size with a ring of dust; `crack` 0..1 splits it with a fracture."""
+    k = clamp((t - t0) / .12)
+    if k <= 0: return 0
+    al = a * (1 - prog(t, out_, .2) if out_ is not None else 1)
+    if al <= 0: return 0
+    z = 1 + .55 * (1 - eo(k)) + .04 * math.sin(math.pi * clamp((t - t0 - .12) / .2)) * (1 - clamp((t - t0 - .12) / .2)); wd = f.measureText(s); c.save(); c.translate(cx, y); c.rotate(rot * eo(k)); c.scale(z, z)
+    p = text_path(s, f, 0, 0); c.drawPath(p, P(rgb, al)); c.drawPath(p, stroke(rgb, al * .8, 3))
+    r = np.random.default_rng(seed)
+    for _ in range(40):
+        xx = r.uniform(-wd / 2, wd / 2); yy = r.uniform(-f.getSize() * .75, 0); c.drawCircle(xx, yy, r.uniform(1.2, 3.4), P((250, 244, 228), al * .55 * r.random()))
+    if crack > 0:
+        b = p.getBounds(); gp = skia.Path(); gp.moveTo(b.centerX() - 20, b.top() - 10); n = 9
+        for i in range(1, n + 1): gp.lineTo(b.centerX() + 36 * math.sin(i * 2.1 + seed) * (1 if i % 2 else -1), lerp(b.top() - 10, b.bottom() + 10, i / n))
+        m = skia.PathMeasure(gp, False); seg = skia.Path(); m.getSegment(0, m.getLength() * clamp(crack), seg, True); c.drawPath(seg, stroke((250, 244, 228), al, 15)); c.drawPath(seg, stroke(INK, al, 4)); c.drawPath(seg, P((255, 190, 70), .7 * al * clamp(crack), Style=skia.Paint.kStroke_Style, StrokeWidth=14, MaskFilter=blur(8), BlendMode=skia.BlendMode.kPlus))
+    c.restore(); return wd
+
+
+def _shards(seed=3, g=96):
+    def mk():
+        r = np.random.default_rng(seed); nx, ny = int(W / g) + 3, int(H / g) + 3; Q = np.zeros((ny, nx, 2)); o = []
+        for j in range(ny):
+            for i in range(nx): Q[j, i] = ((i - 1 + .5 * (j % 2)) * g + r.uniform(-.3 * g, .3 * g), (j - 1) * g + r.uniform(-.3 * g, .3 * g))
+        for j in range(ny - 1):
+            for i in range(nx - 1):
+                for tri in ((Q[j, i], Q[j, i + 1], Q[j + 1, i]), (Q[j, i + 1], Q[j + 1, i + 1], Q[j + 1, i])):
+                    m = np.mean(tri, 0)
+                    if -g < m[0] < W + g and -g < m[1] < H + g: o.append(dict(tri=np.array(tri) - m, m=m, v=r.uniform(.6, 1.5), w=r.uniform(-400, 400), f=r.uniform(3, 9), z=r.uniform(0, 1)))
+        return o
+    return cached(('shards9', seed, g), mk)
+
+
+def crack_open(a, b, k, cx=CX, cy=CY, seed=3, dark=False):
+    """a is stone: cracks run out of (cx, cy), light leaks from them, then the pieces fall away and b is behind."""
+    sf = S(); c = sf.getCanvas(); B = to_img(b); A = to_img(a); k1 = .34
+    if k < k1:
+        c.drawImage(A, 0, 0); u = eo(k / k1); crack_lines(c, cx, cy, u, seed, 16, 1.5); return out(sf)
+    c.drawImage(B, 0, 0); u = (k - k1) / (1 - k1); c.drawRect(skia.Rect(0, 0, W, H), P((255, 200, 90), .32 * math.sin(math.pi * clamp(u * 1.3)), BlendMode=skia.BlendMode.kPlus))
+    for s in _shards(seed):
+        d = math.hypot(s['m'][0] - cx, s['m'][1] - cy) / 1500; v = clamp((u - d * .30) / .62)
+        if v >= 1: continue
+        e = v * v * 1.8; an = math.atan2(s['m'][1] - cy, s['m'][0] - cx); x = s['m'][0] + math.cos(an) * 420 * s['v'] * v + 0; y = s['m'][1] + math.sin(an) * 260 * s['v'] * v + 1700 * v * v * (.6 + s['z'] * .6)
+        fa = 1 - clamp((v - .6) / .4)
+        if fa <= 0: continue
+        c.save(); c.translate(x, y); c.rotate(s['w'] * e * .5); fl = math.cos(s['f'] * v * .5); sc = 1 + .15 * v; c.scale(sc * max(.35, abs(fl)), sc); p = skia.Path(); p.addPoly([skia.Point(float(q[0]), float(q[1])) for q in s['tri']], True)
+        c.save(); c.clipPath(p, skia.ClipOp.kIntersect, True); c.drawImage(A, -s['m'][0], -s['m'][1], LIN, skia.Paint(Alphaf=fa)); c.restore(); c.drawPath(p, stroke((255, 232, 170), .8 * fa, 2.2)); c.restore()
+    return out(sf)
+
+
+def floorplan_zoom(a, b, k, cx=CX, cy=CY, seed=1, dark=False):
+    """We fall into a room of the plan: its walls grow until they are the frame, and b is inside."""
+    sf = S(); c = sf.getCanvas(); z = 1 + .35 * ei(k); c.save(); c.translate(cx, cy); c.scale(z, z); c.translate(-cx, -cy); c.drawImage(to_img(a), 0, 0); c.restore()
+    u = eio(clamp(k * 1.05)); hw, hh = lerp(40, 1500, ei(u)), lerp(28, 1000, ei(u)); r_ = skia.Rect(cx - hw, cy - hh, cx + hw, cy + hh); ln = GOLDLN if dark else INK
+    c.drawRect(r_, P((255, 214, 120), .55 * (1 - u), MaskFilter=blur(30), BlendMode=skia.BlendMode.kPlus)); c.save(); c.clipRect(r_); zz = .72 + .28 * eo(u); c.translate(cx, cy); c.scale(zz, zz); c.translate(-cx, -cy); c.drawImage(to_img(b), 0, 0, LIN, skia.Paint()); c.restore()
+    w_ = 16 * (1 - .6 * u); c.drawRect(r_, stroke((246, 238, 220) if not dark else (20, 14, 8), 1 - clamp((k - .85) / .15), w_ + 8)); c.drawRect(r_, stroke(ln, 1 - clamp((k - .85) / .15), w_)); return out(sf)
+
+
+def rope_pull(a, b, k, seed=2):
+    """A rope goes round the picture and drags it away to the right; b is there where it was."""
+    e = eio(k); s = lerp(-90., W + 110., e); ys = np.arange(H, dtype=np.float32); wob = (70 * np.sin(ys / 120 + 3 * k + seed) + 40 * np.sin(ys / 47 + seed)) * math.sin(math.pi * k); bx = s + wob
+    xs = np.arange(W, dtype=np.float32)[None, :] * np.ones((H, 1), np.float32); mapy = ys[:, None] * np.ones((1, W), np.float32)
+    A_ = cv2.remap(np.ascontiguousarray(a), xs - np.float32(s), mapy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); o = np.where((xs < bx[:, None])[..., None], b, A_).astype(np.uint8)
+    sf = S(); c = sf.getCanvas(); c.drawImage(to_img(o), 0, 0)
+    if -60 < s < W + 60:
+        pts = [(float(bx[i]), float(i)) for i in range(0, H, 8)]; p = skia.Path(); p.moveTo(*pts[0]); [p.lineTo(*q) for q in pts[1:]]
+        c.drawPath(p, P((10, 6, 2), .55, Style=skia.Paint.kStroke_Style, StrokeWidth=44, MaskFilter=blur(18))); c.drawPath(p, stroke((40, 26, 10), 1, 30)); c.drawPath(p, stroke((206, 186, 146), 1, 22))
+        for i in range(0, H, 17): x0 = float(bx[min(H - 1, i)]); c.drawLine(x0 - 12, i - 8, x0 + 12, i + 8, stroke((40, 26, 10), .8, 3.4))
+    return out(sf)
+
+
+def candle_out(a, b, k, cx=CX, cy=CY, seed=5):
+    """The scene gutters to one candle; its smoke climbs and b comes up out of it."""
+    sf = S(); c = sf.getCanvas()
+    if k < .5:
+        u = eio(k / .5); c.drawImage(to_img(a), 0, 0); R_ = lerp(1800, 60, u); fl = 1 - .35 * abs(math.sin(k * 40)) * u
+        g = skia.GradientShader.MakeRadial(skia.Point(cx, cy - 120), max(1., R_), [C((8, 5, 2), 0).toColor(), C((8, 5, 2), .45).toColor(), C((8, 5, 2), 1).toColor()], [0, .5, 1]); c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=g)); candle(c, cx, cy + 60, 190, clamp(u * 1.6) * fl, clamp(u * 2), k * 20); return out(sf)
+    u = (k - .5) / .5; c.drawImage(to_img(a if False else b), 0, 0); key = ('smoke9', seed)
+    if key not in _K: r = np.random.default_rng(seed); n1 = cv2.GaussianBlur(r.random((H, W), np.float32), (0, 0), sigmaX=14, sigmaY=70); n1 = (n1 - n1.min()) / (n1.max() - n1.min()); _K[key] = n1
+    n1 = _K[key]; yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); d = np.sqrt(((xx - cx) / W) ** 2 + ((yy - cy) / H * .9) ** 2) + (n1 - .5) * .55 + np.clip((yy - cy) / H, 0, 1) * .25
+    m = np.clip((eio(u) * 1.55 - d) * 5.5, 0, 1); dark = np.zeros((H, W, 3), np.float32); dark[...] = (8, 5, 2); o = b.astype(np.float32) * m[..., None] + dark * (1 - m[..., None]); c.drawImage(to_img(o), 0, 0)
+    if u < .45: candle(c, cx, cy + 60, 190, 1 - u * 2.2, 1 - clamp((u - .2) / .25), k * 20)
+    return out(sf)
+
+
+def page_turn(a, b, k):
+    """A page of the book is turned from the right: its back (a, faint through the paper) lies over the left, b is on the page below."""
+    xf = W * (1 - eio(k) * 1.0); xs = np.arange(W, dtype=np.float32)[None, :] * np.ones((H, 1), np.float32); ys = np.arange(H, dtype=np.float32)[:, None] * np.ones((1, W), np.float32)
+    o = b.astype(np.float32).copy(); left = xs <= xf; o[left] = a.astype(np.float32)[left]
+    flap = (xs < xf) & (xs >= 2 * xf - W)
+    if flap.any():
+        sx = np.clip(2 * xf - xs, 0, W - 1).astype(np.float32); back = cv2.remap(a, sx, ys, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32); u = np.clip((xf - xs) / max(1., W - xf), 0, 1)
+        paper_ = np.array((244, 236, 216), np.float32); fl = paper_ * .82 + back * .18; fl = fl * (1 - .30 * u[..., None] ** 1.5) + 14 * np.sin(u[..., None] * 3.14)
+        o = np.where(flap[..., None], fl, o)
+    sh = np.exp(-((xs - xf) / 22.) ** 2) * (xs >= xf - 1); o = o * (1 - .45 * sh[..., None]); sh2 = np.exp(-((xf - xs) / 60.) ** 2) * (xs < xf) * (1 - flap.astype(np.float32)); o = o * (1 - .25 * sh2[..., None])
+    return np.clip(o, 0, 255).astype(np.uint8)
+
+
+TRS.update({'crack_open': lambda t, d: [(t + .02, 'crack', .6, 1.1), (t + d * .34, 'hit_big', .55, .9), (t + d * .34, 'boom', .4), (t + d * .42, 'glass', .3, .8), (t + d * .55, 'whoosh_low', .35, .8)],
+            'floorplan_zoom': lambda t, d: [(t + d * .1, 'whoosh', .45, .8), (t + d * .35, 'dive', .5, 1.), (t + d * .6, 'hit_soft', .45, .8)], 'rope_pull': lambda t, d: [(t + d * .1, 'tear', .5, .9), (t + d * .25, 'whoosh_low', .5, .85), (t + d * .6, 'paper', .5, .8)],
+            'candle_out': lambda t, d: [(t + d * .3, 'snuff', .45), (t + d * .55, 'flame', .3), (t + d * .65, 'shimmer', .2, .9)], 'page_turn': lambda t, d: [(t + d * .15, 'paper', .8, .9), (t + d * .5, 'whoosh', .4, .9), (t + d * .85, 'paper_land', .5, .9)]})
+
+
+# ---- shared from f08 (23/12/2026): people and floors
+LITE = (250, 214, 130)
+
+
+def you_path(c, x, y, s, fill):
+    """Head and shoulders of anybody."""
+    p = skia.Path(); p.addOval(skia.Rect(-105, -330, 105, -70)); q = skia.Path(); q.moveTo(-60, -110); q.lineTo(60, -110); q.cubicTo(60, -30, 110, -14, 190, 12); q.cubicTo(290, 46, 320, 140, 330, 330); q.lineTo(-330, 330); q.cubicTo(-320, 140, -290, 46, -190, 12); q.cubicTo(-110, -14, -60, -30, -60, -110); q.close(); r = skia.Op(p, q, skia.PathOp.kUnion_PathOp); c.save(); c.translate(x, y); c.scale(s, s); fill(r); c.restore()
+
+
+def figure(c, x, y, s=1., walk=0., ph=0., a=1., dark=False, staff=False, flip=False, beard=False, sit=False):
+    """A man in a cloak seen from the side, (x, y) = his feet. walk 0..1 swings the legs (ph = step phase)."""
+    if a <= 0: return
+    ln = LITE if dark else INK; body = (14, 10, 6) if dark else INK; c.save(); c.translate(x, y - 6 * walk * abs(math.sin(ph))); c.scale(-s if flip else s, s)
+    if a < 1: c.saveLayer(None, skia.Paint(Alphaf=a))
+    if not dark and not sit: c.drawOval(skia.Rect(-70, -10, 90, 12), P((40, 26, 10), .35, MaskFilter=blur(8)))
+    sw = walk * 24 * math.sin(ph); p = skia.Path()
+    for g in (-1, 1):
+        if sit: q = skia.Path(); q.addRoundRect(skia.Rect(-14, -164 + 4 * g, 120, -136 + 4 * g), 12, 12); q.addRoundRect(skia.Rect(96, -160, 122, 0), 10, 10); q.addRoundRect(skia.Rect(96, -18, 150, 2), 8, 8); p.addPath(q); continue
+        q = skia.Path(); q.addRoundRect(skia.Rect(-12, 0, 12, 150), 10, 10); q.addRoundRect(skia.Rect(-12, 132, 34, 152), 8, 8); m = skia.Matrix(); m.setRotate(g * sw); m.postTranslate(0, -150); q.transform(m); p.addPath(q)
+    k = skia.Path(); k.moveTo(-36, -330); k.cubicTo(-62, -250, -74, -190, -66, -122); k.lineTo(60, -118); k.cubicTo(66, -190, 54, -270, 36, -330); k.close(); p.addPath(k); p.addCircle(4, -368, 30); p.addRect(skia.Rect(-10, -346, 16, -322))
+    if beard: b = skia.Path(); b.moveTo(10, -352); b.quadTo(44, -340, 30, -306); b.quadTo(14, -318, 6, -336); b.close(); p.addPath(b)
+    r = skia.Op(p, skia.Path(), skia.PathOp.kUnion_PathOp) or p
+    if dark: c.drawPath(r, P((255, 180, 60), .45, Style=skia.Paint.kStroke_Style, StrokeWidth=12, MaskFilter=blur(8), BlendMode=skia.BlendMode.kPlus)); c.drawPath(r, P(body)); c.drawPath(r, stroke(ln, 1, 3.4))
+    else: c.drawPath(r, P(body)); c.drawLine(-30, -300, 40, -150, stroke((250, 245, 232), .22, 3))
+    if staff: c.drawLine(52, -262, 92, 0, stroke(ln if dark else INK, 1, 8)); c.drawLine(52, -262, 92, 0, stroke(GOLD2, 1, 3))
+    if a < 1: c.restore()
+    c.restore()
+
+
+def floor_ink(c, y=860, x0=140, x1=W - 140): c.drawLine(x0, y, x1, y, stroke(INK, .9, 5)); [c.drawLine(x, y + 6, x - 46, y + 38, stroke(INK, .22, 2.4)) for x in range(int(x0) + 50, int(x1), 30)]
+
+
+def floor_dark(c, y=860): c.drawLine(120, y, W - 120, y, stroke((226, 178, 70), .45, 3)); [c.drawLine(x, y + 8, x - 60, y + 44, stroke((226, 178, 70), .10, 2)) for x in range(160, W - 60, 34)]
