@@ -1,0 +1,12 @@
+{
+  "youtube": {
+    "status": "published",
+    "attempts": 0,
+    "last_try_at": "2026-12-23T13:07:29Z",
+    "video_id": "Ck6-hlvmvBI",
+    "url": "https://www.youtube.com/watch?v=Ck6-hlvmvBI",
+    "published_at": "2026-12-23T13:07:37Z",
+    "playlist_warning": "o token do YouTube não tem permissão de playlists (falta o escopo https://www.googleapis.com/auth/youtube); o vídeo subiu, ponha na playlist pelo Studio"
+  },
+  "id": "2026-12-23_long09_the-father"
+}
