@@ -162,5 +162,18 @@
     "saves": 0,
     "reposts": 0,
     "profile_links_taps": 0
+  },
+  "2026-12-22": {
+    "reach": 63,
+    "views": 67,
+    "accounts_engaged": 0,
+    "total_interactions": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "reposts": 0,
+    "profile_links_taps": 0,
+    "reach__non_follower": 63
   }
 }
