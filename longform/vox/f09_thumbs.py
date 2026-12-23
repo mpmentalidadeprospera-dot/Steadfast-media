@@ -18,7 +18,7 @@ def b():
 
 def d():
     """C · dark gold: the cold bust cracking open, FEEL IT. STAY."""
-    sf, c = dark_bg(1420, 560, 1.15); bust(c, 1500, 560, 1000, 1., .9, 7, 1.); light(c, 1500, 540, 620, .45, (255, 190, 70))
+    sf, c = dark_bg(1420, 560, 1.15); bust(c, 1485, 570, 960, 1., .9, 7, 1.); light(c, 1485, 540, 620, .45, (255, 190, 70))
     f = N(800, 190); neon(c, text_path('FEEL IT.', f, 60 + f.measureText('FEEL IT.') / 2, 470), 1, .3, .9); line(c, 'STAY.', f, 60 + f.measureText('STAY.') / 2, 720, WHITE, 1.); return out(sf)
 
 
