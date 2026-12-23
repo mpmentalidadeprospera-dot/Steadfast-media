@@ -171,6 +171,7 @@ def s2f(t):
 
 def s2g(t):
     sf, c = dark_bg(CX, 560, .9); tn, tx, tl, tw = w(2, 'no'), w(2, 'excuse', 2), w(2, 'left'), w(2, 'neither'); person_top(c, CX, 840, 3.2, eo(prog(t, 59.6, .4)), 0., True)
+    em(c, 'after it,', 76, CX, 330, t, w(2, 'after') - .05, rgb=LIGHT, w_='fell', it=True, out_=tx - .3); em(c, 'the father has', 76, CX, 440, t, w(2, 'father', 2) - .05, rgb=LIGHT, w_='fell', it=True, out_=tx - .3)
     em(c, 'no excuse', 180, CX, 330, t, tx - .2, rgb=WHITE, w_=800, out_=tw - .1); em(c, 'left.', 100, CX, 450, t, tl - .05, rgb=LIGHT, w_='fell', it=True, out_=tw - .1); em(c, 'Neither do we.', 190, CX, 460, t, tw - .05, gold=True, w_=780); dust(c, t, 50, 3, .7); return out(sf)
 
 
@@ -559,9 +560,9 @@ def s7f(t):
 def s7g(t):
     sf, c = sheet_bg(2); tn, tf = w(7, 'name'), w(7, 'feel', 2); fs = F(nr(800, 20), 76); xs = (360, 960, 1560)
     for x, n, t0 in zip(xs, ('NAME', 'FEEL', 'ACT'), (tn - .1, tf - .1, None)):
-        if t0 is None: c.drawRoundRect(skia.Rect(x - 230, 160, x + 230, 400), 24, 24, stroke(INK, .35, 4)); line(c, n, F(nr(700, 14), 50), x, 296, INK, .25, 6)
+        if t0 is None or t < t0: c.drawRoundRect(skia.Rect(x - 230, 160, x + 230, 400), 24, 24, stroke(INK, .35, 4)); line(c, n, F(nr(700, 14), 50), x, 296, INK, .25, 6)
         else: wax_card(c, x, 280, 460, 240, n, fs, (x - 960) / 160., 1., eo(prog(t, t0, .35)))
-    em(c, 'three steps.', 80, CX, 90, t, w(7, 'three') - .05, w_='fell', it=True, out_=tn + .5); em(c, 'this is fear.', 74, 360, 520, t, w(7, 'fear') - .2, w_='fell', it=True); em(c, 'without arguing', 74, 960, 520, t, w(7, 'arguing') - .1, w_='fell', it=True)
+    em(c, 'in practice,', 70, CX, 100, t, w(7, 'practice') - .05, w_='fell', it=True, out_=w(7, 'three') - .1); em(c, 'three steps.', 96, CX, 105, t, w(7, 'three') - .05, w_='fell', it=True, out_=tn + .5); em(c, 'this is fear.', 74, 360, 520, t, w(7, 'fear') - .2, w_='fell', it=True); em(c, 'without arguing', 74, 960, 520, t, w(7, 'arguing') - .1, w_='fell', it=True)
     ta = w(7, 'ask'); em(c, 'then ask: what would a', 70, CX, 700, t, ta - .05, w_='fell', it=True); k = eo(prog(t, w(7, 'father') - .1, .3)); (em(c, 'FATHER', 130, 460, 880, t, w(7, 'father') - .1, w_=790), em(c, 'SON', 130, 960, 880, t, w(7, 'son') - .1, w_=790), em(c, 'FRIEND', 130, 1470, 880, t, w(7, 'friend') - .1, w_=790)); return out(sf)
 
 
@@ -681,7 +682,7 @@ q = X.cues(); A = q.add; T = X.T0
 _W8 = X._w[8]; _i0 = [j for j, r_ in enumerate(_W8) if r_[0] == "i'm"][0]; _j0 = [j for j, r_ in enumerate(_W8) if r_[0] == 'was'][1]
 # 1 · the father who left
 q.big(.20, .8, 14, .55); A(.25, 'crack', .5, 1.1); A(w(1, 'control'), 'ink', .3); A(w(1, 'epictetus') - .1, 'paper', .4, .9); q.land(w(1, 'love') + .05, .8, .9); A(w(1, 'love') + .05, 'glass', .3, .8)
-A(w(1, 'sick'), 'sub', .35); A(w(1, 'word'), 'snuff', .25); A(w(1, 'loud'), 'whoosh_low', .25, .8); q.big(w(1, 'left') - .05, .9, 12, .6); A(w(1, 'left'), 'latch', .6); A(w(1, 'house'), 'whoosh_low', .3, .8); A(w(1, 'better'), 'shimmer', .3)
+A(w(1, 'sick'), 'sub', .35); A(w(1, 'word'), 'snuff', .25); A(w(1, 'loud') + .35, 'whoosh_low', .25, .8); q.big(w(1, 'left') - .05, .9, 12, .6); A(w(1, 'left'), 'latch', .6); A(w(1, 'house'), 'whoosh_low', .3, .8); A(w(1, 'better'), 'shimmer', .3)
 # 2 · the promise: wax cards, NATURALLY, two moves, the third way
 for k_, n_ in enumerate(('child', 'brother', 'friend', 'marriage')): q.land(w(2, n_) + .05, .6, .9 - .04 * k_)
 A(w(2, 'quiet'), 'snuff', .3); tn = w(2, 'naturally') - .1; A(tn, 'punch', .8); q.hit(tn, 9); A(tn + .02, 'paper_land', .7, .7); q.mark(w(2, 'epictetus', 2), .5)
@@ -690,7 +691,7 @@ A(w(2, 'losing') - .1, 'whoosh', .3, .9); q.star(w(2, 'subscribe'), .5); A(w(2, 
 # 3 · the first question
 q.land(w(3, 'first') + .05, .8, .9); A(w(3, 'first') + .05, 'coin', .5, .85); q.ink(w(3, 'natural') + .05, .5); A(w(3, 'tumours'), 'hit_soft', .5, .8); A(w(3, 'good'), 'glass', .25, .8); q.ink(w(3, 'wrong') + .1, .6); q.ink(w(3, 'right') + .1, .6, 1.1)
 q.big(w(3, 'trap'), .7, 10, .5); A(w(3, 'down'), 'suck', .3); q.land(w(3, 'natural', 3) + .05, .7, .9); A(w(3, 'door'), 'hit_soft', .9, .6); q.hit(w(3, 'door'), 11); A(w(3, 'door') + .02, 'latch', .6)
-A(w(3, 'treatment'), 'snuff', .3); A(w(3, 'text'), 'pop', .5, .9); A(w(3, 'midnight'), 'bell', .2, .7); q.ink(w(3, 'am') + .1, .5); q.big(110.05, .9, 12, .6); q.star(w(3, 'far'), .4)
+A(w(3, 'treatment') + .45, 'snuff', .3); A(w(3, 'text'), 'pop', .5, .9); A(w(3, 'midnight'), 'bell', .2, .7); q.ink(w(3, 'am') + .1, .5); q.big(110.05, .9, 12, .6); q.star(w(3, 'far'), .4)
 # 4 · the second question
 q.land(w(4, 'second') + .05, .7, .9); A(w(4, 'love'), 'glass', .3, .9); A(w(4, 'yes'), 'marker', .6, 1.1); A(w(4, 'no', 1), 'punch', .7, .8); A(w(4, 'no', 2), 'punch', .7, .8); A(w(4, 'servant') - .1, 'paper', .4)
 q.tick(w(4, 'alone') - .1, 3, .25, 'tick', .3, 1.); q.big(w(4, 'much'), .8, 12, .6); A(w(4, 'bed'), 'creak', .4); q.land(w(4, 'affectionate') - .2, .8, .8); q.big(w(4, 'act'), 1., 16, .9); A(w(4, 'act'), 'crack', .5)
@@ -714,7 +715,7 @@ A(w(8, 'paper') - .3, 'paper', .8); q.land(w(8, 'paper') - .1, .8, .9); [A(T[8] 
 A(w(8, 'back'), 'whoosh', .35, .9); A(w(8, 'call'), 'click', .5); A(w(8, 'room'), 'creak', .4); q.ink(w(8, 'fix') + .05, .5); q.ink(w(8, 'calm') + .05, .5); tsy = w(8, 'stay'); A(w(8, 'just') - .2, 'riser2', .4); q.big(tsy, 1., 20, .9); q.star(tsy, .5); A(tsy, 'bell', .5); A(tsy + .03, 'shimmer', .5)
 # 9 · send it, Friday, goodbye
 A(w(9, 'mind'), 'pop', .5, .9); A(w(9, 'disappears'), 'suck', .5); q.land(w(9, 'hard') + .05, .5); A(w(9, 'send'), 'route', .55); A(w(9, 'send') + .2, 'pop', .5, 1.1); A(w(9, 'send') + .8, 'tick', .4)
-A(w(9, "he's"), 'hit_soft', .7, .7); q.hit(w(9, "he's"), 8); q.big(w(9, 'scared') - .05, 1., 14, .8); A(w(9, 'scared'), 'glass', .3); A(w(9, 'scared') - .1, 'shimmer', .4); A(w(9, 'pretend'), 'snuff', .25)
+A(w(9, "he's"), 'hit_soft', .7, .7); q.hit(w(9, "he's"), 8); q.big(w(9, 'scared') + .05, 1., 14, .8); A(w(9, 'scared') + .1, 'glass', .3); A(w(9, 'scared') + .2, 'shimmer', .4); A(w(9, 'pretend'), 'snuff', .25)
 A(w(9, 'stay'), 'tick', .5); A(w(9, 'stay'), 'coin', .4, 1.); A(w(9, 'little'), 'tick', .5, 1.2); A(w(9, 'little'), 'coin', .4, 1.2); A(w(9, 'friday'), 'paper_land', .6, .9); A(w(9, 'rome'), 'hit_soft', .4, 1.1); A(343.0, 'click', .4); A(343.05, 'shimmer', .3)
 A(w(9, 'december'), 'glass', .35); A(w(9, 'seneca'), 'ink', .4); A(w(9, 'strange'), 'pop', .4, .9); A(w(9, 'stay', 2), 'bell', .5); A(w(9, 'stay', 2) + .05, 'shimmer', .6); q.star(w(9, 'steadfast'), .3)
 CUES, HITS = q.done()
