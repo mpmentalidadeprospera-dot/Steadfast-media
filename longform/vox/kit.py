@@ -717,7 +717,7 @@ def candle(c, x, y, hh, fl=1., a=1., t=0., dark=True):
 def fasti(c, x, y, w, h, lit=11, k=1., a=1., t=0., mark=None):
     """A Roman calendar cut in stone: twelve month columns of day letters (A to H) with the K, N and I of the Roman month; the lit one glows gold."""
     c.save(); c.translate(x, y); sh = skia.Rect(-w / 2, -h / 2, w / 2, h / 2); c.drawRect(skia.Rect(-w / 2 + 10, -h / 2 + 24, w / 2 + 22, h / 2 + 40), P((40, 26, 10), .5 * a, MaskFilter=blur(22))); c.drawRect(sh, P((232, 222, 198), a)); c.drawRect(sh, stroke(INK, a, 6)); c.drawRect(skia.Rect(-w / 2 + 14, -h / 2 + 14, w / 2 - 14, h / 2 - 14), stroke(INK, .6 * a, 2.4))
-    months = ('IAN', 'FEB', 'MAR', 'APR', 'MAI', 'IVN', 'IVL', 'AVG', 'SEP', 'OCT', 'NOV', 'DEC'); cw = (w - 60) / 12; f = F(nr(700, 14), h * .05); fs = F(nr(600, 12), h * .029); rows = 29; rh = (h - 150) / rows; r = np.random.default_rng(2)
+    months = ('IAN', 'FEB', 'MAR', 'APR', 'MAI', 'IVN', 'IVL', 'AVG', 'SEP', 'OCT', 'NOV', 'DEC'); cw = (w - 60) / 12; f = F(nr(700, 14), min(h * .05, cw * .3)); fs = F(nr(600, 12), h * .029); rows = 29; rh = (h - 150) / rows; r = np.random.default_rng(2)
     for i, m_ in enumerate(months):
         cx_ = -w / 2 + 30 + cw * (i + .5); on = (i == lit); kk = clamp(k * 14 - i * .6)
         if on and kk > 0: light(c, cx_, 0, h * .62, .55 * kk * a); c.drawRect(skia.Rect(cx_ - cw * .46, -h / 2 + 28, cx_ + cw * .46, h / 2 - 28), P((248, 196, 70), .8 * kk * a)); c.drawRect(skia.Rect(cx_ - cw * .46, -h / 2 + 28, cx_ + cw * .46, h / 2 - 28), stroke((120, 76, 12), kk * a, 3))
