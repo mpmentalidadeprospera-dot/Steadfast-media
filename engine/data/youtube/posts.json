@@ -1,14 +1,38 @@
 {
-  "collected_at": "2026-12-23T09:24:07Z",
+  "collected_at": "2026-12-23T16:45:29Z",
   "channel": "The Steadfast",
   "videos": [
+    {
+      "id": "1ydJsh4jve4",
+      "title": "His daughter was sick. He left the house. | Epictetus, Discourses 1.11",
+      "published_at": "2026-12-23T13:09:51Z",
+      "duration_s": 19.0,
+      "privacy": "public",
+      "views_public": 70,
+      "likes_public": 0,
+      "comments_public": 0,
+      "analytics": {},
+      "traffic_sources": {}
+    },
+    {
+      "id": "Ck6-hlvmvBI",
+      "title": "How to Control Your Emotions Without Going Cold",
+      "published_at": "2026-12-23T13:08:52Z",
+      "duration_s": 356.0,
+      "privacy": "public",
+      "views_public": 0,
+      "likes_public": 0,
+      "comments_public": 0,
+      "analytics": {},
+      "traffic_sources": {}
+    },
     {
       "id": "tzc_r98xOVM",
       "title": "Nero's teacher. 3 years, almost never seen in Rome. | Tacitus, Annals 14.56",
       "published_at": "2026-12-22T13:09:09Z",
       "duration_s": 19.0,
       "privacy": "public",
-      "views_public": 12,
+      "views_public": 13,
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {},
@@ -32,7 +56,7 @@
       "published_at": "2026-12-21T21:08:31Z",
       "duration_s": 19.0,
       "privacy": "public",
-      "views_public": 56,
+      "views_public": 57,
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {},
@@ -585,13 +609,6 @@
         "shares": 0,
         "subscribersGained": 0,
         "subscribersLost": 0
-      },
-      "traffic_sources": {
-        "SHORTS": 1015,
-        "YT_OTHER_PAGE": 34,
-        "YT_SEARCH": 20,
-        "YT_CHANNEL": 4,
-        "NO_LINK_OTHER": 0
       }
     },
     {
