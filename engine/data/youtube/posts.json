@@ -1,14 +1,26 @@
 {
-  "collected_at": "2026-12-24T09:24:14Z",
+  "collected_at": "2026-12-24T16:39:03Z",
   "channel": "The Steadfast",
   "videos": [
+    {
+      "id": "ik0euaFZ4HQ",
+      "title": "Christmas Eve. 1 call you keep not making. | Epictetus, Discourses 3.2",
+      "published_at": "2026-12-24T13:08:39Z",
+      "duration_s": 19.0,
+      "privacy": "public",
+      "views_public": 33,
+      "likes_public": 1,
+      "comments_public": 0,
+      "analytics": {},
+      "traffic_sources": {}
+    },
     {
       "id": "1ydJsh4jve4",
       "title": "His daughter was sick. He left the house. | Epictetus, Discourses 1.11",
       "published_at": "2026-12-23T13:09:51Z",
       "duration_s": 19.0,
       "privacy": "public",
-      "views_public": 116,
+      "views_public": 154,
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {},
@@ -20,7 +32,7 @@
       "published_at": "2026-12-23T13:08:52Z",
       "duration_s": 356.0,
       "privacy": "public",
-      "views_public": 8,
+      "views_public": 9,
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {},
@@ -597,13 +609,6 @@
         "shares": 0,
         "subscribersGained": 0,
         "subscribersLost": 0
-      },
-      "traffic_sources": {
-        "SHORTS": 462,
-        "YT_OTHER_PAGE": 6,
-        "YT_SEARCH": 5,
-        "YT_CHANNEL": 4,
-        "NO_LINK_OTHER": 0
       }
     },
     {

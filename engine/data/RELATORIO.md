@@ -1,5 +1,5 @@
 # Relatório do Steadfast
-_Atualizado em 24/12/2026 06:24 (horário de Brasília). Gerado pelo motor; não edite à mão._
+_Atualizado em 24/12/2026 13:39 (horário de Brasília). Gerado pelo motor; não edite à mão._
 
 ## Seguidores
 - **Instagram:** 14 (+0 em 7 dias)
@@ -9,8 +9,8 @@ _Atualizado em 24/12/2026 06:24 (horário de Brasília). Gerado pelo motor; não
 ## Últimos 30 dias por rede
 | Rede | Posts | Views | Média de views | Gancho médio | Retenção média | Chegam ao fim | Reveem | Compart. por 100 views |
 |---|---|---|---|---|---|---|---|---|
-| instagram | 22 | 2k | 91 | 55% | 28% | — | — | 0% |
-| youtube | 29 | 11.5k | 395 | 47% | 57% | 19% | 19% | 0% |
+| instagram | 23 | 2.1k | 89 | 55% | 27% | — | — | 0% |
+| youtube | 30 | 11.5k | 384 | 47% | 57% | 19% | 19% | 0% |
 | tiktok | 15 | 4k | 267 | — | — | — | — | 0% |
 
 ## Top 10 dos últimos 30 dias
@@ -30,7 +30,7 @@ _Atualizado em 24/12/2026 06:24 (horário de Brasília). Gerado pelo motor; não
 ## Vídeos longos (YouTube)
 | Data | Vídeo | Views | Impressões | CTR | Duração média | Retenção | Inscritos | De onde vêm |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-23 | [How to Control Your Emotions Without Going Cold](https://www.youtube.com/watch?v=Ck6-hlvmvBI) | 8 | — | — | — | — | — | — |
+| 2026-12-23 | [How to Control Your Emotions Without Going Cold](https://www.youtube.com/watch?v=Ck6-hlvmvBI) | 9 | — | — | — | — | — | — |
 | 2026-12-22 | [Seneca's Warning to Every Man Who Likes Being Alon](https://www.youtube.com/watch?v=KF2sSetwvFQ) | 8 | 218 | 1.8% | — | — | — | — |
 | 2026-12-18 | [Rome Took Everything From Seneca. Except Two Thing](https://www.youtube.com/watch?v=1txP18KbTr4) | 9 | 265 | 1.5% | 2:21 | 34% | 0 | sugeridos 56%, canal 33% |
 | 2026-12-11 | [The Best Revenge Marcus Aurelius Ever Wrote Down](https://www.youtube.com/watch?v=VOuNTT2a5SY) | 35 | 668 | 1.3% | 1:52 | 26% | 0 | inscritos 63%, sugeridos 23% |
