@@ -1,0 +1,19 @@
+{
+  "instagram": {
+    "status": "published",
+    "attempts": 0,
+    "last_try_at": "2026-12-24T13:07:25Z",
+    "media_id": "18398567014228309",
+    "permalink": "https://www.instagram.com/reel/DhVRfFihgZl/",
+    "published_at": "2026-12-24T13:08:04Z"
+  },
+  "id": "2026-12-24_vox07_statue",
+  "youtube": {
+    "status": "published",
+    "attempts": 0,
+    "last_try_at": "2026-12-24T13:08:13Z",
+    "video_id": "ik0euaFZ4HQ",
+    "url": "https://youtube.com/shorts/ik0euaFZ4HQ",
+    "published_at": "2026-12-24T13:08:16Z"
+  }
+}
