@@ -1,5 +1,5 @@
 # Relatório do Steadfast
-_Atualizado em 23/12/2026 13:45 (horário de Brasília). Gerado pelo motor; não edite à mão._
+_Atualizado em 24/12/2026 06:24 (horário de Brasília). Gerado pelo motor; não edite à mão._
 
 ## Seguidores
 - **Instagram:** 14 (+0 em 7 dias)
@@ -9,8 +9,8 @@ _Atualizado em 23/12/2026 13:45 (horário de Brasília). Gerado pelo motor; não
 ## Últimos 30 dias por rede
 | Rede | Posts | Views | Média de views | Gancho médio | Retenção média | Chegam ao fim | Reveem | Compart. por 100 views |
 |---|---|---|---|---|---|---|---|---|
-| instagram | 22 | 2k | 89 | 55% | 28% | — | — | 0% |
-| youtube | 29 | 11.4k | 393 | 47% | 57% | 19% | 19% | 0% |
+| instagram | 22 | 2k | 91 | 55% | 28% | — | — | 0% |
+| youtube | 29 | 11.5k | 395 | 47% | 57% | 19% | 19% | 0% |
 | tiktok | 15 | 4k | 267 | — | — | — | — | 0% |
 
 ## Top 10 dos últimos 30 dias
@@ -30,12 +30,12 @@ _Atualizado em 23/12/2026 13:45 (horário de Brasília). Gerado pelo motor; não
 ## Vídeos longos (YouTube)
 | Data | Vídeo | Views | Impressões | CTR | Duração média | Retenção | Inscritos | De onde vêm |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-23 | [How to Control Your Emotions Without Going Cold](https://www.youtube.com/watch?v=Ck6-hlvmvBI) | 0 | — | — | — | — | — | — |
-| 2026-12-22 | [Seneca's Warning to Every Man Who Likes Being Alon](https://www.youtube.com/watch?v=KF2sSetwvFQ) | 8 | — | — | — | — | — | — |
-| 2026-12-18 | [Rome Took Everything From Seneca. Except Two Thing](https://www.youtube.com/watch?v=1txP18KbTr4) | 9 | 262 | 1.5% | 2:21 | 34% | 0 | sugeridos 56%, canal 33% |
-| 2026-12-11 | [The Best Revenge Marcus Aurelius Ever Wrote Down](https://www.youtube.com/watch?v=VOuNTT2a5SY) | 35 | 658 | 1.4% | 1:52 | 26% | 0 | inscritos 63%, sugeridos 23% |
-| 2026-12-06 | [You're Not Kind. You're Afraid.](https://www.youtube.com/watch?v=oimcXmqgDlU) | 48 | 967 | 2.3% | 2:30 | 29% | 1 | inscritos 46%, sugeridos 46% |
-| 2026-12-05 | [Epictetus Was a Slave. He Was Freer Than You.](https://www.youtube.com/watch?v=V0k8tBnwAmk) | 46 | 878 | 2.1% | 3:13 | 38% | 0 | sugeridos 46%, inscritos 41% |
+| 2026-12-23 | [How to Control Your Emotions Without Going Cold](https://www.youtube.com/watch?v=Ck6-hlvmvBI) | 8 | — | — | — | — | — | — |
+| 2026-12-22 | [Seneca's Warning to Every Man Who Likes Being Alon](https://www.youtube.com/watch?v=KF2sSetwvFQ) | 8 | 218 | 1.8% | — | — | — | — |
+| 2026-12-18 | [Rome Took Everything From Seneca. Except Two Thing](https://www.youtube.com/watch?v=1txP18KbTr4) | 9 | 265 | 1.5% | 2:21 | 34% | 0 | sugeridos 56%, canal 33% |
+| 2026-12-11 | [The Best Revenge Marcus Aurelius Ever Wrote Down](https://www.youtube.com/watch?v=VOuNTT2a5SY) | 35 | 668 | 1.3% | 1:52 | 26% | 0 | inscritos 63%, sugeridos 23% |
+| 2026-12-06 | [You're Not Kind. You're Afraid.](https://www.youtube.com/watch?v=oimcXmqgDlU) | 49 | 969 | 2.3% | 2:30 | 29% | 1 | inscritos 47%, sugeridos 45% |
+| 2026-12-05 | [Epictetus Was a Slave. He Was Freer Than You.](https://www.youtube.com/watch?v=V0k8tBnwAmk) | 46 | 879 | 2.0% | 3:13 | 38% | 0 | sugeridos 46%, inscritos 41% |
 | 2026-12-04 | [The 3 Rules Marcus Aurelius Used to Get Out of Bed](https://www.youtube.com/watch?v=Oz9vCZtSUkQ) | 195 | 11.4k | 1.2% | 2:00 | 21% | 1 | sugeridos 84%, inscritos 7% |
 
 _Views, retenção e inscritos do YouTube chegam com 2 a 3 dias de atraso; CTR é o das thumbnails (relatório de alcance). Referência de CTR para canal pequeno: 2–10%._
