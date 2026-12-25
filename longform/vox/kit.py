@@ -864,3 +864,143 @@ def floor_ink(c, y=860, x0=140, x1=W - 140): c.drawLine(x0, y, x1, y, stroke(INK
 
 
 def floor_dark(c, y=860): c.drawLine(120, y, W - 120, y, stroke((226, 178, 70), .45, 3)); [c.drawLine(x, y + 8, x - 60, y + 44, stroke((226, 178, 70), .10, 2)) for x in range(160, W - 60, 34)]
+
+
+# ================================================================ f10 · December (25/12/2026): the loaf of Pompeii, the glass, the sundial, the January page
+def _loaf_edge(r, n=120, seed=7):
+    g = np.random.default_rng(seed); ph = g.uniform(0, 6.283, 4); return [r * (1 + .035 * math.sin(3 * z + ph[0]) + .02 * math.sin(7 * z + ph[1]) + .012 * math.sin(13 * z + ph[2])) for z in np.linspace(0, 2 * math.pi, n, endpoint=False)]
+
+
+def bread(c, x, y, r, a=1., split=0., dark=False, life=0., rot=0., shadow=True):
+    """The carbonised loaf of Pompeii from above: round, eight cuts, the string mark in the middle. split 0..1 breaks it into its eight wedges; life 0..1 turns it to gold."""
+    if a <= 0 or r <= 0: return
+    ln = (232, 188, 96) if dark else INK; body = mix((226, 210, 174), (240, 186, 56), life) if not dark else mix((40, 29, 16), (170, 118, 26), life); E = _loaf_edge(r); n = len(E)
+    c.save(); c.translate(x, y); c.rotate(rot)
+    if life > .03: light(c, 0, 0, r * 2.6, .75 * life * a)
+    if shadow and not dark: c.drawCircle(r * .06, r * .13, r * 1.0, P((40, 26, 10), .42 * a * (1 - .8 * split), MaskFilter=blur(r * .07)))
+    for i in range(8):
+        z0, z1 = i * math.pi / 4 + .012, (i + 1) * math.pi / 4 - .012; zm = (z0 + z1) / 2; d = split * r * .46; c.save(); c.translate(d * math.cos(zm), d * math.sin(zm)); c.rotate(split * 5 * (1 if i % 2 else -1)); p = skia.Path(); p.moveTo(r * .10 * math.cos(zm), r * .10 * math.sin(zm))
+        for j in range(13): z = lerp(z0, z1, j / 12); rr = E[int(z / (2 * math.pi) * n) % n] * (.97 + .03 * math.sin(j * 1.7 + i)); p.lineTo(rr * math.cos(z), rr * math.sin(z))
+        p.close(); c.drawPath(p, P(body, a)); c.save(); c.clipPath(p, skia.ClipOp.kIntersect, True)
+        for q in range(11): u = q / 10; c.drawLine(r * (.1 + .9 * u) * math.cos(z0 + .1), r * (.1 + .9 * u) * math.sin(z0 + .1) + 0, r * (.1 + .9 * u) * math.cos(z1 - .1), r * (.1 + .9 * u) * math.sin(z1 - .1), stroke(ln, (.10 + .25 * u) * a * (.8 if dark else 1), 2.2))
+        for q in range(9): zz = lerp(z0 + .06, z1 - .06, q / 8); c.drawLine(r * .78 * math.cos(zz), r * .78 * math.sin(zz), r * 1.0 * math.cos(zz), r * 1.0 * math.sin(zz), stroke(ln, .30 * a, 2.4))
+        c.restore(); c.drawPath(p, stroke(ln, a, max(3.4, r * .022))); c.restore()
+    c.drawCircle(0, 0, r * .095, stroke(ln, .8 * a, 3.4)); c.drawCircle(0, 0, r * .045, P(ln, .6 * a)); c.restore()
+
+
+def glass_cup(c, x, y, h, fill=0., a=1., dark=False, tilt=0., t=0., wine=(232, 172, 36)):
+    """A Roman glass beaker, (x, y) = its foot; fill 0..1 is the wine, its surface trembles."""
+    if a <= 0: return
+    ln = (232, 188, 96) if dark else INK; wt, wb = h * .64, h * .42; c.save(); c.translate(x, y); c.rotate(tilt)
+    if not dark: c.drawOval(skia.Rect(-wb * .7, -h * .035, wb * .7 + 26, h * .05), P((40, 26, 10), .36 * a, MaskFilter=blur(h * .03)))
+    p = skia.Path(); p.moveTo(-wt / 2, -h); p.lineTo(-wb / 2, -h * .08); p.quadTo(-wb / 2, 0, -wb / 2 + h * .09, 0); p.lineTo(wb / 2 - h * .09, 0); p.quadTo(wb / 2, 0, wb / 2, -h * .08); p.lineTo(wt / 2, -h); p.close()
+    c.drawPath(p, P((44, 34, 22) if dark else (253, 249, 240), .55 * a)); c.save(); c.clipPath(p, skia.ClipOp.kIntersect, True)
+    if fill > .005:
+        ys = -h * (.05 + .86 * fill); w = skia.Path(); w.moveTo(-wt, 0)
+        for i in range(0, 41): xx = lerp(-wt, wt, i / 40); w.lineTo(xx, ys + 3.2 * math.sin(t * 9 + xx / 22) * (1 if fill < 1 else .4))
+        w.lineTo(wt, 0); w.close(); c.drawPath(w, P(wine, .93 * a)); c.drawRect(skia.Rect(-wt, ys - 2, wt, ys + 7), P((255, 232, 160), .8 * a))
+        if dark: light(c, 0, -h * .4, h * 1.1, .30 * fill * a)
+    c.drawLine(-wt * .34, -h * .90, -wb * .32, -h * .18, stroke((255, 255, 250), .7 * a, max(4, h * .022))); c.restore()
+    c.drawPath(p, stroke(ln, a, max(4, h * .024))); c.drawOval(skia.Rect(-wt / 2, -h - h * .04, wt / 2, -h + h * .04), stroke(ln, a, max(3, h * .018))); c.drawOval(skia.Rect(-wb / 2 + h * .03, -h * .04, wb / 2 - h * .03, h * .02), stroke(ln, .6 * a, 2.6)); c.restore()
+
+
+def sundial(c, x, y, r, hour=10., a=1., dark=False, night=0., t=0.):
+    """A Roman sundial laid flat: stone disc, hour lines, a gnomon. The shadow points to the hour; night = no sun, a cold dial and no shadow."""
+    if a <= 0: return
+    cold = night > .5; ln = (232, 188, 96) if (dark or cold) else INK; c.save(); c.translate(x, y)
+    if not (dark or cold): c.drawCircle(r * .05, r * .10, r * 1.0, P((40, 26, 10), .42 * a, MaskFilter=blur(r * .06)))
+    c.drawCircle(0, 0, r, P(mix((236, 227, 206), (36, 27, 16), night), a)); c.drawCircle(0, 0, r, stroke(ln, a, 6)); c.drawCircle(0, 0, r * .93, stroke(ln, .7 * a, 2.6)); c.drawCircle(0, 0, r * .30, stroke(ln, .6 * a, 2.4))
+    for i in range(25):
+        z = math.radians(-90 + i * 7.5); big = i % 2 == 0; r0 = r * (.30 if big else .84); c.drawLine(r0 * math.sin(z), -r0 * math.cos(z), r * .93 * math.sin(z), -r * .93 * math.cos(z), stroke(ln, (.75 if big else .45) * a, 3.2 if big else 2.2))
+    for i in range(25):
+        z = math.radians(-90 + i * 7.5); (c.drawCircle(r * .975 * math.sin(z), -r * .975 * math.cos(z), 3.4, P(ln, .8 * a)) if i % 2 == 0 else None)
+    if not cold:
+        th = math.radians((hour - 12) * 15); L = r * .84; q = skia.Path(); q.moveTo(-r * .045 * math.cos(th), -r * .045 * math.sin(th)); q.lineTo(L * math.sin(th), -L * math.cos(th)); q.lineTo(r * .045 * math.cos(th), r * .045 * math.sin(th)); q.close()
+        c.drawPath(q, P((20, 14, 8), .72 * a, MaskFilter=blur(5))); c.drawPath(q, P(INK, .55 * a))
+        hl = skia.Path(); hl.moveTo(0, 0); hl.lineTo(r * .93 * math.sin(th), -r * .93 * math.cos(th)); c.drawPath(hl, P((255, 190, 70), .6 * a, Style=skia.Paint.kStroke_Style, StrokeWidth=10, MaskFilter=blur(7), BlendMode=skia.BlendMode.kPlus))
+    c.drawCircle(0, 0, r * .075, P(GOLD2, a)); c.drawCircle(0, 0, r * .075, stroke(ln, a, 4)); c.restore()
+
+
+def jan_cal(c, x, y, w, h, marks=(), k=1., a=1., t=0., title='JANUARY', first=4, days=31):
+    """A January page (2027 begins on a Friday): the days in a grid; each (day, 0..1) in marks gets our four-pointed star."""
+    if a <= 0: return
+    c.save(); c.translate(x, y); r = skia.Rect(-w / 2, -h / 2, w / 2, h / 2); c.drawRect(skia.Rect(-w / 2 + 10, -h / 2 + 22, w / 2 + 24, h / 2 + 36), P((40, 26, 10), .45 * a, MaskFilter=blur(22))); c.drawRect(r, P((252, 248, 238), a)); c.drawRect(r, stroke(INK, a, 5)); hb = h * .17
+    c.drawRect(skia.Rect(-w / 2, -h / 2, w / 2, -h / 2 + hb), P(INK, a)); [c.drawCircle(g * w * .3, -h / 2 + hb * .2, 9, P((252, 248, 238), a)) for g in (-1, 1)]; line(c, title, F(nr(760, 40), hb * .52), 0, -h / 2 + hb * .70, (250, 244, 228), a * clamp(k * 3), 8)
+    cw, rh = w / 7, (h - hb) / 5.6; f = F(nr(560, 18), rh * .36); fm = F(nr(700, 18), rh * .5); r0 = np.random.default_rng(3)
+    for j, d in enumerate('MTWTFSS'): line(c, d, F(nr(700, 14), rh * .28), -w / 2 + cw * (j + .5), -h / 2 + hb + rh * .42, (110, 100, 86), a * clamp(k * 3))
+    for dd in range(1, days + 1):
+        i = dd - 1 + first; cx_, cy_ = -w / 2 + cw * (i % 7 + .5), -h / 2 + hb + rh * (1.05 + i // 7); kk = clamp(k * 40 - dd * .9)
+        if kk > 0: line(c, str(dd), f, cx_, cy_ + rh * .12, (60, 48, 36), a * kk)
+    for dd, mk in marks:
+        i = dd - 1 + first; cx_, cy_ = -w / 2 + cw * (i % 7 + .5), -h / 2 + hb + rh * (1.05 + i // 7)
+        if mk > 0: c.drawCircle(cx_, cy_, rh * .44 * eo(mk), P((248, 196, 70), .35 * a * mk)); pstar(c, cx_, cy_ + 2, rh * .40 * (.5 + .5 * eo(mk)) * (1 + .06 * math.sin(t * 5 + dd)), a * clamp(mk * 2), t * .3, mk, False)
+    c.restore()
+
+
+# ---- f10 transitions (uint8 RGB in, uint8 RGB out)
+def calendar_flip(a, b, k):
+    """The old page flips up over the top edge, like a tear-off calendar, and shows b under it."""
+    sf = S(); c = sf.getCanvas(); c.drawImage(to_img(b), 0, 0); u = ei(clamp(k * 1.04)) ** .9; sy = max(.001, math.cos(u * math.pi / 2)) if u < 1 else 0
+    if u < .995:
+        c.save(); c.translate(0, 0); c.scale(1, sy); c.drawImage(to_img(a), 0, 0); c.drawRect(skia.Rect(0, 0, W, H), P((20, 12, 4), .55 * u)); c.restore(); yb = H * sy; c.drawRect(skia.Rect(0, yb, W, yb + 46), P((20, 12, 4), .42 * (1 - u), MaskFilter=blur(22))); c.drawLine(0, yb, W, yb, stroke((255, 252, 244), .9 * (1 - u), 6))
+    for g in range(2): xx = W * (.34 + .32 * g); c.drawCircle(xx, 16, 11, P((20, 14, 8), .9 * (1 - clamp(k * 3)))); c.drawCircle(xx, 16, 5, P((250, 240, 214), 1 - clamp(k * 3)))
+    return out(sf)
+
+
+def tablecloth_pull(a, b, k):
+    """a is a cloth yanked off to the right; the table (b) is left standing under it."""
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); e = eio(clamp(k * 1.06)); rip = 46 * math.sin(math.pi * clamp(k * 1.1)) * np.sin(yy / 60. + k * 9) + 22 * math.sin(math.pi * clamp(k * 1.1)) * np.sin(yy / 23. - k * 14)
+    sh = (W + 160) * e + rip * (xx / W); mx = xx - sh; o = cv2.remap(a, mx, yy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0)); inside = ((mx >= 0) & (mx < W)).astype(np.float32)[..., None]; edge = np.clip(1 - np.abs(mx - 0) / 60., 0, 1)[..., None] * inside
+    fold = (.5 + .5 * np.sin(yy / 38. + xx / 90. - k * 12))[..., None] * .10 * inside; res = o.astype(np.float32) * (1 - fold) * inside + b.astype(np.float32) * (1 - inside)
+    sd = np.clip(1 - (mx - 0) / -1, 0, 1)[..., None] * 0; res = res * (1 - .0 * sd); lead = np.exp(-np.abs(mx) / 40.)[..., None] * (1 - inside) * .30; res = res * (1 - lead); return np.clip(res, 0, 255).astype(np.uint8)
+
+
+def candle_light(a, b, k, cx=CX, cy=CY):
+    """b is lit from a candle flame: a warm pool of light grows over a until it is the whole picture."""
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); d = np.sqrt((xx - cx) ** 2 + ((yy - cy) * 1.1) ** 2); rad = -200 + 1750 * eio(clamp(k * 1.02)) + 14 * math.sin(k * 40); m = np.clip((rad - d) / 340., 0, 1) ** 1.3; m = m[..., None]
+    warm = np.exp(-((d - rad * .86) / 190) ** 2)[..., None] * math.sin(math.pi * clamp(k * 1.05)) * np.array((255, 196, 96), np.float32) * .34; return np.clip(a.astype(np.float32) * (1 - m) * (1 - .18 * (1 - m)) + b.astype(np.float32) * m + warm, 0, 255).astype(np.uint8)
+
+
+def bread_break(a, b, k):
+    """A crack runs down the middle of a and the two halves swing open on their lower corners; b waits in the gap."""
+    sf = S(); c = sf.getCanvas(); c.drawImage(to_img(b), 0, 0); u = eio(clamp((k - .08) / .85)); r = np.random.default_rng(6); n = 22; ys = np.linspace(-30, H + 30, n); xs = CX + np.cumsum(r.normal(0, 26, n)); xs -= (xs[n // 2] - CX); A_ = to_img(a)
+    for g in (-1, 1):
+        p = skia.Path(); p.moveTo(CX + g * 4000 if False else (-60 if g < 0 else W + 60), -60)
+        p.lineTo(float(xs[0]), float(ys[0]))
+        for xx_, yy_ in zip(xs, ys): p.lineTo(float(xx_), float(yy_))
+        p.lineTo(-60 if g < 0 else W + 60, H + 60); p.close(); c.save(); c.translate(g * 380 * u, 0 if False else 40 * u * u); c.rotate(g * 7.5 * u); c.clipPath(p, skia.ClipOp.kIntersect, True); c.drawImage(A_, 0, 0); c.drawRect(skia.Rect(0, 0, W, H), P((20, 12, 4), .45 * u)); c.restore()
+    if k < .5:
+        q = skia.Path(); q.moveTo(float(xs[0]), float(ys[0]))
+        for xx_, yy_ in zip(xs, ys): q.lineTo(float(xx_), float(yy_))
+        c.drawPath(q, stroke((255, 214, 120), 1 - k * 2, 5)); c.drawPath(q, P((255, 180, 60), .6 * (1 - k * 2), Style=skia.Paint.kStroke_Style, StrokeWidth=16, MaskFilter=blur(9), BlendMode=skia.BlendMode.kPlus))
+    for _ in range(46):
+        px, py, v = CX + r.normal(0, 90), r.uniform(0, H), r.uniform(80, 360)
+        if k > .05: yy_ = py + v * (k - .05) ** 1.4 * 3; c.drawCircle(px + r.normal(0, 40) * k, yy_ % H, r.uniform(2, 5.5), P((240, 218, 160), (1 - k) * .8))
+    return out(sf)
+
+
+def glass_fill(a, b, k):
+    """b fills the screen from the bottom like wine in a glass; a is seen through the rising surface."""
+    sf = S(); c = sf.getCanvas(); c.drawImage(to_img(a), 0, 0); lev = H + 70 - (H + 140) * eio(clamp(k * 1.02)); p = skia.Path(); p.moveTo(-10, H + 20)
+    for i in range(0, 61): xx = lerp(-10, W + 10, i / 60); p.lineTo(xx, lev + 14 * math.sin(xx / 150. + k * 14) * math.sin(math.pi * clamp(k * 1.1)) + 5 * math.sin(xx / 41. - k * 20))
+    p.lineTo(W + 10, H + 20); p.close(); c.save(); c.clipPath(p, skia.ClipOp.kIntersect, True); c.drawImage(to_img(b), 0, 0); c.drawRect(skia.Rect(0, lev - 10, W, lev + 150), P((255, 190, 70), .26, BlendMode=skia.BlendMode.kPlus, MaskFilter=blur(40))); c.restore()
+    if 0 < k < 1: c.drawPath(p, stroke((255, 226, 150), .95 * math.sin(math.pi * k), 5))
+    r = np.random.default_rng(8)
+    for _ in range(26): bx = r.uniform(0, W); by = lev + r.uniform(30, 520); c.drawCircle(bx, by - 90 * k * r.random(), r.uniform(3, 9), stroke((255, 236, 180), .5 * math.sin(math.pi * clamp(k)), 2.6)) if by < H else None
+    return out(sf)
+
+
+TRS.update({'calendar_flip': lambda t, d: [(t + d * .12, 'paper', .85, .9), (t + d * .55, 'whoosh', .35, .9), (t + d * .86, 'hit_soft', .6, .8)],
+            'tablecloth_pull': lambda t, d: [(t + d * .05, 'whoosh', .7, .8), (t + d * .2, 'slide', .5, .9), (t + d * .3, 'glass', .3, .9), (t + d * .34, 'glass2', .25, .8), (t + d * .55, 'tap', .35, 1.1), (t + d * .8, 'hit_soft', .5, .8)],
+            'candle_light': lambda t, d: [(t + .02, 'flame', .5), (t + d * .4, 'shimmer', .3, .9), (t + d * .6, 'bell', .2, .8)],
+            'bread_break': lambda t, d: [(t + .05, 'crack', .8, .9), (t + d * .25, 'hit_soft', .9, .65), (t + d * .35, 'whoosh_low', .5, .8), (t + d * .6, 'sand', .3, 1.1)],
+            'glass_fill': lambda t, d: [(t + .02, 'drop', .55, .9), (t + d * .2, 'whoosh_low', .5, .9), (t + d * .45, 'glass', .3, 1.1), (t + d * .8, 'shimmer', .3)]})
+
+
+def sundial_sweep(a, b, k, cx=CX, cy=CY):
+    """b is revealed by a shadow that sweeps round a point like the shadow on a sundial."""
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); an = (np.degrees(np.arctan2(xx - cx, -(yy - cy))) + 360) % 360; lim = 360 * eio(clamp(k * 1.02)); m = np.clip((lim - an) / 3., 0, 1)[..., None]; edge = np.exp(-((an - lim) / 2.2) ** 2)[..., None] * math.sin(math.pi * clamp(k)) * np.array((255, 214, 120), np.float32) * .85
+    return np.clip(a.astype(np.float32) * (1 - m) + b.astype(np.float32) * m + edge, 0, 255).astype(np.uint8)
+
+
+TRS.update({'sundial_sweep': lambda t, d: [(t + d * .05, 'sweep', .5, .9), (t + d * .3, 'tick', .3, 1.), (t + d * .55, 'tick', .3, 1.1), (t + d * .8, 'tick', .3, 1.2)], 'cross': lambda t, d: [(t + d * .3, 'shimmer', .2, .9)]})
