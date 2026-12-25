@@ -136,7 +136,7 @@ def s1h(t):
 def s1i(t):
     sf, c = sheet_bg(2); tm, tn, ty = w(1, 'month', 2), w(1, 'now'), w(1, 'year'); k1 = 1 - eio(prog(t, tn - .5, .5)); a1 = eo(prog(t, w(1, 'once') - .05, .5))
     jan_cal(c, 480, 560, 620 * (.7 + .3 * k1), 470 * (.7 + .3 * k1), (), a1 * 1., a1, t, 'DECEMBER', 1, 31)
-    em(c, 'someone in Rome', 84, 1400, 430, t, w(1, 'someone') - .05, w_='fell', it=True, anchor='c', out_=w(1, 'once') + .25); hl(c, 'JOKED,', 200, 1400, 690, t, w(1, 'joked') - .02, 800, 'c', 3, out_=w(1, 'once') + .25)
+    em(c, 'someone in Rome', 84, 1400, 430, t, w(1, 'someone') - .05, w_='fell', it=True, anchor='c', out_=w(1, 'once') + .25); fo = 1 - clamp((t - w(1, 'once') - .25) / .25); fj = N(800, 200); wj = fj.measureText('JOKED,'); marker(c, 1400 - wj / 2 - 14, 1400 + wj / 2 + 14, 690 - 72, 184, eio(prog(t, w(1, 'joked') + .1, .32)), 3, a=.82 * fo) if fo > 0 else None; em(c, 'JOKED,', 200, 1400, 690, t, w(1, 'joked') - .07, w_=800, anchor='c', out_=w(1, 'once') + .25)
     em(c, 'once December', 70, 480, 220, t, w(1, 'once') - .05, w_='fell', it=True, out_=tn - .1); em(c, 'was a month', 64, 480, 930, t, tm - .05, w_='fell', it=True, out_=tn - .1)
     for j in range(12):
         tt = tn + .06 * j if j < 3 else tn + .2 + .05 * (j - 3); u = eo(prog(t, tt, .3))
@@ -457,7 +457,7 @@ def s5a(t):
 
 def s5b(t):
     sf, c = dark_bg(CX, 600, .8); ta, tf = w(5, 'asleep'), w(5, 'fear'); off = lambda i, j: (1. - eo(prog(t, ta - .8 + .06 * (i * 3 + j), .3))) if not (i == 1 and j == 1) else (1. - eo(prog(t, ta - .8 + .06 * 4, .3))) * (1 - eo(prog(t, tf - .1, .01))) + eo(prog(t, tf, .5)) * .95
-    insula(c, CX, 1000, 760, 780, 3, 3, off, True, 1., (.42, .5)); em(c, "everyone's asleep", 74, 134, 300, t, w(5, "everyone's") - .05, rgb=LIGHT, w_='fell', it=True, anchor='l'); em(c, 'and the fear', 70, 1400, 300, t, w(5, 'and', 1) + .05 if False else tf - .45, rgb=LIGHT, w_='fell', it=True, anchor='l'); em(c, 'comes back.', 90, 1400, 420, t, w(5, 'comes') - .05, gold=True, w_=780, anchor='l'); return out(sf)
+    insula(c, CX, 1000, 760, 780, 3, 3, off, True, 1., (.42, .5)); em(c, "everyone's asleep", 74, 134, 300, t, w(5, "everyone's") - .05, rgb=LIGHT, w_='fell', it=True, anchor='l'); em(c, 'and the fear', 62, 1360, 300, t, w(5, 'and', 1) + .05 if False else tf - .45, rgb=LIGHT, w_='fell', it=True, anchor='l'); em(c, 'comes back.', 76, 1360, 410, t, w(5, 'comes') - .05, gold=True, w_=780, anchor='l'); return out(sf)
 
 
 def s5c(t):
@@ -632,7 +632,7 @@ def s6k(t):
 
 
 def s6l(t):
-    sf, c = sheet_bg(6); ta = w(6, 'afraid'); sh = 6 * math.sin(t * 50) * clamp((t - ta + .1) * 4) * (1 - clamp((t - ta - 1) / .8)); jan_cal(c, CX + sh, 560, 920, 760, (), 1., 1., t, 'JANUARY', 4, 31)
+    sf, c = sheet_bg(6); ta = w(6, 'afraid'); sh = 6 * math.sin(t * 50) * clamp((t - ta + .1) * 4) * (1 - clamp((t - ta - 1) / .8)); jan_cal(c, CX + sh, 510, 850, 700, (), 1., 1., t, 'JANUARY', 4, 31)
     em(c, 'and then we spend January', 70, CX, 110, t, w(6, 'then') - .05, w_='fell', it=True); em(c, 'AFRAID.', 200, CX, 1030, t, ta - .02, w_=800); return out(sf)
 
 
