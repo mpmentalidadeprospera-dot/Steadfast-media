@@ -88,7 +88,7 @@ def s1e(t):
     sf, c = sheet_bg(6); tc, tw_, tg, tcl, tf = w(1, 'courts'), w(1, 'work'), w(1, 'candles'), w(1, 'clay'), w(1, 'figures')
     f = N(780, 150); em(c, 'courts', 150, 134, 330, t, tc - .05, w_=780, anchor='l'); k = eio(prog(t, tc + .25, .22)); strike(c, 120, 140 + f.measureText('courts') + 20, 330 - 50, k, 14); em(c, 'work', 150, 134, 520, t, tw_ - .05, w_=780, anchor='l'); strike(c, 120, 140 + f.measureText('work') + 20, 520 - 50, eio(prog(t, tw_ + .25, .22)), 14)
     c.drawLine(900, 840, 1800, 840, stroke(INK, .9, 6)); [c.drawLine(x, 846, x - 40, 880, stroke(INK, .2, 2.4)) for x in range(940, 1800, 36)]
-    for i, tt in enumerate((w(1, 'gifts'), w(1, 'of'), tg)): candle(c, 1000 + i * 150, 840, 150 + 30 * (i % 2), eo(prog(t, tt + .05, .3)), 1., t, False)
+    for i, tt in enumerate((w(1, 'gifts'), w(1, 'of', 3), tg)): candle(c, 1000 + i * 150, 840, 150 + 30 * (i % 2), eo(prog(t, tt + .05, .3)), 1., t, False)
     for i, tt in enumerate((tcl, tf, w(1, 'children'))):
         q = t - tt
         if q > -.05: y = lerp(300, 840, clamp((q + .05) / .3) ** 2) - (46 * abs(math.sin(clamp((q - .25) / .4) * math.pi)) if q > .25 else 0); clay(c, 1400 + i * 130, y, 1.1, clamp((q + .05) * 12), (1 - clamp(q / .5)) * (-12 + 24 * i))
@@ -130,7 +130,7 @@ def s1g(t):
 
 
 def s1h(t):
-    sf, c = sheet_bg(9); td = w(1, 'days'); f = N(800, 250); em(c, 'FOR DAYS.', 250, CX, 520, t, w(1, 'for') - .1, w_=800); k = prog(t, td - .2, 1.5); tally(c, 560, 830, 17, k, 1.0, INK, (226, 178, 52), 48, 3); return out(sf)
+    sf, c = sheet_bg(9); td = w(1, 'days'); f = N(800, 250); em(c, 'FOR DAYS.', 250, CX, 520, t, w(1, 'for', 3) - .1, w_=800); k = prog(t, td - .2, 1.5); tally(c, 560, 830, 17, k, 1.0, INK, (226, 178, 52), 48, 3); return out(sf)
 
 
 def s1i(t):
@@ -346,7 +346,7 @@ def s3k(t):
 
 
 def s3l(t):
-    sf, c = sheet_bg(4); st = [w(3, 'for'), w(3, 'one'), w(3, 'may'), w(3, 'keep'), w(3, 'holiday'), w(3, 'without'), w(3, 'extravagance')]
+    sf, c = sheet_bg(4); st = [w(3, 'for', 2), w(3, 'one'), w(3, 'may'), w(3, 'keep'), w(3, 'holiday'), w(3, 'without'), w(3, 'extravagance')]
     quote(c, ['For one may keep holiday', 'without extravagance.'], CX, 440, 118, t, st, INK, gold=('without', 'extravagance')); cite(c, 'Seneca, Letter 18.4', t, st[0] + .3, CX, 900); return out(sf)
 
 
@@ -594,7 +594,7 @@ def s6d(t):
 
 
 def s6e(t):
-    sf, c = sheet_bg(6); td, te = w(6, 'digs'), w(6, 'enemy'); strips(c, 'trajan_p057.jpg', 1470, 540, 760, 586, t, td - .6, 4, .35, .12, 1.0); em(c, 'he digs', 80, 134, 330, t, w(6, 'he') - .05, w_='fell', it=True, anchor='l'); hl(c, 'EARTHWORKS', 106, 134, 500, t, w(6, 'earthworks') - .02, 800, 'l', 5); em(c, 'no enemy in sight.', 74, 134, 700, t, te - .15, w_='fell', it=True, anchor='l'); strike(c, 130, 700, 790 - 28, eio(prog(t, w(6, 'sight') + .15, .3)), 10, INK, 2) if False else None; return out(sf)
+    sf, c = sheet_bg(6); td, te = w(6, 'digs'), w(6, 'enemy'); strips(c, 'trajan_p057.jpg', 1470, 540, 760, 586, t, td - .6, 4, .35, .12, 1.0); em(c, 'he digs', 80, 134, 330, t, w(6, 'he', 2) - .05, w_='fell', it=True, anchor='l'); hl(c, 'EARTHWORKS', 106, 134, 500, t, w(6, 'earthworks') - .02, 800, 'l', 5); em(c, 'no enemy in sight.', 74, 134, 700, t, te - .15, w_='fell', it=True, anchor='l'); strike(c, 130, 700, 790 - 28, eio(prog(t, w(6, 'sight') + .15, .3)), 10, INK, 2) if False else None; return out(sf)
 
 
 def s6f(t):
@@ -796,7 +796,7 @@ def s8m(t):
 
 
 def s8n(t):
-    sf, c = sheet_bg(6); st = [w(8, 'is'), w(8, 'this'), w(8, 'what', 2), w(8, 'i'), w(8, 'feared')]; quote(c, ['Is THIS', 'what I feared?'], CX, 440, 190, t, st, INK, gold=('this', 'feared'), lead=1.15); return out(sf)
+    sf, c = sheet_bg(6); st = [w(8, 'is'), w(8, 'this'), w(8, 'what', 3), w(8, 'i'), w(8, 'feared')]; quote(c, ['Is THIS', 'what I feared?'], CX, 440, 190, t, st, INK, gold=('this', 'feared'), lead=1.15); return out(sf)
 
 
 def s8o(t):
@@ -858,5 +858,155 @@ STILL += [s9e]
 
 # ==== TAIL ====
 X.start(sorted(EDIT, key=lambda r: r[0]), still=tuple(STILL)); ED = X.ED
+q = X.cues(); A = q.add; T = X.T0
+# 1 · Rome's December
+q.big(.20, .7, 10, .45); A(.25, 'crack', .35, 1.2); q.land(w(1, 'rome') + .05, .7, .9); A(w(1, 'wild'), 'pop', .5, 1.); q.ink(w(1, 'december', 1) + .05, .4); A(w(1, 'seneca'), 'paper', .4, .9); A(w(1, 'wrote'), 'marker', .5, 1.05)
+A(w(1, 'saturnalia') - .1, 'stamp', .8, .9); q.hit(w(1, 'saturnalia') - .1, 9); q.ink(w(1, 'courts') + .05, .5); q.ink(w(1, 'work') + .05, .5, 1.1); q.land(w(1, 'gifts') + .05, .6); A(w(1, 'candles'), 'flame', .35, 1.1); A(w(1, 'clay'), 'tap', .5, .9); A(w(1, 'children'), 'pop', .4, 1.1)
+A(w(1, 'toga') - .1, 'whoosh', .35, .9); A(w(1, 'cap') + .05, 'pop', .6, .85); q.land(w(1, 'slave') + .05, .5, .9); A(w(1, 'someone'), 'snuff', .25); A(w(1, 'joked'), 'tick', .4, 1.2); q.big(w(1, 'year') - .05, .8, 12, .55); A(w(1, 'year'), 'bell', .4, .9)
+# 2 · our December: the table, the bill, the fear, three moves
+for k_, n_ in enumerate(('table', 'family', 'drinks', 'bill')): q.land(w(2, n_) + .05, .55, .95 - .04 * k_)
+A(w(2, 'january'), 'paper', .4, .9); A(w(2, 'quiet'), 'snuff', .3); A(w(2, 'fear'), 'sub', .4); A(w(2, 'lose'), 'drop', .35, .8); q.ink(w(2, 'seneca') + .05, .5); A(w(2, 'lose', 2), 'coin', .4, .85); q.tick(w(2, 'three') + .05, 3, .22, 'tick', .35, 1.1, .05)
+q.mark(w(2, 'one'), .5); q.mark(w(2, 'one', 2), .5, 1.05); q.mark(w(2, 'one', 3), .5, 1.1); A(w(2, 'sounds') - .05, 'riser', .3); ti = w(2, 'insane') - .05; q.big(ti, .8, 12, .6); A(ti, 'stamp', .9, .85); q.hit(ti, 11)
+A(w(2, 'tired'), 'snuff', .25); q.star(w(2, 'grateful') + .1, .3); A(w(2, 'subscribe'), 'click', .6); q.star(w(2, 'subscribe') + .05, .4); A(w(2, 'keep', 1), 'paper_land', .5); A(w(2, 'heads') - .1, 'whoosh', .3, 1.1)
+# 3 · ten in the morning: the table
+A(w(3, 'ten') + .02, 'bell', .45, 1.); A(w(3, 'morning'), 'tick', .3, 1.2); A(w(3, 'loud'), 'pop', .5, .9); A(w(3, 'loud') + .05, 'whoosh_low', .25, .9); q.tick(w(3, 'two'), 2, .25, 'tap', .45, 1.); A(w(3, 'crowd') - .1, 'whoosh_low', .3, .8); A(w(3, 'corner'), 'step', .5, .9); A(w(3, 'judging'), 'snuff', .3)
+q.big(w(3, 'neither') - .05, .8, 10, .55); A(w(3, 'neither'), 'glass', .25, .8); q.ink(w(3, 'not') + .05, .5); q.ink(w(3, 'unlike') + .05, .5, 1.1); A(w(3, 'sit'), 'paper_land', .6, .9); A(w(3, 'eat'), 'pop', .5, .9); A(w(3, 'laugh'), 'pop', .5, 1.05); A(w(3, 'open'), 'paper', .5, 1.); A(w(3, 'gifts') + .05, 'pop', .5, 1.15)
+A(w(3, 'ask'), 'tap', .5, 1.); A(w(3, 'question'), 'bell', .25, 1.3); A(w(3, 'waited'), 'sub', .25); A(w(3, 'just') - .05, 'whoosh', .3, 1.); A(w(3, 'different') + .05, 'shimmer', .4); A(w(3, 'writes'), 'marker', .5, 1.); A(w(3, 'extravagance'), 'glass', .3, .9)
+A(w(3, 'show') - .05, 'hit_soft', .5, .8); q.hit(w(3, 'show') - .05, 8); A(w(3, 'himself') - .05, 'punch', .5, .8); q.land(w(3, 'sermon') + .05, .7, .9); A(w(3, 'nobody') + .1, 'snuff', .3)
+# 4 · three in the afternoon: the glass
+A(w(4, 'three') + .02, 'bell', .45, .9); A(w(4, 'afternoon'), 'tick', .3, 1.2); A(w(4, 'fills') - .05, 'glass', .4, .9); q.tick(w(4, 'fourth') - .3, 4, .12, 'glass2', .15, 1., .04); A(w(4, 'seneca'), 'paper', .4, .9); q.ink(w(4, 'courage') + .05, .5); A(w(4, 'dry') - .05, 'snuff', .3); A(w(4, 'sober'), 'glass', .3, 1.2)
+A(w(4, 'mob'), 'whoosh_low', .35, .8); A(w(4, 'drunk'), 'drop', .4, .8); A(w(4, 'vomiting', 1), 'suck', .4); A(w(4, 'yes'), 'marker', .6, 1.1); A(w(4, 'really'), 'tap', .5, .9); q.land(w(4, 'vomiting', 2) + .05, .7, .85); A(w(4, 'further'), 'whoosh', .3, 1.)
+q.ink(w(4, 'control') + .05, .6); A(w(4, 'refuse'), 'latch', .5, 1.); A(w(4, 'crowd') + .05, 'whoosh_low', .3, .9); A(w(4, 'different') + .05, 'shimmer', .4); A(w(4, 'walking'), 'step', .5, 1.); A(w(4, 'easy'), 'tap', .5, 1.1); A(w(4, 'staying') - .05, 'sub', .35)
+q.big(w(4, 'hard') - .05, .8, 12, .55); A(w(4, 'hard'), 'stone', .4, .8); A(w(4, 'hand'), 'paper_land', .55, .85); A(w(4, 'glass', 2), 'glass', .4, .8); A(w(4, 'story') - .05, 'whoosh_low', .3, .8)
+# 5 · eleven at night: the fear (dark, gold neon, a heartbeat)
+A(w(5, 'eleven') - .05, 'bell', .5, .6); A(w(5, 'eleven') - .05, 'sub', .4); A(w(5, 'night'), 'bell', .3, .5); A(w(5, 'asleep'), 'snuff', .25); A(w(5, 'fear'), 'sub', .45); A(w(5, 'fear') + .05, 'tick2', .3, .8); q.land(w(5, 'job') + .05, .4, .8); q.land(w(5, 'money') + .05, .4, .75)
+A(w(5, 'january'), 'drop', .4, .7); A(w(5, 'lie'), 'creak', .3); q.tick(w(5, 'math') - .1, 4, .16, 'tick2', .2, .9); A(w(5, 'goes') - .1, 'suck', .35); A(w(5, 'strange'), 'shimmer', .3, .8); A(w(5, 'richest') - .05, 'coin', .5, .85); q.land(w(5, 'set') + .05, .5, .85)
+A(w(5, 'scantiest') - .05, 'paper', .4, .8); A(w(5, 'cheapest'), 'tap', .4, .8); A(w(5, 'food'), 'knock', .35, .9); A(w(5, 'coarse'), 'paper', .4, .8); A(w(5, 'pallet'), 'creak', .35); A(w(5, 'bread'), 'knock', .45, .8); A(w(5, 'hard'), 'stone', .4, .8)
+q.tick(w(5, 'three') + .02, 3, .25, 'tick2', .3, .95, .05); A(w(5, 'fast'), 'snuff', .3); A(w(5, 'off', 1), 'tear', .25, .9); q.mark(w(5, 'rehearsal'), .55, .9); A(w(5, 'ask') - .05, 'riser', .3); q.ink(w(5, 'question') + .05, .5, .9); A(w(5, 'is', 2) - .05, 'sub', .5)
+q.ink(197.85, .7, .9); A(197.9, 'sub', .55); q.tick(198.0, 5, .2, 'crack', .1, 1.4, .05); A(198.9, 'snuff', .3)
+# 6 · why would a rich man practice being poor: the soldier, the wrong day
+q.big(199.20, .6, 8, .4); A(w(6, 'practice'), 'marker', .5, .9); q.land(w(6, 'poor') + .05, .8, .85); A(w(6, 'fortune'), 'coin', .5, .9); A(w(6, 'kind'), 'shimmer', .3, 1.1); A(w(6, 'soul'), 'glass', .3, .9); A(w(6, 'fortify'), 'stone', .5, .9); q.land(w(6, 'violence') + .05, .7, .9)
+A(w(6, 'soldier') - .1, 'step', .5, .9); q.tick(w(6, 'peace') + .1, 3, .3, 'step', .3, 1., .05); A(w(6, 'digs'), 'chisel', .5, 1.); A(w(6, 'earthworks'), 'chisel', .45, .9); A(w(6, 'enemy'), 'snuff', .3); A(w(6, 'sight'), 'whoosh_low', .25, 1.1); A(w(6, 'nothing') - .05, 'drop', .4, .9)
+q.big(w(6, 'real') - .02, .7, 10, .5); A(w(6, 'ready'), 'bell', .45, 1.); A(w(6, 'flinch') - .05, 'buzz', .3, .8); q.big(w(6, 'crisis') - .05, .8, 12, .55); A(w(6, 'train') - .05, 'ink', .5, .9); tb6 = w(6, 'before'); A(tb6 - .05, 'stamp', .9, .9); q.hit(tb6 - .05, 9); ti6 = w(6, 'comes', 2) - .12; A(ti6, 'stamp', .95, .8); q.hit(ti6, 11)
+A(w(6, 'opposite'), 'whoosh_low', .3, .8); A(w(6, 'december'), 'sand', .3, 1.); A(w(6, 'pretending'), 'snuff', .25); A(w(6, 'january') - .05, 'drop', .4, .8); A(w(6, 'afraid'), 'sub', .45); A(w(6, 'training') - .05, 'riser2', .3); tw = w(6, 'wrong') - .05; q.big(tw, 1., 16, .8); A(tw, 'stamp', .9, .8); q.hit(tw, 12); A(w(6, 'day', 2) + .3, 'sub', .45)
+# 7 · the teacher of pleasure: a Gold Break at "steadfast"
+A(w(7, 'part') + .05, 'tick', .4, 1.1); A(w(7, 'nobody'), 'snuff', .25); q.ink(w(7, 'seneca', 1) + .05, .5); A(w(7, 'invent'), 'tap', .5, .9); A(w(7, 'great'), 'paper', .4, .9); A(w(7, 'teachers'), 'paper_land', .5, .9); A(w(7, 'last') - .05, 'sub', .3); A(w(7, 'expect') + .05, 'tick', .4, .9); A(w(7, 'calls'), 'ink', .4, .9)
+A(w(7, 'pleasure', 1) - .05, 'glass', .3, 1.1); te = w(7, 'epicurus') - .05; q.big(te, .8, 12, .6); A(te, 'stamp', .9, .85); q.hit(te, 11); A(w(7, 'boasted'), 'tick', .4, 1.3); A(w(7, 'penny'), 'coin', .6, 1.05); A(w(7, 'penny') + .12, 'coin', .4, 1.2); q.ink(w(7, 'epicurus', 2) + .05, .4)
+A(w(7, 'ate'), 'tap', .5, .9); A(w(7, 'little') + .05, 'snuff', .25); A(w(7, 'less', 1), 'tick', .4, .9); A(w(7, 'happy'), 'shimmer', .3, .9); A(w(7, 'water') - .05, 'drop', .6, 1.); A(w(7, 'barley'), 'paper', .45, .9); A(w(7, 'meal'), 'tap', .4, .9); A(w(7, 'crusts'), 'knock', .5, .85); A(w(7, 'bread'), 'knock', .45, .8)
+A(w(7, 'pleasure', 2), 'glass', .35, 1.); A(w(7, 'seneca', 2) + .05, 'ink', .4, .9); A(w(7, 'not') - .05, 'snuff', .3); A(w(7, 'shifty'), 'whoosh', .25, 1.1); A(w(7, 'needs') - .05, 'tick2', .3, 1.1); A(w(7, 'fillip') + .05, 'pop', .4, 1.2)
+q.ink(w(7, 'pleasure', 3) + .05, .5, .95); A(w(7, 'steadfast') - .1, 'riser', .45); q.tick(275.7, 8, .30, 'crack', .16, 1.1, .035); A(276.8, 'sub', .5); A(277.0, 'riser2', .5, 1.1); tbg = 278.2; q.tick(tbg - .8, 6, .11, 'crack', .2, 1.3, .03)
+q.big(tbg, 1.3, 30, 1.3); A(tbg + .02, 'glass', .9); A(tbg + .06, 'glass2', .85); A(tbg + .05, 'crack', .9, .8); A(tbg + .10, 'stone', .7, .8); A(tbg + .12, 'shimmer', .85); A(tbg + .35, 'chisel', .3, 1.2); A(tbg + 2.4, 'bell', .35)
+q.land(w(7, 'word') + .05, .5, .9); q.tick(w(7, 'two') + .02, 2, .3, 'tick', .3, 1.); A(w(7, 'years') + .05, 'tick', .3, .9); A(w(7, 'ours'), 'bell', .35, 1.1); q.ink(w(7, 'pleasure', 4) + .05, .4); A(w(7, 'fine') - .05, 'shimmer', .35, 1.1)
+# 8 · your December: keep it, then three days in January
+A(w(8, "here's") - .02, 'tick', .4, 1.1); q.ink(w(8, 'december') + .05, .5); A(w(8, 'holiday') - .05, 'pop', .5, 1.); A(w(8, 'table') - .02, 'paper_land', .5, .95); A(w(8, 'way') + .02, 'tap', .45, 1.); A(w(8, 'open') - .02, 'paper_land', .6, .9); A(w(8, 'calendar') + .05, 'paper', .5, .95)
+q.mark(w(8, 'pick'), .5); q.tick(w(8, 'three') - .02, 3, .22, 'tick', .4, 1.1, .06); A(w(8, 'january'), 'drop', .35, 1.); A(w(8, 'cheapest') - .05, 'tap', .5, .9); A(w(8, 'food') + .05, 'knock', .35, .9); A(w(8, 'oldest') - .05, 'paper', .45, .8); A(w(8, 'clothes'), 'tap', .4, .9)
+A(w(8, 'no') - .05, 'tick2', .4, .9); A(w(8, 'spending') + .02, 'tick2', .35, .85); A(w(8, 'owe') + .02, 'coin', .4, .9); A(w(8, 'nobody'), 'paper_land', .5, .9); A(w(8, 'know') + .02, 'snuff', .3); A(w(8, 'test') - .02, 'marker', .5, 1.); q.ink(w(8, 'yourself') + .02, .5, .9)
+tsh = w(8, 'show') - .05; A(tsh, 'stamp', .85, .9); q.hit(tsh, 8); A(tsh + .45, 'tear', .3, 1.1); A(w(8, 'write') - .05, 'paper', .5, .9); q.tick(w(8, 'down'), 5, .14, 'ink', .14, 1.05, .02); A(w(8, 'afraid'), 'sub', .3); A(w(8, 'losing') + .02, 'tick2', .35, .8)
+A(w(8, 'third') - .02, 'bell', .35, .9); A(w(8, 'night'), 'sub', .25); A(w(8, 'read') - .05, 'paper', .45, .9); A(w(8, 'ask') - .05, 'tick', .4, 1.); A(w(8, 'this') - .05, 'pop', .35, .9); q.ink(w(8, 'feared') + .05, .4); A(w(8, 'men') - .05, 'whoosh', .3, 1.)
+A(w(8, 'never') - .05, 'snuff', .3); A(w(8, 'bread') - .02, 'knock', .4, .85); A(w(8, 'expensive') - .02, 'coin', .55, .8); q.big(w(8, 'fear') - .05, .9, 14, .8); A(w(8, 'fear'), 'sub', .55)
+# 9 · send it to him
+A(w(9, 'mind') - .02, 'pop', .5, .9); A(w(9, 'smiling'), 'tick', .35, 1.3); A(w(9, 'table') + .02, 'paper_land', .4, 1.); A(w(9, 'scared') - .05, 'sub', .35); A(w(9, 'send') - .02, 'route', .6); A(w(9, 'send') + .22, 'pop', .5, 1.1); A(w(9, 'tonight'), 'tick', .4, 1.); A(w(9, 'fix') - .02, 'snuff', .25)
+A(w(9, 'knows') - .02, 'bell', .3, 1.1); A(w(9, 'night') - .05, 'sub', .3); A(w(9, 'monday') - .02, 'paper_land', .6, .9); A(343.0, 'click', .4); A(343.05, 'shimmer', .3); A(w(9, 'letter'), 'tick', .4, 1.1); A(w(9, 'word') - .02, 'paper', .4, .9); A(w(9, 'waste'), 'snuff', .25)
+A(w(9, 'holiday', 1) - .02, 'pop', .4, 1.); A(w(9, 'stay'), 'bell', .5, .95); A(w(9, 'stay') + .05, 'shimmer', .6); q.star(w(9, 'steadfast'), .3)
+CUES, HITS = q.done()
 frame, DUR, OFF, T0 = X.frame, X.DUR, 0., X.T0
+if 'mixer' in sys.modules: more_sounds(sys.modules['mixer'])
+
+# =============================================================== the score: Bb major (glockenspiel, pizzicato, marimba) → at 23:00 one oboe in G minor → full Bb major only at "steadfast"
+import numpy as np
+#      bass     cello pair       viola pair       violin pair          (A#=Bb, D#=Eb)
+CH = {'B': ('A#1', ('A#2', 'F3'), ('D4', 'F4'), ('A#4', 'D5')), 'E': ('D#2', ('D#3', 'A#3'), ('G3', 'A#3'), ('D#4', 'G4')), 'F': ('F2', ('F3', 'C4'), ('A3', 'C4'), ('F4', 'A4')),
+      'Gm': ('G1', ('G2', 'D3'), ('A#3', 'D4'), ('G4', 'A#4')), 'Cm': ('C2', ('C3', 'G3'), ('D#4', 'G4'), ('C5', 'D#5')), 'Dm': ('D2', ('D3', 'A3'), ('F3', 'A3'), ('D4', 'F4')),
+      'D': ('D2', ('D3', 'A3'), ('F#4', 'A4'), ('D5', 'F#5')), 'G5': ('G1', ('G2', 'D3'), ('G3', 'D4'), ('D4', 'G4')), 'B5': ('A#1', ('A#2', 'F3'), ('A#3', 'F4'), ('F4', 'A#4')),
+      'B8': ('A#1', ('A#2', 'F3'), ('D4', 'A#4'), ('F5', 'D6')), 'Ed': ('D#2', ('D#3', 'A#3'), ('G3', 'A#3'), ('F#4', 'A#4'))}
+
+
+def pad(s, t0, t1, chs, v=.2, lay='bcvl', v1=None, att=.9):
+    """A slow string chord (bass, cello, viola, violin) for each chord in chs, shared out over [t0, t1]; v glides to v1."""
+    n = len(chs); v1 = v if v1 is None else v1
+    for i, ch in enumerate(chs):
+        a, b = t0 + (t1 - t0) * i / n, t0 + (t1 - t0) * (i + 1) / n; vv = v + (v1 - v) * i / max(1, n - 1); d = b - a + .45; bs, ce, va, vl = CH[ch]
+        if 'b' in lay: s.play('bass', bs, a, d, vv * .8, att, 1.2)
+        if 'c' in lay: [s.play('cello', nn, a, d, vv, att, 1.2) for nn in ce]
+        if 'v' in lay: [s.play('viola', nn, a, d, vv * .85, att, 1.2) for nn in va]
+        if 'l' in lay: [s.play('violin', nn, a, d, vv * .7, att + .2, 1.3) for nn in vl]
+
+
+def tune(s, t, notes, v=.3, inst='glock', beat=.5):
+    """One melody, [(note, beats)]; None is a rest."""
+    for nn, d in notes:
+        if nn: s.play(inst, nn, t, d * beat + .2, v, .003, .5 if inst == 'glock' else .3)
+        t += d * beat
+
+
+def oline(s, t, notes, v=.3, beat=.7):
+    """The oboe: long breaths, [(note, beats)]; None is a rest."""
+    for nn, d in notes:
+        if nn: s.play('oboe', nn, t, d * beat + .15, v, .28, .7)
+        t += d * beat
+
+
+def pulse(s, t0, t1, chs, v=.3, step=.5, bar=4, mar=True):
+    """A festive pulse: pizzicato bass on the beat, violin pizzicato on the off-beats, marimba every second bar; the chord changes each bar."""
+    i = 0; t = t0
+    while t < t1:
+        bs, ce, va, vl = CH[chs[(i // bar) % len(chs)]]; n = i % bar
+        if n % 2 == 0: s.play('bass_pizz', bs, t, .9, v * 1.2)
+        else: s.play('vpizz', vl[(i // 2) % 2], t, .5, v)
+        if mar and n == 2: s.play('marimba', ce[1], t, .5, v * .9)
+        i += 1; t += step
+
+
+def beat_(s, t0, t1, p, v=.2, note='D2'):
+    """A plain heartbeat on the timpani: two beats, a rest."""
+    t = t0; r = np.random.default_rng(int(t0))
+    while t < t1: s.timp(t, v, note); s.timp(t + .22 + r.uniform(-.015, .015), v * .7, note); t += p * (1 + r.uniform(-.02, .02))
+
+
+TA = (('D6', 1), ('F6', 1), ('D6', 1), ('C6', 1), ('A#5', 2), ('C6', 1), ('D6', 1), ('F6', 3), (None, 1))                          # the festive tune
+TB = (('A#5', 1), ('C6', 1), ('D6', 2), ('F6', 1), ('G6', 1), ('F6', 2), ('D6', 1), ('C6', 1), ('A#5', 3), (None, 1))
+
+
+def score(s):
+    # 1 · Rome's December: a plain fifth, then the festival tune in B-flat
+    pad(s, .4, 4.6, ('B5',), .16, 'bc', None, 1.4); tune(s, 4.7, TA, .24); pad(s, 4.6, 10.2, ('B', 'E'), .2, 'bcv'); pulse(s, 10.3, 31.0, ('B', 'E', 'F', 'B', 'Gm', 'E', 'F', 'B'), .28); pad(s, 10.3, 31.0, ('B', 'E', 'F', 'B', 'Gm', 'E', 'F', 'B'), .2, 'bcvl', .24)
+    tune(s, 13.9, TB, .26); tune(s, 22.0, TA, .24); pad(s, 31.0, 34.6, ('Gm',), .18, 'bcv'); pad(s, 34.6, 36.9, ('F',), .24, 'bcvl', None, .6); s.timp(w(1, 'year') - .05, .6, 'A#1')
+    # 2 · our December: the same chords, with the fear under them
+    pulse(s, 36.9, 43.4, ('B', 'E', 'F', 'B'), .26); pad(s, 36.9, 43.4, ('B', 'E', 'F', 'B'), .2, 'bcvl'); tune(s, 37.7, TB, .22)
+    pad(s, 43.5, 51.0, ('Gm', 'Cm', 'D'), .2, 'bcv', .27); [s.play('trem', nn, 46.0, 4.6, .18, 1.2, .8) for nn in ('G3', 'D4')]; pad(s, 51.0, 56.0, ('Cm', 'Gm'), .2, 'bcv'); pad(s, 56.0, 63.2, ('B', 'Gm', 'Cm'), .22, 'bcvl'); pulse(s, 56.2, 63.4, ('B', 'Gm', 'Cm'), .2, .5, 4, False)
+    s.timp(ti, .8, 'A#1'); s.play('bass', 'A#1', ti, 2., .5, .02, 1.3); pad(s, 65.4, 68.9, ('Gm', 'Dm'), .2, 'bcv'); pad(s, 69.0, 74.7, ('B', 'E', 'F', 'B'), .24, 'bcvl', .3); pulse(s, 69.2, 74.7, ('B', 'E', 'F', 'B'), .26); tune(s, 70.2, TB, .26)
+    # 3 · ten in the morning: join the table, in a different way
+    pulse(s, 74.7, 87.2, ('B', 'E', 'F', 'B'), .3, .5); pad(s, 74.7, 87.2, ('B', 'E', 'F', 'B'), .2, 'bcvl'); tune(s, 75.9, TA, .26); pad(s, 87.3, 93.4, ('Gm', 'Cm', 'F'), .22, 'bcv'); pad(s, 93.4, 98.2, ('B', 'E'), .22, 'bcvl')
+    pulse(s, 94.2, 98.2, ('B', 'E'), .3); tune(s, 94.3, TB, .26); pad(s, 98.3, 102.5, ('F', 'B'), .2, 'bcv'); tune(s, 99.0, (('F6', 3), ('D6', 2), ('C6', 3)), .22, 'glock', .6); pad(s, 102.6, 109.6, ('B', 'E', 'F', 'B'), .26, 'bcvl'); pulse(s, 102.7, 109.6, ('B', 'E', 'F', 'B'), .3); tune(s, 103.0, TA, .26)
+    pad(s, 109.7, 115.4, ('Gm', 'Cm', 'Gm'), .2, 'bcv'); [s.play('trem', nn, 111.0, 4., .16, 1., .8) for nn in ('G3', 'D4')]; pad(s, 115.5, 118.8, ('F', 'B'), .22, 'bcvl', None, .8)
+    # 4 · three in the afternoon: the festival tilts
+    pulse(s, 118.8, 123.4, ('E', 'B'), .26, .6, 4, False); pad(s, 118.8, 123.4, ('E', 'B'), .18, 'bcv'); pad(s, 123.5, 130.0, ('B', 'Gm', 'Cm'), .2, 'bcv', .24); tune(s, 124.0, (('F6', 2), ('D6', 2), ('C6', 4)), .2, 'glock', .6)
+    pad(s, 130.2, 134.6, ('Gm', 'D'), .24, 'bcvl', .3); [s.play('trem', nn, 130.4, 4., .2, 1., .8) for nn in ('G3', 'D4')]; s.play('vpizz', 'D5', w(4, 'yes'), .6, .4); pad(s, 134.8, 143.6, ('Cm', 'E', 'B', 'F'), .22, 'bcvl', .3)
+    pad(s, 143.7, 146.6, ('Gm',), .2, 'bcv'); pad(s, 146.7, 150.5, ('Cm', 'F'), .26, 'bcvl', .3); pad(s, 150.6, 155.0, ('B', 'Gm'), .24, 'bcvl', .2); tune(s, 151.0, (('D6', 3), ('C6', 2), ('A#5', 4)), .2, 'glock', .6)
+    # 5 · eleven at night: the party is gone; one oboe and a heartbeat
+    pad(s, 155.0, 156.3, ('Gm',), .16, 'bc', None, 1.); beat_(s, 156.8, 195.4, 1.25, .2); pad(s, 156.6, 172.0, ('G5',), .14, 'bc', None, 1.4)
+    oline(s, 157.4, (('D5', 4), ('A#4', 3), ('A4', 2), ('G4', 6)), .3); oline(s, 163.4, (('A#4', 3), ('G4', 3), ('A4', 2), ('F4', 7)), .3); oline(s, 168.4, (('D5', 3), ('C5', 2), ('A#4', 4), ('A4', 3)), .32)
+    pad(s, 172.0, 177.0, ('Gm', 'Cm'), .18, 'bcv', .22); oline(s, 173.0, (('G4', 2), ('A#4', 2), ('D5', 5)), .26); pad(s, 177.0, 185.5, ('Cm', 'Gm', 'D'), .2, 'bcv', .28); oline(s, 179.5, (('F5', 4), ('D#5', 2), ('D5', 5)), .28)
+    pad(s, 185.6, 191.5, ('Cm', 'D'), .26, 'bcvl', .32); [s.play('trem', nn, 186.0, 5., .22, 1.2, .8) for nn in ('G3', 'D4')]; pad(s, 191.6, 195.4, ('Gm',), .26, 'bcv', .32); oline(s, 192.6, (('D5', 5), ('A#4', 4)), .3)
+    s.timp(195.6, .5, 'G2', roll=1.6)
+    # 6 · why would a rich man practice being poor: the soldier, the wrong day
+    pad(s, 199.2, 202.6, ('G5',), .16, 'bc', None, 1.); oline(s, 199.8, (('G4', 3), ('A#4', 2), ('D5', 5)), .26); pad(s, 202.7, 209.0, ('Gm', 'Cm', 'D'), .2, 'bcv', .28); beat_(s, 209.5, 218.0, .9, .22, 'G2'); pad(s, 210.4, 218.0, ('G5', 'Cm', 'G5'), .18, 'bcv', .22)
+    for k_ in range(9): s.play('bass_pizz', 'G1', 210.8 + k_ * .9, .8, .5)
+    pad(s, 218.1, 220.8, ('F', 'B'), .24, 'bcvl', .3, .5); s.timp(218.2, .7, 'A#1'); pad(s, 220.9, 223.8, ('Cm', 'D'), .26, 'bcvl', .32); pad(s, 223.9, 226.4, ('Gm', 'Cm'), .24, 'bcv'); beat_(s, 224.4, 226.4, .8, .3, 'G2')
+    pad(s, 226.5, 228.2, ('G5',), .16, 'bc'); tune(s, 228.3, (('D6', 1), ('F6', 1), ('D6', 1), ('C6', 1), ('A#5', 2)), .14, 'glock', .6); pad(s, 228.3, 231.9, ('B5',), .16, 'bc'); pad(s, 232.0, 235.0, ('Gm', 'Cm'), .2, 'bcv'); s.timp(tw, .75, 'G2'); s.play('bass', 'G1', tw, 3., .5, .02, 1.3); oline(s, tw + .5, (('D5', 5),), .24)
+    # 7 · the teacher of pleasure; the Gold Break
+    pad(s, 239.4, 244.0, ('G5',), .14, 'bc'); oline(s, 240.2, (('G4', 3), ('A#4', 3), ('A4', 5)), .24); pad(s, 244.2, 253.0, ('Gm', 'Cm', 'Gm'), .18, 'bcv', .24); s.timp(te, .75, 'G2'); s.play('bass', 'G1', te, 3., .5, .02, 1.3); tune(s, w(7, 'penny') - .1, (('D6', 1), ('G6', 2)), .16, 'glock', .7)
+    pad(s, 254.0, 263.5, ('Cm', 'Gm', 'D'), .18, 'bcv', .24); oline(s, 258.6, (('F5', 4), ('D5', 3), ('A#4', 5)), .26); pad(s, 263.6, 268.2, ('G5',), .15, 'bc'); [s.play('cello_spic', nn, t_, .6, .5) for nn, t_ in (('G2', w(7, 'water')), ('D3', w(7, 'barley')), ('G3', w(7, 'crusts')))]
+    pad(s, 268.3, 274.0, ('Gm', 'B', 'F'), .2, 'bcv', .28); oline(s, 269.6, (('D5', 3), ('F5', 3), ('A#5', 4)), .28); pad(s, 274.1, 277.7, ('E', 'F'), .26, 'bcvl', .38, .5); [s.play('trem', nn, 275.7, 2., .2, .8, .5) for nn in ('F3', 'C4')]; s.timp(tbg - 1.2, .55, 'A#1', roll=1.1)
+    s.timp(tbg, 1., 'A#1'); s.play('bass', 'A#1', tbg, 6., .7, .02, 1.5); pad(s, tbg, tbg + 7.4, ('B8',), .34, 'bcvl', None, .08); tune(s, tbg + .2, (('F6', 1), ('A#5', 1), ('D6', 1), ('F6', 1), ('A#6', 4)), .24, 'glock', .6); pad(s, tbg + 2.4, 286.9, ('B', 'E', 'F'), .24, 'bcvl', .3, .8)
+    # 8 · your December: warm, then three small days
+    pulse(s, 286.9, 293.0, ('B', 'E', 'F', 'B'), .26); pad(s, 286.9, 293.0, ('B', 'E', 'F', 'B'), .22, 'bcvl'); tune(s, 288.0, TA, .24); pad(s, 293.2, 296.0, ('F', 'B'), .2, 'bcv'); tune(s, w(8, 'pick') + .3, (('F6', 1), ('D6', 1), ('A#5', 3)), .2, 'glock', .6)
+    pad(s, 296.2, 304.0, ('Gm', 'Cm', 'Gm', 'D'), .18, 'bcv', .22); pad(s, 304.1, 308.2, ('E', 'B'), .22, 'bcvl'); pad(s, 308.3, 313.0, ('G5',), .15, 'bc'); oline(s, 309.6, (('D5', 3), ('A#4', 2), ('G4', 6)), .26); pad(s, 313.1, 320.2, ('Gm', 'Cm', 'Gm', 'D'), .18, 'bcv', .24); oline(s, 316.2, (('A#4', 3), ('D5', 3), ('C5', 5)), .26)
+    pad(s, 320.4, 325.3, ('E', 'F', 'B'), .22, 'bcvl', .3); s.timp(w(8, 'fear') - .05, .6, 'A#1'); s.play('bass', 'A#1', w(8, 'fear') - .05, 3., .5, .02, 1.3); pad(s, 325.4, 327.2, ('B5',), .18, 'bcv')
+    # 9 · send it to him, Monday, goodbye
+    oline(s, 327.4, (('D5', 3), ('A#4', 3), ('A4', 4)), .24); pad(s, 327.1, 332.4, ('Gm', 'Cm'), .16, 'bcv'); pad(s, 332.4, 335.3, ('F', 'B'), .22, 'bcvl'); pad(s, 335.4, 340.6, ('B', 'E', 'B'), .22, 'bcvl'); tune(s, 336.0, (('F6', 2), ('D6', 2), ('A#5', 4)), .18, 'glock', .6)
+    pulse(s, 341.0, 349.0, ('B', 'E', 'F', 'B'), .24); pad(s, 341.0, 349.0, ('B', 'E', 'F', 'B'), .2, 'bcvl', .26); tune(s, 343.0, TB, .24); tune(s, 349.2, (('D6', 1), ('F6', 2)), .2, 'glock', .6)
+    tf = w(9, 'stay'); s.timp(tf - 1.0, .5, 'A#1', roll=.95); s.timp(tf, .85, 'A#1'); pad(s, tf - .05, DUR + .8, ('B8',), .36, 'bcvl', None, .12); tune(s, tf + .3, (('F6', 3), ('A#6', 5)), .2, 'glock', .7)
+
+
 if __name__ == '__main__': X.main(globals())
