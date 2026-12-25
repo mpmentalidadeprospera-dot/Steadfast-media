@@ -182,9 +182,9 @@
    "playlist": [
     "Seneca | Stoic Philosophy"
    ],
-   "status": "renderizado",
-   "atualizado_em": "2026-12-25T04:33:59-03:00",
-   "nota": "revisão do vídeo final achou 3 ajustes de layout; partes 0, 3 e 5 sendo renderizadas de novo, depois encode e porteira"
+   "status": "agendado",
+   "atualizado_em": "2026-12-25T04:57:30-03:00",
+   "nota": "na fila para 25/12 10:00 (YouTube, long); vídeo e miniatura A na branch media; porteira APROVADO (23% música); thumbnails B e C de reserva em longform/vox/thumbs/f10"
   }
  ],
  "shorts": [
