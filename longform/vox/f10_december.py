@@ -134,8 +134,9 @@ def s1h(t):
 
 
 def s1i(t):
-    sf, c = sheet_bg(2); tm, tn, ty = w(1, 'month', 2), w(1, 'now'), w(1, 'year'); k1 = 1 - eio(prog(t, tn - .5, .5)); a1 = eo(prog(t, w(1, 'once') - .3, .5))
+    sf, c = sheet_bg(2); tm, tn, ty = w(1, 'month', 2), w(1, 'now'), w(1, 'year'); k1 = 1 - eio(prog(t, tn - .5, .5)); a1 = eo(prog(t, w(1, 'once') - .05, .5))
     jan_cal(c, 480, 560, 620 * (.7 + .3 * k1), 470 * (.7 + .3 * k1), (), a1 * 1., a1, t, 'DECEMBER', 1, 31)
+    em(c, 'someone in Rome', 84, 1400, 430, t, w(1, 'someone') - .05, w_='fell', it=True, anchor='c', out_=w(1, 'once') + .25); hl(c, 'JOKED,', 200, 1400, 690, t, w(1, 'joked') - .02, 800, 'c', 3, out_=w(1, 'once') + .25)
     em(c, 'once December', 70, 480, 220, t, w(1, 'once') - .05, w_='fell', it=True, out_=tn - .1); em(c, 'was a month', 64, 480, 930, t, tm - .05, w_='fell', it=True, out_=tn - .1)
     for j in range(12):
         tt = tn + .06 * j if j < 3 else tn + .2 + .05 * (j - 3); u = eo(prog(t, tt, .3))
@@ -429,11 +430,11 @@ def s4k(t):
 
 def s4l(t):
     sf, c = sheet_bg(7); ts, ty = w(4, 'staying'), w(4, 'yourself'); floor_ink(c, 900, 160, 1760); light(c, 560, 600, 460 * eo(prog(t, ts + .4, 1.)), .5 * eo(prog(t, ts + .4, 1.))); figure(c, 560, 900, 1.5, 0, 0, 1., False, False, False, True)
-    em(c, 'staying', 90, 1000, 400, t, ts - .05, w_='fell', it=True, anchor='l'); em(c, 'and staying', 70, 1000, 520, t, w(4, 'staying', 2) - .05, w_='fell', it=True, anchor='l'); hl(c, 'YOURSELF', 170, 1000, 720, t, ty - .02, 800, 'l', 4); return out(sf)
+    em(c, 'staying', 90, 1000, 400, t, ts - .05, w_='fell', it=True, anchor='l'); em(c, 'and staying', 70, 1000, 520, t, w(4, 'staying', 2) - .05, w_='fell', it=True, anchor='l'); hl(c, 'YOURSELF', 140, 1000, 720, t, ty - .02, 800, 'l', 4); return out(sf)
 
 
 def s4m(t):
-    sf, c = sheet_bg(8); th = w(4, 'hard'); k = eo(prog(t, th - .3, .4)); weight(c, 420, 760 + (1 - k) * -300, 1.9, 0, 1., False, k); hl(c, 'the HARD part.', 150, 1330, 640, t, th - .02, 800, 'c', 3); return out(sf)
+    sf, c = sheet_bg(8); th = w(4, 'hard'); k = eo(prog(t, th - .3, .4)); weight(c, 420, 760 + (1 - k) * -300, 1.9, 0, 1., False, k); hl(c, 'the HARD part.', 128, 1290, 640, t, th - .02, 800, 'c', 3); return out(sf)
 
 
 def s4n(t):
@@ -483,7 +484,7 @@ def s5f(t):
 
 
 def s5g(t):
-    sf, c = dark_bg(CX, 560, .85); tr = w(5, 'richest'); k = eo(prog(t, tr - .6, 2.0)); [coin_g(c, 240 + 5 * (i % 3), 960 - i * 28, 104, clamp(k * 40 - i) * .95, (i * 31) % 9 - 4, True) for i in range(30)]; [coin_g(c, 1680 + 5 * (i % 3), 960 - i * 28, 104, clamp(k * 40 - i - 6) * .95, (i * 17) % 9 - 4, True) for i in range(18)]
+    sf, c = dark_bg(CX, 560, .85); tr = w(5, 'richest'); k = eo(prog(t, tr - .6, 2.0)); [coin_g(c, 240 + 5 * (i % 3), 960 - i * 28, 104, clamp(k * 40 - i) * .95, (i * 31) % 9 - 4, True) for i in range(26)]; [coin_g(c, 1680 + 5 * (i % 3), 960 - i * 28, 104, clamp(k * 40 - i - 6) * .95, (i * 17) % 9 - 4, True) for i in range(15)]
     em(c, 'one of the', 66, CX, 230, t, w(5, 'one') - .05, rgb=LIGHT, w_='fell', it=True); em(c, 'RICHEST', 190, CX, 480, t, tr - .02, gold=True, w_=800); em(c, 'men in Rome', 80, CX, 640, t, w(5, 'men') - .05, rgb=LIGHT, w_='fell', it=True); return out(sf)
 
 
@@ -599,9 +600,9 @@ def s6e(t):
 
 def s6f(t):
     sf, c = sheet_bg(7); tw_, tn = w(6, 'wears'), w(6, 'nothing'); floor_ink(c, 900, 160, 1760); k = clamp((t - tw_) / 3.)
-    p = skia.Path(); p.moveTo(1100, 900); p.quadTo(1330, 900 - 300 * (.3 + .7 * k), 1560, 900); p.close(); c.drawPath(p, P((226, 210, 176))); c.drawPath(p, stroke(INK, 1, 5)); figure(c, 760, 900, 1.5, 1., t * 7, 1., False, True, False, True)
+    p = skia.Path(); p.moveTo(1100, 900); p.quadTo(1330, 900 - 300 * (.3 + .7 * k), 1560, 900); p.close(); c.drawPath(p, P((226, 210, 176))); c.drawPath(p, stroke(INK, 1, 5)); figure(c, 760, 900, 1.36, 1., t * 7, 1., False, True, False, True)
     for i in range(6): u = ((t - tw_) * 1.2 + i * .3) % 1.2; (c.drawOval(skia.Rect(820 + i * 8 - 6, 540 + u * 120, 820 + i * 8 + 6, 568 + u * 120), P((232, 196, 90), .8 * (1 - u / 1.2))) if t > tw_ else None)
-    em(c, 'wears himself out', 74, 134, 260, t, tw_ - .05, w_='fell', it=True, anchor='l'); hl(c, 'FOR NOTHING.', 130, 134, 400, t, tn - .02, 800, 'l', 3); return out(sf)
+    em(c, 'wears himself out', 74, 134, 100, t, tw_ - .05, w_='fell', it=True, anchor='l'); hl(c, 'FOR NOTHING.', 130, 134, 252, t, tn - .02, 800, 'l', 3); return out(sf)
 
 
 def s6g(t):
@@ -664,8 +665,8 @@ def s7c(t):
 
 
 def s7d(t):
-    sf, c = sheet_bg(5); tp = w(7, 'pleasure'); u = eo(prog(t, w(7, 'man', 2) - .2, .7)); print_on(c, 'fresco_table.jpg', 1380, 520 + (1 - u) * 60, 760, 1.4, u); glass_cup(c, 1000, 920, 330, .9 * u, u, False, 0., t)
-    em(c, 'the man he himself calls', 66, 134, 300, t, w(7, 'man', 2) - .05, w_='fell', it=True, anchor='l'); em(c, 'the teacher of', 76, 134, 460, t, w(7, 'teacher') - .05, w_='fell', it=True, anchor='l'); hl(c, 'PLEASURE', 170, 134, 680, t, tp - .02, 800, 'l', 3); return out(sf)
+    sf, c = sheet_bg(5); tp = w(7, 'pleasure'); u = eo(prog(t, w(7, 'man', 2) - .2, .7)); print_on(c, 'fresco_table.jpg', 1380, 520 + (1 - u) * 60, 760, 1.4, u); glass_cup(c, 1090, 920, 330, .9 * u, u, False, 0., t)
+    em(c, 'the man he himself calls', 66, 134, 300, t, w(7, 'man', 2) - .05, w_='fell', it=True, anchor='l'); em(c, 'the teacher of', 76, 134, 460, t, w(7, 'teacher') - .05, w_='fell', it=True, anchor='l'); hl(c, 'PLEASURE', 134, 134, 680, t, tp - .02, 800, 'l', 3); return out(sf)
 
 
 def s7e(t):
