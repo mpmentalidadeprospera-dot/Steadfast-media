@@ -1,5 +1,5 @@
 # Relatório do Steadfast
-_Atualizado em 25/12/2026 06:24 (horário de Brasília). Gerado pelo motor; não edite à mão._
+_Atualizado em 25/12/2026 13:43 (horário de Brasília). Gerado pelo motor; não edite à mão._
 
 ## Seguidores
 - **Instagram:** 14 (+0 em 7 dias)
@@ -9,8 +9,8 @@ _Atualizado em 25/12/2026 06:24 (horário de Brasília). Gerado pelo motor; não
 ## Últimos 30 dias por rede
 | Rede | Posts | Views | Média de views | Gancho médio | Retenção média | Chegam ao fim | Reveem | Compart. por 100 views |
 |---|---|---|---|---|---|---|---|---|
-| instagram | 22 | 1.9k | 88 | 54% | 27% | — | — | 0% |
-| youtube | 29 | 10.4k | 357 | 50% | 55% | 20% | 19% | 0% |
+| instagram | 23 | 2.1k | 90 | 55% | 29% | — | — | 0% |
+| youtube | 31 | 10.4k | 335 | 50% | 55% | 20% | 19% | 0% |
 | tiktok | 15 | 4k | 267 | — | — | — | — | 0% |
 
 ## Top 10 dos últimos 30 dias
@@ -30,13 +30,14 @@ _Atualizado em 25/12/2026 06:24 (horário de Brasília). Gerado pelo motor; não
 ## Vídeos longos (YouTube)
 | Data | Vídeo | Views | Impressões | CTR | Duração média | Retenção | Inscritos | De onde vêm |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-23 | [How to Control Your Emotions Without Going Cold](https://www.youtube.com/watch?v=Ck6-hlvmvBI) | 11 | 201 | 1.5% | — | — | — | — |
+| 2026-12-25 | [Rome Went Wild Every December. Seneca Wrote This.](https://www.youtube.com/watch?v=llnTmWq3UHc) | 0 | — | — | — | — | — | — |
+| 2026-12-23 | [How to Control Your Emotions Without Going Cold](https://www.youtube.com/watch?v=Ck6-hlvmvBI) | 12 | 201 | 1.5% | — | — | — | — |
 | 2026-12-22 | [Seneca's Warning to Every Man Who Likes Being Alon](https://www.youtube.com/watch?v=KF2sSetwvFQ) | 8 | 252 | 1.6% | 0:31 | 9% | 0 | sugeridos 62%, canal 25% |
 | 2026-12-18 | [Rome Took Everything From Seneca. Except Two Thing](https://www.youtube.com/watch?v=1txP18KbTr4) | 11 | 265 | 1.5% | 1:53 | 27% | 0 | sugeridos 45%, canal 36% |
 | 2026-12-11 | [The Best Revenge Marcus Aurelius Ever Wrote Down](https://www.youtube.com/watch?v=VOuNTT2a5SY) | 37 | 669 | 1.3% | 1:52 | 26% | 0 | inscritos 59%, sugeridos 22% |
-| 2026-12-06 | [You're Not Kind. You're Afraid.](https://www.youtube.com/watch?v=oimcXmqgDlU) | 49 | 969 | 2.3% | 2:30 | 29% | 1 | inscritos 47%, sugeridos 45% |
+| 2026-12-06 | [You're Not Kind. You're Afraid.](https://www.youtube.com/watch?v=oimcXmqgDlU) | 49 | 970 | 2.3% | 2:30 | 29% | 1 | inscritos 47%, sugeridos 45% |
 | 2026-12-05 | [Epictetus Was a Slave. He Was Freer Than You.](https://www.youtube.com/watch?v=V0k8tBnwAmk) | 46 | 881 | 2.2% | 3:13 | 38% | 0 | sugeridos 46%, inscritos 41% |
-| 2026-12-04 | [The 3 Rules Marcus Aurelius Used to Get Out of Bed](https://www.youtube.com/watch?v=Oz9vCZtSUkQ) | 195 | 11.4k | 1.2% | 2:00 | 21% | 1 | sugeridos 84%, inscritos 7% |
+| 2026-12-04 | [The 3 Rules Marcus Aurelius Used to Get Out of Bed](https://www.youtube.com/watch?v=Oz9vCZtSUkQ) | 195 | 11.4k | 1.2% | 2:00 | 21% | 1 | — |
 
 _Views, retenção e inscritos do YouTube chegam com 2 a 3 dias de atraso; CTR é o das thumbnails (relatório de alcance). Referência de CTR para canal pequeno: 2–10%._
 

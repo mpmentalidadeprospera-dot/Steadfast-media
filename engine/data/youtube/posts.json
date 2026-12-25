@@ -1,14 +1,38 @@
 {
-  "collected_at": "2026-12-25T09:24:20Z",
+  "collected_at": "2026-12-25T16:43:15Z",
   "channel": "The Steadfast",
   "videos": [
+    {
+      "id": "GNkBrKJSGwI",
+      "title": "Rome took days off for December. Seneca: eat hard bread. | Seneca, Letter 18",
+      "published_at": "2026-12-25T13:10:03Z",
+      "duration_s": 19.0,
+      "privacy": "public",
+      "views_public": 9,
+      "likes_public": 0,
+      "comments_public": 0,
+      "analytics": {},
+      "traffic_sources": {}
+    },
+    {
+      "id": "llnTmWq3UHc",
+      "title": "Rome Went Wild Every December. Seneca Wrote This.",
+      "published_at": "2026-12-25T13:09:13Z",
+      "duration_s": 355.0,
+      "privacy": "public",
+      "views_public": 0,
+      "likes_public": 0,
+      "comments_public": 0,
+      "analytics": {},
+      "traffic_sources": {}
+    },
     {
       "id": "ik0euaFZ4HQ",
       "title": "Christmas Eve. 1 call you keep not making. | Epictetus, Discourses 3.2",
       "published_at": "2026-12-24T13:08:39Z",
       "duration_s": 19.0,
       "privacy": "public",
-      "views_public": 44,
+      "views_public": 47,
       "likes_public": 1,
       "comments_public": 0,
       "analytics": {},
@@ -20,7 +44,7 @@
       "published_at": "2026-12-23T13:09:51Z",
       "duration_s": 19.0,
       "privacy": "public",
-      "views_public": 190,
+      "views_public": 207,
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {},
@@ -32,7 +56,7 @@
       "published_at": "2026-12-23T13:08:52Z",
       "duration_s": 356.0,
       "privacy": "public",
-      "views_public": 11,
+      "views_public": 12,
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {},
@@ -579,15 +603,6 @@
         "shares": 2,
         "subscribersGained": 1,
         "subscribersLost": 0
-      },
-      "traffic_sources": {
-        "RELATED_VIDEO": 163,
-        "SUBSCRIBER": 13,
-        "NO_LINK_OTHER": 7,
-        "YT_SEARCH": 5,
-        "YT_CHANNEL": 3,
-        "YT_OTHER_PAGE": 3,
-        "PLAYLIST": 1
       }
     },
     {
@@ -610,14 +625,6 @@
         "shares": 0,
         "subscribersGained": 0,
         "subscribersLost": 0
-      },
-      "traffic_sources": {
-        "SHORTS": 59,
-        "YT_SEARCH": 5,
-        "YT_CHANNEL": 4,
-        "NOTIFICATION": 3,
-        "YT_OTHER_PAGE": 2,
-        "NO_LINK_OTHER": 0
       }
     },
     {
