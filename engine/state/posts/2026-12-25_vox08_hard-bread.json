@@ -1,0 +1,19 @@
+{
+  "instagram": {
+    "status": "published",
+    "attempts": 0,
+    "last_try_at": "2026-12-25T13:08:38Z",
+    "media_id": "18114041315239594",
+    "permalink": "https://www.instagram.com/reel/DhX2a1Mv93H/",
+    "published_at": "2026-12-25T13:09:32Z"
+  },
+  "id": "2026-12-25_vox08_hard-bread",
+  "youtube": {
+    "status": "published",
+    "attempts": 0,
+    "last_try_at": "2026-12-25T13:09:38Z",
+    "video_id": "GNkBrKJSGwI",
+    "url": "https://youtube.com/shorts/GNkBrKJSGwI",
+    "published_at": "2026-12-25T13:09:43Z"
+  }
+}
