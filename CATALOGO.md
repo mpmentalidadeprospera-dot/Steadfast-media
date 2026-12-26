@@ -223,6 +223,7 @@ Mount: Italian, late 16th century | Art Institute of Chicago | CC0 1.0 | https:/
 | aic-229963 | Signet Ring | c. 1475–c. 1500 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/229963 |
 | aic-23119 | Village Among the Trees | c. 1560 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/23119 |
 | aic-23276 | Mosaic Floor Panel Depicting Marine Life | 200-230 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/23276 |
+| aic-23486 | Statuette of an Enthroned Figure | 1st century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/23486 |
 | aic-234877 | Ad Astra | 1894–96 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/234877 |
 | aic-23502 | Mirror with Dragon and Bird Arabesque | Western Han dynasty (206 B.C.–A.D. 9) | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/23502 |
 | aic-23506 | Young Bull | c. 1496, erroneously inscribed in another hand 1508 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/23506 |
@@ -352,6 +353,7 @@ Mount: Italian, late 16th century | Art Institute of Chicago | CC0 1.0 | https:/
 | aic-615 | Pyxis (Container for Personal Objects) | 450-440 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/615 |
 | aic-616 | Pyxis (Container for Personal Objects) | 430-420 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/616 |
 | aic-61600 | Statue of the Aphrodite of Knidos | 2nd century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/61600 |
+| aic-617 | Statuette of Osiris | Late Period, Dynasty 26 or later, 664–332 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/617 |
 | aic-6176 | Frontispiece, from Varie Figure Gobbi | 1616 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/6176 |
 | aic-62091 | Pilgrimage Jug with Christian Symbols | 578–636 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/62091 |
 | aic-62589 | Oil Lamp with Christian Crosses | 16th/17th century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/62589 |
@@ -394,9 +396,11 @@ Mount: Italian, late 16th century | Art Institute of Chicago | CC0 1.0 | https:/
 | aic-79895 | Rue Transnonain, on April 15, 1834, October 2, 1834, plate 2 | October 2, 1834 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/79895 |
 | aic-80012 | Mr. Prudhomme: “- Obnoxious waves.... don't you know whom yo | 1859 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/80012 |
 | aic-80072 | Ink Landscape | 17th century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/80072 |
+| aic-80089 | Bureau Secretary | c. 1775 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/80089 |
 | aic-80479 | Winter, from The Seasons | 1700/20 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/80479 |
 | aic-805 | Funerary Papyrus of Tayuhenutmut | Third Intermediate Period, probably Dynasty 21 (about 1069-945 BCE) | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/805 |
 | aic-8050 | Frontispiece for the Revue Fantaisiste | 1861 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/8050 |
+| aic-80607 | Self-Portrait | 1887 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/80607 |
 | aic-807 | Necklace with Pendant | 2nd-3rd century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/807 |
 | aic-8076 | Death and the Young Mother, from Revue Fantaisiste | 1861 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/8076 |
 | aic-809 | Earring with Dolphin Head Finial | 3rd-2nd century BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/809 |
@@ -480,11 +484,13 @@ Mount: Italian, late 16th century | Art Institute of Chicago | CC0 1.0 | https:/
 | wc-101243770 | Roman Marble Bust of Emperor Marcus Aurelius (AD 161-180), c | 2016-07-13 20:46 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Roman_Marble_Bust_of_Emperor_Marcus_Aurelius_(AD_161-180),_c._161_AD_(28204008722).jpg |
 | wc-107015957 | Roman Forum 3.jpg | 22 June 2019 (according to <span lang="e | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Roman_Forum_3.jpg |
 | wc-107015971 | Roman Forum 4.jpg | 22 June 2019 (according to <span lang="e | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Roman_Forum_4.jpg |
+| wc-109011442 | Etruscan & Greek Bronze Statuettes of Athletes, 525-480 BC ( | 2010-06-26 06:48 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Etruscan_%26_Greek_Bronze_Statuettes_of_Athletes,_525-480_BC_(10457505173).jpg |
 | wc-110821208 | Orator in Prison (Hubert Robert) - Nationalmuseum - 19613 (c | Unknown date | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Orator_in_Prison_(Hubert_Robert)_-_Nationalmuseum_-_19613_(cropped).tif |
 | wc-11355189 | Caspar David Friedrich - Zwei Männer in Betrachtung des Mond | between 1819 and 1820<div style="display | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Zwei_M%C3%A4nner_in_Betrachtung_des_Mondes.jpg |
 | wc-115209521 | Château Frontenac and the crescent Moon from the Lower Town  | 2021-11-11 20:22:48 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_Frontenac_and_the_crescent_Moon_from_the_Lower_Town_at_night,_Quebec_City.jpg |
 | wc-115536099 | IAN F1211.jpg | February 1913<div style="display: none;" | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:IAN_F1211.jpg |
 | wc-115694339 | Nero 54-68 A.D. Sestertius - Civitasgalleries.jpg | 54-68 A.D. | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Nero_54-68_A.D._Sestertius_-_Civitasgalleries.jpg |
+| wc-115930606 | Wax writing tablet with part of a Roman will.jpg | 2022-03-05 15:17:02 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Wax_writing_tablet_with_part_of_a_Roman_will.jpg |
 | wc-120691584 | Boxer (dog) In Iran, Mostafa Meraji 10.jpg | 2022-06-29 12:52:18 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Boxer_(dog)_In_Iran,_Mostafa_Meraji_10.jpg |
 | wc-122708337 | Prospetto del Lastricato e de'margini dell' antica via Appia | 1764 <span class="mw-valign-text-top nop | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Prospetto_del_Lastricato_e_de%27margini_dell%27_antica_via_Appia,_delineato_cosi_come_si_vede_verso_Roma_poco_piu%27_in_qua%27_della_citta%27_d%27Albano_-_Vanderbilt_Fine_Arts_Gallery_-_2012.002.tif |
 | wc-12278 | Jean-Leon Gerome Pollice Verso.jpg | 1872 <span class="mw-valign-text-top nop | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Jean-Leon_Gerome_Pollice_Verso.jpg |
@@ -635,6 +641,7 @@ Mount: Italian, late 16th century | Art Institute of Chicago | CC0 1.0 | https:/
 | wc-60407716 | Gold aureus of Nero MET SF9935142f.jpg | A.D. 66–67 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Gold_aureus_of_Nero_MET_SF9935142f.jpg |
 | wc-60407719 | Gold aureus of Nero MET SF9935142b.jpg | A.D. 66–67 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Gold_aureus_of_Nero_MET_SF9935142b.jpg |
 | wc-60411846 | Bronze strigil (scraper) MET DP107030.jpg | 1<sup>st</sup> century <a href="https:// | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Bronze_strigil_(scraper)_MET_DP107030.jpg |
+| wc-60412098 | Bronze stylus MET DP9125.jpg | 4th–1st century B.C. | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Bronze_stylus_MET_DP9125.jpg |
 | wc-60412484 | Bronze mirror MET DP254867.jpg | 3rd–2nd century B.C. | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Bronze_mirror_MET_DP254867.jpg |
 | wc-60412699 | Marble statue of a draped seated man MET DP338126.jpg | 1st century B.C. | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Marble_statue_of_a_draped_seated_man_MET_DP338126.jpg |
 | wc-60412856 | Marble head of a man wearing a laurel wreath MET DP147258.jp | 1<sup>st</sup> century <a href="https:// | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Marble_head_of_a_man_wearing_a_laurel_wreath_MET_DP147258.jpg |
@@ -642,9 +649,12 @@ Mount: Italian, late 16th century | Art Institute of Chicago | CC0 1.0 | https:/
 | wc-60414969 | Bronze mirror MET DP254646.jpg | late 4th–early 3rd century B.C. | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Bronze_mirror_MET_DP254646.jpg |
 | wc-60416985 | Bronze mirror stand MET 21256.jpg | 2nd half of the 5th century B.C. | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Bronze_mirror_stand_MET_21256.jpg |
 | wc-60424167 | Bronze mirror MET DP254636.jpg | circa 250–200 B.C. | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Bronze_mirror_MET_DP254636.jpg |
+| wc-60424254 | Statuette of an athlete MET DP20968.jpg | 4th century B.C. | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Statuette_of_an_athlete_MET_DP20968.jpg |
 | wc-60859104 | Return of the Prodigal Son MET MM89617.jpg | circa 1636<div style="display: none;">da | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Return_of_the_Prodigal_Son_MET_MM89617.jpg |
 | wc-60860526 | The Prodigal Son Leaves Home MET MM5060.jpg | circa 1636<div style="display: none;">da | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:The_Prodigal_Son_Leaves_Home_MET_MM5060.jpg |
 | wc-60860598 | The Prodigal Son Leaves Home MET MM7223.jpg | circa 1636<div style="display: none;">da | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:The_Prodigal_Son_Leaves_Home_MET_MM7223.jpg |
+| wc-61206239 | Bronze stylus MET DP20678.jpg | 1st‒2nd century A.D. | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Bronze_stylus_MET_DP20678.jpg |
+| wc-61206248 | Terracotta inkwell and bronze stylus MET DP121128.jpg | 1st‒2nd century A.D. | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Terracotta_inkwell_and_bronze_stylus_MET_DP121128.jpg |
 | wc-61325900 | Caïn venant de tuer son frère Abel by Henri Vidal, Tuileries | 2017-07-18 11:38 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Ca%C3%AFn_venant_de_tuer_son_fr%C3%A8re_Abel_by_Henri_Vidal,_Tuileries_Garden,_18_July_2017.jpg |
 | wc-62613673 | Sailors Carousing RMG BHC1090.tiff | 1802<div style="display: none;">date QS: | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Sailors_Carousing_RMG_BHC1090.tiff |
 | wc-64081313 | Orator in Prison (Hubert Robert) - Nationalmuseum - 19613.ti | Unknown date | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Orator_in_Prison_(Hubert_Robert)_-_Nationalmuseum_-_19613.tif |
@@ -654,6 +664,7 @@ Mount: Italian, late 16th century | Art Institute of Chicago | CC0 1.0 | https:/
 | wc-65085485 | Reval 1855-02-09 church letter reverse.jpg | 1855-02-09 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Reval_1855-02-09_church_letter_reverse.jpg |
 | wc-65092083 | Pygmalion and Galatea MET DP-13618-003.jpg | modeled 1889, carved ca. 1908–9 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Pygmalion_and_Galatea_MET_DP-13618-003.jpg |
 | wc-65092091 | Pygmalion and Galatea MET DP-13618-004.jpg | modeled 1889, carved ca. 1908–9 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Pygmalion_and_Galatea_MET_DP-13618-004.jpg |
+| wc-65187015 | TolsumTablet.jpg | 0029-02-23 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:TolsumTablet.jpg |
 | wc-66142252 | Clenched fist with stars and stripes LCCN2017647455.jpg | 1971 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Clenched_fist_with_stars_and_stripes_LCCN2017647455.jpg |
 | wc-66315343 | Fanny Churberg - Landscape in Moonlight - A III 2360 - Finni | 1878 <span class="mw-valign-text-top nop | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Fanny_Churberg_-_Landscape_in_Moonlight_-_A_III_2360_-_Finnish_National_Gallery.jpg |
 | wc-66359438 | Kristian Zahrtmann - Job and His Friends - KMS1661 - Statens | 1887 <span class="mw-valign-text-top nop | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Kristian_Zahrtmann_-_Job_and_His_Friends_-_KMS1661_-_Statens_Museum_for_Kunst.jpg |
@@ -680,6 +691,7 @@ Mount: Italian, late 16th century | Art Institute of Chicago | CC0 1.0 | https:/
 | wc-76263253 | Federico Barocci - Aeneas Saving Anchises at the Fall of Tro | 1587<div style="display: none;">date QS: | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Federico_Barocci_-_Aeneas_Saving_Anchises_at_the_Fall_of_Troy_-_1960.26_-_Cleveland_Museum_of_Art.tif |
 | wc-77189679 | Théodule Ribot - Study of Hands (recto) - 2009.120.a - Cleve | 1800s<div style="display: none;">date QS | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Th%C3%A9odule_Ribot_-_Study_of_Hands_(recto)_-_2009.120.a_-_Cleveland_Museum_of_Art.tif |
 | wc-77292863 | Greece, Athens, 4th Century BC - Gravestone in the Form of a | 300s BC | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Greece,_Athens,_4th_Century_BC_-_Gravestone_in_the_Form_of_a_Lekythos_-_1925.1342_-_Cleveland_Museum_of_Art.tif |
+| wc-77294834 | Greece, Peloponnesus, late archaic - early classical period  | 510-500 BC | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Greece,_Peloponnesus,_late_archaic_-_early_classical_period_-_Statuette_of_an_Athlete_-_2000.6_-_Cleveland_Museum_of_Art.tif |
 | wc-77917694 | Hans Sebald Beham - Job and His Friends - 1922.112 - Clevela |  | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Hans_Sebald_Beham_-_Job_and_His_Friends_-_1922.112_-_Cleveland_Museum_of_Art.tif |
 | wc-77978315 | Albrecht Dürer - The Little Passion- Pilate Washing his Hand | between circa 1509 and circa 1510<div st | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_The_Little_Passion-_Pilate_Washing_his_Hands_-_2001.30_-_Cleveland_Museum_of_Art.tif |
 | wc-78026965 | Alphonse Legros - Study of Hands - 1947.466 - Cleveland Muse |  | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Alphonse_Legros_-_Study_of_Hands_-_1947.466_-_Cleveland_Museum_of_Art.tif |
@@ -726,6 +738,7 @@ Mount: Italian, late 16th century | Art Institute of Chicago | CC0 1.0 | https:/
 | wc-94169852 | Greece from the Coming of the Hellenes to AD. 14, page 257,  | published 1911 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Greece_from_the_Coming_of_the_Hellenes_to_AD._14,_page_257,_Epicurus.jpg |
 | wc-95992400 | Interior with a Woman Standing by Vilhelm Hammershøi, 1913.j | 1913<div style="display: none;">date QS: | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Interior_with_a_Woman_Standing_by_Vilhelm_Hammersh%C3%B8i,_1913.jpg |
 | wc-97221138 | Roman ruins (SM 14193z).png | Unknown date | Wikimedia Commons | PDM-owner | https://commons.wikimedia.org/wiki/File:Roman_ruins_(SM_14193z).png |
+| wc-97287049 | Writing tablet and stylus - oldest record of a commercial tr | 2020-12-05 10:43:33 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Writing_tablet_and_stylus_-_oldest_record_of_a_commercial_transaction_in_the_City_of_London.jpg |
 | wc-97353486 | Florence- Uffizi Gallery,The Wrestlers, Marble group, No. 31 | between circa 1870 and circa 1880<div st | Wikimedia Commons | PDM-owner | https://commons.wikimedia.org/wiki/File:Florence-_Uffizi_Gallery,The_Wrestlers,_Marble_group,_No._3151_(SM_stf1175).png |
 | wc-97377578 | Roman ruins (SM 3876z).png | Unknown date | Wikimedia Commons | PDM-owner | https://commons.wikimedia.org/wiki/File:Roman_ruins_(SM_3876z).png |
 | wc-97461520 | Pompeii- Domus Vettiorum, Fresco representing the struggle o | between circa 1880 and circa 1890<div st | Wikimedia Commons | PDM-owner | https://commons.wikimedia.org/wiki/File:Pompeii-_Domus_Vettiorum,_Fresco_representing_the_struggle_of_Bread_and_Love,_No._11200_(SM_stf1559).png |
