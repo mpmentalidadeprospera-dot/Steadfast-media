@@ -11,11 +11,16 @@
 | aic-100350 | Chariot Race | 1876 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/100350 |
 | aic-10062 | Antoninianus (Coin) Portraying Mariniana | 254 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/10062 |
 | aic-100664 | Bowl with Pseudo Inscription | 10th century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/100664 |
+| aic-10074 | As (Coin) Portraying Emperor Augustus | 22-30 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/10074 |
+| aic-10081 | As (Coin) Portraying Drusus | 21-22 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/10081 |
+| aic-100829 | Magnolias on Light Blue Velvet Cloth | 1885–95 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/100829 |
 | aic-10083 | Dupondius (Coin) Portraying Germanicus Caesar | 15 BCE-19 CE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/10083 |
 | aic-10089 | As (Coin) Portraying Emperor Claudius | 41-54 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/10089 |
+| aic-10096 | Coin Portraying Emperor Otho | 69 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/10096 |
 | aic-10098 | Sestertius (Coin) Portraying Empress Agrippina | 37-41 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/10098 |
 | aic-10102 | Sestertius (Coin) Portraying Emperor Nero | 54-68 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/10102 |
 | aic-10106 | Sestertius (Coin) Portraying Emperor Nero | 54-69 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/10106 |
+| aic-10209 | Coin Portraying King Vabalathus | 270-275 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/10209 |
 | aic-102098 | Phaeton Driving the Chariot of Phoebus | 1475–1500 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/102098 |
 | aic-102591 | Bust of Paris | 1809 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/102591 |
 | aic-103304 | Hand Mirror | 470-450 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/103304 |
@@ -28,8 +33,13 @@ about 1st century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/a
 | aic-106549 | Celestial Map of the Southern Sky (Imagines coeli meridional | 1515 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/106549 |
 | aic-106550 | Celestial Map of the Northern Sky with the Twelve Zodiac Sig | 1515 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/106550 |
 | aic-107050 | Amor Caritas | Modeled 1897, cast after 1899 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/107050 |
+| aic-107869 | Aphrodite | c. 1570 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/107869 |
 | aic-10922 | Macaw on a pine branch | c. 1835 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/10922 |
 | aic-10927 | Saint Benedict Presenting his Rule to Benedictine and Cister | 1394/95 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/10927 |
+| aic-109604 | Intaglio Depicting a Horse | Intaglio: 1st century
+Setting: date unknown (modern) | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/109604 |
+| aic-109614 | Intaglio Depicting a Theater Mask | Intaglio: 1st century
+Setting: date unknown (modern) | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/109614 |
 | aic-11 | Self-Portrait | 1878 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/11 |
 | aic-11029 | The Love Letter | 1765 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/11029 |
 | aic-11056 | Calvary | c. 1503–04 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/11056 |
@@ -65,6 +75,7 @@ Mount: Italian, late 16th century | Art Institute of Chicago | CC0 1.0 | https:/
 | aic-119258 | Double Jug | 2nd-3rd century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/119258 |
 | aic-120103 | Man with a Pen | 1827–30 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/120103 |
 | aic-120343 | Tripod Vessel with a Blowgunner Scene | 300–500 CE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/120343 |
+| aic-12086 | Bell (nao) | Western Zhou dynasty (1046–771 B.C.) | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/12086 |
 | aic-121737 | Stela of Tjenti and Nefret | Old Kingdom, Dynasty 4, about 2540 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/121737 |
 | aic-121767 | Head of an Official | Middle Kingdom, Dynasty 13 (about 1773–1650 BCE) | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/121767 |
 | aic-122042 | Putti Carrying the Cross (recto); Studies of a Hand (verso) | 1672/75 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/122042 |
@@ -83,13 +94,16 @@ Mount: Italian, late 16th century | Art Institute of Chicago | CC0 1.0 | https:/
 | aic-13070 | Fountain Spout | 1st century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/13070 |
 | aic-131080 | Temple of Concordia and the Roman Forum | 1654 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/131080 |
 | aic-132002 | Frontispiece, from Elles | 1896 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/132002 |
+| aic-134047 | Acrobat | 1926 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/134047 |
 | aic-13508 | The Letter | 1890–91 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/13508 |
 | aic-136740 | Funerary Mask | Late Ptolemaic Period-early Roman Period, 1st century BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/136740 |
 | aic-136861 | Alfred, Lord Tennyson (Dirty Monk) | 1865, printed c. 1893 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/136861 |
 | aic-136864 | Arthur Hallam | c. 1893 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/136864 |
 | aic-136866 | Thomas Carlyle | 1867, printed c. 1893 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/136866 |
 | aic-136872 | Julia Margaret Cameron | 1852, printed c. 1893 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/136872 |
+| aic-136981 | God Krishna Dancing on the Head of the Snake Demon Kaliya (K | Vijayanagar period, 14th century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/136981 |
 | aic-137059 | Three Persons Viewing the Gladiator by Candlelight | 1769 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/137059 |
+| aic-137222 | Hevajra and Nairātmyā in Ritual Embrace (Yab-Yum) | c. 1600 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/137222 |
 | aic-137906 | Female Wrestler | 1902 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/137906 |
 | aic-13852 | Portrait Head of Antinous | about 130-138 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/13852 |
 | aic-138652 | The Bride, cover for The Prima Donna Waltz sheet music | 1850 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/138652 |
@@ -114,9 +128,11 @@ Mount: Italian, late 16th century | Art Institute of Chicago | CC0 1.0 | https:/
 | aic-15073 | The Prodigal Son with Harlots | n.d. | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/15073 |
 | aic-150788 | Counted Out | 1912 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/150788 |
 | aic-15132 | Sampler (Map) | c. 1800 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/15132 |
+| aic-151443 | Aureus (Coin) Portraying Emperor Nero | December 57-December 58, issued by Nero (emperor) | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/151443 |
 | aic-151561 | Toast Rack | c. 1880 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/151561 |
 | aic-151991 | Schiller Theatre Building, Chicago, Illinois: Banquet Room F | c. 1891/93 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/151991 |
 | aic-152550 | Excavation Pompeii, Italy | 1891 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/152550 |
+| aic-152747 | York Harbor, Coast of Maine | 1877 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/152747 |
 | aic-152849 | Krishna Yamari | Dali kingdom (937–1253), c. 12th century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/152849 |
 | aic-153 | The Lost Pleiade | 1874–75 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/153 |
 | aic-154235 | The Girl by the Window | 1893 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/154235 |
@@ -129,9 +145,11 @@ Mount: Italian, late 16th century | Art Institute of Chicago | CC0 1.0 | https:/
 1976/77 (reconstructed) | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/156538 |
 | aic-156615 | Roman Oil Lamp Found in Sri Lanka | c. 1st/2nd century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/156615 |
 | aic-157221 | Mademoiselle Jubin | 1829 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/157221 |
+| aic-158 | Pelike (Storage Jar) | about 510-500 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/158 |
 | aic-159136 | Portrait Bust of a Woman | Mid–2nd century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/159136 |
 | aic-159661 | Jephtha's Daughter | 1874 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/159661 |
 | aic-16 | The Fall of the Giants | 1663 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/16 |
+| aic-160 | Pyxis (Container for Personal Objects) | late 6th century BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/160 |
 | aic-161 | Skyphos (Drinking Cup) | 410-400 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/161 |
 | aic-16137 | The Descent from the Cross | c. 1485 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/16137 |
 | aic-16156 | Saint John the Baptist Entering the Wilderness | 1455–60 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/16156 |
@@ -154,6 +172,7 @@ Mount: Italian, late 16th century | Art Institute of Chicago | CC0 1.0 | https:/
 | aic-180298 | Ceremonial Hanging (Palepai) | 19th century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/180298 |
 | aic-181 | Amphora (Storage Jar) | 340-330 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/181 |
 | aic-181616 | Self-Portrait Etching at a Window | 1648 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/181616 |
+| aic-182 | Kantharos (Wine Cup) | 300-275 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/182 |
 | aic-182871 | Aureus (Coin) Portraying Emperor Hadrian | 120-123, issued by Hadrian | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/182871 |
 | aic-183 | Kantharos (Wine Cup) | 310-280 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/183 |
 | aic-183083 | War Shirt | 1830–40 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/183083 |
@@ -186,6 +205,7 @@ Mount: Italian, late 16th century | Art Institute of Chicago | CC0 1.0 | https:/
 | aic-2068 | Tassels | 500-900 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/2068 |
 | aic-20684 | Paris Street; Rainy Day | 1877 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/20684 |
 | aic-20915 | Lovers Dressing Beside a Window | 1765 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/20915 |
+| aic-21023 | Buddha Shakyamuni Seated in Meditation (Dhyanamudra) | Chola period, about 12th century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/21023 |
 | aic-210676 | Plaster Cast of Body, Pompeii | 1880 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/210676 |
 | aic-2111 | Frontispiece, to Mr. Constable's English Landscape, East Ber | 1830 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/2111 |
 | aic-2158 | Noah Smith | 1798 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/2158 |
@@ -200,13 +220,16 @@ Mount: Italian, late 16th century | Art Institute of Chicago | CC0 1.0 | https:/
 | aic-22808 | The Hanged Monk | c. 1810 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/22808 |
 | aic-22820 | A Cuckoo Against the Moon | c. 1843/46 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/22820 |
 | aic-229817 | Tobacco Bag | 1860–1890 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/229817 |
+| aic-229963 | Signet Ring | c. 1475–c. 1500 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/229963 |
 | aic-23119 | Village Among the Trees | c. 1560 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/23119 |
 | aic-23276 | Mosaic Floor Panel Depicting Marine Life | 200-230 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/23276 |
 | aic-234877 | Ad Astra | 1894–96 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/234877 |
 | aic-23502 | Mirror with Dragon and Bird Arabesque | Western Han dynasty (206 B.C.–A.D. 9) | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/23502 |
 | aic-23506 | Young Bull | c. 1496, erroneously inscribed in another hand 1508 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/23506 |
 | aic-24 | Portrait of Edouard Molé | 1653 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/24 |
+| aic-242 | Amphora (Storage Jar) | 4th century BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/242 |
 | aic-2446 | Nydia, The Blind Flower Girl of Pompeii | modeled 1855–56, carved 1858 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/2446 |
+| aic-24548 | Shiva as Lord of the Dance (Nataraja) | Chola period, about 10th/11th century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/24548 |
 | aic-246 | Oinochoe (Pitcher) | end of 4th century BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/246 |
 | aic-24645 | Under the Wave off Kanagawa (Kanagawa oki nami ura), also kn | 1830/33 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/24645 |
 | aic-24674 | The Oude Kerk, Delft | c. 1665 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/24674 |
@@ -270,18 +293,22 @@ Mount: Italian, late 16th century | Art Institute of Chicago | CC0 1.0 | https:/
 | aic-4430 | Aureus (Coin) Portraying Emperor Nero | 66 (December)-67 (December), issued by Nero | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/4430 |
 | aic-45212 | Villa of Maecenas at Tivoli | c. 1627 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/45212 |
 | aic-4528 | Aureus (Coin) Portraying Emperor Marcus Aurelius | 167 (December)-168 (December), issued by Marcus Aurelius and Lucius Verus | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/4528 |
+| aic-454 | Statuette of a Seated Girl | 330-320 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/454 |
 | aic-4568 | Frontispiece for Yvette Guilbert | 1898 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/4568 |
 | aic-47757 | Boy Holding Hourglass and Chinese Fan | 1780s | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/47757 |
 | aic-4796 | Fishing Boats with Hucksters Bargaining for Fish | 1837–38 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/4796 |
 | aic-48108 | Trajan's Column, from Views of Rome | 1750/59 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/48108 |
 | aic-487 | Ushabti (Funerary Figurine) of Horudja | Late Period, Dynasty 30 (380–343 BCE) | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/487 |
+| aic-48844 | Hebe and the Eagle of Jupiter | Modeled c. 1852, cast c. 1860–80 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/48844 |
 | aic-49056 | Bottle | 1st century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/49056 |
 | aic-49080 | Student at a Table by Candlelight | 1642/65 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/49080 |
 | aic-50221 | Oil Lamp in the Form of a Sphinx | Cast c. 1525 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/50221 |
 | aic-50397 | The Departure of Marcus Attilius Regulus for Carthage | 1785/86 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/50397 |
 | aic-512 | The Music Lesson | c. 1670 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/512 |
+| aic-51430 | Aeolus and the Winds | 1600–1700 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/51430 |
 | aic-51498 | Adam and Eve | 1504 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/51498 |
 | aic-51503 | Statue of a Young Boy | 1st century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/51503 |
+| aic-52198 | Belly-Amphora (Storage Jar) | 550-540 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/52198 |
 | aic-52201 | Statuette of a Female Figure | Early Bronze Age, 2600–2400 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/52201 |
 | aic-52283 | Collar | 1200–1470 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/52283 |
 | aic-52733 | Weeping Tree | 1889 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/52733 |
@@ -294,6 +321,7 @@ Mount: Italian, late 16th century | Art Institute of Chicago | CC0 1.0 | https:/
 | aic-54526 | Jug | 4th century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/54526 |
 | aic-54937 | Madonna and Child (recto), and Fragment of Woman's Torso (ve | 1800/25 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/54937 |
 | aic-5502 | An Italian Comedy in Verona | 1772 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/5502 |
+| aic-5519 | Portrait of a Man Wearing an Ivy Wreath | Roman Period, early to mid–2nd century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/5519 |
 | aic-5520 | Portrait of a Man Wearing a Laurel Wreath | Roman Period, early to mid–2nd century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/5520 |
 | aic-55249 | Ritual Cache | 1300–1400 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/55249 |
 | aic-55330 | The Four Horsemen of the Apocalypse, from The Apocalypse | c. 1497/98 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/55330 |
@@ -421,6 +449,7 @@ Mount: Italian, late 16th century | Art Institute of Chicago | CC0 1.0 | https:/
 | aic-93425 | The Girl at the Window | 1894 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/93425 |
 | aic-93510 | Violet Sargent | Modeled 1890, cast c. 1908 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/93510 |
 | aic-93780 | Alexander Grant | 1770 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/93780 |
+| aic-94163 | Hercules and Lychas | 1850–1900 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/94163 |
 | aic-94840 | Young Woman at an Open Half-Door | 1645 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/94840 |
 | aic-95183 | Beggar with a Duffle Coat (Philosopher) | 1865–67 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/95183 |
 | aic-95604 | The Death of the Children of Niobe | 1541 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/95604 |
@@ -435,6 +464,7 @@ Mount: Italian, late 16th century | Art Institute of Chicago | CC0 1.0 | https:/
 | aic-96273 | Cinerary Urn of Plautia Hesperis | 1st century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/96273 |
 | aic-9655 | Tetradrachm (Coin) Depicting the Goddess Athena | about 163 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/9655 |
 | aic-9731 | Aeginetic Stater (Coin) Depicting a Chimera | 431-400 BCE | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/9731 |
+| aic-9790 | Coin Depicting the God Zeus | 117-111 BCE, issued by Ptolemy X (Soter II) | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/9790 |
 | aic-97908 | Slave Market | 1893 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/97908 |
 | aic-97927 | The Old Dragoons of 1850 | Modeled 1905, cast 1906–7 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/97927 |
 | aic-99426 | Bust of Amphitrite | c. 1725 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/99426 |
@@ -446,6 +476,7 @@ Mount: Italian, late 16th century | Art Institute of Chicago | CC0 1.0 | https:/
 | aichd-41506 | Fragment of a Portrait Statue of a Man | 2nd century | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/41506 |
 | aichd-68249 | Seneca | c. 1775 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/68249 |
 | aichd-70466 | The Solitude of the Soul | Modeled in plaster 1901; sculpted in marble 1914 | Art Institute of Chicago | CC0 1.0 | https://www.artic.edu/artworks/70466 |
+| wc-101196686 | Ancient Greece Bronze Strigil (28706714986).jpg | 2016-08-02 18:33 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Ancient_Greece_Bronze_Strigil_(28706714986).jpg |
 | wc-101243770 | Roman Marble Bust of Emperor Marcus Aurelius (AD 161-180), c | 2016-07-13 20:46 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Roman_Marble_Bust_of_Emperor_Marcus_Aurelius_(AD_161-180),_c._161_AD_(28204008722).jpg |
 | wc-107015957 | Roman Forum 3.jpg | 22 June 2019 (according to <span lang="e | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Roman_Forum_3.jpg |
 | wc-107015971 | Roman Forum 4.jpg | 22 June 2019 (according to <span lang="e | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Roman_Forum_4.jpg |
@@ -504,6 +535,8 @@ Mount: Italian, late 16th century | Art Institute of Chicago | CC0 1.0 | https:/
 | wc-15453490 | Caspar David Friedrich - Two Men Contemplating the Moon - WG | between 1819 and 1820<div style="display | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Two_Men_Contemplating_the_Moon_-_WGA08256.jpg |
 | wc-15462388 | Georg Friedrich Kersting - Man Reading at Lamplight - WGA121 | 1067 <span class="mw-valign-text-top nop | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Georg_Friedrich_Kersting_-_Man_Reading_at_Lamplight_-_WGA12122.jpg |
 | wc-15541926 | Ivan Aivazovsky - The Ninth Wave - WGA00095.jpg | 1850<div style="display: none;">date QS: | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Ivan_Aivazovsky_-_The_Ninth_Wave_-_WGA00095.jpg |
+| wc-15767608 | 26th Cavalry Distinctive Unit Insignia Left.png | 2011-07-11 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:26th_Cavalry_Distinctive_Unit_Insignia_Left.png |
+| wc-15767631 | 26th Cavalry Distinctive Unit Insignia Right.png | 2011-07-11 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:26th_Cavalry_Distinctive_Unit_Insignia_Right.png |
 | wc-158288698 | Trajan's Column - NMR - panel 011 A.jpg | Taken on 29 September 2024 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Trajan%27s_Column_-_NMR_-_panel_011_A.jpg |
 | wc-158294754 | Trajan's Column - NMR - panel 020 A.jpg | Taken on 29 September 2024 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Trajan%27s_Column_-_NMR_-_panel_020_A.jpg |
 | wc-158363067 | Trajan's Column - NMR - panel 057 A.jpg | Taken on 29 September 2024 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Trajan%27s_Column_-_NMR_-_panel_057_A.jpg |
@@ -538,6 +571,7 @@ Mount: Italian, late 16th century | Art Institute of Chicago | CC0 1.0 | https:/
 | wc-192788512 | Marco Aurelio, testa del XVII sec. su busto antico del IV se | 2024-11-26 11:55:51 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Marco_Aurelio,_testa_del_XVII_sec._su_busto_antico_del_IV_sec._d.C._Palazzo_Altemps_-FG.jpg |
 | wc-193209829 | Statue-Augustus-Prima-Porta-thumb.jpg | 01.06.2026 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Statue-Augustus-Prima-Porta-thumb.jpg |
 | wc-19352613 | Amalienburg clock tower sundial Hofburg Vienna.jpg | 2012-02-21 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Amalienburg_clock_tower_sundial_Hofburg_Vienna.jpg |
+| wc-19566702 | JTFLebanon.jpg | 2006-08 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:JTFLebanon.jpg |
 | wc-199799463 | Tissot Drawing 371 Job and his three friends Job 2 13 for Br | 1901 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Tissot_Drawing_371_Job_and_his_three_friends_Job_2_13_for_Brynoff_357_Job_et_ses_trois_amis.jpg |
 | wc-200254350 | Bust of Lucius Verus as an Arval Brother, in Context, Louvre | 2026-07-05 14:37:58 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Bust_of_Lucius_Verus_as_an_Arval_Brother,_in_Context,_Louvre_Palace.jpg |
 | wc-200254353 | Bust of Lucius Verus as an Arval Brother, in Context, Louvre | 2026-07-05 14:38:10 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Bust_of_Lucius_Verus_as_an_Arval_Brother,_in_Context,_Louvre_Palace_(2).jpg |
@@ -600,6 +634,7 @@ Mount: Italian, late 16th century | Art Institute of Chicago | CC0 1.0 | https:/
 | wc-60164251 | Priam Supplicating Achilles for the Body of Hector MET DP150 | circa 1815<div style="display: none;">da | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Priam_Supplicating_Achilles_for_the_Body_of_Hector_MET_DP150926.jpg |
 | wc-60407716 | Gold aureus of Nero MET SF9935142f.jpg | A.D. 66–67 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Gold_aureus_of_Nero_MET_SF9935142f.jpg |
 | wc-60407719 | Gold aureus of Nero MET SF9935142b.jpg | A.D. 66–67 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Gold_aureus_of_Nero_MET_SF9935142b.jpg |
+| wc-60411846 | Bronze strigil (scraper) MET DP107030.jpg | 1<sup>st</sup> century <a href="https:// | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Bronze_strigil_(scraper)_MET_DP107030.jpg |
 | wc-60412484 | Bronze mirror MET DP254867.jpg | 3rd–2nd century B.C. | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Bronze_mirror_MET_DP254867.jpg |
 | wc-60412699 | Marble statue of a draped seated man MET DP338126.jpg | 1st century B.C. | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Marble_statue_of_a_draped_seated_man_MET_DP338126.jpg |
 | wc-60412856 | Marble head of a man wearing a laurel wreath MET DP147258.jp | 1<sup>st</sup> century <a href="https:// | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Marble_head_of_a_man_wearing_a_laurel_wreath_MET_DP147258.jpg |
@@ -626,6 +661,7 @@ Mount: Italian, late 16th century | Art Institute of Chicago | CC0 1.0 | https:/
 | wc-66492651 | Civil War envelope showing hand holding envelope with the me | between 1861 and 1865<div style="display | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Civil_War_envelope_showing_hand_holding_envelope_with_the_message_%22Soldier%27s_letter%22_LCCN2011648584.tif |
 | wc-67812769 | Marble group of Aphrodite with Pan and Eros from Delos. Abou | 2018-03-27 11:54:24 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Marble_group_of_Aphrodite_with_Pan_and_Eros_from_Delos._About_100_BC.jpg |
 | wc-67826927 | Marble statue of Poseidon from Melos. 125-100 B.C.jpg | 2018-03-27 11:56:44 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Marble_statue_of_Poseidon_from_Melos._125-100_B.C.jpg |
+| wc-6829480 | 071st Infantry Regiment COA.png | 1952-04-28 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:071st_Infantry_Regiment_COA.png |
 | wc-69722733 | Sanborn Fire Insurance Map from Weeping Water, Cass County,  | 1893-11 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Sanborn_Fire_Insurance_Map_from_Weeping_Water,_Cass_County,_Nebraska,_1893,_Plate_0001.tiff |
 | wc-69722742 | Sanborn Fire Insurance Map from Weeping Water, Cass County,  | 1893-11 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Sanborn_Fire_Insurance_Map_from_Weeping_Water,_Cass_County,_Nebraska,_1893,_Plate_0001.jpg |
 | wc-70401043 | Sanborn Fire Insurance Map from Weeping Water, Cass County,  | 1913-01 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Sanborn_Fire_Insurance_Map_from_Weeping_Water,_Cass_County,_Nebraska,_1913,_Plate_0001.jpg |
@@ -633,6 +669,8 @@ Mount: Italian, late 16th century | Art Institute of Chicago | CC0 1.0 | https:/
 | wc-70772109 | Sanborn Fire Insurance Map from Weeping Water, Cass County,  | 1899-06 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Sanborn_Fire_Insurance_Map_from_Weeping_Water,_Cass_County,_Nebraska,_1899,_Plate_0001.jpg |
 | wc-70772115 | Sanborn Fire Insurance Map from Weeping Water, Cass County,  | 1899-06 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Sanborn_Fire_Insurance_Map_from_Weeping_Water,_Cass_County,_Nebraska,_1899,_Plate_0002.jpg |
 | wc-71946486 | Statue of Poseidon. 2nd - 1st cent. B.C.jpg | 2018-07-04 16:44:50 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Statue_of_Poseidon._2nd_-_1st_cent._B.C.jpg |
+| wc-72101276 | Engraved signet ring with pastoral scene - Freud Museum Lond | 2018-08-28 19:49:54 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Engraved_signet_ring_with_pastoral_scene_-_Freud_Museum_London.jpeg |
+| wc-72101938 | Engraved signet ring with pastoral scene - Freud Museum Lond | 2018-08-28 19:55:05 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Engraved_signet_ring_with_pastoral_scene_-_Freud_Museum_London_-_front_view.jpg |
 | wc-7273435 | Aivazovsky, Ivan - The Ninth Wave.jpg | 1850<div style="display: none;">date QS: | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Aivazovsky,_Ivan_-_The_Ninth_Wave.jpg |
 | wc-74684054 | Epictetus - from Voltaire's Romances translated from the Fre | 1889-01-01 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Epictetus_-_from_Voltaire%27s_Romances_translated_from_the_French_-_1889_edition.jpg |
 | wc-74784217 | Epictetus - Henri Bonnart engraving c. 1700.png | circa 1700<div style="display: none;">da | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Epictetus_-_Henri_Bonnart_engraving_c._1700.png |
@@ -647,10 +685,12 @@ Mount: Italian, late 16th century | Art Institute of Chicago | CC0 1.0 | https:/
 | wc-78026965 | Alphonse Legros - Study of Hands - 1947.466 - Cleveland Muse |  | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Alphonse_Legros_-_Study_of_Hands_-_1947.466_-_Cleveland_Museum_of_Art.tif |
 | wc-7809191 | Beijing Castle Boxer Rebellion 1900 FINAL.jpg | September 1900<div style="display: none; | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Beijing_Castle_Boxer_Rebellion_1900_FINAL.jpg |
 | wc-78353416 | Ancient Greece Marble Statue Heads (28466650366).jpg | 2016-07-20 17:23 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Ancient_Greece_Marble_Statue_Heads_(28466650366).jpg |
+| wc-78354153 | Ancient Greece Bronze Strigil, Classical Period, 5th c. BC ( | 2016-07-21 18:52 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Ancient_Greece_Bronze_Strigil,_Classical_Period,_5th_c._BC_(27963128994).jpg |
 | wc-78805113 | Aulus-metellus-142BB03F76F7CD37B2E.jpg | 0100 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Aulus-metellus-142BB03F76F7CD37B2E.jpg |
 | wc-79075636 | The ruins of the Northwest Shops in the Roman Forum of Ancie | 2019-04-06 09:27:55 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:The_ruins_of_the_Northwest_Shops_in_the_Roman_Forum_of_Ancient_Corinth_on_6_April_2019.jpg |
 | wc-79260704 | Marble Bust of Epicurus, Roman Copy.jpg | 2016-08-02 19:47:22 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Marble_Bust_of_Epicurus,_Roman_Copy.jpg |
 | wc-79820788 | Reward letter of King Philip II of Spain to family of Baltha | 20 July 1590<div style="display: none;"> | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Reward_letter_of_King_Philip_II_of_Spain_to_family_of_Balthasar_Gerards,_1590_-_was_seal.jpg |
+| wc-80061416 | Flag of Eritrea.jpg | 1992-05-24 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Flag_of_Eritrea.jpg |
 | wc-80666449 | Néron aureus Gallica 16039 avers.jpg | 0063 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:N%C3%A9ron_aureus_Gallica_16039_avers.jpg |
 | wc-81006118 | Orestes Pursued by the Furies by William-Adolphe Bouguereau  | 1862<div style="display: none;">date QS: | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Orestes_Pursued_by_the_Furies_by_William-Adolphe_Bouguereau_(1862)_-_Google_Art_Project.jpg |
 | wc-81362287 | Equestrian statue of Marcus Aurelius - Musei Capitolini - Ro | 2019-04-15 07:35:19 | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Equestrian_statue_of_Marcus_Aurelius_-_Musei_Capitolini_-_Rome,_Italy_-_DSC05879.jpg |
@@ -664,6 +704,7 @@ Mount: Italian, late 16th century | Art Institute of Chicago | CC0 1.0 | https:/
 | wc-84492622 | Man met schop Capricci di varie Figure di Jacopo Callot (ser | 1621 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Man_met_schop_Capricci_di_varie_Figure_di_Jacopo_Callot_(serietitel)_Diverse_figuren_en_voorstellingen_(serietitel),_RP-P-OB-21.064.jpg |
 | wc-84492646 | Man met doedelzak en hond, aangevallen door bijen Capricci d | 1621 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Man_met_doedelzak_en_hond,_aangevallen_door_bijen_Capricci_di_varie_Figure_di_Jacopo_Callot_(serietitel)_Diverse_figuren_en_voorstellingen_(serietitel),_RP-P-OB-21.065.jpg |
 | wc-84492694 | Zittende man met ezel Capricci di varie Figure di Jacopo Cal | 1621 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Zittende_man_met_ezel_Capricci_di_varie_Figure_di_Jacopo_Callot_(serietitel)_Diverse_figuren_en_voorstellingen_(serietitel),_RP-P-OB-21.067.jpg |
+| wc-84551080 | Zegelring in goud met intaglio met portret van Commodus in n | between circa 180 and circa 200<div styl | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Zegelring_in_goud_met_intaglio_met_portret_van_Commodus_in_nicolo,_180_tot_200_NC,_vindplaats-_Tongeren,_de_Schaetzengaarde_22,_1998,_losse_vondst_(mogelijk_goudschat),_collectie_Gallo-Romeins_Museum_Tongeren,_GRM_1892.jpg |
 | wc-84613550 | Achilles sleept het lijk van Hector achter zijn wagen Achill | 1766 | Wikimedia Commons | CC0 | https://commons.wikimedia.org/wiki/File:Achilles_sleept_het_lijk_van_Hector_achter_zijn_wagen_Achilles_in_exanimem_Hectora_saevit_Achilles_vents_his_rage_on_Hector_(titel_op_object),_RP-P-OB-70.521.jpg |
 | wc-84668700 | Vilhelm Hammershøi - Hvide døre. Interiør fra Strandgade 25  | 1913<div style="display: none;">date QS: | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Vilhelm_Hammersh%C3%B8i_-_Hvide_d%C3%B8re._Interi%C3%B8r_fra_Strandgade_25_-_1913.png |
 | wc-84693281 | Jean-Leon Gerome Pollice Verso (cropped).jpg | 1872<div style="display: none;">date QS: | Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:Jean-Leon_Gerome_Pollice_Verso_(cropped).jpg |
