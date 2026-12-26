@@ -39,7 +39,7 @@ There's one more line. <breath> I do not regard a man as poor, he writes... if t
 
 ## 9 · Envio, próximo e despedida
 
-If someone came to mind... the man who keeps saying... after the holidays... <short pause> send him this. Tonight. <short pause> Not as a lecture. As a favor. <breath> Seneca wrote this to ONE friend. You can do the same. <short pause> Because his year leaked too. <short pause> He just hasn't counted. <breath> And on Wednesday... a different kind of ledger. <short pause> An emperor, on campaign, far from Rome... opened a private notebook. <breath> And the first page was a list of NAMES. <long pause> Until the next letter. <breath> Stay steadfast.
+If someone came to mind... the man who keeps saying... after the holidays... <short pause> send him this. Tonight. <short pause> Not as a lecture. As a favor. <breath> Seneca wrote this to ONE friend. You can do the same. <short pause> Because his year leaked too. <short pause> He just hasn't counted. <breath> And on Wednesday... a different kind of ledger. <short pause> An emperor, on campaign, far from Rome... kept a private notebook. <breath> And it opens with a list of NAMES. <long pause> Until the next letter. <breath> Stay steadfast.
 
 ## Fontes conferidas (26/12/2026)
 

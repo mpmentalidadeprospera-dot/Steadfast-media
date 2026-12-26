@@ -11,7 +11,7 @@ The most powerful man in the world is in a war camp. <short pause> The northern 
 
 ## 2 · Promessa
 
-Sixteen entries. Then the gods. <short pause> Every one begins with the same word. FROM. <breath> Nothing to buy. Nothing to download. Just a pen. <short pause> In the next few minutes... you'll meet four of them. <short pause> And you'll see why an emperor's notebook... opens with his debts. <long pause> By the end, you'll have your own list. <short pause> And one message to send tonight. <breath> If you think gratitude is a soft thing... subscribe. <short pause> Here... it's training.
+Sixteen entries. <short pause> Every one begins with the same word. FROM. <breath> Then the gods. <breath> Nothing to buy. Nothing to download. Just a pen. <short pause> In the next few minutes... you'll meet four of them. <short pause> And you'll see why an emperor's notebook... opens with his debts. <long pause> By the end, you'll have your own list. <short pause> And one message to send tonight. <breath> If you think gratitude is a soft thing... subscribe. <short pause> Here... it's training.
 
 ## 3 · Entrada um: o avô
 
@@ -23,7 +23,7 @@ Entry three. His mother. <breath> From my mother, he writes... piety, and benefi
 
 ## 5 · Entrada sete: o professor que passou um livro
 
-Entry seven. A teacher named Rusticus. <breath> And this is the line that matters most... for everything you've heard on this channel. <short pause> Rusticus, Marcus writes... is the reason I know the discourses of Epictetus. <breath> He gave them to me, he says... out of his own collection. <long pause> Think about that. <short pause> One man hands another man a book. <breath> He can't know where it will end up. <short pause> In a tent. On a frontier. In the hands of an emperor. <breath> And nearly two thousand years later... you're listening to the echo. <short pause> Marcus never forgot who put it in his hands.
+Entry seven. A teacher named Rusticus. <breath> And this is the line that matters most... for everything you've heard on this channel. <short pause> Rusticus, Marcus writes... is the reason I know the discourses of Epictetus. <breath> He gave them to me, he says... out of his own collection. <long pause> Think about that. <short pause> One man hands another man a book. <breath> He can't know where it will end up. <short pause> In a camp. On a frontier. In the hands of an emperor. <breath> And nearly two thousand years later... you're listening to the echo. <short pause> Marcus never forgot who put it in his hands.
 
 ## 6 · Entrada oito: a perda
 
