@@ -72,7 +72,9 @@
     "Steadfast Letters",
     "Seneca | Stoic Philosophy"
    ],
-   "status": "planejado"
+   "status": "narrado",
+   "atualizado_em": "2026-12-26T09:25:59-03:00",
+   "nota": "Narração gravada em 26/12 (Jett, Gemini, 9 blocos). Bloco 3: o alinhador perdeu a última palavra ('one'); conferido por decodificação livre que a palavra está no áudio e acrescentei o tempo à mão no json."
   },
   {
    "data": "2026-12-30",
