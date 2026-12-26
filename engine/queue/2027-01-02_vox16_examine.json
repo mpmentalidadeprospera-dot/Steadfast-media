@@ -29,7 +29,9 @@
   },
   "tiktok": {
     "via": "metricool",
-    "scheduled_at": null,
-    "caption": "Before you start: “examine your loins.” Epictetus on the test before every big goal. Can you sustain the character? #stoicism #epictetus #newyear #goals #selfknowledge"
+    "scheduled_at": "2027-01-02T10:00:00-03:00",
+    "caption": "Before you start: “examine your loins.” Epictetus on the test before every big goal. Can you sustain the character? #stoicism #epictetus #newyear #goals #selfknowledge",
+    "metricool_id": 486733223,
+    "metricool_uuid": "-8447860173891221616"
   }
 }

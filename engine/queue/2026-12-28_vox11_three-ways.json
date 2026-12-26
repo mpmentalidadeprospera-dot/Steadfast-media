@@ -29,6 +29,8 @@
   },
   "tiktok": {
     "via": "metricool",
-    "scheduled_at": null
+    "scheduled_at": null,
+    "enabled": false,
+    "nota": "sem TikTok: dezembro já está nos 20 posts grátis do Metricool; janeiro recomeça em 01/01 (s15 e s16 têm TikTok)"
   }
 }
