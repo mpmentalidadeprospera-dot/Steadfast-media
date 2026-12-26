@@ -198,7 +198,9 @@
    "final": "What would you say tonight?",
    "redes": "YouTube e Instagram pelo motor (sem TikTok: dezembro já tem os 20 do Metricool)",
    "nota": "Hoje é o dia 361 de 365. É o Short de controle da semana: sem filme, para comparar com as pontes.",
-   "status": "planejado"
+   "status": "fila",
+   "nota_producao": "Produzido em 26/12 e na fila do motor (10:00).",
+   "objeto_final": "máscara funerária dourada (Egito, séc. I a.C., AIC 136740); a lâmpada do plano foi trocada porque o s03 já usou lâmpada (Regra Zero)"
   },
   {
    "data": "2026-12-28",
@@ -211,7 +213,9 @@
    "objeto": "ábaco romano (contas que deslizam; Wikimedia Commons ou Met, conferir licença)",
    "final": "Which column was yours?",
    "redes": "YouTube e Instagram pelo motor (sem TikTok: dezembro já tem os 20 do Metricool)",
-   "status": "planejado"
+   "status": "fila",
+   "nota_producao": "Produzido em 26/12 e na fila do motor (10:00).",
+   "objeto_final": "ábaco desenhado a tinta (sem foto PD/CC0 de ábaco romano)"
   },
   {
    "data": "2026-12-29",
@@ -224,7 +228,9 @@
    "objeto": "ânfora de terracota (Met Open Access, conferir o id; é o símbolo do f11)",
    "final": "What are you doing with what's left?",
    "redes": "YouTube e Instagram pelo motor (sem TikTok: dezembro já tem os 20 do Metricool)",
-   "status": "planejado"
+   "status": "fila",
+   "nota_producao": "Produzido em 26/12 e na fila do motor (10:00).",
+   "objeto_final": "ânfora de barriga ateniense (550–540 a.C., AIC 52198)"
   },
   {
    "data": "2026-12-30",
@@ -237,7 +243,9 @@
    "objeto": "retrato feminino romano em mármore (Met Open Access, conferir o id)",
    "final": "Who taught you to live on less?",
    "redes": "YouTube e Instagram pelo motor (sem TikTok: dezembro já tem os 20 do Metricool)",
-   "status": "planejado"
+   "status": "fila",
+   "nota_producao": "Produzido em 26/12 e na fila do motor (10:00).",
+   "objeto_final": "busto romano feminino em mármore (AIC 159136); o vídeo diz só o que o museu diz"
   },
   {
    "data": "2026-12-31",
@@ -250,20 +258,24 @@
    "objeto": "pena e tinteiro de bronze (Met Open Access, conferir o id)",
    "final": "What are you glad you're NOT good at?",
    "redes": "YouTube e Instagram pelo motor (sem TikTok: dezembro já tem os 20 do Metricool)",
-   "status": "planejado"
+   "status": "fila",
+   "nota_producao": "Produzido em 26/12 e na fila do motor (10:00). Atenção: o gancho diz \"couldn't do\"; Marco diz que NÃO progrediu mais em retórica e poesia (I.17). O detalhe na tela e a legenda dizem isso com as palavras dele.",
+   "objeto_final": "pena e tinteiro desenhados a tinta (sem foto PD/CC0)"
   },
   {
    "data": "2027-01-01",
    "hora": "10:00",
    "id": "s15_be-defeated",
    "longo": "f13_price",
-   "gancho": "“…and after all this, be defeated.”",
+   "gancho": "“…and after all this be defeated.” (Long não põe vírgula antes de \"be\"; o plano tinha uma)",
    "historia": "Manual 29: a lista de preço do atleta olímpico, que termina em derrota",
    "citacao": "“…swallow much dust, sometimes be flogged, and after all this be defeated.” Epictetus, Enchiridion 29",
    "objeto": "estrígilo de bronze (Met Open Access, conferir o id)",
    "final": "Would you still go?",
    "redes": "YouTube, Instagram e TikTok (o mês virou: o contador do Metricool zera em 01/01)",
-   "status": "planejado"
+   "status": "fila",
+   "nota_producao": "Produzido em 26/12 e na fila do motor (10:00). TikTok pelo Metricool.",
+   "objeto_final": "estrígilo de bronze (Met 74.51.5468, CC0)"
   },
   {
    "data": "2027-01-02",
@@ -276,7 +288,9 @@
    "objeto": "halteres de pedra gregos, os pesos de salto (Met Open Access ou Wikimedia, conferir licença)",
    "final": "Can you sustain the character?",
    "redes": "YouTube, Instagram e TikTok (o mês virou: o contador do Metricool zera em 01/01)",
-   "status": "planejado"
+   "status": "fila",
+   "nota_producao": "Produzido em 26/12 e na fila do motor (10:00). TikTok pelo Metricool.",
+   "objeto_final": "halteres de pedra desenhados a tinta (sem foto PD/CC0)"
   }
  ],
  "regras_dos_shorts_da_semana": "1) Quadro 0: uma frase ou número grande com a cena já aberta, e algo grande muda até 0,2 s (rodar shorts/check_start.py antes de renderizar): o gancho dos Vox ficou em 34% (mediana) contra 46% dos The Counter. 2) Teste da semana: o s10 (avulso, frase-choque) contra os 6 Shorts-ponte; comparar gancho e quem chega ao fim. 3) Legendas (skill viral-instagram-reels, usada só aqui): a 1ª linha é a frase-chave; a 2ª diz para QUEM enviar ('send this to the man who…'); 150 a 300 caracteres; sem hashtags no Instagram (regra da marca); Trial Reels não vale (o mínimo é ~1.000 seguidores e a conta tem 14). 4) Meta: 1 compartilhamento por Short (hoje 0 em todos); se os 7 terminarem em 0, troco a chamada de envio na semana seguinte. 5) Onde a skill divergir do padrão Vox (visual, voz, formato), vale o Vox.",

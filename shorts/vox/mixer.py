@@ -97,6 +97,7 @@ WET = {'hit_big': .3, 'boom': .22, 'bell': .4, 'shimmer': .35, 'glass': .4, 'gla
 
 def main(name):
     m = importlib.import_module(name); D = m.DUR; N = int(D * SR); fx = np.zeros((N + 6 * SR, 2)); log = []
+    BANK.update(getattr(m, 'BANK_EXTRA', {}))                                   # a Short can bring its own recorded-sound recipes (lambdas using mixer.load/pitch/filt/mixn)
     for q in m.CUES:
         t, s, g = q[:3]; p = q[3] if len(q) > 3 else 1.
         x = crackle(p) if s == 'crackle' else pitch(BANK[s](), p); x = level(x); k = 0 if s in ('crackle', 'shimmer', 'bell') else (len(x) - 1 if s == 'suck' else peak(x) if s in RISING else onset(x))
