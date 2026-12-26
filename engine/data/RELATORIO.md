@@ -1,5 +1,5 @@
 # Relatório do Steadfast
-_Atualizado em 26/12/2026 06:24 (horário de Brasília). Gerado pelo motor; não edite à mão._
+_Atualizado em 26/12/2026 09:11 (horário de Brasília). Gerado pelo motor; não edite à mão._
 
 ## Seguidores
 - **Instagram:** 14 (+0 em 7 dias)
@@ -11,7 +11,7 @@ _Atualizado em 26/12/2026 06:24 (horário de Brasília). Gerado pelo motor; não
 |---|---|---|---|---|---|---|---|---|
 | instagram | 22 | 2k | 91 | 56% | 29% | — | — | 0% |
 | youtube | 30 | 9.2k | 308 | 50% | 54% | 20% | 20% | 0% |
-| tiktok | 14 | 3.8k | 275 | — | — | — | — | 0% |
+| tiktok | 20 | 5.3k | 264 | — | — | — | — | 0% |
 
 ## Top 10 dos últimos 30 dias
 | Data | Rede | Post | Views | Gancho | Retenção | Fim | Reveem | Compart. | Salv. |
