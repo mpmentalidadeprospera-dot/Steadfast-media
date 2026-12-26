@@ -22,6 +22,22 @@ Regra do Everson (03/12/2026): os vídeos longos se guiam sempre por canais que 
 | Stoic Wisdom Quotes (@stoicwisdomquotes) | 533 mil | ensaio narrado, sem rosto | **~8:42** | o mais perto da nossa duração; público mais velho (40–50+), então adaptamos o endereçamento por idade |
 | Stoic Saga (@stoic-saga101) | 179 mil, mediana ~5 mil | longo, sem rosto, 3,6 vídeos/semana | ~1h06 | volume alto parecido com o nosso: mostra o que estoura e o que flopa no mesmo canal |
 
+## Outliers novos (atualizado em 26/12/2026)
+
+Páginas grátis (outlierkit.com, vidiq.com/youtube-stats); a maioria eram **cópias guardadas**, não leituras de hoje (Stoic Journal 07/12, Einzelgänger 30/11, Stoic Wisdom Quotes 11/12, Daily Stoic 03/11), e as páginas do outlierkit de Stoic Wisdom Quotes e Einzelgänger deram erro. A única página fresca foi a da Stoic Saga (25/12). Nenhum crédito do vidIQ gasto.
+
+| Canal | Título | Views | Múltiplo | Leitura |
+|---|---|---|---|---|
+| Stoic Journal | Being Alone Changes You in Ways Most People Never Discover | 44 mil | 4,9x | segue o maior; tema de solidão já feito (f08) |
+| Stoic Journal | Master Your Mind… | 30 mil | 3,4x | promessa de controle da mente; ainda não usada |
+| Stoic Journal | Give Me 37 Minutes to Help You Take Back Control of Your Life | 27 mil | 3x | promessa de tempo; casa com a Carta 1 (f11) |
+| Stoic Journal | The Stoic Wake-Up Call You Need Before Another Year Disappears | 24 mil | 2,7x | fim de ano; adaptado no f11 (balanço) e no f13 (resolução) |
+| Stoic Saga | 10 Stoic Principles You Must Learn Before 2027 (24/12) | 1.966 | 1,26x | a "onda de 2027" **não** deu outlier agora; por isso o f11 e o f13 vão por um texto real e um exercício, não por lista de princípios |
+| Stoic Saga | Shorts recentes | — | 1,0–1,5x | nada fora da curva |
+| Einzelgänger | (nenhum vídeo novo desde 20/11) | — | 1,09x | nada |
+
+**Leitura (26/12):** nada novo que mude o plano. Duas coisas a anotar: (1) a janela de fim de ano pode estar esfriando nos canais que pegaram a onda; (2) nenhuma das páginas que vi tem vídeo sobre o Livro I de Marco Aurélio nem sobre o Manual 29 de Epicteto, o que sugere tema aberto, mas **é uma amostra pequena e antiga**, não prova. O volume de busca de "new year's resolutions" não foi conferido (vidIQ com 4 créditos).
+
 ## Outliers novos (atualizado em 21/12/2026)
 
 Lidos de graça no outlierkit.com (Stoic Journal, atualizado em 07/12) e no vidiq.com/youtube-stats (Einzelgänger, 05/12). A página da Stoic Saga no outlierkit deu 404. Nenhum crédito do vidIQ gasto.
@@ -139,6 +155,7 @@ Regras:
 | 12/12 | 2 buscas de outliers de longos (canais de referência, 6 meses; nicho, último mês, canais até 300 mil) | 10 | 81 |
 | 17/12 | amostra de narrador em diálogo (Brian + George, ElevenLabs), 682 caracteres, aprovada pelo Everson; sai da reserva (15 → 8) | 7 | 74 |
 | até 19/12 | **gastos sem registro** de novo: o `vidiq_balance` de 19/12 mostrou 9 créditos (a tabela dizia 74). Ninguém anotou o uso. A semana 19–25/12 não tem saldo para outliers nem notas de thumbnail; só páginas grátis até 05/01 | 65 | 9 |
+| até 26/12 | **gastos sem registro** mais uma vez: o `vidiq_balance` de 26/12 mostra 4 créditos (a tabela dizia 9 em 19/12), uns 5 a menos sem anotação. Nada foi gasto nesta sessão. Renova em 05/01/2027 | 5 | 4 |
 
 ## Thumbnails dos outliers (05/12/2026)
 
@@ -219,3 +236,6 @@ Baixadas pelo workflow "Imagens" com `yt:VIDEOID` para `refs/` na branch `assets
 | #9 Marcus Aurelius' Strangest Advice: Live As If You Already Died (12/12) | Daily Stoic, "You're Going To Die…" + Stoic Journal, "…Before Another Year Disappears" (2,5x) | memento mori + fim de ano; nosso: um experimento mental | pulado (cadência de 3 por semana) |
 | #7 (v07) How to Stop Overthinking at Night \| Seneca (14/12, proposto) | Daily Stoic Motives, "The Stoic Rule That Ends Overthinking (Epictetus)" (38x, 844 inscritos, 10:30) + Mindwell, "The Ancient Philosophy That Cures Fear" (62x) | o tema overthinking e o título de busca; nosso: outro filósofo e outro texto (Sêneca, Carta 13), estrutura "ordem \| filósofo" do Einzelgänger, o teste de Sêneca numa ficha | (preencher) |
 | #8 (v08) exílio de Sêneca (18/12, proposto) | Daily Stoic Motives, "Marcus Aurelius Raised Commodus. What Went Wrong?" (27x) + a onda "2027" (STOIC QYRON 429x e 80x) + Stoic Journal, "The Stoic Way to Turn a Setback…" (4,1x) | história real com pergunta aberta e o fim de ano no gancho; nosso: a carta à mãe e o que o exílio não tirou | (preencher) |
+| long11 (f11 Audit) Where Did Your Year Go? Seneca Had Three Answers. (28/12, proposto) | Stoic Journal, "The Stoic Wake-Up Call You Need Before Another Year Disappears" (2,7x) + "Give Me 37 Minutes…" (3x); Stoic Saga "…Before 2027" (1,26x, fraco) | balanço de fim de ano e promessa de tempo; nosso: a Carta 1 de Sêneca em três colunas, sem lista de princípios | (preencher) |
+| long12 (f12 Thanks) Marcus Aurelius' Journal Opens With a Thank-You List (30/12, proposto) | tema diário/gratidão; Stoic Journal "7 Stoic Habits… Without Turning Cold" (2,7x) como referência de tom | o Livro I como lista de agradecimentos e o exercício de enviar uma mensagem; nosso: texto real, entrada por entrada | (preencher) |
+| long13 (f13 Price) Why New Year's Resolutions Fail, According to Epictetus (01/01, proposto) | Stoic Journal "Master Your Mind…" (3,4x) e "The Stoic Wake-Up Call…" (2,7x) | título de busca sazonal; nosso: Manual 29, a lista de preço do atleta e o recibo de duas linhas | (preencher) |
