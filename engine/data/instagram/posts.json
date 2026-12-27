@@ -1,7 +1,27 @@
 {
-  "collected_at": "2026-12-27T09:24:00Z",
+  "collected_at": "2026-12-27T16:23:11Z",
   "account": "thesteadfast.co",
   "posts": [
+    {
+      "id": "18056234384823710",
+      "published_at": "2026-12-27T13:23:10+0000",
+      "type": "REELS",
+      "caption": "He held his own funeral. Every night.\n\nSend this to the man who goes to bed with the day still open.\n\nPacuvius, a Roman governor of Syria, held a funeral feast for himself each evening. Seneca kept the idea and changed the motive: close every day as if it were finished. (Letter 12)",
+      "permalink": "https://www.instagram.com/reel/DhdBluxBefv/",
+      "insights": {
+        "views": 1,
+        "reach": 1,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "saved": 0,
+        "reposts": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 801,
+        "ig_reels_video_view_total_time": 801,
+        "reels_skip_rate": 100
+      }
+    },
     {
       "id": "18119617859131079",
       "published_at": "2026-12-26T13:08:04+0000",
@@ -17,8 +37,8 @@
         "saved": 0,
         "reposts": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 0,
-        "ig_reels_video_view_total_time": 0,
+        "ig_reels_avg_watch_time": 9642,
+        "ig_reels_video_view_total_time": 9642,
         "reels_skip_rate": 0
       }
     },
@@ -57,8 +77,8 @@
         "saved": 0,
         "reposts": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 4121,
-        "ig_reels_video_view_total_time": 321506,
+        "ig_reels_avg_watch_time": 4296,
+        "ig_reels_video_view_total_time": 339412,
         "reels_skip_rate": 52.6
       }
     },

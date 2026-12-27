@@ -1,7 +1,19 @@
 {
-  "collected_at": "2026-12-27T09:24:11Z",
+  "collected_at": "2026-12-27T16:23:19Z",
   "channel": "The Steadfast",
   "videos": [
+    {
+      "id": "E9tRwwyQ_3U",
+      "title": "He held his own funeral. Every night. | Seneca, Letter 12",
+      "published_at": "2026-12-27T13:23:35Z",
+      "duration_s": 20.0,
+      "privacy": "public",
+      "views_public": 8,
+      "likes_public": 0,
+      "comments_public": 0,
+      "analytics": {},
+      "traffic_sources": {}
+    },
     {
       "id": "Uszpp0mgdAE",
       "title": "4th glass. 3 p.m. Everyone's watching. | Seneca, Letter 18",
@@ -546,13 +558,6 @@
         "shares": 1,
         "subscribersGained": 1,
         "subscribersLost": 0
-      },
-      "traffic_sources": {
-        "SUBSCRIBER": 23,
-        "RELATED_VIDEO": 22,
-        "YT_SEARCH": 2,
-        "NO_LINK_OTHER": 1,
-        "YT_CHANNEL": 1
       }
     },
     {
@@ -575,14 +580,6 @@
         "shares": 0,
         "subscribersGained": 1,
         "subscribersLost": 0
-      },
-      "traffic_sources": {
-        "SHORTS": 475,
-        "YT_OTHER_PAGE": 14,
-        "YT_CHANNEL": 10,
-        "YT_SEARCH": 10,
-        "NOTIFICATION": 3,
-        "NO_LINK_OTHER": 0
       }
     },
     {
