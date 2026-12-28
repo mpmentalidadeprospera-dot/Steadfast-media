@@ -1,7 +1,27 @@
 {
-  "collected_at": "2026-12-28T09:24:00Z",
+  "collected_at": "2026-12-28T20:12:27Z",
   "account": "thesteadfast.co",
   "posts": [
+    {
+      "id": "18036891434881492",
+      "published_at": "2026-12-28T13:08:10+0000",
+      "type": "REELS",
+      "caption": "Your year left you in 3 ways. Which one?\n\nSend this to the man who says he has no time.\n\nSeneca, Letter 1: time is forced from you, filched away, or it simply slips through your hands. The most disgraceful loss, he says, is the one due to carelessness.",
+      "permalink": "https://www.instagram.com/reel/DhfkrahRKB3/",
+      "insights": {
+        "views": 72,
+        "reach": 69,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "saved": 0,
+        "reposts": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 4835,
+        "ig_reels_video_view_total_time": 333634,
+        "reels_skip_rate": 46.4
+      }
+    },
     {
       "id": "18056234384823710",
       "published_at": "2026-12-27T13:23:10+0000",

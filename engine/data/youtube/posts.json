@@ -1,7 +1,31 @@
 {
-  "collected_at": "2026-12-28T09:24:08Z",
+  "collected_at": "2026-12-28T20:12:35Z",
   "channel": "The Steadfast",
   "videos": [
+    {
+      "id": "sSAj8RSXYgA",
+      "title": "Your year left you in 3 ways. Which one? | Seneca, Letter 1",
+      "published_at": "2026-12-28T13:08:39Z",
+      "duration_s": 20.0,
+      "privacy": "public",
+      "views_public": 45,
+      "likes_public": 0,
+      "comments_public": 0,
+      "analytics": {},
+      "traffic_sources": {}
+    },
+    {
+      "id": "CDmu5-SwBo4",
+      "title": "Where Did Your Year Go? Seneca Had Three Answers.",
+      "published_at": "2026-12-28T13:08:01Z",
+      "duration_s": 366.0,
+      "privacy": "public",
+      "views_public": 1,
+      "likes_public": 0,
+      "comments_public": 0,
+      "analytics": {},
+      "traffic_sources": {}
+    },
     {
       "id": "E9tRwwyQ_3U",
       "title": "He held his own funeral. Every night. | Seneca, Letter 12",
@@ -23,8 +47,21 @@
       "views_public": 2,
       "likes_public": 0,
       "comments_public": 0,
-      "analytics": {},
-      "traffic_sources": {}
+      "analytics": {
+        "views": 2,
+        "engagedViews": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 34,
+        "averageViewPercentage": 183.84,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      },
+      "traffic_sources": {
+        "SHORTS": 2
+      }
     },
     {
       "id": "GNkBrKJSGwI",
@@ -57,7 +94,7 @@
       "published_at": "2026-12-25T13:09:13Z",
       "duration_s": 355.0,
       "privacy": "public",
-      "views_public": 1,
+      "views_public": 2,
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {
@@ -86,7 +123,7 @@
       "likes_public": 1,
       "comments_public": 0,
       "analytics": {
-        "views": 49,
+        "views": 50,
         "engagedViews": 19,
         "estimatedMinutesWatched": 3,
         "averageViewDuration": 10,
@@ -98,7 +135,7 @@
         "subscribersLost": 0
       },
       "traffic_sources": {
-        "SHORTS": 44,
+        "SHORTS": 45,
         "YT_SEARCH": 4,
         "YT_OTHER_PAGE": 1,
         "NO_LINK_OTHER": 0
@@ -110,7 +147,7 @@
       "published_at": "2026-12-23T13:09:51Z",
       "duration_s": 19.0,
       "privacy": "public",
-      "views_public": 208,
+      "views_public": 209,
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {
@@ -144,11 +181,11 @@
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {
-        "views": 12,
-        "engagedViews": 6,
-        "estimatedMinutesWatched": 12,
-        "averageViewDuration": 87,
-        "averageViewPercentage": 24.56,
+        "views": 13,
+        "engagedViews": 7,
+        "estimatedMinutesWatched": 18,
+        "averageViewDuration": 125,
+        "averageViewPercentage": 35.3,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -156,9 +193,9 @@
         "subscribersLost": 0
       },
       "traffic_sources": {
+        "RELATED_VIDEO": 5,
         "SUBSCRIBER": 4,
         "YT_SEARCH": 4,
-        "RELATED_VIDEO": 4,
         "NO_LINK_OTHER": 0
       }
     },
@@ -172,11 +209,11 @@
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {
-        "views": 13,
-        "engagedViews": 9,
-        "estimatedMinutesWatched": 1,
+        "views": 14,
+        "engagedViews": 10,
+        "estimatedMinutesWatched": 2,
         "averageViewDuration": 12,
-        "averageViewPercentage": 63.39,
+        "averageViewPercentage": 65.47,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -185,7 +222,8 @@
       },
       "traffic_sources": {
         "SHORTS": 12,
-        "YT_CHANNEL": 1
+        "YT_CHANNEL": 1,
+        "EXT_URL": 1
       }
     },
     {
@@ -555,13 +593,6 @@
         "shares": 0,
         "subscribersGained": 0,
         "subscribersLost": 0
-      },
-      "traffic_sources": {
-        "SHORTS": 144,
-        "YT_CHANNEL": 14,
-        "YT_SEARCH": 3,
-        "YT_OTHER_PAGE": 3,
-        "NO_LINK_OTHER": 0
       }
     },
     {

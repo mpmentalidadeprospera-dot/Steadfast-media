@@ -1,4 +1,23 @@
 {
+  "youtube:sSAj8RSXYgA": {
+    "views": 45.0,
+    "likes": 0.0,
+    "comments": 0.0
+  },
+  "youtube:CDmu5-SwBo4": {
+    "views": 1.0,
+    "likes": 0.0,
+    "comments": 0.0
+  },
+  "instagram:18036891434881492": {
+    "views": 72.0,
+    "likes": 0.0,
+    "comments": 0.0,
+    "shares": 0.0,
+    "saves": 0.0,
+    "hook_pct": 53.6,
+    "watch_pct": 25.45
+  },
   "youtube:E9tRwwyQ_3U": {
     "views": 17.0,
     "likes": 0.0,
@@ -16,7 +35,11 @@
   "youtube:Uszpp0mgdAE": {
     "views": 2.0,
     "likes": 0.0,
-    "comments": 0.0
+    "comments": 0.0,
+    "shares": 0.0,
+    "hook_pct": 50.0,
+    "watch_pct": 183.84,
+    "followers_gained": 0
   },
   "instagram:18119617859131079": {
     "views": 0.0,
@@ -61,11 +84,11 @@
     "shares": 0.0
   },
   "youtube:ik0euaFZ4HQ": {
-    "views": 49.0,
+    "views": 50.0,
     "likes": 1.0,
     "comments": 0.0,
     "shares": 0.0,
-    "hook_pct": 38.78,
+    "hook_pct": 38.0,
     "watch_pct": 53.28000000000001,
     "followers_gained": 0
   },
@@ -103,12 +126,12 @@
     "watch_pct": 35.16
   },
   "youtube:Ck6-hlvmvBI": {
-    "views": 12.0,
+    "views": 13.0,
     "likes": 0.0,
     "comments": 0.0,
     "shares": 0.0,
-    "hook_pct": 50.0,
-    "watch_pct": 24.56,
+    "hook_pct": 53.85,
+    "watch_pct": 35.3,
     "followers_gained": 0
   },
   "tiktok:7722113368030514453": {
@@ -118,12 +141,12 @@
     "shares": 0.0
   },
   "youtube:tzc_r98xOVM": {
-    "views": 13.0,
+    "views": 14.0,
     "likes": 0.0,
     "comments": 0.0,
     "shares": 0.0,
-    "hook_pct": 69.23,
-    "watch_pct": 63.39,
+    "hook_pct": 71.43,
+    "watch_pct": 65.47,
     "followers_gained": 0
   },
   "youtube:KF2sSetwvFQ": {
