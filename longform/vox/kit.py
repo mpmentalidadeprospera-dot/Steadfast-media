@@ -1004,3 +1004,165 @@ def sundial_sweep(a, b, k, cx=CX, cy=CY):
 
 
 TRS.update({'sundial_sweep': lambda t, d: [(t + d * .05, 'sweep', .5, .9), (t + d * .3, 'tick', .3, 1.), (t + d * .55, 'tick', .3, 1.1), (t + d * .8, 'tick', .3, 1.2)], 'cross': lambda t, d: [(t + d * .3, 'shimmer', .2, .9)]})
+
+
+# ================================================================ f11 · Audit: new objects and transitions (28/12/2026)
+CLAY = (226, 190, 140); GLD = (236, 176, 44)
+
+
+def _amph_path():
+    p = skia.Path(); p.moveTo(-95, -500); p.lineTo(95, -500); p.lineTo(66, -400); p.cubicTo(66, -330, 235, -310, 225, -140); p.cubicTo(218, 40, 160, 300, 52, 470); p.lineTo(40, 500); p.lineTo(-40, 500); p.lineTo(-52, 470); p.cubicTo(-160, 300, -218, 40, -225, -140); p.cubicTo(-235, -310, -66, -330, -66, -400); p.close(); return p
+
+
+_AY = (-400, -330, -250, -140, 0, 150, 300, 470); _AW = (66, 110, 190, 225, 222, 200, 160, 52)
+CRACK_AT = ((-196, -100), (196, -30), (-122, 200))                                    # where the three cracks start, in the jar's own coordinates
+
+
+def crack_pts(i, n=5):
+    r = np.random.default_rng(40 + i); x0, y0 = CRACK_AT[i]; d = -1 if x0 > 0 else 1; pts = [(x0, y0)]
+    for j in range(n): x0 += 5 * d + r.normal(0, 13); y0 += 30 + r.uniform(0, 12); pts.append((x0, y0))
+    return pts
+
+
+def amphora(c, x, y, h, a=1., rot=0., dark=False, cracks=(0., 0., 0.), stream=(0., 0., 0.), t=0., floor=None, pool=0., life=1., fill=1.):
+    """A Roman storage jar; (x, y) = the middle of its body, h = its height. Three cracks (k 0..1) open in it. From each open crack a gold
+    thread (stream 1) or drops (stream < .5) fall to `floor`; `pool` grows a gold puddle under them. fill < 1 shows the level inside (dark only)."""
+    if a <= 0: return
+    s = h / 1000.; ca, sa = math.cos(math.radians(rot)), math.sin(math.radians(rot)); fl = floor if floor is not None else y + 515 * s + 6; body = _amph_path(); ln = (232, 184, 84) if dark else INK
+    if not dark: c.drawOval(skia.Rect(x - 250 * s, fl - 16 * s, x + 270 * s, fl + 30 * s), P((40, 26, 10), .42 * a, MaskFilter=blur(16 * s)))
+    elif life > .02: light(c, x, y, 640 * s, .22 * life * a)
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    if a < 1: c.saveLayer(None, skia.Paint(Alphaf=a))
+    for g in (-1, 1):                                                                # the two handles
+        hp = skia.Path(); hp.moveTo(g * 70, -392); hp.cubicTo(g * 200, -430, g * 290, -330, g * 224, -205)
+        c.drawPath(hp, stroke(ln, 1, 44)); c.drawPath(hp, stroke((70, 52, 24) if dark else CLAY, 1, 30))
+    gr = skia.GradientShader.MakeLinear([skia.Point(-230, 0), skia.Point(230, 0)], [C((52, 38, 20) if dark else (240, 214, 168)).toColor(), C((34, 25, 14) if dark else CLAY).toColor(), C((22, 16, 9) if dark else (196, 160, 110)).toColor()], [0, .5, 1]); c.drawPath(body, skia.Paint(Shader=gr, AntiAlias=True)); c.save(); c.clipPath(body, skia.ClipOp.kIntersect, True)
+    for u in (-.82, -.55, -.28, 0, .28, .55, .82):
+        pts = [(u * float(np.interp(yy, _AY, _AW)), yy) for yy in np.linspace(-390, 480, 14)]; pp = skia.Path(); pp.moveTo(*pts[0]); [pp.lineTo(*q) for q in pts[1:]]; c.drawPath(pp, stroke(ln, (.08 + .12 * (u + 1) / 2) * (.8 if dark else 1), 2.4))
+    for yy in (-300, -150, 20, 190):
+        wd = float(np.interp(yy, _AY, _AW)); pp = skia.Path(); pp.moveTo(-wd, yy); pp.quadTo(0, yy + 34, wd, yy); c.drawPath(pp, stroke(ln, .55, 3.4))
+    c.restore(); c.drawPath(body, stroke(ln, 1, 7)); c.drawOval(skia.Rect(-100, -516, 100, -484), P((60, 42, 18) if dark else (176, 140, 92))); c.drawOval(skia.Rect(-100, -516, 100, -484), stroke(ln, 1, 6)); c.drawOval(skia.Rect(-66, -508, 66, -492), P((12, 8, 4)))
+    if dark and fill < 1:                                                          # the level inside, seen through the wall in gold light
+        lv = 470 - (470 + 330) * fill; c.save(); c.clipPath(body, skia.ClipOp.kIntersect, True); c.drawRect(skia.Rect(-260, lv, 260, 520), P((236, 170, 40), .30 * a, BlendMode=skia.BlendMode.kPlus)); c.drawLine(-260, lv, 260, lv, stroke((255, 226, 150), .9 * a, 5)); c.restore()
+    for i, k in enumerate(cracks):
+        if k <= 0: continue
+        pts = crack_pts(i); n = max(1, int(round(k * (len(pts) - 1)))); pp = skia.Path(); pp.moveTo(*pts[0]); [pp.lineTo(*q) for q in pts[1:n + 1]]
+        c.drawPath(pp, P((255, 190, 70), .55 * min(1, k * 1.6), Style=skia.Paint.kStroke_Style, StrokeWidth=26, MaskFilter=blur(11), BlendMode=skia.BlendMode.kPlus)); c.drawPath(pp, stroke((26, 16, 6) if not dark else (255, 224, 150), 1, 9)); c.drawPath(pp, stroke(GLD if not dark else (255, 250, 220), .95, 3.6))
+    if a < 1: c.restore()
+    c.restore()
+    for i, st in enumerate(stream):
+        if st <= 0 or cracks[i] <= 0: continue
+        lx, ly = crack_pts(i)[max(1, int(round(cracks[i] * 5)))]; wx, wy = x + s * (lx * ca - ly * sa), y + s * (lx * sa + ly * ca)
+        if wy >= fl: continue
+        if st > .45: e = clamp((st - .45) / .55); c.drawLine(wx, wy, wx, fl, P((236, 170, 40), .32 * a * e, Style=skia.Paint.kStroke_Style, StrokeWidth=(12 + 10 * e) * s * 2, MaskFilter=blur(8), BlendMode=skia.BlendMode.kPlus)); c.drawLine(wx, wy, wx, fl, stroke(ln if not dark else (255, 250, 214), a, (5 + 5 * e) * s * 2 + 3)); c.drawLine(wx, wy, wx, fl, stroke(GLD, a, (2.5 + 4 * e) * s * 2 + 1.5))
+        for j in range(5 if st <= .55 else 0):
+            f_ = (t * (.8 + .5 * st) + j / 5. + i * .21) % 1.; yy = wy + (fl - wy) * f_ ** 1.7; r_ = (7 + 6 * st) * s * 2 * (1 - .3 * f_)
+            if yy < fl - 8: c.drawOval(skia.Rect(wx - r_ * .8, yy - r_ * 1.5, wx + r_ * .8, yy + r_ * .7), P(ln, a)); c.drawOval(skia.Rect(wx - r_ * .5, yy - r_ * 1.2, wx + r_ * .5, yy + r_ * .5), P(GLD if not dark else (255, 226, 150), a))
+    if pool > 0:
+        ps = []
+        for i, st in enumerate(stream):
+            if st <= 0 or cracks[i] <= 0: continue
+            lx, ly = crack_pts(i)[max(1, int(round(cracks[i] * 5)))]; wx = x + s * (lx * ca - ly * sa); ps.append((wx, (30 + 260 * pool * min(1, st * 1.4)) * s * 2))
+        for ink_ in (1, 0):
+            for wx, pw in ps: c.drawOval(skia.Rect(wx - pw - 5 * ink_, fl - 8 * s * 2 - pw * .06 - 4 * ink_, wx + pw + 5 * ink_, fl + 12 * s * 2 + pw * .1 + 4 * ink_), P(ln, .9 * a) if ink_ else P(GLD if not dark else (240, 190, 70), a))
+
+
+def abacus(c, x, y, w, pos=(0, 0, 0, 0, 0), a=1., dark=False, rot=0., n=9, hot=()):
+    """A counting board: a plate with rods of beads. pos[i] = how many of rod i's n beads have been slid to the right (fractions glide). (x, y) = the middle."""
+    if a <= 0: return
+    r_ = len(pos); h = w * (.18 + .115 * r_); ln = (232, 184, 84) if dark else INK; c.save(); c.translate(x, y); c.rotate(rot)
+    if a < 1: c.saveLayer(None, skia.Paint(Alphaf=a))
+    rr = skia.RRect.MakeRectXY(skia.Rect(-w / 2, -h / 2, w / 2, h / 2), 22, 22)
+    if not dark: c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-w / 2 + 8, -h / 2 + 18, w / 2 + 16, h / 2 + 34), 22, 22), P((40, 26, 10), .42, MaskFilter=blur(20)))
+    c.drawRRect(rr, P((46, 34, 18) if dark else (232, 214, 176))); c.drawRRect(rr, stroke(ln, 1, 7)); inner = skia.RRect.MakeRectXY(skia.Rect(-w / 2 + 30, -h / 2 + 30, w / 2 - 30, h / 2 - 30), 10, 10); c.drawRRect(inner, P((20, 14, 8) if dark else (248, 242, 224))); c.drawRRect(inner, stroke(ln, .8, 3.4))
+    bw = (w - 150) / (n + 1.6); bh = min(66, (h - 90) / r_ * .78); x0, x1 = -w / 2 + 62, w / 2 - 62
+    for i in range(r_):
+        yy = -h / 2 + 30 + (h - 60) * (i + .5) / r_; c.drawLine(x0 - 10, yy, x1 + 10, yy, stroke(ln, 1, 5))
+        for j in range(n):
+            f = eio(clamp(pos[i] - (n - 1 - j))); xl = x0 + (j + .5) * bw; xr = x1 - (n - j - .5) * bw; xx = lerp(xl, xr, f); col = mix((236, 222, 190) if not dark else (110, 92, 66), GLD if not dark else (255, 214, 120), f)
+            if f > .02 and f < .98: c.drawOval(skia.Rect(xx - bw * .8, yy - bh * .6, xx + bw * .8, yy + bh * .6), P((255, 190, 70), .35, MaskFilter=blur(9), BlendMode=skia.BlendMode.kPlus))
+            c.drawOval(skia.Rect(xx - bw * .56, yy - bh * .5, xx + bw * .56, yy + bh * .5), P(col)); c.drawOval(skia.Rect(xx - bw * .56, yy - bh * .5, xx + bw * .56, yy + bh * .5), stroke(ln, 1, 3.6)); c.drawArc(skia.Rect(xx - bw * .34, yy - bh * .36, xx + bw * .2, yy + bh * .1), 200, 70, False, stroke((255, 250, 230), .6, 3))
+    if a < 1: c.restore()
+    c.restore()
+
+
+def ledger(c, x, y, w, h, colk=(1., 1., 1.), heads=('TAKEN', 'FILCHED', 'SLIPPED'), hk=(1., 1., 1.), a=1., rows=8, f=None, dark=False):
+    """An account book, one page seen from above, ruled into columns (colk = how far each rule has been drawn). Returns the geometry in canvas
+    coordinates: ([(x centre, width)], [y of each row line], y of the header rule)."""
+    if a <= 0: return [], [], 0
+    f = f or F(nr(780, 56), 56) if f is None else f; col = (232, 184, 84) if dark else INK; n = len(heads); bx0, bx1, by0, by1 = x - w / 2, x + w / 2, y - h / 2, y + h / 2
+    if a < 1: c.saveLayer(None, skia.Paint(Alphaf=a))
+    c.drawRect(skia.Rect(bx0 - 22, by0 - 20, bx1 + 22, by1 + 24), P((40, 26, 10), .45 * (0 if dark else 1), MaskFilter=blur(24))); c.drawRect(skia.Rect(bx0 - 22, by0 - 20, bx1 + 22, by1 + 22), P((38, 28, 16) if not dark else (60, 44, 20))); c.drawRect(skia.Rect(bx0 - 22, by0 - 20, bx1 + 22, by1 + 22), stroke(col if dark else (120, 100, 60), .8, 3))
+    c.drawRect(skia.Rect(bx0, by0, bx1, by1), P((250, 244, 228) if not dark else (28, 21, 12))); c.drawRect(skia.Rect(bx0, by0, bx1, by1), stroke((206, 190, 160) if not dark else col, .8, 2)); m0, m1 = bx0 + 50, bx1 - 40; cw = (m1 - m0) / n; hy = by0 + 112; ys = [hy + (by1 - 50 - hy) * (i + 1) / rows for i in range(rows)]
+    for yy in ys: c.drawLine(m0, yy, m1, yy, stroke(col, .20, 2))
+    c.drawLine(m0, hy, m1, hy, stroke(col, .85, 5)); c.drawLine(m0 - 14, by0 + 22, m0 - 14, by1 - 22, stroke(col, .5, 2.4)); geo = []
+    for i in range(n + 1):
+        k = colk[min(i, n - 1)] if i < n else colk[-1]; xx = m0 + cw * i; c.drawLine(xx, by0 + 24, xx, lerp(by0 + 24, by1 - 24, k), stroke(col, .9, 4.4))
+    for i in range(n):
+        geo.append((m0 + cw * (i + .5), cw)); k = hk[i]
+        if k > 0 and heads[i]: line(c, heads[i], f, m0 + cw * (i + .5), by0 + 82 + (1 - k) * 22, col, k, 4)
+    if a < 1: c.restore()
+    return geo, ys, hy
+
+
+# ---- transitions
+def pour_drain(a, b, k):
+    """The old scene drains out of the bottom like a jar being emptied; the new one is left behind, under a gold meniscus and a few late drips."""
+    sf = S(); c = sf.getCanvas(); c.drawImage(to_img(a), 0, 0); e = eio(clamp(k * 1.03)); xs = np.linspace(-30, W + 30, 70); wv = math.sin(math.pi * clamp(k * 1.04)); ys = -90 + (H + 180) * e + wv * (34 * np.sin(xs / 130. + k * 9) + 13 * np.sin(xs / 37. - k * 17)) + 60 * wv * np.sin(xs / 700.)
+    p = skia.Path(); p.moveTo(-30, -60); [p.lineTo(float(xx), float(yy)) for xx, yy in zip(xs, ys)]; p.lineTo(W + 30, -60); p.close(); c.save(); c.clipPath(p, skia.ClipOp.kIntersect, True); c.drawImage(to_img(b), 0, 0); c.restore()
+    if 0 < k < 1:
+        q = skia.Path(); q.moveTo(float(xs[0]), float(ys[0])); [q.lineTo(float(xx), float(yy)) for xx, yy in zip(xs, ys)]; c.drawPath(q, P((255, 190, 70), .5 * wv, Style=skia.Paint.kStroke_Style, StrokeWidth=26, MaskFilter=blur(12), BlendMode=skia.BlendMode.kPlus)); c.drawPath(q, stroke((255, 232, 168), .95 * wv, 6)); r = np.random.default_rng(12)
+        for _ in range(16): j = int(r.integers(2, 68)); L = r.uniform(60, 280) * (e ** .6); c.drawLine(float(xs[j]), float(ys[j]), float(xs[j]), float(ys[j]) + L, stroke(GLD, .8 * wv, r.uniform(3, 7)))
+    return out(sf)
+
+
+def abacus_slide(a, b, k, rows=7):
+    """Rods of beads sweep across the screen, left to right, one rod after another; the new scene is uncovered behind the beads."""
+    sf = S(); c = sf.getCanvas(); hh = H / rows; yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); bx = np.zeros(H, np.float32); bwid = 46.; us = []
+    for i in range(rows): u = eio(clamp((k * 1.45 - i * .075) / .62)); us.append(u); bx[int(i * hh):int((i + 1) * hh) + 1] = -20 + (W + 20 + 9 * bwid) * u
+    m = (xx < bx[:, None]).astype(np.float32)[..., None]; img = b.astype(np.float32) * m + a.astype(np.float32) * (1 - m); c.drawImage(to_img(img), 0, 0)
+    for i, u in enumerate(us):
+        yc = (i + .5) * hh; c.drawLine(0, yc, W, yc, stroke(INK, .55 * clamp(u * 8) * (1 - clamp((u - .95) * 20)), 4))
+        if u <= 0 or u >= 1: continue
+        for j in range(9):
+            xj = -20 + (W + 20 + 9 * bwid) * u - (j + .5) * bwid
+            if -40 < xj < W + 40: r = hh * .30; c.drawOval(skia.Rect(xj - bwid * .52, yc - r, xj + bwid * .52, yc + r), P((255, 190, 70), .4, MaskFilter=blur(8), BlendMode=skia.BlendMode.kPlus)); c.drawOval(skia.Rect(xj - bwid * .5, yc - r * .92, xj + bwid * .5, yc + r * .92), P(GLD)); c.drawOval(skia.Rect(xj - bwid * .5, yc - r * .92, xj + bwid * .5, yc + r * .92), stroke(INK, 1, 3.4)); c.drawArc(skia.Rect(xj - bwid * .3, yc - r * .66, xj + bwid * .12, yc - r * .1), 200, 70, False, stroke((255, 250, 230), .7, 3))
+    return out(sf)
+
+
+def ledger_rule(a, b, k):
+    """Two ink rules cut the page into three columns, and the new scene is written into each column from the top, a pen line leading it down."""
+    sf = S(); c = sf.getCanvas(); c.drawImage(to_img(a), 0, 0); B = to_img(b); xs = (0, W / 3, 2 * W / 3, W); rk = eio(clamp(k / .28))
+    for i in range(3):
+        u = eio(clamp((k - .16 - i * .13) / .5)); y1 = (H + 6) * u; c.save(); c.clipRect(skia.Rect(xs[i] + 2, 0, xs[i + 1] - 2, y1)); c.drawImage(B, 0, 0); c.restore()
+        if 0 < u < 1: c.drawLine(xs[i] + 2, y1, xs[i + 1] - 2, y1, stroke(INK, .9, 5)); c.drawCircle(lerp(xs[i] + 40, xs[i + 1] - 40, u), y1, 11, P(GLD)); c.drawCircle(lerp(xs[i] + 40, xs[i + 1] - 40, u), y1, 11, stroke(INK, 1, 3))
+    for x_ in xs[1:3]: c.drawLine(x_, 0, x_, H * rk, stroke(INK, .95 * (1 - clamp((k - .88) * 9)), 6))
+    return out(sf)
+
+
+def coin_flip(a, b, k):
+    """The picture is a coin: it turns on its upright axis, the old face goes edge-on in gold, and the new face comes round."""
+    s = math.cos(math.pi * k); img = a if k < .5 else b; sx = max(.012, abs(s)); sf = S(); c = sf.getCanvas(); c.drawRect(skia.Rect(0, 0, W, H), P((14, 10, 6))); sy = 1 - .10 * (1 - abs(s)); c.save(); c.translate(CX, CY); c.scale(sx, sy); c.translate(-CX, -CY); c.drawImage(to_img(img), 0, 0, LIN); c.drawRect(skia.Rect(0, 0, W, H), P((20, 12, 4), .5 * (1 - abs(s)))); c.restore()
+    e = 1 - abs(s); hw = W / 2 * sx
+    if e > .05: c.drawRect(skia.Rect(CX - hw - 14 * e, CY - H / 2 * sy, CX + hw + 14 * e, CY + H / 2 * sy), stroke((236, 176, 44), e, 16 * e + 2)); c.drawRect(skia.Rect(CX - hw - 6, CY - H / 2 * sy, CX + hw + 6, CY + H / 2 * sy), P((255, 190, 70), .3 * e, Style=skia.Paint.kStroke_Style, StrokeWidth=30, MaskFilter=blur(14), BlendMode=skia.BlendMode.kPlus))
+    return out(sf)
+
+
+def seal_stamp(a, b, k, cx=CX, cy=CY):
+    """A gold seal comes down on the page with a thud; from under it the new scene spreads in a scalloped ring of wax."""
+    sf = S(); c = sf.getCanvas(); c.drawImage(to_img(a), 0, 0); u1 = clamp(k / .24); u2 = eio(clamp((k - .26) / .66)); R0 = 170; mx = math.hypot(max(cx, W - cx), max(cy, H - cy)) + 160
+    if u2 > 0:
+        rad = R0 * .8 + (mx - R0 * .8) * u2; p = skia.Path(); n = 90
+        for i in range(n + 1): th = i * 2 * math.pi / n; q = rad * (1 + .045 * (1 - u2) * math.sin(14 * th + 2)); (p.moveTo if i == 0 else p.lineTo)(cx + q * math.cos(th), cy + q * math.sin(th))
+        p.close(); c.save(); c.clipPath(p, skia.ClipOp.kIntersect, True); c.drawImage(to_img(b), 0, 0); c.restore(); c.drawPath(p, stroke((120, 78, 14), .9 * (1 - u2 * .8), 14)); c.drawPath(p, stroke((255, 214, 120), .8 * (1 - u2), 4))
+    al = 1 - clamp((k - .60) / .22); z = 1 + .75 * (1 - eo(u1)) ** 1.5
+    if al > 0 and k > 0: c.save(); c.translate(cx, cy); c.scale(z, z); c.translate(-cx, -cy); seal(c, cx, cy, R0, al * clamp(k * 14), -.2); c.restore()
+    if .22 < k < .5: q = (k - .22) / .28; c.drawCircle(cx, cy, R0 * (1.1 + 1.6 * q), stroke((255, 226, 150), .7 * (1 - q), 8 * (1 - q) + 1))
+    return out(sf)
+
+
+TRS.update({'pour_drain': lambda t, d: [(t + d * .05, 'drop', .55, .8), (t + d * .25, 'whoosh_low', .5, .8), (t + d * .55, 'glass', .22, .9), (t + d * .8, 'drop', .3, 1.1)],
+            'abacus_slide': lambda t, d: [(t + d * (.08 + .09 * i), 'tick2', .3, .9 + .05 * i) for i in range(7)] + [(t + d * .2, 'whoosh', .3, 1.1)],
+            'ledger_rule': lambda t, d: [(t + d * .05, 'marker', .45, .9), (t + d * .2, 'ink', .5, .9), (t + d * .42, 'ink', .5, 1.), (t + d * .62, 'paper', .4, 1.)],
+            'coin_flip': lambda t, d: [(t + d * .05, 'coin', .6, 1.), (t + d * .45, 'whoosh', .3, 1.2), (t + d * .55, 'coin', .55, 1.25)],
+            'seal_stamp': lambda t, d: [(t + d * .22, 'stamp', .9, .85), (t + d * .22, 'hit_soft', .6, .8), (t + d * .4, 'whoosh_low', .45, .8), (t + d * .5, 'shimmer', .3)]})
