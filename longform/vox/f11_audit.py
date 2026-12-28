@@ -129,7 +129,8 @@ def s2b(t):
 def s2c(t):
     sf, c = sheet_bg(4); tl, ty = w(2, 'ledger'), w(2, 'year'); u = spring(t - tl + .2, 10, .8); y = lerp(1400, 650, clamp(u)) if u > 0 else 1400
     geo, ys, hy = ledger(c, 1000, y, 1400, 640, (1, 1, 1), ('TAKEN', 'FILCHED', 'SLIPPED'), (1, 1, 1), 1., 9)
-    em(c, 'a ledger', 120, 134, 190, t, tl - .05, w_=800, anchor='l'); em(c, 'of your own year.', 70, 560, 190, t, w(2, 'your') - .1, w_='fell', it=True, anchor='l')
+    em(c, 'by the end of this letter,', 96, CX, 470, t, w(2, 'by') - .02, w_='fell', it=True, out_=tl - .2); em(c, "you'll have", 96, CX, 620, t, w(2, "you'll") - .05, w_='fell', it=True, out_=tl - .2)
+    em(c, 'a ledger', 120, 134, 190, t, tl - .05, w_=800, anchor='l'); em(c, 'of your own year.', 70, 700, 190, t, w(2, 'your') - .1, w_='fell', it=True, anchor='l')
     for i, (gx, gw) in enumerate(geo):
         for j in range(4): scribble(c, gx - gw * .4, ys[j + 1] - 10, gw * (.5 + .08 * ((i + j) % 3)), eio(prog(t, ty + .1 + (i * 4 + j) * .06, .3)), i * 10 + j, INK, 3.6, 3.)
     return out(sf)
@@ -544,7 +545,7 @@ def s7h(t):
 
 
 def s7i(t):
-    sf, c = sheet_bg(2); tn, tp, tpf = w(7, 'notice'), w(7, 'promise'), w(7, 'perfection'); em(c, 'notice what he', 84, 134, 300, t, tn - .1, w_='fell', it=True, anchor='l'); em(c, "doesn't promise:", 84, 134, 420, t, w(7, "doesn't", 2) - .05, w_='fell', it=True, anchor='l')
+    sf, c = sheet_bg(2); tn, tp, tpf = w(7, 'notice'), w(7, 'promise'), w(7, 'perfection'); em(c, 'notice what he', 84, 134, 200, t, tn - .1, w_='fell', it=True, anchor='l'); em(c, "doesn't promise:", 84, 134, 320, t, w(7, "doesn't", 2) - .05, w_='fell', it=True, anchor='l')
     em(c, 'PERFECTION', 220, CX, 800, t, tpf - .06, w_=800); wd = F(nr(800), 220).measureText('PERFECTION'); strike(c, CX - wd / 2 - 20, CX + wd / 2 + 20, 720, eio(prog(t, tpf + .55, .35)), 17, INK, 4); return out(sf)
 
 
@@ -572,9 +573,9 @@ def s8b(t):
 
 
 def s8c(t):
-    sf, c = sheet_bg(7); tk, ty, tt = w(8, 'keep'), w(8, 'yours'), w(8, 'too'); em(c, 'then the advice:', 76, 134, 230, t, w(8, 'advice') - .3, w_='fell', it=True, anchor='l'); hl(c, 'KEEP', 250, 134, 480, t, tk - .02, 800, 'l', 3)
+    sf, c = sheet_bg(7); tk, ty, tt = w(8, 'keep'), w(8, 'yours'), w(8, 'too'); em(c, 'then the advice:', 76, 134, 230, t, w(8, 'then') - .02, w_='fell', it=True, anchor='l'); hl(c, 'KEEP', 250, 134, 480, t, tk - .02, 800, 'l', 3)
     em(c, 'what is really', 90, 134, 640, t, w(8, 'what') - .05, w_='fell', it=True, anchor='l'); hl(c, 'YOURS', 220, 134, 900, t, ty - .02, 800, 'l', 8)
-    u = eo(prog(t, tk - .3, .7)); pic(c, 'ring_commodus', 1650, 400 + (1 - u) * 100, 400, 8, u); hl(c, 'TOO EARLY', 110, 1180, 930, t, tt - .02, 800, 'l', 5); em(c, 'you cannot begin', 64, 1180, 810, t, w(8, 'cannot') - .05, w_='fell', it=True, anchor='l'); return out(sf)
+    u = eo(prog(t, tk - .3, .7)); pic(c, 'ring_commodus', 1650, 400 + (1 - u) * 100, 400, 8, u); hl(c, 'TOO EARLY', 96, 1110, 930, t, tt - .02, 800, 'l', 5); em(c, 'you cannot begin', 64, 1110, 810, t, w(8, 'cannot') - .05, w_='fell', it=True, anchor='l'); return out(sf)
 
 
 def s8d(t):
@@ -655,9 +656,16 @@ def tent(c, x, y, s=1., a=1.):
     p = skia.Path(); p.moveTo(x - 110 * s, y); p.lineTo(x, y - 120 * s); p.lineTo(x + 110 * s, y); p.close(); c.drawPath(p, P((236, 224, 192), a)); c.drawPath(p, stroke(INK, a, 5 * s)); q = skia.Path(); q.moveTo(x - 26 * s, y); q.lineTo(x, y - 62 * s); q.lineTo(x + 26 * s, y); q.close(); c.drawPath(q, P(INK, .85 * a)); c.drawLine(x, y - 120 * s, x, y - 160 * s, stroke(INK, a, 4 * s)); c.drawRect(skia.Rect(x, y - 160 * s, x + 40 * s, y - 138 * s), P(GOLD2, a))
 
 
+def person_front(c, x, y, s, a):
+    """Somebody facing us: head and shoulders in ink on paper."""
+    if a <= 0: return
+    c.save(); c.translate(x, y); c.scale(s, s); b = skia.Path(); b.moveTo(-100, 140); b.lineTo(-100, 40); b.quadTo(-100, -18, -48, -24); b.lineTo(48, -24); b.quadTo(100, -18, 100, 40); b.lineTo(100, 140); b.close()
+    c.drawPath(b, P((34, 26, 18), a)); c.drawPath(b, stroke(INK, a, 5)); c.drawCircle(0, -82, 44, P((236, 226, 204), a)); c.drawCircle(0, -82, 44, stroke(INK, a, 5)); c.restore()
+
+
 def s9a(t):
     sf, c = sheet_bg(6); tm, th = w(9, 'mind'), w(9, 'holidays'); em(c, 'if someone came to mind,', 84, 134, 190, t, w(9, 'if') - .05, w_='fell', it=True, anchor='l'); em(c, 'the man who keeps saying', 76, 134, 330, t, w(9, 'man') - .1, w_='fell', it=True, anchor='l')
-    u = eo(prog(t, tm - .4, .6)); person_top(c, 560, 780 + (1 - u) * 90, 8., u, 0., False, -6); thought(c, 1300, 640, 1000, 460, 'AFTER THE HOLIDAYS', N(800, 66), eo(prog(t, th - .1, .5)), (900, 780), INK, False, 4); return out(sf)
+    u = eo(prog(t, tm - .4, .6)); person_front(c, 520, 760 + (1 - u) * 90, 2.2, u); thought(c, 1330, 600, 1000, 460, 'AFTER THE HOLIDAYS', N(800, 66), eo(prog(t, th - .1, .5)), (660, 600), INK, False, 4); return out(sf)
 
 
 def s9b(t):
@@ -681,7 +689,7 @@ def s9d(t):
 
 def s9e(t):
     sf, c = sheet_bg(4); th, tc = w(9, "hasn't"), w(9, 'counted'); em(c, 'he just', 100, 134, 300, t, w(9, 'just') - .05, w_='fell', it=True, anchor='l'); em(c, "hasn't", 140, 134, 470, t, th - .05, w_='fell', it=True, anchor='l'); hl(c, 'COUNTED.', 190, 134, 760, t, tc - .02, 800, 'l', 5)
-    ledger(c, 1640, 500, 540, 420, (1, 1, 1), ('', '', ''), (0, 0, 0), 1., 6, N(800, 30)); return out(sf)
+    ledger(c, 1620, 480, 480, 370, (1, 1, 1), ('', '', ''), (0, 0, 0), 1., 6, N(800, 30)); return out(sf)
 
 
 def s9f(t):
