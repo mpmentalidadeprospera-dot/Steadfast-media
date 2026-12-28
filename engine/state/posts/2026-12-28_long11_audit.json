@@ -1,0 +1,12 @@
+{
+  "youtube": {
+    "status": "published",
+    "attempts": 0,
+    "last_try_at": "2026-12-28T13:07:26Z",
+    "video_id": "CDmu5-SwBo4",
+    "url": "https://www.youtube.com/watch?v=CDmu5-SwBo4",
+    "published_at": "2026-12-28T13:07:31Z",
+    "playlist_warning": "o token do YouTube não tem permissão de playlists (falta o escopo https://www.googleapis.com/auth/youtube); o vídeo subiu, ponha na playlist pelo Studio"
+  },
+  "id": "2026-12-28_long11_audit"
+}

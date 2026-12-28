@@ -1,0 +1,19 @@
+{
+  "instagram": {
+    "status": "published",
+    "attempts": 0,
+    "last_try_at": "2026-12-28T13:07:35Z",
+    "media_id": "18036891434881492",
+    "permalink": "https://www.instagram.com/reel/DhfkrahRKB3/",
+    "published_at": "2026-12-28T13:08:10Z"
+  },
+  "id": "2026-12-28_vox11_three-ways",
+  "youtube": {
+    "status": "published",
+    "attempts": 0,
+    "last_try_at": "2026-12-28T13:08:17Z",
+    "video_id": "sSAj8RSXYgA",
+    "url": "https://youtube.com/shorts/sSAj8RSXYgA",
+    "published_at": "2026-12-28T13:08:19Z"
+  }
+}
