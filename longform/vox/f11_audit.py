@@ -357,7 +357,7 @@ def s5d(t):
 def s5e(t):
     sf, c = sheet_bg(3); tb, tl = w(5, 'breakdown'), w(5, 'largest'); em(c, 'then he gives you', 76, 134, 220, t, w(5, 'then') - .05, w_='fell', it=True, anchor='l'); hl(c, 'THE BREAKDOWN', 150, 134, 440, t, tb - .02, 800, 'l', 3)
     em(c, 'the', 80, 134, 720, t, w(5, 'the', 5) - .05, w_='fell', it=True, anchor='l'); hl(c, 'LARGEST', 200, 134 + 130, 720, t, tl - .02, 800, 'l', 5); hl(c, 'PORTION', 200, 134, 920, t, w(5, 'portion') - .02, 800, 'l', 6)
-    em(c, 'of our life', 90, 134 + 760, 920, t, w(5, 'of', 2) - .05, w_='fell', it=True, anchor='l'); return out(sf)
+    em(c, 'of our life', 90, 134 + 1130, 920, t, w(5, 'of', 2) - .05, w_='fell', it=True, anchor='l'); return out(sf)
 
 
 def s5f(t):
@@ -365,9 +365,9 @@ def s5f(t):
     rows = (('ILL', w(5, 'ill'), .82, 3), ('NOTHING', w(5, 'nothing'), .52, 5), ('THE WHOLE WHILE', w(5, 'whole'), 1., 7))
     for i, (s_, t0, f_, sd) in enumerate(rows):
         y = 330 + i * 230; em(c, s_, 70 if i < 2 else 56, 134, y + 40, t, t0 - .1, w_=800, anchor='l') if False else None; line(c, s_, N(800, 54), 0, 0, INK, 0) if False else None
-        k = eo(prog(t, t0 - .05, .9)); c.drawRect(skia.Rect(760, y, 760 + 1100 * f_ * k, y + 130), P((228, 190, 90) if i < 2 else (210, 150, 40), .95)); c.drawRect(skia.Rect(760, y, 760 + 1100 * f_ * k, y + 130), stroke(INK, .9, 5))
+        k = eo(prog(t, t0 - .05, .9)); c.drawRect(skia.Rect(860, y, 860 + 1000 * f_ * k, y + 130), P((228, 190, 90) if i < 2 else (210, 150, 40), .95)); c.drawRect(skia.Rect(860, y, 860 + 1000 * f_ * k, y + 130), stroke(INK, .9, 5))
         em(c, s_, 58, 134, y + 84, t, t0 - .1, w_=800, anchor='l')
-    c.drawLine(760, 300, 760, 1020, stroke(INK, .8, 5)); return out(sf)
+    c.drawLine(860, 300, 860, 1020, stroke(INK, .8, 5)); return out(sf)
 
 
 def s5g(t):
@@ -451,7 +451,7 @@ def s6h(t):
 def s6i(t):
     sf, c = sheet_bg(2); tt, tr, tl = w(6, 'threat'), w(6, 'reason'), w(6, 'ledger'); em(c, "that's not a", 80, 134, 230, t, w(6, "that's") - .05, w_='fell', it=True, anchor='l'); em(c, 'threat.', 150, 134 + 460, 230, t, tt - .05, w_='fell', it=True, anchor='l')
     u = eo(prog(t, tl - .7, .8)); ledger(c, 1300, 850 + (1 - u) * 400, 1100, 440, (u, u, u), ('TAKEN', 'FILCHED', 'SLIPPED'), (u, u, u), 1., 7, N(800, 50))
-    em(c, "it's the reason", 76, 134, 470, t, tr - .1, w_='fell', it=True, anchor='l'); hl(c, 'THE LEDGER', 110, 134, 560, t, tl - .02, 800, 'l', 4); em(c, 'matters.', 76, 134, 640, t, w(6, 'matters') - .05, w_='fell', it=True, anchor='l'); return out(sf)
+    em(c, "it's the reason", 76, 134, 436, t, tr - .1, w_='fell', it=True, anchor='l'); hl(c, 'THE LEDGER', 110, 134, 560, t, tl - .02, 800, 'l', 4); em(c, 'matters.', 76, 134, 640, t, w(6, 'matters') - .05, w_='fell', it=True, anchor='l'); return out(sf)
 
 
 def s6j(t):
@@ -539,7 +539,7 @@ def s7h(t):
     r = np.random.default_rng(8)
     for i in range(34):
         t0 = tr - .6 + .045 * i; v = eo(prog(t, t0, .5))
-        if v > 0: row = int(((i * 2.2) ** .5)); px = CX + (i % 7 - 3) * 105 + 40 * (row % 2) + r.uniform(-12, 12); py = 1010 - row * 46 + (1 - v) * -200 + r.uniform(-6, 6); coin(c, 'coin_a' if i % 2 else 'coin_b', px, py, 170, r.uniform(-25, 25), math.cos(r.uniform(0, 6)) * .3 + .7, v)
+        if v > 0: row = int(((i * 2.2) ** .5)); px = CX + (i % 7 - 3) * 105 + 40 * (row % 2) + r.uniform(-12, 12); py = 1040 - row * 32 + (1 - v) * -200 + r.uniform(-6, 6); coin(c, 'coin_a' if i % 2 else 'coin_b', px, py, 170, r.uniform(-25, 25), math.cos(r.uniform(0, 6)) * .3 + .7, v)
     stamp(c, 'POOR', N(800, 230), CX, 470, t, tp - .06, GOLDT, 1., -3, 0.); em(c, 'in', 90, 640, 650, t, w(7, 'in', 2) - .05, rgb=LIGHT, w_='fell', it=True, anchor='l'); em(c, 'TIME', 130, 730, 650, t, tt - .05, rgb=GOLDT, w_=800, anchor='l'); return out(sf)
 
 
