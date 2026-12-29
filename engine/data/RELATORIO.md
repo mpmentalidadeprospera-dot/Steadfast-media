@@ -1,5 +1,5 @@
 # Relatório do Steadfast
-_Atualizado em 29/12/2026 06:24 (horário de Brasília). Gerado pelo motor; não edite à mão._
+_Atualizado em 29/12/2026 14:26 (horário de Brasília). Gerado pelo motor; não edite à mão._
 
 ## Seguidores
 - **Instagram:** 14 (+0 em 7 dias)
@@ -31,8 +31,8 @@ _Atualizado em 29/12/2026 06:24 (horário de Brasília). Gerado pelo motor; não
 | Data | Vídeo | Views | Impressões | CTR | Duração média | Retenção | Inscritos | De onde vêm |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-28 | [Where Did Your Year Go? Seneca Had Three Answers.](https://www.youtube.com/watch?v=CDmu5-SwBo4) | 3 | — | — | — | — | — | — |
-| 2026-12-25 | [Rome Went Wild Every December. Seneca Wrote This.](https://www.youtube.com/watch?v=llnTmWq3UHc) | 1 | 104 | 0.0% | 0:04 | 1% | 0 | sugeridos 100% |
-| 2026-12-23 | [How to Control Your Emotions Without Going Cold](https://www.youtube.com/watch?v=Ck6-hlvmvBI) | 13 | 256 | 2.0% | 2:05 | 35% | 0 | sugeridos 38%, inscritos 31% |
+| 2026-12-25 | [Rome Went Wild Every December. Seneca Wrote This.](https://www.youtube.com/watch?v=llnTmWq3UHc) | 1 | 106 | 0.0% | 0:04 | 1% | 0 | sugeridos 100% |
+| 2026-12-23 | [How to Control Your Emotions Without Going Cold](https://www.youtube.com/watch?v=Ck6-hlvmvBI) | 13 | 257 | 1.9% | 2:05 | 35% | 0 | sugeridos 38%, inscritos 31% |
 | 2026-12-22 | [Seneca's Warning to Every Man Who Likes Being Alon](https://www.youtube.com/watch?v=KF2sSetwvFQ) | 8 | 261 | 1.5% | 0:31 | 9% | 0 | sugeridos 62%, canal 25% |
 | 2026-12-18 | [Rome Took Everything From Seneca. Except Two Thing](https://www.youtube.com/watch?v=1txP18KbTr4) | 11 | 269 | 1.5% | 1:53 | 27% | 0 | sugeridos 45%, canal 36% |
 | 2026-12-11 | [The Best Revenge Marcus Aurelius Ever Wrote Down](https://www.youtube.com/watch?v=VOuNTT2a5SY) | 37 | 672 | 1.3% | 1:52 | 26% | 0 | inscritos 59%, sugeridos 22% |
