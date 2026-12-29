@@ -6,6 +6,12 @@ VOX = Path(__file__).resolve().parents[1]
 STYLE = 'commanding and energetic, rich vocal modulation, strong emphasis, dramatic pauses, full of conviction'
 
 
+def style(film):
+    """A film may set its own direction with a first line <!-- style: ... -->; otherwise the channel's STYLE."""
+    m = re.search(r'<!--\s*style:\s*(.+?)\s*-->', (VOX / f'scripts/{film}.md').read_text(encoding='utf-8'))
+    return m[1] if m else STYLE
+
+
 def blocks(film):
     t = (VOX / f'scripts/{film}.md').read_text(encoding='utf-8')
     return {int(m[1]): ' '.join(m[2].split()) for m in re.finditer(r'^## (\d+) · [^\n]+\n\n([^\n#]+(?:\n[^\n#]+)*)', t, re.M) if int(m[1]) > 0}

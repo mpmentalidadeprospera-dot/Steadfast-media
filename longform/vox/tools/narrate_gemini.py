@@ -5,7 +5,7 @@ Runs on GitHub through the workflow Narração (engine "gemini", secret GEMINI_A
 import base64, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from script import STYLE, blocks
+from script import STYLE, blocks, style
 API = 'https://generativelanguage.googleapis.com/v1beta'; MODEL = 'gemini-3.8-flash-tts'; VOICE = 'Jett'
 
 
@@ -27,8 +27,8 @@ def voice_id():
     print('voz', v[0]['id'], v[0].get('description', '')); return v[0]['id']
 
 
-def speak(text, voice):
-    d = call('interactions', {'model': MODEL, 'input': [{'type': 'user_input', 'content': [{'type': 'text', 'text': text, 'annotations': [{'type': 'speech_metadata', 'style': STYLE}]}]}], 'response_format': {'type': 'audio'}, 'generation_config': {'speech_config': [{'voice': voice}]}})
+def speak(text, voice, st=STYLE):
+    d = call('interactions', {'model': MODEL, 'input': [{'type': 'user_input', 'content': [{'type': 'text', 'text': text, 'annotations': [{'type': 'speech_metadata', 'style': st}]}]}], 'response_format': {'type': 'audio'}, 'generation_config': {'speech_config': [{'voice': voice}]}})
     a = [c['data'] for s in d.get('steps', []) if s.get('type') == 'model_output' for c in s.get('content', []) if c.get('type') == 'audio']
     if not a: raise SystemExit('resposta sem áudio: ' + json.dumps(d)[:400])
     return base64.b64decode(a[-1])
@@ -38,4 +38,4 @@ if __name__ == '__main__':
     film, o = sys.argv[1], Path(sys.argv[2]); o.mkdir(parents=True, exist_ok=True); B = blocks(film); only = [int(k) for k in sys.argv[3].split(',')] if len(sys.argv) > 3 and sys.argv[3] else list(B)
     if not os.environ.get('GEMINI_API_KEY'): raise SystemExit('Falta o secret GEMINI_API_KEY (Settings > Secrets and variables > Actions)')
     v = voice_id()
-    for k in only: w = speak(B[k], v); (o / f'p{k}.wav').write_bytes(w); print(f'p{k}.wav', len(w) // 48000, 's', flush=True); time.sleep(8)
+    for k in only: w = speak(B[k], v, style(film)); (o / f'p{k}.wav').write_bytes(w); print(f'p{k}.wav', len(w) // 48000, 's', flush=True); time.sleep(8)
