@@ -1,5 +1,5 @@
 # Relatório do Steadfast
-_Atualizado em 01/01/2027 06:24 (horário de Brasília). Gerado pelo motor; não edite à mão._
+_Atualizado em 01/01/2027 14:37 (horário de Brasília). Gerado pelo motor; não edite à mão._
 
 ## Seguidores
 - **Instagram:** 15 (+1 em 7 dias)
@@ -30,12 +30,12 @@ _Atualizado em 01/01/2027 06:24 (horário de Brasília). Gerado pelo motor; não
 ## Vídeos longos (YouTube)
 | Data | Vídeo | Views | Impressões | CTR | Duração média | Retenção | Inscritos | De onde vêm |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-28 | [Where Did Your Year Go? Seneca Had Three Answers.](https://www.youtube.com/watch?v=CDmu5-SwBo4) | 4 | 330 | 0.3% | 1:19 | 22% | 0 | sugeridos 50%, canal 25% |
+| 2026-12-28 | [Where Did Your Year Go? Seneca Had Three Answers.](https://www.youtube.com/watch?v=CDmu5-SwBo4) | 4 | 342 | 0.6% | 1:19 | 22% | 0 | sugeridos 50%, canal 25% |
 | 2026-12-25 | [Rome Went Wild Every December. Seneca Wrote This.](https://www.youtube.com/watch?v=llnTmWq3UHc) | 2 | 109 | 0.0% | 1:00 | 17% | 0 | canal 50%, sugeridos 50% |
 | 2026-12-23 | [How to Control Your Emotions Without Going Cold](https://www.youtube.com/watch?v=Ck6-hlvmvBI) | 15 | 261 | 1.9% | 2:34 | 43% | 0 | sugeridos 47%, inscritos 27% |
 | 2026-12-22 | [Seneca's Warning to Every Man Who Likes Being Alon](https://www.youtube.com/watch?v=KF2sSetwvFQ) | 8 | 266 | 1.5% | 0:31 | 9% | 0 | sugeridos 62%, canal 25% |
 | 2026-12-18 | [Rome Took Everything From Seneca. Except Two Thing](https://www.youtube.com/watch?v=1txP18KbTr4) | 12 | 271 | 1.8% | 1:49 | 26% | 0 | canal 42%, sugeridos 42% |
-| 2026-12-11 | [The Best Revenge Marcus Aurelius Ever Wrote Down](https://www.youtube.com/watch?v=VOuNTT2a5SY) | 37 | 673 | 1.3% | 1:52 | 26% | 0 | inscritos 59%, sugeridos 22% |
+| 2026-12-11 | [The Best Revenge Marcus Aurelius Ever Wrote Down](https://www.youtube.com/watch?v=VOuNTT2a5SY) | 37 | 673 | 1.3% | 1:52 | 26% | 0 | — |
 | 2026-12-06 | [You're Not Kind. You're Afraid.](https://www.youtube.com/watch?v=oimcXmqgDlU) | 49 | 974 | 2.3% | 2:30 | 29% | 1 | — |
 | 2026-12-05 | [Epictetus Was a Slave. He Was Freer Than You.](https://www.youtube.com/watch?v=V0k8tBnwAmk) | 48 | 888 | 2.1% | 3:07 | 37% | 0 | — |
 | 2026-12-04 | [The 3 Rules Marcus Aurelius Used to Get Out of Bed](https://www.youtube.com/watch?v=Oz9vCZtSUkQ) | 195 | 11.4k | 1.2% | 2:00 | 21% | 1 | — |
