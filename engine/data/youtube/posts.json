@@ -1,5 +1,5 @@
 {
-  "collected_at": "2027-01-01T17:37:26Z",
+  "collected_at": "2027-01-02T09:23:49Z",
   "channel": "The Steadfast",
   "videos": [
     {
@@ -12,7 +12,7 @@
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {
-        "views": 46,
+        "views": 47,
         "engagedViews": 21,
         "estimatedMinutesWatched": 4,
         "averageViewDuration": 11,
@@ -173,7 +173,7 @@
       "likes_public": 1,
       "comments_public": 0,
       "analytics": {
-        "views": 51,
+        "views": 52,
         "engagedViews": 20,
         "estimatedMinutesWatched": 3,
         "averageViewDuration": 9,
@@ -186,7 +186,7 @@
       },
       "traffic_sources": {
         "SHORTS": 46,
-        "YT_SEARCH": 4,
+        "YT_SEARCH": 5,
         "YT_OTHER_PAGE": 1,
         "NO_LINK_OTHER": 0
       }
@@ -255,7 +255,7 @@
       "published_at": "2026-12-22T13:09:09Z",
       "duration_s": 19.0,
       "privacy": "public",
-      "views_public": 16,
+      "views_public": 26,
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {
@@ -400,7 +400,7 @@
       "published_at": "2026-12-18T13:08:04Z",
       "duration_s": 415.0,
       "privacy": "public",
-      "views_public": 12,
+      "views_public": 13,
       "likes_public": 0,
       "comments_public": 0,
       "analytics": {
@@ -579,7 +579,7 @@
       "likes_public": 19,
       "comments_public": 0,
       "analytics": {
-        "views": 1258,
+        "views": 1260,
         "engagedViews": 678,
         "estimatedMinutesWatched": 165,
         "averageViewDuration": 13,
@@ -667,11 +667,11 @@
       "likes_public": 1,
       "comments_public": 0,
       "analytics": {
-        "views": 48,
-        "engagedViews": 27,
-        "estimatedMinutesWatched": 86,
-        "averageViewDuration": 187,
-        "averageViewPercentage": 36.81,
+        "views": 49,
+        "engagedViews": 28,
+        "estimatedMinutesWatched": 87,
+        "averageViewDuration": 182,
+        "averageViewPercentage": 35.77,
         "likes": 1,
         "comments": 0,
         "shares": 1,
